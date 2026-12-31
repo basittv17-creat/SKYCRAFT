@@ -4,7 +4,7 @@
 **Project:** SKYCRAFT — Level 01: The First Flight  
 **Phase:** DESIGN & RESEARCH ONLY — GAME CODING NOT AUTHORIZED YET  
 **Repository:** basittv17-creat/SKYCRAFT  
-**Document version:** 1.0 · Research reviewed 2026-12-31  
+**Document version:** 1.1 · Research reviewed 2026-12-31 · Compact-download and low-memory priority added  
 **Companion:** [PLAN.md](PLAN.md)
 
 > یہ گیم کے لیے پہلا ماسٹر کمانڈ اور تکنیکی منصوبہ ہے۔ موجودہ مرحلے میں صرف تحقیق، تصویری خاکے، سین ڈیزائن اور دستاویزات کی اجازت ہے۔ Unity پروجیکٹ، گیم کوڈ، APK، AAB، سکرپٹس، خودکار builds یا deployment ابھی شروع نہیں کرنے۔ ہر نیا تکنیکی فیصلہ گیم کی اصل ضروریات، حقیقی ڈیوائس ٹیسٹ اور صارف کی منظوری کے مطابق دستاویزی شکل میں درج ہوگا۔
@@ -85,9 +85,38 @@ RAM bands below are approximate eligibility hints only; measured capability sele
 
 Initial profiling experiment for Lite: target a small base installation and a representative active gameplay memory footprint of approximately 200–250 MiB PSS steady-state, with a provisional short peak ceiling of 300 MiB; use actual OS memory-pressure/termination observations to establish the device-safe limit. These are aggressive planning goals, not guaranteed Unity usage. Track native/GPU memory and platform metrics alongside PSS because one metric alone does not represent all memory pressure. For higher profiles, establish measured budgets for each asset category and peak using real device telemetry rather than multiplying by total RAM. If the Lite target cannot be reached, optimize content and streaming first; if it still fails, report the confirmed minimum honestly and get a decision on narrowing supported hardware versus further design simplification before shipping. A 1 GB target must never be marked complete without a physical-device pass.
 
-For asset delivery, use small boot/base content and optional region/high-definition packs. Initial planning goal: keep base compressed download around 100–150 MB if feasible; measure actual AAB/device downloads and storage footprint before committing to any size promise. Lite users must never automatically download unused high-resolution packs.
+For asset delivery, use small boot/base content and optional region/high-definition packs. Revised provisional goal: target a compressed initial download near 80–120 MB, preferably 100 MB or less if feasible. Follow the explicit whole-level footprint targets and measurement rules in Section 5A. Lite users must never automatically download unused high-resolution packs.
 
 Frame-time budgets: 30 FPS ≈ 33.3 ms; 45 FPS ≈ 22.2 ms; 60 FPS ≈ 16.7 ms. Target consistent presentation using Android optimized frame pacing and refresh-rate-compatible caps. Report measured sustained rates and slow frames instead of assuming peak FPS is representative.
+
+## 5A. Compact game size and low-memory mandate (owner priority)
+
+**صارف کی بنیادی ترجیح:** SKYCRAFT کو کم RAM، کم ڈاؤن لوڈ MBs اور کم اسٹوریج کے اندر ممکنہ حد تک خوب صورت، مکمل اور دلچسپ بنانا ہے۔ یہ ترجیح تمام آئندہ ڈیزائنوں، اثاثوں، سینز، فنکشنز اور ڈیولپمنٹ کے فیصلوں پر لاگو ہوگی۔ صرف پہلے ڈاؤن لوڈ کو چھوٹا دکھانا کافی نہیں؛ مکمل لازمی پہلے لیول کا ڈاؤن لوڈ اور حقیقی installed footprint بھی کم رکھنا ہوگا۔
+
+### Proposed measurable size budgets — not tested or guaranteed
+
+| Measurement | Provisional target / priority |
+|---|---|
+| Initial compressed device-specific download | 80–120 MB; stretch target 100 MB or less |
+| Full mandatory Level 01 Lite content, including the initial download | At most 250 MB total compressed download if feasible |
+| Full Level 01 Lite installed footprint | Aim for 500 MB or less after installation, excluding separately elected HD packs; measure actual disk space, updates and temporary space |
+| 1 GB devices, active gameplay memory | Aim for 200–250 MiB PSS steady-state; initial short peak target at or below 300 MiB, subject to actual device-safe measurements and native/GPU metrics |
+| Additional regions and optional HD packs | Separate, explicitly sized, downloadable only as needed or elected by the player |
+
+These are strict planning ambitions to test, optimize and revise transparently, not evidence that the complete game currently fits the budgets. Report initial store download, total required download for Level 01, installed footprint, optional packs, cache/save data and temporary install/update requirements separately. Never market a small base app as the complete game if additional mandatory downloads are required. Preserve the core Level 01 gameplay on every validated profile; no hidden mandatory high-resolution downloads.
+
+### Footprint optimization requirements
+
+1. Design a **Lite-first asset baseline**, then explicitly add enhanced High/Ultra assets. Reuse modular character rigs, environmental pieces, atlas textures, materials and animations. Keep the same recognizable character style, narrative and core puzzles across tiers.
+2. Every asset must justify its installed size, runtime memory cost and visual benefit. Use small validated meshes and LODs, appropriate texture sizes and GPU-native compression, optimized skeletal animation data and compressed audio. Do not package large source Blender files, poster images, reference art, duplicate unused models, editor-only files or redundant textures into the game runtime.
+3. Establish a size and memory budget before approving each scene and asset category. During actual development, inspect Unity build reports, device-specific AAB download estimates and real installed packages to identify oversized content and dependency bloat. Keep only required packages and supported native dependencies; strip unused code and shader variants safely. Retain 64-bit compatibility and validated low-end fallback.
+4. Separate compressed downloads from in-use RAM. Loading a compact file can require considerably more memory after decompression. Use small, asynchronously loaded sectors; limit concurrent decoding/loading, release unused assets predictably and avoid simultaneous high-memory copies. Never load every region, factory, vehicle, voice clip or aircraft at boot.
+5. Deliver one compact core game and use Play Asset Delivery or an equivalent approved mechanism for content packs. Base Lite art is sufficient for all mandatory gameplay; high-detail graphics, future regions and optional language voice packs must be visibly opt-in or downloaded only when required. Offer clear download sizes, Wi-Fi-only controls, pause/resume and storage checks. The game remains playable offline once its required content is installed.
+6. Keep optional caches bounded and reclaimable, preserve saves and purchased/unlocked content metadata, provide clear safe controls to remove optional downloaded packs, and recover cleanly from storage exhaustion or interrupted downloads. Never delete user progress to reclaim space.
+7. Treat app startup, world transitions, repeated travel, factory scenes, flight and returning from the background as peak-memory scenarios. Log and profile these locally on representative 1 GB and 2 GB devices, plus higher profiles. A smaller download must not introduce frequent stutter, memory pressure, crashes or unnecessarily long loads.
+8. If actual complete Level 01 cannot meet the proposed budget, first optimize scene scope, duplication, asset density, compression, package dependencies and streaming. Present the real measured footprint, trade-offs and revised options to the owner before enlarging mandatory content or changing device support. Do not compromise essential puzzles, accessibility, offline functionality or save integrity merely to reach a marketing number.
+
+**Design approval gate:** each new poster/scene specification must describe what the Lite profile retains, what decorative detail scales down or becomes optional, which assets can be reused, and any expected memory/download risk. No coding or build is authorized during the present design phase.
 
 ## 6. World streaming and asset architecture
 
