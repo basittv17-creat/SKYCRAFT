@@ -13,7 +13,7 @@
 
 ## کوڈنگ کا حتمی طریقۂ کار • 2.2
 
-**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 23/144 یعنی 15.97% • آخری S023 • اگلا S024 • [رجسٹر](#ledger)
+**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 24/144 یعنی 16.67% • آخری S024 • اگلا S025 • [رجسٹر](#ledger)
 
 ### ہر نشست کا اصول
 
@@ -791,7 +791,7 @@ flowchart LR
 
 ## مرکزی رجسٹر • main
 
-**مکمل 23 | ادھورے 0 | باقی 121 | اگلا S024**
+**مکمل 24 | ادھورے 0 | باقی 120 | اگلا S025**
 
 ہر قطار کا درجہ باقی، ادھورا یا مکمل ہوگا۔ مکمل کام کے ثبوت کے لیے اصل سورس کا راستہ اور main کی منفرد کمیٹ کلید لازم ہیں۔
 
@@ -820,7 +820,7 @@ flowchart LR
 | S021 | دنیا | عالمی و مقامی نقشے اور نشان | مکمل | Assets/Skycraft/Runtime/Interface/Home.cs, Assets/Skycraft/Runtime/Language/Strings.cs, Assets/Skycraft/Runtime/Interface/TravelMap.cs | SKY-S021-r01 | موجودہ صحن، علاقائی مناظر S025–S036 میں |
 | S022 | دنیا | علاقہ لوڈ، پرانے علاقے کی صفائی اور واپسی | مکمل | Assets/Skycraft/Runtime/World/Walking.cs, Assets/Skycraft/Runtime/Core/Profiles.cs, Assets/Skycraft/Runtime/Core/Progress.cs, Assets/Skycraft/Runtime/World/Arrival.cs | SKY-S022-r01 | — |
 | S023 | دنیا | قریبی کردار، روزمرہ معمول اور ہجوم | مکمل | Assets/Skycraft/Runtime/World/Residents.cs, Assets/Skycraft/Runtime/World/Walking.cs | SKY-S023-r01 | — |
-| S024 | دنیا | وقت، موسم اور مستقل مقامی تبدیلیاں | باقی | — | — | مکمل قطار |
+| S024 | دنیا | وقت، موسم اور مستقل مقامی تبدیلیاں | مکمل | Assets/Skycraft/Runtime/World/Climate.cs, Assets/Skycraft/Runtime/World/Walking.cs, Assets/Skycraft/Runtime/Interface/Home.cs, Assets/Skycraft/Runtime/Interface/TravelMap.cs | SKY-S024-r01 | — |
 | S025 | W1–W2 | قراقرم، گاؤں، پل اور ورکشاپ | باقی | — | — | مکمل قطار |
 | S026 | W1–W2 | پتنگ اور پہاڑی تصویر کی سرگرمیاں | باقی | — | — | مکمل قطار |
 | S027 | W1–W2 | بازار، فیری، بندرگاہ اور گودام | باقی | — | — | مکمل قطار |

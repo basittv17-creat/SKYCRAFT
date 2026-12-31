@@ -92,6 +92,7 @@ namespace Skycraft
             }
             MapInk.Plane(here,u*.21f,Paint.Snow);
             float right=area.xMax+8, width=safe.xMax-right-6;
+            WeatherPanel(new Rect(right,top+5.5f*u+26,width,.85f*u),style);
             if(GUI.Button(new Rect(right,top+8,width,u),"←  "+State.region,style)) localMap=false;
             GUI.Label(new Rect(right,top+u+12,width,2*u),TextFor("placePin"),style);
             if(GUI.Button(new Rect(right,top+3*u+18,width,1.2f*u),TextFor("clearPin"),style))

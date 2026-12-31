@@ -80,6 +80,9 @@ namespace Skycraft
             vertical=0;
             RestoreArrival();
             Populate();
+            Block(new Vector3(0,3,9),new Vector3(.75f,.75f,.18f),Paint.Gold);
+            landmark=yard.transform.GetChild(yard.transform.childCount-1).gameObject;
+            landmark.SetActive(false);
         }
 
         void Update()

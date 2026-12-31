@@ -48,6 +48,7 @@ namespace Skycraft
                     return;
                 }
                 DrawBearing(safe,u);
+                Climate();
                 WalkPad();
                 CameraPad();
                 TapGround();
