@@ -131,7 +131,7 @@ namespace Skycraft
             if(ActionButton(State.storyStarted?TextFor("continue"):Say("سفر شروع کریں","Begin journey"),style))
             {
                 PlayerPrefs.SetInt("sky.difficulty."+Slot,preferredHelp);
-                Enter(State.storyStarted?State.region:Catalog.Home,Page.Story);
+                Enter(State.storyStarted && !OpeningDue?State.region:Catalog.Home,Page.Story);
             }
         }
     }

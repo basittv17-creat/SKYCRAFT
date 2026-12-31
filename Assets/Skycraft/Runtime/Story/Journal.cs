@@ -37,9 +37,15 @@ namespace Skycraft
                 if(!State.receipts.Contains("flight") && ActionButton("+300 SC",style)) PayOnce("flight",300);
                 if(walker && ActionButton(Say("دوبارہ پرواز","Replay flight"),style)) { journal=false; LaunchClub(true); }
             }
-            if(!State.storyStarted)
+            if(!State.storyStarted || OpeningDue)
             {
-                if(ActionButton(TextFor("story"),style)) RecordChange(()=>State.storyStarted=true);
+                if(ActionButton(TextFor("story"),style))
+                {
+                    preferredHelp=Difficulty;
+                    journal=false;
+                    View=Page.DifficultyChoice;
+                    menuScroll=Vector2.zero;
+                }
             }
             else StoryPage(style);
             if(State.storyStarted && State.receipts.Contains("mehr")) Mystery(style);
@@ -54,6 +60,19 @@ namespace Skycraft
 
         void StoryPage(GUIStyle s)
         {
+            if(ActionButton(Say("گم شدہ صفحہ","The missing page"),s)) showHistory=!showHistory;
+            if(showHistory)
+                for(int line=0;line<introVoices.Length;line++)
+                    Readout(Catalog.People[introVoices[line]]+" · "+Introduction(line),s);
+            if(!State.discoveries.Contains("desk") && !State.lessons.Contains("intro.0"))
+            {
+                if(ActionButton(Say("میز پر ڈائری دیکھیں۔","Inspect the journal on the desk."),s))
+                {
+                    if(State.region!=Catalog.Home) RideTo(Catalog.Home,0);
+                    else { Pin(DeskPoint); journal=false; }
+                }
+                return;
+            }
             string[] symbols={Say("پر","Wing"),Say("پروپیلر","Propeller"),Say("پہیے","Wheels")};
             string[] clues={Say("لفٹ بنانے میں کیا مدد دیتا ہے؟","Which helps create lift?"),
                 Say("کون ہوا پیچھے دھکیلتا ہے؟","Which pushes air backwards?"),
@@ -61,14 +80,24 @@ namespace Skycraft
             for(int i=0;i<3;i++)
             {
                 string key="intro."+i;
-                if(State.lessons.Contains(key)) continue;
+                if(State.lessons.Contains(key))
+                {
+                    if(showHistory) { SymbolSketch(i); Readout(RoleOf(i),s); }
+                    continue;
+                }
                 Readout(Say("زارا: صفحہ غائب ہے۔ نیچے تین نشان ہیں۔","Zara: A page is missing. Three symbols remain."),s);
                 Readout(clues[i],s);
+                if(Difficulty==0 || retryFor==key) SymbolSketch(i);
+                if(ActionButton(Say("اشارہ","Hint"),s)) Caption(RoleOf(i),3);
                 for(int j=0;j<3;j++)
                     if(ActionButton(symbols[j],s))
                     {
-                        if(j==i) RecordChange(()=>State.lessons.Add(key));
-                        else Caption(symbols[j]+" → "+clues[j],3);
+                        if(j!=i) Mistake(key,RoleOf(j));
+                        else if(RecordChange(()=>
+                        {
+                            State.lessons.Add(key);
+                            State.checkpoint=i==2?"letter":"intro."+(i+1);
+                        })) Caption("✓ "+RoleOf(i),3);
                         return;
                     }
                 return;

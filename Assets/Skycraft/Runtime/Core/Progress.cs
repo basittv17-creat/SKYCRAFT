@@ -9,7 +9,7 @@ namespace Skycraft
     public sealed class Progress
     {
         public const int Schema = 3;
-        public int version, credits, nextGate;
+        public int version, credits, nextGate, openingLine;
         [Serializable] public sealed class Portrait
         {
             public string id;

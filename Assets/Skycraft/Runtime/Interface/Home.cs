@@ -44,6 +44,7 @@ namespace Skycraft
             if(InWorld)
             {
                 if(DistrictBusy) { LoadingPanel(safe,u,style); return; }
+                if(Opening) { OpeningPanel(safe,u,style); return; }
                 if(salon) { StudioPanel(safe,u,style); return; }
                 if(edgePrompt) { EdgePanel(safe,u,style); return; }
                 if(Book(safe,u,style)) return;

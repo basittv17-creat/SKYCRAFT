@@ -112,6 +112,7 @@ namespace Skycraft
             }
             if(DistrictBusy) { StreamDistrict(); return; }
             if(!yard.activeSelf) yard.SetActive(true);
+            if(Opening) { StageOpening(); return; }
             if(salon || localMap || framing || aligned || journal || edgePrompt) return;
             float dt=Mathf.Min(.05f,Time.deltaTime);
             walker.GetComponent<ActorRig>().ReduceMotion=Option("reduce");
