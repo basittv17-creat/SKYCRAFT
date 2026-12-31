@@ -73,6 +73,8 @@ namespace Skycraft
                 listMode=false;
                 View=Page.Destinations;
             }
+            if(ActionButton(Say("راستہ بھول گیا • کلب","Lost? Return to the club")+" · 0 SC",style))
+                BackToClub();
             Readout(TextFor("placePin"),style);
             if(ActionButton(TextFor("clearPin"),style)) PlayerPrefs.DeleteKey(PinKey);
             if(ActionButton("✈ "+Say("کلب","Club"),style)) Pin(Vector3.zero);

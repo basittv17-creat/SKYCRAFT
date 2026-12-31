@@ -46,6 +46,7 @@ namespace Skycraft
 
         void ClearYard()
         {
+            edgeHandled=edgePrompt=false;
             EndSpeech();
             closest=null;
             if(yard) { yard.SetActive(false); Destroy(yard); }
@@ -63,7 +64,7 @@ namespace Skycraft
             yardPaint=null;
         }
 
-        void SpawnYard()
+        System.Collections.IEnumerator SpawnYard()
         {
             ClearYard();
             follow=null;
@@ -72,6 +73,7 @@ namespace Skycraft
             yard=new GameObject(currentPlace);
             yard.transform.SetParent(transform,false);
             yardPaint=new Paints();
+            loadStep=TextFor("map");
             block=Cube();
             Block(new Vector3(0,-.25f,0),new Vector3(40,.5f,40),GroundTint);
             for(int i=1;i<=5;i++) Block(new Vector3(0,i*.09f,3+i*.55f),
@@ -79,7 +81,11 @@ namespace Skycraft
             Block(new Vector3(0,.45f,8),new Vector3(8,.9f,4.45f),Paint.Slate);
             ResetActivities();
             LoadRoute();
+            yield return null;
+            loadStep=Interests[RegionNumber(currentPlace)];
             BuildDistrict();
+            yield return null;
+            loadStep=Catalog.People[State.actor];
             var actor=ActorRig.Child(State.actor,yard.transform);
             actor.transform.position=Vector3.up*.04f;
             actor.gameObject.layer=2;
@@ -88,6 +94,7 @@ namespace Skycraft
             walker.stepOffset=.28f;walker.skinWidth=.035f;
             vertical=0;
             RestoreArrival();
+            yield return null;
             Populate();
             Block(new Vector3(0,3,9),new Vector3(.75f,.75f,.18f),Paint.Gold);
             landmark=yard.transform.GetChild(yard.transform.childCount-1).gameObject;
@@ -101,24 +108,26 @@ namespace Skycraft
             if(!InWorld) { if(yard) yard.SetActive(false); walkingTo=false; movement=lookInput=Vector2.zero; return; }
             if(yard && (owner!=Slot || currentPlace!=State.region))
             {
+                loading=null;
                 ClearYard();
                 return;
             }
-            if(!yard) SpawnYard();
+            if(DistrictBusy) { StreamDistrict(); return; }
             if(!yard.activeSelf) yard.SetActive(true);
-            if(localMap || framing || journal) return;
+            if(localMap || framing || journal || edgePrompt) return;
             float dt=Mathf.Min(.05f,Time.deltaTime);
             walker.GetComponent<ActorRig>().ReduceMotion=Option("reduce");
             AdvanceRoute();
             Residents();
-            if(Flying) { ClubStep(dt); return; }
+            if(Flying) { ClubStep(dt); AtBoundary(); return; }
             var direction=TravelDirection();
             if(direction.sqrMagnitude>.001f)
                 walker.transform.rotation=Quaternion.RotateTowards(walker.transform.rotation,
                     Quaternion.LookRotation(direction),540*dt);
-            if(OnWater) { SailStep(direction,dt); return; }
+            if(OnWater) { SailStep(direction,dt); AtBoundary(); return; }
             vertical=walker.isGrounded?-2:Mathf.Max(vertical-18*dt,-25);
             walker.Move((direction*rideSpeed+Vector3.up*vertical)*dt);
+            AtBoundary();
             AnimateRide(dt);
             if(walker.transform.position.y < -4)
             {

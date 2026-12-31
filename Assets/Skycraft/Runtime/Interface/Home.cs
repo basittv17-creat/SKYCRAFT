@@ -42,6 +42,8 @@ namespace Skycraft
             }
             if(InWorld)
             {
+                if(DistrictBusy) { LoadingPanel(safe,u,style); return; }
+                if(edgePrompt) { EdgePanel(safe,u,style); return; }
                 if(Book(safe,u,style)) return;
                 if(PhotoPanel(safe,u,style)) return;
                 if(localMap) { LocalMap(safe,u,style); return; }
