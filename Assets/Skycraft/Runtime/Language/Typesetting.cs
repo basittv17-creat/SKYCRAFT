@@ -49,26 +49,42 @@ namespace Skycraft
             return ink ? new GUIContent(ink) : new GUIContent(text);
         }
 
+        float TouchHeight => Mathf.Clamp(Screen.safeArea.height*.095f,44,116);
+        GUIStyle BodyStyle(GUIStyle basis,bool button)
+        {
+            var copy=new GUIStyle(basis) { wordWrap=true, richText=false, fixedHeight=0,
+                stretchWidth=true, clipping=TextClipping.Clip };
+            if(copy.fontSize<=0)
+                copy.fontSize=Mathf.RoundToInt(Mathf.Clamp(Screen.safeArea.height*.038f,16,42)*TextScale);
+            if(button) copy.alignment=TextAnchor.MiddleCenter;
+            else copy.alignment=Rtl?TextAnchor.MiddleRight:TextAnchor.MiddleLeft;
+            return copy;
+        }
+
         bool ActionButton(string text,params GUILayoutOption[] options) =>
             ActionButton(text,GUI.skin.button,options);
         bool ActionButton(string text,GUIStyle style,params GUILayoutOption[] options)
         {
-            var content=Lettering(text,style,TextWidth);
-            return GUILayout.Button(content,style,options);
+            var copy=BodyStyle(style,true);
+            var content=Lettering(text,copy,TextWidth);
+            var sizing=new GUILayoutOption[options.Length+1];
+            options.CopyTo(sizing,0);
+            float line=content.image?content.image.height:copy.CalcHeight(content,TextWidth);
+            sizing[options.Length]=GUILayout.MinHeight(Mathf.Max(TouchHeight,line+12));
+            return GUILayout.Button(content,copy,sizing);
         }
 
         void Readout(string text,params GUILayoutOption[] options) =>
             Readout(text,GUI.skin.label,options);
         void Readout(string text,GUIStyle style,params GUILayoutOption[] options)
         {
-            var copy=new GUIStyle(style) { alignment=Rtl?TextAnchor.MiddleRight:TextAnchor.MiddleLeft,
-                wordWrap=true };
+            var copy=BodyStyle(style,false);
             GUILayout.Label(Lettering(text,copy,TextWidth),copy,options);
         }
 
         bool HudButton(Rect box,string text,GUIStyle style=null)
         {
-            style??=GUI.skin.button;
+            style=BodyStyle(style??GUI.skin.button,true);
             var content=Lettering(text,style,box.width-12);
             if(!content.image) return GUI.Button(box,content,style);
             bool hit=GUI.Button(box,GUIContent.none,style);
@@ -78,7 +94,7 @@ namespace Skycraft
 
         void HudLabel(Rect box,string text,GUIStyle style=null)
         {
-            style??=GUI.skin.label;
+            style=BodyStyle(style??GUI.skin.label,false);
             var content=Lettering(text,style,box.width-12);
             if(content.image) DrawInk(box,content.image);
             else GUI.Label(box,content,style);

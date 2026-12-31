@@ -33,15 +33,28 @@ namespace Skycraft
                 padding = new RectOffset(12,12,8,8)
             };
             float width = safe.width * .88f;
-            float content = style.CalcHeight(new GUIContent(caption),Mathf.Max(1,width-52))+18;
-            float height = Mathf.Min(content,safe.height*.42f);
+            float close=TouchHeight;
+            float available=Mathf.Max(width-close-68,50);
+            var line=Lettering(caption,style,available-24);
+            float content=(line.image ? line.image.height+20 : style.CalcHeight(line,available))+20;
+            float height=Mathf.Clamp(content,close+16,safe.height*.42f);
             if (content > height) expires = float.PositiveInfinity;
             var area = new Rect(safe.center.x-width/2,Screen.height-safe.yMin-height-12,width,height);
-            GUILayout.BeginArea(area,GUI.skin.box);
-            captionScroll = GUILayout.BeginScrollView(captionScroll,false,false);
-            Readout(caption,style,GUILayout.ExpandWidth(true));
+            Fill(area,Art.Paint.Ink);
+            Art.MapInk.Frame(area);
+            GUILayout.BeginArea(area);
+            GUILayout.BeginHorizontal();
+            void Dismiss()
+            {
+                if(GUILayout.Button("×",style,GUILayout.Width(close),GUILayout.Height(close)))
+                    caption=null;
+            }
+            if(Rtl) Dismiss();
+            captionScroll=GUILayout.BeginScrollView(captionScroll,false,false);
+            GUILayout.Label(line,style,GUILayout.ExpandWidth(true));
             GUILayout.EndScrollView();
-            if (HudButton(new Rect(width-34,0,34,34),"×")) caption = null;
+            if(!Rtl) Dismiss();
+            GUILayout.EndHorizontal();
             GUILayout.EndArea();
         }
     }

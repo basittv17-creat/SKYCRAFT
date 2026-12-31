@@ -5,6 +5,7 @@ namespace Skycraft
     {
         int taskIndex,stage,visited;
         bool showTasks;
+        Vector2 taskScroll;
         string TaskId(int n)=>currentPlace+"."+n;
         void ResetActivities() { showTasks=false; taskIndex=stage=visited=0; }
 
@@ -17,17 +18,19 @@ namespace Skycraft
             if(!showTasks) return;
             float w=Mathf.Min(4.6f*u,safe.width*.42f);
             GUILayout.BeginArea(new Rect(safe.xMax-w,button.yMax,w,u*3.9f),GUI.skin.box);
+            taskScroll=GUILayout.BeginScrollView(taskScroll);
             if(taskIndex==0)
             {
                 for(int i=1;i<=2;i++)
-                    if(ActionButton(currentPlace+" · "+Number(i)+(State.discoveries.Contains(TaskId(i))?" ✓":" +50"),style,GUILayout.Height(u)))
-                    { taskIndex=i; stage=visited=0; }
+                    if(ActionButton(currentPlace+" · "+Number(i)+(State.discoveries.Contains(TaskId(i))?" ✓":" +50"),style,GUILayout.MinHeight(u)))
+                    { taskScroll=Vector2.zero; taskIndex=i; stage=visited=0; }
             }
             else
             {
                 if(ActionButton("←")) { taskIndex=stage=visited=0; }
                 else RunTask();
             }
+            GUILayout.EndScrollView();
             GUILayout.EndArea();
         }
 
