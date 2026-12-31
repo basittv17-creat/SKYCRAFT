@@ -55,7 +55,25 @@ namespace Skycraft
                     }
                 return;
             }
-            GUILayout.Label(Say("استاد رحیم کے پاس لفافہ ہے۔","Rahim has an envelope."),s);
+            if(!State.receipts.Contains("grant"))
+            {
+                if(GUILayout.Button(Say("رحیم کا لفافہ کھولیں","Open Rahim’s envelope")+" +600",s))
+                    RecordChange(()=>{State.credits+=600; State.receipts.Add("grant");});
+                return;
+            }
+            if(!State.receipts.Contains("mehr"))
+            {
+                GUILayout.Label(Say("مہر: نیلا پر اور تین نقطے ملاؤ۔","Mehr: Find the blue wing with three dots."),s);
+                foreach(string card in new[]{"Blue wing ••","Blue wing •••","Blue bird •••"})
+                    if(GUILayout.Button(card,s))
+                    {
+                        if(card=="Blue wing •••") RecordChange(()=>State.receipts.Add("mehr"));
+                        else Caption(Say("نقطے اور شکل دونوں دیکھو۔","Check both shape and count."),3);
+                        return;
+                    }
+                return;
+            }
+            GUILayout.Label("A01 · "+JournalIndex["A01"]+(State.received.Contains("A01")?" ✓":" → W1"),s);
         }
     }
 }
