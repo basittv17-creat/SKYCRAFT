@@ -47,6 +47,7 @@ namespace Skycraft
         void ClearYard()
         {
             edgeHandled=edgePrompt=false;
+            ReleaseFraming();
             EndSpeech();
             closest=null;
             if(yard) { yard.SetActive(false); Destroy(yard); }
@@ -113,7 +114,7 @@ namespace Skycraft
             }
             if(DistrictBusy) { StreamDistrict(); return; }
             if(!yard.activeSelf) yard.SetActive(true);
-            if(localMap || framing || journal || edgePrompt) return;
+            if(localMap || framing || aligned || journal || edgePrompt) return;
             float dt=Mathf.Min(.05f,Time.deltaTime);
             walker.GetComponent<ActorRig>().ReduceMotion=Option("reduce");
             Festival();

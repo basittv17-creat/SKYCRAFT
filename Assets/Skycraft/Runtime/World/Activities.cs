@@ -7,7 +7,7 @@ namespace Skycraft
         bool showTasks;
         Vector2 taskScroll;
         string TaskId(int n)=>currentPlace+"."+n;
-        void ResetActivities() { showTasks=false; taskIndex=stage=visited=0; }
+        void ResetActivities() { ReleaseFraming(); showTasks=false; taskIndex=stage=visited=0; }
 
         void Activities(Rect safe,float u,GUIStyle style)
         {
@@ -15,7 +15,8 @@ namespace Skycraft
             var button=new Rect(safe.xMax-2.5f*u,Screen.height-safe.yMax+5,2.45f*u,u*.8f);
             if(HudButton(button,showTasks?"×":(State.locale=="ur-PK"?"سرگرمیاں":"Tasks"),style))
                 showTasks=!showTasks;
-            if(!showTasks) return;
+            if(!showTasks) { ReleaseFraming(); return; }
+            Reticle();
             float w=Mathf.Min(4.6f*u,safe.width*.42f);
             GUILayout.BeginArea(new Rect(safe.xMax-w,button.yMax,w,u*3.9f),GUI.skin.box);
             taskScroll=GUILayout.BeginScrollView(taskScroll);
@@ -27,7 +28,7 @@ namespace Skycraft
             }
             else
             {
-                if(ActionButton("←")) { taskIndex=stage=visited=0; }
+                if(ActionButton("←")) { ReleaseFraming(); taskIndex=stage=visited=0; }
                 else RunTask();
             }
             GUILayout.EndScrollView();
@@ -41,7 +42,7 @@ namespace Skycraft
             {
                 case "W1":
                     if(a) PhotoTask("Bridge + roof + peak",false);
-                    else Match("Kite tails: triangle, square, circle","▲","■","●");
+                    else KiteTable();
                     break;
                 case "W2":
                     if(a) Match("Dock labels: star then wave","★","≈");
@@ -97,9 +98,14 @@ namespace Skycraft
             foreach(var p in photoPoints)
             {
                 var v=follow.WorldToViewportPoint(p);
-                if(v.z>0 && v.x>.01f && v.x<.99f && v.y>.01f && v.y<.99f) count++;
+                if(v.z>0 && v.x>.025f && v.x<.965f && v.y>.09f && v.y<.91f) count++;
             }
             Readout(Number(count)+" / 3");
+            if(ActionButton(aligned?Say("آزاد زاویہ","Free angle"):Say("خودکار سیدھ","Auto frame")))
+            {
+                FrameTargets();
+                return;
+            }
             if(ActionButton("◎",GUILayout.MinHeight(38)))
             {
                 if(count==3 && (!night || DayPeriod==3))

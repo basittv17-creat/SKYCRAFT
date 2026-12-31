@@ -84,7 +84,7 @@ namespace Skycraft
 
         void LateUpdate()
         {
-            if(!InWorld || !walker || framing || journal || localMap) return;
+            if(!InWorld || !walker || framing || aligned || journal || localMap) return;
             EnsureCamera();
             SwipeCamera();
             float dt=Mathf.Min(.05f,Time.deltaTime);
