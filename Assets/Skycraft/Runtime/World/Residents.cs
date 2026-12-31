@@ -37,7 +37,7 @@ namespace Skycraft
             if(ActionButton(TextFor("map"),style)) { journal=false; localMap=true; }
         }
         bool atCounter;
-        int DayPeriod => PlayerPrefs.GetInt("sky.clock."+Slot,0);
+        int DayPeriod => viewFrame?.hour ?? Mathf.Clamp(PlayerPrefs.GetInt("sky.clock."+Slot,0),0,3);
         float residentsAt;
         ActorRig friend;
         ActorRig listener, speaker, closest;

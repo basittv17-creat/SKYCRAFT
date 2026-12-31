@@ -5,7 +5,7 @@ namespace Skycraft
     {
         void RememberArrival()
         {
-            if (!walker || owner!=Slot || !Catalog.Regions.ContainsKey(currentPlace)) return;
+            if (framing || !walker || owner!=Slot || !Catalog.Regions.ContainsKey(currentPlace)) return;
             var point=walker.transform.position;
             if (!walker.isGrounded || Mathf.Abs(point.x)>19.5f || Mathf.Abs(point.z)>19.5f || point.y<-.1f) return;
             var entry=State.arrivals.Find(x=>x!=null && x.region==currentPlace);

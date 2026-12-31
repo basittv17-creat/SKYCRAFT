@@ -24,8 +24,11 @@ namespace Skycraft
             if(rain) tint=Vector4.Lerp(tint,new Vector4(.72f,.79f,.91f,1),.45f);
             Shader.SetGlobalVector(LightKey,tint);
             follow.backgroundColor=Color.Lerp(skyTones[t],Color.gray,rain?.55f:0);
-            if(!rain || Event.current.type!=EventType.Repaint) return;
-            float clock=Option("reduce")?0:Time.time;
+            if(rain) RainStrokes(Option("reduce")?0:Time.time);
+        }
+        void RainStrokes(float clock)
+        {
+            if(Event.current.type!=EventType.Repaint) return;
             for(int i=0;i<32;i++)
             {
                 var p=new Vector2(Mathf.Repeat(i*.618f-clock*.1f,1)*Screen.width,

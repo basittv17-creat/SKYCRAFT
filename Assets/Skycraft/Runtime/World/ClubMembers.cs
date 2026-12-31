@@ -67,7 +67,7 @@ namespace Skycraft
 
         void CreateWalker()
         {
-            var actor=ActorRig.Child(State.actor,yard.transform);
+            var actor=ActorRig.Child(DisplayActor,yard.transform);
             actor.transform.position=Vector3.up*.04f;
             actor.gameObject.layer=2;
             walker=actor.gameObject.AddComponent<CharacterController>();
@@ -81,7 +81,7 @@ namespace Skycraft
 
         void AddCompanion()
         {
-            friend=State.companion?ActorRig.Child(State.actor=="zara"?"ayaan":"zara",yard.transform):null;
+            friend=State.companion?ActorRig.Child(DisplayActor=="zara"?"ayaan":"zara",yard.transform):null;
             if(friend) friend.transform.position=walker.transform.position-Vector3.forward;
         }
     }

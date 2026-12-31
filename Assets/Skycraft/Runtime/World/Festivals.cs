@@ -10,7 +10,7 @@ namespace Skycraft
 
         void Festival()
         {
-            if(!BothActivities) return;
+            if(!(viewFrame?.celebrating ?? BothActivities)) return;
             if(!landmark) Decorate();
             bool evening=currentPlace=="W2" || currentPlace=="W4";
             landmark.SetActive(!evening || DayPeriod>=2);

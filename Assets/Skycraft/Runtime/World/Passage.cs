@@ -8,7 +8,7 @@ namespace Skycraft
         bool loadFailed,edgePrompt,edgeHandled;
         string loadStep;
         bool DistrictBusy => loading!=null || loadFailed || !walker ||
-            owner!=Slot || State.region!=currentPlace;
+            owner!=Slot || DisplayRegion!=currentPlace;
 
         void StreamDistrict()
         {
@@ -33,13 +33,14 @@ namespace Skycraft
             Fill(panel,Art.Paint.Ink);
             Art.MapInk.Plane(panel.center-Vector2.up*u*2,u*.8f,Art.Paint.Gold);
             HudLabel(new Rect(panel.x,panel.center.y-u,panel.width,u),
-                PlaceName(State.region)+" · "+(loadFailed?Say("علاقہ کھل نہیں سکا","Couldn't open area"):loadStep),s);
+                PlaceName(DisplayRegion)+" · "+(loadFailed?Say("علاقہ کھل نہیں سکا","Couldn't open area"):loadStep),s);
             if(!loadFailed) return;
             if(HudButton(new Rect(panel.center.x-2*u,panel.center.y,4*u,u),Say("دوبارہ کوشش","Retry"),s))
                 loadFailed=false;
             if(HudButton(new Rect(panel.center.x-2*u,panel.center.y+1.2f*u,4*u,u),TextFor("roam"),s))
             {
                 loadFailed=false;
+                if(framing) LeaveCamera();
                 View=Page.Destinations;
             }
         }
@@ -108,6 +109,7 @@ namespace Skycraft
             {
                 edgePrompt=false;
                 listMode=false;
+                if(framing) LeaveCamera();
                 View=Page.Destinations;
             }
             if(ActionButton(Say("کلب واپس","Back to club"),s)) BackToClub();

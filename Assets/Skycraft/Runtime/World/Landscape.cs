@@ -11,10 +11,14 @@ namespace Skycraft
         void BuildDistrict()
         {
             EnsureCamera();
+            var generator=new System.Random(SceneSeed);
             roundMesh=Surfaces.Oval(Vector3.one,12);
             farRound=Surfaces.Oval(Vector3.one,7);
             nearRound=SystemInfo.systemMemorySize<=2048?roundMesh:Surfaces.Oval(Vector3.one,24);
             switch(currentPlace) { case "W6": District6(); break;  case "W5": District5(); break;  case "W4": District4(); break;  case "W3": District3(); break;  case "W2": District2(); break;  case "W1": District1(); break; }
+            for(int i=0;i<9;i++)
+                Piece(yard.transform,"Cloud",new Vector3(generator.Next(-42,43),generator.Next(23,31),
+                    generator.Next(37,58)),new Vector3(4+generator.Next(6),1.5f,3),Paint.Cream,true);
         }
         Transform Box(string title,float x,float y,float z,float w,float h,float d,Paint color)
         {

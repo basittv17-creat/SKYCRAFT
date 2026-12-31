@@ -72,7 +72,7 @@ namespace Skycraft
             ClearYard();
             follow=null;
             owner=Slot;
-            currentPlace=State.region;
+            currentPlace=DisplayRegion;
             yard=new GameObject(currentPlace);
             yard.transform.SetParent(transform,false);
             yardPaint=new Paints();
@@ -95,6 +95,7 @@ namespace Skycraft
             Populate();
             landmark=null;
             Festival();
+            ProjectFrame();
         }
 
         void Update()
@@ -102,7 +103,7 @@ namespace Skycraft
             UpdatePorch();
             UpdateCase();
             if(!InWorld) { if(yard) yard.SetActive(false); walkingTo=false; movement=lookInput=Vector2.zero; return; }
-            if(yard && (owner!=Slot || currentPlace!=State.region))
+            if(yard && (owner!=Slot || currentPlace!=DisplayRegion))
             {
                 loading=null;
                 ClearYard();

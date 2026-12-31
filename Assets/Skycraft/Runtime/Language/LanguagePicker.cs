@@ -43,8 +43,8 @@ namespace Skycraft
             if (Slot >= 0 && !choosing)
             {
                 Menu();
-                DrawCaption();
-                if(!InWorld || journal || localMap || showTasks || framing)
+                if(!cleanView) DrawCaption();
+                if(!cleanView && (!InWorld || journal || localMap || showTasks || framing))
                     Globe();
                 return;
             }

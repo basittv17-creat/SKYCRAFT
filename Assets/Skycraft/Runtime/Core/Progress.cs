@@ -10,9 +10,20 @@ namespace Skycraft
     {
         public const int Schema = 3;
         public int version, credits, nextGate;
+        [Serializable] public sealed class Portrait
+        {
+            public string id;
+            public Vector3 point,smile;
+            public Quaternion rotation;
+            public int mood;
+            public Quaternion[] angles;
+        }
         [Serializable] public sealed class Frame
         {
-            public string place, actor;
+            public string place, actor, ride;
+            public List<Portrait> actors;
+            public int seed;
+            public bool celebrating;
             public Vector3 eye, subject;
             public Quaternion rotation, pose;
             public int weather, hour;
