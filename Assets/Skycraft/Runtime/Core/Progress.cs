@@ -8,7 +8,7 @@ namespace Skycraft
     [Serializable]
     public sealed class Progress
     {
-        public const int Schema = 2;
+        public const int Schema = 3;
         public int version, credits, nextGate;
         [Serializable] public sealed class Frame
         {
@@ -49,18 +49,37 @@ namespace Skycraft
 
         public static Progress Read(string json)
         {
+            if (string.IsNullOrWhiteSpace(json)) throw new InvalidDataException("Empty profile");
             var p = JsonUtility.FromJson<Progress>(json);
             if (p == null || p.version < 1) throw new InvalidDataException("Missing schema");
             if (p.version > Schema) throw new NotSupportedException("Newer save format");
             if (p.version == 1)
             {
                 var old = JsonUtility.FromJson<Legacy>(json);
-                p.received = p.received ?? old.collected;
+                p.received ??= new List<string>();
+                if (old.collected != null) p.received.AddRange(old.collected);
                 if (string.IsNullOrEmpty(p.locale)) p.locale = old.language;
+                p.version = 2;
+            }
+            if (p.version == 2)
+            {
+                // v2 stored the same crate in several lists. Preserve every
+                // earned ID, with fitted > delivered > in transit.
                 p.version = Schema;
             }
+            else if (p.received == null || p.fitted == null || p.receipts == null ||
+                     p.lessons == null || p.discoveries == null || p.cargo == null ||
+                     !Catalog.Regions.ContainsKey(p.region ?? "") || !Catalog.Playable(p.actor))
+                throw new InvalidDataException("Incomplete profile");
             p.Normalize();
             return p;
+        }
+
+        static bool Finite(Vector3 p) => !float.IsNaN(p.sqrMagnitude) && !float.IsInfinity(p.sqrMagnitude);
+        static bool Rotation(Quaternion r)
+        {
+            float length = Quaternion.Dot(r,r);
+            return length > .9f && length < 1.1f;
         }
 
         static List<string> Unique(List<string> list, bool parts = false)
@@ -84,14 +103,24 @@ namespace Skycraft
             arrivals ??= new List<Arrival>();
             received = Unique(received, true);
             cargo = Unique(cargo,true);
-            cargo.RemoveAll(id=>received.Contains(id));
             fitted = Unique(fitted, true);
             foreach (var id in fitted) if (!received.Contains(id)) received.Add(id);
+            cargo.RemoveAll(id=>received.Contains(id));
+            if (cargo.Count > 6 || album.Count > 12)
+                throw new InvalidDataException("Profile capacity exceeded");
+            album.RemoveAll(f=>f==null || !Catalog.Regions.ContainsKey(f.place ?? "") ||
+                !Catalog.Playable(f.actor) || !Finite(f.eye) || !Finite(f.subject) ||
+                !Rotation(f.rotation) || !Rotation(f.pose) || f.hour<0 || f.hour>3);
+            var regions = new HashSet<string>();
+            arrivals.RemoveAll(a=>a==null || !Catalog.Regions.ContainsKey(a.region ?? "") ||
+                !Finite(a.point) || float.IsNaN(a.heading) || float.IsInfinity(a.heading) ||
+                !regions.Add(a.region));
             receipts = Unique(receipts);
             lessons = Unique(lessons);
             pausedJobs = Unique(pausedJobs);
             discoveries = Unique(discoveries);
-            nextGate = Mathf.Clamp(nextGate, 0, 3);
+            pausedJobs.Remove(activeJob);
+            nextGate = Mathf.Clamp(nextGate, 0, 2);
         }
     }
 

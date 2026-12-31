@@ -13,7 +13,7 @@
 
 ## کوڈنگ کا حتمی طریقۂ کار • 2.2
 
-**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 10/144 یعنی 6.94% • آخری P-D01 • اگلا S003 • [رجسٹر](#ledger)
+**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 11/144 یعنی 7.64% • آخری S003 • اگلا S005 • [رجسٹر](#ledger)
 
 ### ہر نشست کا اصول
 
@@ -791,7 +791,7 @@ flowchart LR
 
 ## مرکزی رجسٹر • main
 
-**مکمل 10 | ادھورے 73 | باقی 61 | کل نامکمل 134 | اگلا S003**
+**مکمل 11 | ادھورے 72 | باقی 61 | کل نامکمل 133 | اگلا S005**
 
 ہر قطار کا درجہ باقی، ادھورا یا مکمل ہوگا۔ مکمل کام کے ثبوت کے لیے اصل سورس کا راستہ اور main کی منفرد کمیٹ کلید لازم ہیں۔
 
@@ -799,7 +799,7 @@ flowchart LR
 |---|---|---|---|---|---|---|
 | S001 | بنیاد | سورس کی حدیں، فولڈرز اور آغاز کا مرکزی نقطہ | مکمل | Assets/Skycraft/Runtime/Core/SkySession.cs, Assets/Skycraft/Editor/AndroidIdentity.cs | SKY-S001-r01 | — |
 | S002 | بنیاد | علاقوں، کرداروں اور اشیا کی مستقل شناخت | مکمل | Assets/Skycraft/Runtime/Core/Catalog.cs | SKY-S002-r01 | — |
-| S003 | بنیاد | مقامی حالت اور ورژن کی منتقلی | ادھورا | Assets/Skycraft/Runtime/Core/Progress.cs | SKY-S003-r01 | پرانے نصب اور زیر سفر کارڈ کا تصادم اور نامکمل محفوظ ریکارڈ |
+| S003 | بنیاد | مقامی حالت اور ورژن کی منتقلی | مکمل | Assets/Skycraft/Runtime/Core/Progress.cs | SKY-S003-r02 | — |
 | S004 | بنیاد | پروفائل، محفوظ نقل اور بحالی | مکمل | Assets/Skycraft/Runtime/Core/Profiles.cs | SKY-S004-r01 | — |
 | S005 | زبان | پہلی زبان کی اسکرین اور محفوظ ترجیح | ادھورا | Assets/Skycraft/Runtime/Language/LanguagePicker.cs | SKY-S005-r01 | پوری اسکرین، فونٹ اور ہر مینو سے زبان بدلنا |
 | S006 | زبان | متن کی کلیدیں، متبادل زبان اور اعداد | مکمل | Assets/Skycraft/Runtime/Language/LanguagePicker.cs, Assets/Skycraft/Runtime/Language/Strings.cs | SKY-S006-r01 | — |
