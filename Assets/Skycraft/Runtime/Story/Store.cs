@@ -10,6 +10,7 @@ namespace Skycraft
         {
             if(GUILayout.Button(Say("پرزوں کی دکان","Parts store")+" · "+Number(State.cargo.Count)+"/6",s)) storeOpen=!storeOpen;
             if(!storeOpen) return;
+            RackSummary(s);
             if(State.region==Catalog.Home && State.cargo.Count>0 && GUILayout.Button("Unload → Rack",s)) RecordChange(Unload);
             GUILayout.BeginHorizontal();
             if(GUILayout.Button("◀",s)) shelf=(shelf+7)%8;
