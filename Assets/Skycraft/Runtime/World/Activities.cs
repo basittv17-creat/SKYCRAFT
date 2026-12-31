@@ -62,6 +62,10 @@ namespace Skycraft
                     if(a) PhotoTask("Two cliffs + arch",false);
                     else Trail("Choose your own buoy order",3,true);
                     break;
+                case "W6":
+                    if(a) PhotoTask("Lamp + northern lights at night",true);
+                    else Match("Ice reflection: widest → narrowest","■■■","■■","■");
+                    break;
             }
         }
         void Award()
