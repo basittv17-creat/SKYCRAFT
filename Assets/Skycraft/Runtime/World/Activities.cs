@@ -7,7 +7,7 @@ namespace Skycraft
         bool showTasks;
         Vector2 taskScroll;
         string TaskId(int n)=>currentPlace+"."+n;
-        void ResetActivities() { ReleaseFraming(); showTasks=false; taskIndex=stage=visited=0; }
+        void ResetActivities() { ReleaseFraming(); flagRun=false; showTasks=false; taskIndex=stage=visited=0; }
 
         void Activities(Rect safe,float u,GUIStyle style)
         {
@@ -28,7 +28,7 @@ namespace Skycraft
             }
             else
             {
-                if(ActionButton("←")) { ReleaseFraming(); taskIndex=stage=visited=0; }
+                if(ActionButton("←")) { ReleaseFraming(); flagRun=false; taskIndex=stage=visited=0; }
                 else RunTask();
             }
             GUILayout.EndScrollView();
@@ -53,14 +53,8 @@ namespace Skycraft
                     else Baskets();
                     break;
                 case "W4":
-                    if(a) Trail("Take either track to all three flags",3);
-                    else
-                    {
-                        Readout("Rotate the constellation to face north");
-                        Readout(new[]{"★ → ★","★ ↓ ★","★ ← ★","★ ↑ ★"}[stage]);
-                        if(ActionButton("Rotate 90°")) stage=(stage+1)%4;
-                        if(ActionButton("Confirm")) { if(stage==3) Award(); else Caption("↑",2); }
-                    }
+                    if(a) DesertTrack();
+                    else Constellation();
                     break;
                 case "W5":
                     if(a) PhotoTask("Two cliffs + arch",false);

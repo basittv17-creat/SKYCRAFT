@@ -73,6 +73,7 @@ namespace Skycraft
             walker.Move(next-walker.transform.position);
             SetDriverHeading();
             AnimateRide(dt);
+            PassFlag();
         }
     }
 }

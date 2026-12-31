@@ -13,7 +13,7 @@
 
 ## کوڈنگ کا حتمی طریقۂ کار • 2.2
 
-**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 33/144 یعنی 22.92% • آخری S031 • اگلا S032 • [رجسٹر](#ledger)
+**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 34/144 یعنی 23.61% • آخری S032 • اگلا S033 • [رجسٹر](#ledger)
 
 ### ہر نشست کا اصول
 
@@ -793,7 +793,7 @@ flowchart LR
 
 ## مرکزی رجسٹر • main
 
-**مکمل 33 | ادھورے 50 | باقی 61 | کل نامکمل 111 | اگلا S032**
+**مکمل 34 | ادھورے 49 | باقی 61 | کل نامکمل 110 | اگلا S033**
 
 ہر قطار کا درجہ باقی، ادھورا یا مکمل ہوگا۔ مکمل کام کے ثبوت کے لیے اصل سورس کا راستہ اور main کی منفرد کمیٹ کلید لازم ہیں۔
 
@@ -830,7 +830,7 @@ flowchart LR
 | S029 | W3–W4 | وادی، کھیت، ٹرین اور اسٹیشن | مکمل | Assets/Skycraft/Runtime/World/District3.cs, Assets/Skycraft/Runtime/World/Walking.cs, Assets/Skycraft/Runtime/World/Rides.cs, Assets/Skycraft/Runtime/World/Passage.cs, Assets/Skycraft/Runtime/World/Album.cs, Assets/Skycraft/Runtime/World/Follow.cs | SKY-S029-r02 | — |
 | S030 | W3–W4 | پل کا عکس اور ٹوکریوں کی ترسیل | مکمل | Assets/Skycraft/Runtime/World/Activities.cs, Assets/Skycraft/Runtime/World/ValleyGames.cs | SKY-S030-r02 | — |
 | S031 | W3–W4 | صحرا، رصدگاہ اور بگی پارک | مکمل | Assets/Skycraft/Runtime/World/District4.cs, Assets/Skycraft/Runtime/World/Walking.cs, Assets/Skycraft/Runtime/World/Rides.cs, Assets/Skycraft/Runtime/World/Follow.cs, Assets/Skycraft/Runtime/Interface/LocalGuide.cs | SKY-S031-r02 | — |
-| S032 | W3–W4 | جھنڈوں کی ریس اور ستاروں کی پہیلی | ادھورا | Assets/Skycraft/Runtime/World/Activities.cs | SKY-S032-r01 | دو راستے اور چار ستارے |
+| S032 | W3–W4 | جھنڈوں کی ریس اور ستاروں کی پہیلی | مکمل | Assets/Skycraft/Runtime/World/DesertGames.cs, Assets/Skycraft/Runtime/World/District4.cs, Assets/Skycraft/Runtime/World/Activities.cs, Assets/Skycraft/Runtime/World/Rides.cs | SKY-S032-r02 | — |
 | S033 | W5–W6 | جھیل، جزیرے، کشتی گھر اور چٹانیں | ادھورا | Assets/Skycraft/Runtime/World/District5.cs, Assets/Skycraft/Runtime/World/Landscape.cs | SKY-S033-r01 | کشتی گھر، پانی پر بوئیاں اور راستہ |
 | S034 | W5–W6 | قوس کی تصویر اور بوئیاں | ادھورا | Assets/Skycraft/Runtime/World/Activities.cs | SKY-S034-r01 | منتخب ترتیب، روٹ کارڈ اور قوس کا فریم |
 | S035 | W5–W6 | برفانی ساحل، روشنی کا مینار اور شفق | ادھورا | Assets/Skycraft/Runtime/World/District6.cs, Assets/Skycraft/Runtime/World/Landscape.cs | SKY-S035-r01 | روشنی، رات کی شفق اور کلب |
@@ -956,3 +956,4 @@ flowchart LR
 - S029 · `SKY-S029-r02` · وادی، کھیت، ٹرین اور اسٹیشن · 31/144 (21.53%) · نامکمل 113 · اگلا S030 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
 - S030 · `SKY-S030-r02` · پل کا عکس اور ٹوکریوں کی ترسیل · 32/144 (22.22%) · نامکمل 112 · اگلا S031 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
 - S031 · `SKY-S031-r02` · صحرا، رصدگاہ اور بگی پارک · 33/144 (22.92%) · نامکمل 111 · اگلا S032 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
+- S032 · `SKY-S032-r02` · جھنڈوں کی ریس اور ستاروں کی پہیلی · 34/144 (23.61%) · نامکمل 110 · اگلا S033 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔

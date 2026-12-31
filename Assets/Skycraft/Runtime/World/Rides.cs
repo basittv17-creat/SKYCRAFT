@@ -25,6 +25,7 @@ namespace Skycraft
         void Mount(string id)
         {
             if(ride) Destroy(ride);
+            if(Driving) flagRun=false;
             riding=id;
             walker.GetComponent<Actors.ActorRig>().HoldingBar=id=="cycle" || id=="buggy";
             rideSpeed=3.5f;
