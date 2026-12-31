@@ -1,6 +1,6 @@
 # SKYCRAFT – Design Roadmap
 **Level 01: The First Flight**  
-**Status:** [ماسٹر کمانڈ 2.2](01-MASTER-COMMAND.md#campaign) میں تمام 18 حصوں کا منصوبہ موجود ہے۔ گیم کی کوڈنگ شروع نہیں ہوئی۔
+**Status:** [ماسٹر کمانڈ 2.2](01-MASTER-COMMAND.md#campaign) میں تمام 18 حصوں کا منصوبہ موجود ہے۔ سورس مرحلے کی اجازت مل گئی ہے۔ Android ID `skycraft.com`۔
 
 [آزاد دنیا اور سرگرمیاں](01-MASTER-COMMAND.md#world) · [عالمی نقشہ](Designs/Posters/04-World-Pass.png) · [چار نئے منظر](Designs/Posters/05-Free-Roam.png)
 

@@ -2,7 +2,9 @@
 ## Master Technical Direction, Android Compatibility & Adaptive Performance Charter
 
 **Project:** SKYCRAFT — Level 01: The First Flight  
-**Phase:** DESIGN & RESEARCH ONLY — GAME CODING NOT AUTHORIZED YET  
+**Phase:** SOURCE ONLY • main
+
+**Android application ID:** `skycraft.com`    
 **Repository:** basittv17-creat/SKYCRAFT  
 **Document version:** 2.2 · [کوڈنگ اصول](#coding) · [پیش رفت](#ledger) · [آزاد دنیا](#world) · 2026-12-31 · [مکمل مہم، نقشے اور تصویری خاکے](#campaign)  
 **Companion:** [PLAN.md](PLAN.md)
@@ -11,7 +13,7 @@
 
 ## کوڈنگ کا حتمی طریقۂ کار • 2.2
 
-**موجودہ حالت** — منصوبہ تیار ہے۔ مالک کے اگلے پیغام میں کوڈنگ شروع کرنے کی ہدایت کا انتظار ہے۔ اس وقت سورس کی پیش رفت **0/144 یعنی 0.00%** ہے۔ پہلا کام **S001** ہے۔ آخری مکمل کام کوئی نہیں۔ [مکمل رجسٹر](#ledger) میں ہر قطار الگ درج ہے۔
+**موجودہ حالت** — منصوبہ تیار ہے۔ مالک نے صرف سورس کوڈ کی اجازت دی ہے۔ اس وقت سورس کی پیش رفت **0/144 یعنی 0.00%** ہے۔ پہلا کام **S001** ہے۔ آخری مکمل کام کوئی نہیں۔ [مکمل رجسٹر](#ledger) میں ہر قطار الگ درج ہے۔
 
 ### ہر نشست کا اصول
 
