@@ -8,12 +8,12 @@ namespace Skycraft
         Transform propeller;
         Vector3 runway;
         string FinishKey=>"sky.finish."+Slot;
-        void LaunchClub()
+        void LaunchClub(bool personal=false)
         {
             runway=walker.transform.position;
             riding="club";
             walkingTo=false;
-            ride=new GameObject("Skycraft trainer");
+            ride=new GameObject(personal?"First Flight":"Skycraft trainer");
             var root=ride.transform;
             root.SetParent(walker.transform,false);
             walker.enabled=false;
@@ -27,6 +27,17 @@ namespace Skycraft
             Piece(root,"Wing",new Vector3(0,0,.24f),new Vector3(4,.12f,.73f),trim,true);
             Piece(root,"Tail",new Vector3(0,.12f,-2.12f),new Vector3(1.4f,.085f,.45f),trim,true);
             Piece(root,"Fin",new Vector3(0,.52f,-2.05f),new Vector3(.09f,.74f,.4f),trim,true);
+            if(personal)
+            {
+                Piece(root,"Nose wheel",new Vector3(0,-.63f,1.42f),new Vector3(.075f,.18f,.18f),Paint.Ink,true);
+                Piece(root,"Engine hood",new Vector3(0,0,1.79f),new Vector3(.49f,.5f,.74f),trim,true);
+                Piece(root,"Spinner",new Vector3(0,0,2.64f),Vector3.one*.21f,Paint.Gold,true);
+                for(int i=-1;i<=1;i+=2)
+                {
+                    Piece(root,"Strut",new Vector3(i*.38f,-.44f,.31f),new Vector3(.08f,.54f,.09f),Paint.Slate);
+                    Piece(root,"Aileron",new Vector3(i*2.5f,0,-.42f),new Vector3(1.6f,.06f,.21f),Paint.Cream);
+                }
+            }
             propeller=Piece(root,"Propeller",new Vector3(0,0,2.63f),new Vector3(.095f,1,.055f),Paint.Ink,true);
             for(int i=-1;i<=1;i+=2)
             {

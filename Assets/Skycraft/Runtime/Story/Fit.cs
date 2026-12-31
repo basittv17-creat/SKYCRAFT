@@ -39,7 +39,8 @@ namespace Skycraft
                 return;
             }
             if(!State.pageRecovered || State.fitted.Count!=48) return;
-            if(State.receipts.Contains("inspection")) { GUILayout.Label("✓ 48/48",s); return; }
+            if(State.receipts.Contains("inspection")) { if(walker && GUILayout.Button("✓ 48/48 · "+Say("میرا جہاز","My plane"),s)) { journal=false; LaunchClub(true); }
+                return; }
             GUILayout.Label(Say("لفٹ کس سے بنتی ہے؟","Which surface produces lift?"),s);
             if(GUILayout.Button("Landing gear",s)) Caption("Ground support",3);
             if(GUILayout.Button("Wing",s)) RecordChange(()=>State.receipts.Add("inspection"));
