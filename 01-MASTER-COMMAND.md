@@ -13,7 +13,7 @@
 
 ## کوڈنگ کا حتمی طریقۂ کار • 2.2
 
-**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 28/144 یعنی 19.44% • آخری S026 • اگلا S027 • [رجسٹر](#ledger)
+**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 29/144 یعنی 20.14% • آخری S027 • اگلا S028 • [رجسٹر](#ledger)
 
 ### ہر نشست کا اصول
 
@@ -793,7 +793,7 @@ flowchart LR
 
 ## مرکزی رجسٹر • main
 
-**مکمل 28 | ادھورے 55 | باقی 61 | کل نامکمل 116 | اگلا S027**
+**مکمل 29 | ادھورے 54 | باقی 61 | کل نامکمل 115 | اگلا S028**
 
 ہر قطار کا درجہ باقی، ادھورا یا مکمل ہوگا۔ مکمل کام کے ثبوت کے لیے اصل سورس کا راستہ اور main کی منفرد کمیٹ کلید لازم ہیں۔
 
@@ -825,7 +825,7 @@ flowchart LR
 | S024 | دنیا | وقت، موسم اور مستقل مقامی تبدیلیاں | مکمل | Assets/Skycraft/Runtime/World/Festivals.cs, Assets/Skycraft/Runtime/World/Walking.cs, Assets/Skycraft/Runtime/World/Climate.cs, Assets/Skycraft/Runtime/World/Activities.cs | SKY-S024-r02 | — |
 | S025 | W1–W2 | قراقرم، گاؤں، پل اور ورکشاپ | مکمل | Assets/Skycraft/Runtime/World/District1.cs, Assets/Skycraft/Runtime/Interface/Home.cs, Assets/Skycraft/Runtime/Interface/LocalGuide.cs | SKY-S025-r02 | — |
 | S026 | W1–W2 | پتنگ اور پہاڑی تصویر کی سرگرمیاں | مکمل | Assets/Skycraft/Runtime/World/Activities.cs, Assets/Skycraft/Runtime/World/Observation.cs, Assets/Skycraft/Runtime/World/Follow.cs, Assets/Skycraft/Runtime/World/Walking.cs, Assets/Skycraft/Runtime/World/Album.cs | SKY-S026-r02 | — |
-| S027 | W1–W2 | بازار، فیری، بندرگاہ اور گودام | ادھورا | Assets/Skycraft/Runtime/World/District2.cs, Assets/Skycraft/Runtime/World/Landscape.cs | SKY-S027-r01 | فیری کی گودی، پانی اور بازار کی اصل نشانیاں |
+| S027 | W1–W2 | بازار، فیری، بندرگاہ اور گودام | مکمل | Assets/Skycraft/Runtime/World/District2.cs | SKY-S027-r02 | — |
 | S028 | W1–W2 | گودی کے نشان اور گلی تلاش کرنا | ادھورا | Assets/Skycraft/Runtime/World/Activities.cs | SKY-S028-r01 | کشتی کا نقش اور بغیر نقشے کی گلی |
 | S029 | W3–W4 | وادی، کھیت، ٹرین اور اسٹیشن | ادھورا | Assets/Skycraft/Runtime/World/District3.cs, Assets/Skycraft/Runtime/World/Landscape.cs | SKY-S029-r01 | ٹرین کی سواری اور کھیت کا راستہ |
 | S030 | W3–W4 | پل کا عکس اور ٹوکریوں کی ترسیل | ادھورا | Assets/Skycraft/Runtime/World/Activities.cs | SKY-S030-r01 | عکس اور ایک ہی اسٹاپ سے دونوں ٹوکریاں |
@@ -951,3 +951,4 @@ flowchart LR
 - S024 · `SKY-S024-r02` · وقت، موسم اور مستقل مقامی تبدیلیاں · 26/144 (18.06%) · نامکمل 118 · اگلا S025 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
 - S025 · `SKY-S025-r02` · قراقرم، گاؤں، پل اور ورکشاپ · 27/144 (18.75%) · نامکمل 117 · اگلا S026 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
 - S026 · `SKY-S026-r02` · پتنگ اور پہاڑی تصویر کی سرگرمیاں · 28/144 (19.44%) · نامکمل 116 · اگلا S027 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
+- S027 · `SKY-S027-r02` · بازار، فیری، بندرگاہ اور گودام · 29/144 (20.14%) · نامکمل 115 · اگلا S028 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
