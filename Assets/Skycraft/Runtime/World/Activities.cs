@@ -58,6 +58,10 @@ namespace Skycraft
                         if(GUILayout.Button("Confirm")) { if(stage==3) Award(); else Caption("↑",2); }
                     }
                     break;
+                case "W5":
+                    if(a) PhotoTask("Two cliffs + arch",false);
+                    else Trail("Choose your own buoy order",3,true);
+                    break;
             }
         }
         void Award()
