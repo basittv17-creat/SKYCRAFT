@@ -30,7 +30,7 @@ namespace Skycraft
                 choice = picked;
                 string old = State.locale;
                 State.locale = Codes[picked];
-                if (Save()) { choosing = false; return true; }
+                if (Save()) { choosing = false; Caption(Names[choice],2f); return true; }
                 State.locale = old;
                 unavailable = 1;
             }
