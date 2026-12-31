@@ -93,6 +93,8 @@ namespace Skycraft
             var r=new Rect(safe.xMax-2.5f*u,Screen.height-safe.yMax+u,2.4f*u,.7f*u);
             if(Flying)
             {
+                if(course && GUI.Button(new Rect(safe.x+8,Screen.height-safe.yMax+u*1.2f,2*u,u),"→ "+Number(State.nextGate+1)+"/3"))
+                    Approach();
                 if(GUI.Button(r,"Return")) { LandClub(); return; }
                 r.y+=u*.76f;
                 if(GUI.Button(r,cockpit?"Chase":"Cockpit")) cockpit=!cockpit;

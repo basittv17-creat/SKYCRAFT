@@ -10,10 +10,12 @@ namespace Skycraft
         string FinishKey=>"sky.finish."+Slot;
         void LaunchClub(bool personal=false)
         {
+            course=personal;
             cockpit=false;
             runway=walker.transform.position;
             riding="club";
             walkingTo=false;
+            if(course) { bearing=0; levelAssist=true; ShowGate(); }
             ride=new GameObject(personal?"First Flight":"Skycraft trainer");
             var root=ride.transform;
             root.SetParent(walker.transform,false);
@@ -48,6 +50,8 @@ namespace Skycraft
         }
         void LandClub()
         {
+            course=false;
+            if(ring) Destroy(ring);
             walker.enabled=false;
             walker.transform.position=runway;
             walker.transform.rotation=Heading;
@@ -66,6 +70,8 @@ namespace Skycraft
             var offset=Heading*Vector3.forward*(dt*8);
             offset.y=Mathf.Clamp(levelAssist?Mathf.MoveTowards(point.y,20,dt*4):point.y+movement.y*dt*5,17,32)-point.y;
             walker.Move(offset);
+            if(course) GateStep();
+            if(!Flying) return;
             walker.transform.rotation=Heading*Quaternion.Euler(-movement.y*14,0,-movement.x*22);
             if(!Option("reduce")) propeller.Rotate(0,0,dt*680);
         }
