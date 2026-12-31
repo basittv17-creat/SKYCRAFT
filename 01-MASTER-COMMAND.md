@@ -13,7 +13,7 @@
 
 ## کوڈنگ کا حتمی طریقۂ کار • 2.2
 
-**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 73/144 یعنی 50.69% • آخری P-B03 • اگلا P-B04 • [رجسٹر](#ledger)
+**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 74/144 یعنی 51.39% • آخری P-B04 • اگلا P-B05 • [رجسٹر](#ledger)
 
 ### ہر نشست کا اصول
 
@@ -791,7 +791,7 @@ flowchart LR
 
 ## مرکزی رجسٹر • main
 
-**مکمل 73 | ادھورے 0 | باقی 71 | اگلا P-B04**
+**مکمل 74 | ادھورے 0 | باقی 70 | اگلا P-B05**
 
 ہر قطار کا درجہ باقی، ادھورا یا مکمل ہوگا۔ مکمل کام کے ثبوت کے لیے اصل سورس کا راستہ اور main کی منفرد کمیٹ کلید لازم ہیں۔
 
@@ -886,7 +886,7 @@ flowchart LR
 | P-B01 | پرزہ | Left wing structural carrier • B01 | مکمل | Assets/Skycraft/Runtime/Story/ModelView.cs | SKY-P-B01-r01 | — |
 | P-B02 | پرزہ | Right wing structural carrier • B02 | مکمل | Assets/Skycraft/Runtime/Story/ModelView.cs | SKY-P-B02-r01 | — |
 | P-B03 | پرزہ | Spar set • B03 | مکمل | Assets/Skycraft/Runtime/Story/ModelView.cs | SKY-P-B03-r01 | — |
-| P-B04 | پرزہ | Rib set • B04 | باقی | — | — | مکمل قطار |
+| P-B04 | پرزہ | Rib set • B04 | مکمل | Assets/Skycraft/Runtime/Story/ModelView.cs | SKY-P-B04-r01 | — |
 | P-B05 | پرزہ | Wing exterior panel set • B05 | باقی | — | — | مکمل قطار |
 | P-B06 | پرزہ | Wing strut set • B06 | باقی | — | — | مکمل قطار |
 | P-C01 | پرزہ | Horizontal stabilizer • C01 | باقی | — | — | مکمل قطار |
