@@ -139,6 +139,8 @@ namespace Skycraft
                 return;
             }
             Readout("✓ "+Samples[g],s);
+            int sample=StoreSample(part);
+            Readout(Materials[g,sample]+" · "+Properties[g,sample],s);
             if(State.lessons.Contains(part)) { Readout(Functions[pos],s); return; }
             Readout("What does "+JournalIndex[part]+" do?",s);
             for(int j=0;j<3;j++)

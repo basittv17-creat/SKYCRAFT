@@ -13,6 +13,7 @@ namespace Skycraft
             {
                 if(!HudButton(new Rect(safe.x+12,Screen.height-safe.yMax+2.05f*u,2*u,.8f*u),Say("ڈائری","Journal"))) return false;
                 atCounter=false;
+                pendingPart=null;
                 journal=true;
                 previewJob=-1;
                 contractBoard=false;
@@ -27,6 +28,7 @@ namespace Skycraft
             void CloseBook() { if(ActionButton("←",style,GUILayout.Width(u)) &&
                 (string.IsNullOrEmpty(State.activeJob) || RecordChange(ParkJob)))
             {
+                pendingPart=null;
                 journal=atCounter=contractBoard=false;
                 previewJob=-1;
             } }

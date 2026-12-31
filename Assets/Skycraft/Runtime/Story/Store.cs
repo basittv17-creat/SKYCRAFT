@@ -6,44 +6,135 @@ namespace Skycraft
         bool storeOpen;
         int shelf;
         string selectedPart="A01";
+        string pendingPart;
+        int pendingSlot;
+        long pendingRevision;
+
+        // Each row selects one of the gallery's two sample properties for cards 01–06.
+        // A dedicated lesson always uses the sample taught by that lesson.
+        static readonly string[] VoucherSamples={
+            "010100", "111001", "010111", "111100",
+            "000011", "000001", "000010", "011011"
+        };
+
+        static int StoreSample(string part)
+        {
+            if(Cards.TryGetValue(part,out var lesson)) return lesson.Second?1:0;
+            return VoucherSamples[part[0]-'A'][part[2]-'1']-'0';
+        }
+
+        void SelectStock(string id)
+        {
+            pendingPart=null;
+            selectedPart=id;
+            shelf=id[0]-'A';
+        }
+
         void WorkshopStore(GUIStyle s)
         {
-            if(ActionButton(Say("پرزوں کی دکان","Parts store")+" · "+Number(State.cargo.Count)+"/6",s)) storeOpen=!storeOpen;
+            if(ActionButton(Say("پرزوں کی دکان","Parts store")+" · "+Number(State.cargo.Count)+"/6",s))
+            {
+                pendingPart=null;
+                storeOpen=!storeOpen;
+            }
             if(!storeOpen) return;
             RackSummary(s);
-            if(State.region==Catalog.Home && State.cargo.Count>0 && ActionButton("Unload → Rack",s)) RecordChange(Unload);
+            if(State.cargo.Count>0)
+            {
+                Readout(Say("سامان","Cargo")+" · "+string.Join(", ",State.cargo),s);
+                if(ActionButton(Say("ریک پر پہنچائیں","Deliver to rack")+" · 0 SC",s))
+                {
+                    pendingPart=null;
+                    if(State.region==Catalog.Home) RecordChange(Unload);
+                    else RideTo(Catalog.Home,0);
+                    return;
+                }
+            }
             GUILayout.BeginHorizontal();
-            if(ActionButton("◀",s)) shelf=(shelf+7)%8;
-            Readout(((char)('A'+shelf)).ToString(),s);
-            if(ActionButton("▶",s)) shelf=(shelf+1)%8;
+            if(ActionButton("◀",s)) SelectStock(((char)('A'+(shelf+7)%8))+"01");
+            Readout(((char)('A'+shelf))+" · "+Number(GroupCount(shelf,State.received))+"/6",s);
+            if(ActionButton("▶",s)) SelectStock(((char)('A'+(shelf+1)%8))+"01");
             GUILayout.EndHorizontal();
             for(int i=1;i<=6;i++)
             {
                 string id=((char)('A'+shelf))+"0"+i;
-                string status=State.received.Contains(id)?" ✓":State.cargo.Contains(id)?" ▣":"";
-                if(ActionButton(id+" "+JournalIndex[id]+status,s)) selectedPart=id;
+                string status=State.fitted.Contains(id)?" ✓✓":State.received.Contains(id)?" ✓":
+                    State.cargo.Contains(id)?" ▣":State.receipts.Contains("voucher."+id)?" · 0 SC":"";
+                if(ActionButton(id+" "+JournalIndex[id]+status,s)) SelectStock(id);
             }
             string part=selectedPart;
             Readout(part+" · "+JournalIndex[part],s);
             InspectModel(part,s);
-            if(State.received.Contains(part)) FitPanel(part,s);
+            if(State.received.Contains(part))
+            {
+                Readout(State.fitted.Contains(part)?Say("نصب","Fitted"):Say("ریک پر موجود","On the rack"),s);
+                FitPanel(part,s);
+            }
             Exhibit(part,s);
-            if(State.received.Contains(part) || State.cargo.Contains(part)) return;
-            if(!State.lessons.Contains(part)) { Readout("→ "+Say("تعلیمی کارڈ","Learning card"),s); return; }
-            bool free=part=="A01" || State.receipts.Contains("voucher."+part);
-            if(!free && Cards.TryGetValue(part,out var lesson))
+            if(State.received.Contains(part)) return;
+            if(State.cargo.Contains(part))
             {
-                if(PickSample(part,lesson,s,true)) return;
+                Readout(Say("صندوق میں ہے۔ ریک پر پہنچائیں۔","In cargo. Deliver to the rack to fit it."),s);
+                return;
             }
-            else if(!free && ActionButton("Voucher · "+JournalIndex[part],s))
-                RecordChange(()=>State.receipts.Add("voucher."+part));
-            if(ActionButton(free?"Collect · 0 SC":"Order · 30 SC",s))
+            if(!State.lessons.Contains(part))
             {
-                if(!free && State.credits<30) { Caption("Voucher",2); return; }
-                if(State.region!="W1" && State.cargo.Count>=6) { Caption("→ W1",2); return; }
-                WalletChange("order."+part,free?0:-30,()=>
-                    (State.region==Catalog.Home?State.received:State.cargo).Add(part));
+                Readout("→ "+Say("پہلے تعلیمی کارڈ مکمل کریں۔","Complete the learning card first."),s);
+                return;
             }
+            OrderPanel(part,s);
+        }
+
+        void OrderPanel(string part,GUIStyle s)
+        {
+            if(State.receipts.Contains("order."+part)) return;
+            bool home=State.region==Catalog.Home;
+            bool voucher=State.receipts.Contains("voucher."+part);
+            int fee=part=="A01" || voucher?0:30;
+            if(pendingSlot!=Slot || pendingRevision!=State.revision || pendingPart!=part)
+                pendingPart=null;
+            if(voucher) Readout("✓ "+Say("واؤچر صرف اسی پرزے کے لیے","Voucher for this part only")+" · "+part,s);
+            if(fee>0)
+            {
+                if(PickSample(part,StoreSample(part),s,true)) return;
+            }
+            int used=home?State.received.Count:State.cargo.Count;
+            int capacity=home?48:6;
+            string destination=home?Say("ریک","Rack"):Say("سامان","Cargo");
+            Readout(part+" · "+Number(fee)+" SC · "+destination+" "+Number(used)+"/"+Number(capacity),s);
+            if(used>=capacity)
+            {
+                Readout(Say("پہلے سامان ریک پر بھیجیں۔","Deliver cargo to the rack first."),s);
+                return;
+            }
+            if(State.credits<fee)
+            {
+                Readout(Number(State.credits)+" SC · "+Say("مفت واؤچر کا سوال حل کریں۔","Use the free voucher question above."),s);
+                return;
+            }
+            Readout(Number(State.credits)+" → "+Number(State.credits-fee)+" SC · "+
+                destination+" → "+Number(used+1)+"/"+Number(capacity),s);
+            if(pendingPart==null)
+            {
+                if(ActionButton(Say("آرڈر دیکھیں","Review order")+" · "+part,s))
+                {
+                    pendingSlot=Slot;
+                    pendingRevision=State.revision;
+                    pendingPart=part;
+                }
+                return;
+            }
+            if(ActionButton(Say("واپس","Cancel order"),s)) { pendingPart=null; return; }
+            if(!ActionButton(Say("تصدیق","Confirm")+" · "+part+" · "+Number(fee)+" SC",s)) return;
+            pendingPart=null;
+            if(WalletChange("order."+part,-fee,()=>{
+                if(home)
+                {
+                    State.received.Add(part);
+                    if(!State.receipts.Contains("rack."+part)) State.receipts.Add("rack."+part);
+                }
+                else State.cargo.Add(part);
+            })) Caption("✓ "+part+" → "+destination,3);
         }
     }
 }

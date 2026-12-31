@@ -107,8 +107,7 @@ namespace Skycraft
         bool contractBoard;
         void FocusCard(string id)
         {
-            selectedPart=id;
-            shelf=id[0]-'A';
+            SelectStock(id);
             storeOpen=journal=true;
             bookScroll=Vector2.zero;
         }

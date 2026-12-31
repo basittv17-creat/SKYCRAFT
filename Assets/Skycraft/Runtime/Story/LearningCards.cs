@@ -57,21 +57,26 @@ namespace Skycraft
             Caption(explanation,4);
         }
 
-        bool PickSample(string id,LessonCard card,GUIStyle s,bool voucher)
+        bool PickSample(string id,int correct,GUIStyle s,bool voucher)
         {
             int g=id[0]-'A';
-            int correct=card.Second?1:0;
             string key=(voucher?"voucher.":"match.")+id;
-            Readout((voucher?"Voucher · ":"")+Properties[g,correct],s);
+            if(voucher)
+                Readout(Say("مفت واؤچر • اس خاصیت کا نمونہ چنیں۔","Free voucher · Which sample has this property?"),s);
+            Readout(Properties[g,correct],s);
             for(int j=0;j<2;j++)
             {
                 int index=(j+IndexOfPart(id)+(voucher?1:0))%2;
                 if(!ActionButton(Materials[g,index],s)) continue;
                 if(index!=correct) Mistake(key,Properties[g,index]+" "+Properties[g,correct]);
-                else RecordChange(()=>{
-                    if(voucher) State.receipts.Add(key);
-                    else State.discoveries.Add(key);
-                });
+                else if(RecordChange(()=>{
+                    var stamps=voucher?State.receipts:State.discoveries;
+                    if(!stamps.Contains(key)) stamps.Add(key);
+                }))
+                {
+                    retryFor=null;
+                    if(voucher) Caption(id+" · "+Say("واؤچر مل گیا","Voucher earned")+" · 0 SC",3);
+                }
                 return true;
             }
             return false;
@@ -103,7 +108,7 @@ namespace Skycraft
                 }
             }
             if(!both) return;
-            if(!State.discoveries.Contains("match."+id)) { PickSample(id,card,s,false); return; }
+            if(!State.discoveries.Contains("match."+id)) { PickSample(id,card.Second?1:0,s,false); return; }
             Readout(Demonstrations[g],s);
             if(!State.discoveries.Contains("seen."+id))
             {
