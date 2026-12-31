@@ -32,7 +32,7 @@ namespace Skycraft
 
         void SwipeCamera()
         {
-            if(Flying || !follow || showTasks) { draggingView=false; return; }
+            if(Driving || Flying || !follow || showTasks) { draggingView=false; return; }
 #if ENABLE_INPUT_SYSTEM
             var screen=UnityEngine.InputSystem.Touchscreen.current;
             if(screen!=null)
@@ -88,6 +88,7 @@ namespace Skycraft
             EnsureCamera();
             SwipeCamera();
             float dt=Mathf.Min(.05f,Time.deltaTime);
+            if(Driving) lookInput=Vector2.zero;
             if(ByRail)
             {
                 var eye=walker.transform.position+Vector3.up*1.03f+Vector3.forward*.94f;

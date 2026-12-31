@@ -130,7 +130,7 @@ namespace Skycraft
                 if(HudButton(r,"Ferry")) Sail("ferry");
             }
             if(currentPlace=="W3" && HudButton(r,Say("ریل","Train"))) BoardTrain();
-            if(currentPlace=="W4" && HudButton(r,"Buggy")) Mount("buggy");
+            if(currentPlace=="W4" && HudButton(r,"Buggy")) BeginDrive(1);
         }
         void AnimateRide(float dt)
         {

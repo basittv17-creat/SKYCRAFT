@@ -121,6 +121,7 @@ namespace Skycraft
             AdvanceRoute();
             Residents();
             if(ByRail) { RailwayStep(dt); return; }
+            if(Driving) { DriveStep(dt); return; }
             if(Flying) { ClubStep(dt); AtBoundary(); return; }
             var direction=TravelDirection();
             if(direction.sqrMagnitude>.001f)
