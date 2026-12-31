@@ -150,6 +150,12 @@ namespace Skycraft
                 }
                 else if(any || i==stage)
                 {
+                    if(any && currentPlace=="W5" && !State.discoveries.Contains(TaskId(taskIndex)))
+                    {
+                        string prefix="buoy."+stage+".";
+                        State.discoveries.RemoveAll(x=>x.StartsWith(prefix,System.StringComparison.Ordinal));
+                        State.discoveries.Add(prefix+i);
+                    }
                     if(stage+1==total) Award();
                     else { visited|=1<<i; stage++; }
                 }

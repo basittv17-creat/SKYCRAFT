@@ -24,8 +24,6 @@ namespace Skycraft
             if(rain) tint=Vector4.Lerp(tint,new Vector4(.72f,.79f,.91f,1),.45f);
             Shader.SetGlobalVector(LightKey,tint);
             follow.backgroundColor=Color.Lerp(skyTones[t],Color.gray,rain?.55f:0);
-            if(landmark) landmark.SetActive(State.discoveries.Contains(currentPlace+".1") &&
-                State.discoveries.Contains(currentPlace+".2"));
             if(!rain || Event.current.type!=EventType.Repaint) return;
             float clock=Option("reduce")?0:Time.time;
             for(int i=0;i<32;i++)

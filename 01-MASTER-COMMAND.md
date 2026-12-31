@@ -13,7 +13,7 @@
 
 ## کوڈنگ کا حتمی طریقۂ کار • 2.2
 
-**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 25/144 یعنی 17.36% • آخری S023 • اگلا S024 • [رجسٹر](#ledger)
+**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 26/144 یعنی 18.06% • آخری S024 • اگلا S025 • [رجسٹر](#ledger)
 
 ### ہر نشست کا اصول
 
@@ -793,7 +793,7 @@ flowchart LR
 
 ## مرکزی رجسٹر • main
 
-**مکمل 25 | ادھورے 58 | باقی 61 | کل نامکمل 119 | اگلا S024**
+**مکمل 26 | ادھورے 57 | باقی 61 | کل نامکمل 118 | اگلا S025**
 
 ہر قطار کا درجہ باقی، ادھورا یا مکمل ہوگا۔ مکمل کام کے ثبوت کے لیے اصل سورس کا راستہ اور main کی منفرد کمیٹ کلید لازم ہیں۔
 
@@ -822,7 +822,7 @@ flowchart LR
 | S021 | دنیا | عالمی و مقامی نقشے اور نشان | مکمل | Assets/Skycraft/Runtime/Interface/LocalGuide.cs, Assets/Skycraft/Runtime/Interface/TravelMap.cs, Assets/Skycraft/Runtime/Interface/Home.cs, Assets/Skycraft/Runtime/Language/Typesetting.cs, Assets/Skycraft/Runtime/World/Tickets.cs | SKY-S021-r02 | — |
 | S022 | دنیا | علاقہ لوڈ، پرانے علاقے کی صفائی اور واپسی | مکمل | Assets/Skycraft/Runtime/World/Passage.cs, Assets/Skycraft/Runtime/World/Walking.cs, Assets/Skycraft/Runtime/Interface/Home.cs, Assets/Skycraft/Runtime/Interface/LocalGuide.cs | SKY-S022-r02 | — |
 | S023 | دنیا | قریبی کردار، روزمرہ معمول اور ہجوم | مکمل | Assets/Skycraft/Runtime/World/Residents.cs, Assets/Skycraft/Runtime/Story/Journal.cs | SKY-S023-r02 | — |
-| S024 | دنیا | وقت، موسم اور مستقل مقامی تبدیلیاں | ادھورا | Assets/Skycraft/Runtime/World/Climate.cs, Assets/Skycraft/Runtime/World/Walking.cs, Assets/Skycraft/Runtime/Interface/Home.cs, Assets/Skycraft/Runtime/Interface/TravelMap.cs | SKY-S024-r01 | ہر خطے کا مستقل انعامی منظر |
+| S024 | دنیا | وقت، موسم اور مستقل مقامی تبدیلیاں | مکمل | Assets/Skycraft/Runtime/World/Festivals.cs, Assets/Skycraft/Runtime/World/Walking.cs, Assets/Skycraft/Runtime/World/Climate.cs, Assets/Skycraft/Runtime/World/Activities.cs | SKY-S024-r02 | — |
 | S025 | W1–W2 | قراقرم، گاؤں، پل اور ورکشاپ | ادھورا | Assets/Skycraft/Runtime/World/District1.cs, Assets/Skycraft/Runtime/World/Walking.cs, Assets/Skycraft/Runtime/World/Landscape.cs | SKY-S025-r01 | ورکشاپ کے اندر، صحن، میز، کاؤنٹر اور راستے |
 | S026 | W1–W2 | پتنگ اور پہاڑی تصویر کی سرگرمیاں | ادھورا | Assets/Skycraft/Runtime/World/Activities.cs, Assets/Skycraft/Runtime/World/Walking.cs, Assets/Skycraft/Runtime/Interface/Home.cs, Assets/Skycraft/Runtime/World/District1.cs | SKY-S026-r01 | پتنگ کی ڈور اور کیمرے کی سیدھ |
 | S027 | W1–W2 | بازار، فیری، بندرگاہ اور گودام | ادھورا | Assets/Skycraft/Runtime/World/District2.cs, Assets/Skycraft/Runtime/World/Landscape.cs | SKY-S027-r01 | فیری کی گودی، پانی اور بازار کی اصل نشانیاں |
@@ -948,3 +948,4 @@ flowchart LR
 
 - S022 · `SKY-S022-r02` · مرحلہ وار لوڈ اور محفوظ واپسی · 24/144 (16.67%) · نامکمل 120 · اگلا S023 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
 - S023 · `SKY-S023-r02` · قریبی کردار، روزمرہ معمول اور ہجوم · 25/144 (17.36%) · نامکمل 119 · اگلا S024 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
+- S024 · `SKY-S024-r02` · وقت، موسم اور مستقل مقامی تبدیلیاں · 26/144 (18.06%) · نامکمل 118 · اگلا S025 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔

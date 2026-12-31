@@ -96,9 +96,8 @@ namespace Skycraft
             RestoreArrival();
             yield return null;
             Populate();
-            Block(new Vector3(0,3,9),new Vector3(.75f,.75f,.18f),Paint.Gold);
-            landmark=yard.transform.GetChild(yard.transform.childCount-1).gameObject;
-            landmark.SetActive(false);
+            landmark=null;
+            Festival();
         }
 
         void Update()
@@ -117,6 +116,7 @@ namespace Skycraft
             if(localMap || framing || journal || edgePrompt) return;
             float dt=Mathf.Min(.05f,Time.deltaTime);
             walker.GetComponent<ActorRig>().ReduceMotion=Option("reduce");
+            Festival();
             AdvanceRoute();
             Residents();
             if(Flying) { ClubStep(dt); AtBoundary(); return; }
