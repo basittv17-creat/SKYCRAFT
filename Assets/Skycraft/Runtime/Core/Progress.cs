@@ -37,6 +37,13 @@ namespace Skycraft
         public bool storyStarted, pageRecovered, firstFlight;
         public List<string> received, fitted, receipts, lessons, pausedJobs, discoveries;
         public List<string> jobBriefings=new List<string>();
+        [Serializable]
+        public sealed class WalletEntry
+        {
+            public string id;
+            public int before, delta, after;
+        }
+        public List<WalletEntry> transactions=new List<WalletEntry>();
         public long revision;
         public List<Arrival> arrivals = new List<Arrival>();
         [Serializable] public sealed class Arrival
@@ -129,6 +136,23 @@ namespace Skycraft
                 !Finite(a.point) || float.IsNaN(a.heading) || float.IsInfinity(a.heading) ||
                 !regions.Add(a.region));
             receipts = Unique(receipts);
+            // Older saves have a balance and receipt keys but no running totals.
+            // Start from that balance without paying historical rewards again.
+            transactions ??= new List<WalletEntry>();
+            var transactionIds = new HashSet<string>(StringComparer.Ordinal);
+            int balance = credits;
+            for(int i=transactions.Count-1;i>=0;i--)
+            {
+                var entry=transactions[i];
+                if(entry==null || string.IsNullOrWhiteSpace(entry.id) ||
+                    !transactionIds.Add(entry.id) || entry.before<0 || entry.after!=balance ||
+                    (long)entry.before+entry.delta!=entry.after)
+                    throw new InvalidDataException("Invalid wallet history");
+                balance=entry.before;
+            }
+            var knownReceipts=new HashSet<string>(receipts,StringComparer.Ordinal);
+            foreach(var entry in transactions)
+                if(knownReceipts.Add(entry.id)) receipts.Add(entry.id);
             lessons = Unique(lessons);
             pausedJobs = Unique(pausedJobs);
             discoveries = Unique(discoveries);

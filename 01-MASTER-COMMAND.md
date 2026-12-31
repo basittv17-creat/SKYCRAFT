@@ -13,7 +13,7 @@
 
 ## کوڈنگ کا حتمی طریقۂ کار • 2.2
 
-**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 49/144 یعنی 34.03% • آخری S048 • اگلا S049 • [رجسٹر](#ledger)
+**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 50/144 یعنی 34.72% • آخری S049 • اگلا S050 • [رجسٹر](#ledger)
 
 ### ہر نشست کا اصول
 
@@ -793,7 +793,7 @@ flowchart LR
 
 ## مرکزی رجسٹر • main
 
-**مکمل 49 | ادھورے 34 | باقی 61 | کل نامکمل 95 | اگلا S049**
+**مکمل 50 | ادھورے 33 | باقی 61 | کل نامکمل 94 | اگلا S050**
 
 ہر قطار کا درجہ باقی، ادھورا یا مکمل ہوگا۔ مکمل کام کے ثبوت کے لیے اصل سورس کا راستہ اور main کی منفرد کمیٹ کلید لازم ہیں۔
 
@@ -847,7 +847,7 @@ flowchart LR
 | S046 | کہانی | پہلا معاہدہ، لفافہ اور رسید | مکمل | Assets/Skycraft/Runtime/Story/Journal.cs, Assets/Skycraft/Runtime/Story/Contract.cs, Assets/Skycraft/Runtime/Story/Offers.cs, Assets/Skycraft/Runtime/Story/Fit.cs | SKY-S046-r02 | — |
 | S047 | کہانی | مکالمے، اشارے، قبول، روکنا اور چھوڑنا | مکمل | Assets/Skycraft/Runtime/Story/Journal.cs, Assets/Skycraft/Runtime/Story/Offers.cs, Assets/Skycraft/Runtime/Story/Contract.cs, Assets/Skycraft/Runtime/Core/Progress.cs | SKY-S047-r02 | — |
 | S048 | کہانی | آٹھ سراغ، سمیر اور گم شدہ صفحہ | مکمل | Assets/Skycraft/Runtime/Story/Journal.cs, Assets/Skycraft/Runtime/Story/Mystery.cs, Assets/Skycraft/Runtime/World/Climate.cs | SKY-S048-r02 | — |
-| S049 | معیشت | بٹوہ اور منفرد رسید | ادھورا | Assets/Skycraft/Runtime/Story/Wallet.cs, Assets/Skycraft/Runtime/Story/Journal.cs | SKY-S049-r01 | ہر خرچ اور انعام کی علیحدہ رسید |
+| S049 | معیشت | بٹوہ اور منفرد رسید | مکمل | Assets/Skycraft/Runtime/Core/Progress.cs, Assets/Skycraft/Runtime/Story/Wallet.cs, Assets/Skycraft/Runtime/Story/Store.cs, Assets/Skycraft/Runtime/World/Tickets.cs, Assets/Skycraft/Runtime/World/Journey.cs, Assets/Skycraft/Runtime/World/Activities.cs, Assets/Skycraft/Runtime/World/Gates.cs | SKY-S049-r02 | — |
 | S050 | معیشت | دکان، واؤچر، ذخیرہ اور ریک | ادھورا | Assets/Skycraft/Runtime/Story/Journal.cs, Assets/Skycraft/Runtime/Story/Store.cs | SKY-S050-r01 | مفت واؤچر کا سوال اور تصدیق |
 | S051 | معیشت | مطالعہ، ترسیل، سائنس میلہ اور والٹ | ادھورا | Assets/Skycraft/Runtime/Story/Offers.cs | SKY-S051-r01 | مطالعے کے تین حصے اور اگلا چیلنج |
 | S052 | معیشت | اعتماد، انعام، اسٹیکر اور مفت متبادل | ادھورا | Assets/Skycraft/Runtime/Story/Wallet.cs | SKY-S052-r01 | اصل اسٹیکر، اسکارف اور رنگ، خودکار گروپ انعام |
@@ -972,3 +972,4 @@ flowchart LR
 - S046 · `SKY-S046-r02` · پہلا معاہدہ، لفافہ اور رسید · 47/144 (32.64%) · نامکمل 97 · اگلا S047 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
 - S047 · `SKY-S047-r02` · پیشکش کا جائزہ، مشکل کے مطابق اشارے، محفوظ مرحلہ، راستہ بدلنا اور مفت واپسی · 48/144 (33.33%) · نامکمل 96 · اگلا S048 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
 - S048 · `SKY-S048-r02` · آٹھ سراغ، بندرگاہ کی بارش، رسید اور صندوق کا ملاپ، سمیر کا بیان، وادی، ٹیم کے دستخط اور مفت واپسی · 49/144 (34.03%) · نامکمل 95 · اگلا S049 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
+- S049 · `SKY-S049-r02` · منفرد رسید، پہلے اور بعد کی رقم، سرگرمیوں کا الگ حساب، پہلی پرواز کا فوری انعام اور پرانے بٹوے کی رقم برقرار · 50/144 (34.72%) · نامکمل 94 · اگلا S050 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔

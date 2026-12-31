@@ -59,16 +59,15 @@ namespace Skycraft
                         Caption("480 SC · "+Say("مفت شٹل","Free shuttle"),3);
                         return;
                     }
-                    if(RecordChange(()=>
+                    string trade=(sale?"sale.":"van.")+State.revision+"."+change+"."+boxes;
+                    if(WalletChange(trade,change,()=>
                     {
                         if(sale)
                         {
                             Unload();
                             if(State.vehicle=="van") State.vehicle="";
                         }
-                        State.credits+=change;
                         State.ownsVan=!sale;
-                        State.receipts.Add((sale?"sale.":"van.")+State.revision+"."+change+"."+boxes);
                     })) offerIndex=-1;
                     return;
                 }
@@ -83,12 +82,11 @@ namespace Skycraft
                 if(ActionButton(Say("سامان بھیجیں","Dispatch cargo"),style))
                 {
                     if(State.credits<freightRate) Caption("Free shuttle → W1",3);
-                    else if(RecordChange(()=>
+                    else
                     {
-                        State.credits-=freightRate;
-                        State.receipts.Add("freight."+State.revision+"."+freightRate+"."+string.Join(",",State.cargo));
-                        Unload();
-                    })) offerIndex=-1;
+                        string freight="freight."+State.revision+"."+freightRate+"."+string.Join(",",State.cargo);
+                        if(WalletChange(freight,-freightRate,Unload)) offerIndex=-1;
+                    }
                     return;
                 }
             }

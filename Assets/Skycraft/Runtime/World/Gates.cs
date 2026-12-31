@@ -33,7 +33,11 @@ namespace Skycraft
             if(!ring || (walker.transform.position-ring.transform.position).sqrMagnitude>16) return;
             if(State.nextGate>=2)
             {
-                if(!RecordChange(()=>{State.firstFlight=true; State.nextGate=0;})) return;
+                void FinishCourse() { State.firstFlight=true; State.nextGate=0; }
+                bool saved=State.receipts.Contains("flight")
+                    ?RecordChange(FinishCourse)
+                    :PayOnce("flight",300,FinishCourse);
+                if(!saved) return;
                 LandClub();
                 journal=true;
                 return;

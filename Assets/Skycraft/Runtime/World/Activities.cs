@@ -119,15 +119,7 @@ namespace Skycraft
             var id=TaskId(taskIndex);
             if(!State.discoveries.Contains(id))
             {
-                State.discoveries.Add(id);
-                State.credits+=50;
-                if(!Save())
-                {
-                    State.credits-=50;
-                    State.discoveries.Remove(id);
-                    Caption(TextFor(SaveError),4);
-                    return;
-                }
+                if(!PayOnce("activity."+id,50,()=>State.discoveries.Add(id))) return;
                 Caption("+50 · "+id,3);
             }
             else Caption("✓ "+id,2);

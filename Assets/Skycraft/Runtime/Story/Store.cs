@@ -41,11 +41,8 @@ namespace Skycraft
             {
                 if(!free && State.credits<30) { Caption("Voucher",2); return; }
                 if(State.region!="W1" && State.cargo.Count>=6) { Caption("→ W1",2); return; }
-                RecordChange(()=>{
-                    if(!free) State.credits-=30;
-                    (State.region=="W1"?State.received:State.cargo).Add(part);
-                    State.receipts.Add("order."+part);
-                });
+                WalletChange("order."+part,free?0:-30,()=>
+                    (State.region==Catalog.Home?State.received:State.cargo).Add(part));
             }
         }
     }

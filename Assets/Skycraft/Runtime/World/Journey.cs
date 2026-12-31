@@ -16,13 +16,12 @@ namespace Skycraft
             if(State.credits<cost || (service!=0 && crates>capacities[service]) ||
                 (services[service]=="van" && !State.ownsVan)) return;
             string origin=State.region,vehicle=services[service];
-            if(!RecordChange(()=>
+            string ticket="fare."+State.revision+"."+origin+"."+place+"."+vehicle+"."+cost+"."+crates;
+            if(!WalletChange(ticket,-cost,()=>
             {
-                State.credits-=cost;
                 State.region=place;
                 State.vehicle=vehicle=="pickup"?"":vehicle;
                 if(!State.discoveries.Contains("exploring")) State.discoveries.Add("exploring");
-                State.receipts.Add("fare."+State.revision+"."+origin+"."+place+"."+vehicle+"."+cost+"."+crates);
                 if(place==Catalog.Home) Unload();
             })) return;
 
