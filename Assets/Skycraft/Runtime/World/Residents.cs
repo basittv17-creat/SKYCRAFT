@@ -5,7 +5,38 @@ namespace Skycraft
     public sealed partial class SkySession
     {
         readonly ActorRig[] locals=new ActorRig[4];
-        readonly string[] localIds={"rahim","mehr","bilal","hina","sameer"};
+        readonly string[] localIds={"rahim","bilal","hina","sameer"};
+        static readonly Vector3 StallPoint=new Vector3(6,0,-4);
+        static readonly Vector3 CafePoint=new Vector3(-5,0,2);
+        Vector3 MehrPoint => DayPeriod<2?StallPoint:CafePoint;
+        void ServiceBoard()
+        {
+            var sign=Piece(yard.transform,"Post stand",StallPoint+new Vector3(1,.61f,-.6f),
+                new Vector3(.12f,1.22f,.13f),Art.Paint.Copper);
+            var board=Piece(yard.transform,"Mehr",sign.position+Vector3.up*.86f,
+                new Vector3(1.12f,.67f,.1f),Art.Paint.Sea);
+            for(int i=-1;i<=1;i++)
+                Piece(yard.transform,"Postmark",board.position+new Vector3(i*.27f,0,-.07f),
+                    Vector3.one*.082f,Art.Paint.Gold,true);
+            Piece(yard.transform,"Cafe",CafePoint+new Vector3(0,2.52f,.7f),
+                new Vector3(3,.18f,2.3f),Art.Paint.Copper);
+            for(int i=-1;i<=1;i+=2)
+                Piece(yard.transform,"Cafe column",CafePoint+new Vector3(1.4f*i,1.22f,1.64f),
+                    new Vector3(.15f,2.5f,.15f),Art.Paint.Sand);
+        }
+
+        void Counter(GUIStyle style)
+        {
+            Readout(DayPeriod<2?Say("مہر • کاؤنٹر","Mehr · Stall"):Say("مہر • کیفے","Mehr · Café"),style);
+            if(ActionButton(Say("مہر کا مقام","Find Mehr"),style)) { Pin(MehrPoint); journal=false; }
+            if(ActionButton(Say("سامان اور رسیدیں","Supplies and receipts"),style))
+            {
+                storeOpen=true;
+                ledger=true;
+            }
+            if(ActionButton(TextFor("map"),style)) { journal=false; localMap=true; }
+        }
+        bool atCounter;
         int DayPeriod => PlayerPrefs.GetInt("sky.clock."+Slot,0);
         float residentsAt;
         ActorRig friend;
@@ -48,9 +79,27 @@ namespace Skycraft
 
         void Talk(Rect safe,float unit,GUIStyle style)
         {
-            if(!closest || ride || showTasks || !walker || speaker) return;
+            if(ride || showTasks || !walker || speaker) return;
             var area=new Rect(safe.center.x-1.6f*unit,Screen.height-safe.yMax+2.3f*unit,3.2f*unit,.84f*unit);
-            if(!HudButton(area,Catalog.People[closest.Identity],style)) return;
+            bool nearStall=(walker.transform.position-StallPoint).sqrMagnitude<8;
+            if(nearStall && DayPeriod>=2)
+            {
+                if(HudButton(area,Say("خدمات • مہر کیفے میں ہیں","Services · Mehr is at the café"),style))
+                {
+                    Pin(MehrPoint);
+                    journal=atCounter=true;
+                    bookScroll=movement=lookInput=Vector2.zero;
+                    walkingTo=false;
+                }
+                return;
+            }
+            if(!closest || !HudButton(area,Catalog.People[closest.Identity],style)) return;
+            if(closest.Identity=="mehr")
+            {
+                journal=atCounter=true;
+                bookScroll=movement=lookInput=Vector2.zero;
+                walkingTo=false;
+            }
             string line=closest.Identity switch
             {
                 "rahim"=>Say("آزاد سفر کے لیے شٹل مفت ہے۔","The shuttle is free. Choose a place on your map."),
@@ -70,9 +119,11 @@ namespace Skycraft
         {
             System.Array.Clear(locals,0,locals.Length);
             int offset=System.Array.IndexOf(RegionOrder,currentPlace);
-            int count=SystemInfo.systemMemorySize<=2048 ? 1 : 4;
-            for(int i=0;i<count;i++)
-                locals[i]=ActorRig.Spawn(localIds[(offset+i)%localIds.Length],yard.transform);
+            ServiceBoard();
+            locals[0]=ActorRig.Spawn("mehr",yard.transform);
+            int count=SystemInfo.systemMemorySize<=2048 ? 2 : 4;
+            for(int i=1;i<count;i++)
+                locals[i]=ActorRig.Spawn(localIds[(offset+i-1)%localIds.Length],yard.transform);
             friend=State.companion?ActorRig.Child(State.actor=="zara"?"ayaan":"zara",yard.transform):null;
             if(friend) friend.transform.position=walker.transform.position-Vector3.forward;
             residentsAt=0;
@@ -94,7 +145,7 @@ namespace Skycraft
             }
             if(friend)
             {
-                if(!ride) Consider(friend);
+
                 friend.gameObject.SetActive(!ride);
                 Vector3 target=walker.transform.position-walker.transform.forward*1.6f;
                 var body=friend.transform;
@@ -109,14 +160,14 @@ namespace Skycraft
                 if(!actor) continue;
                 float x=(i%2==0?1:-1)*(4+i);
                 float z=(DayPeriod<2?1:-1)*(2+i)+Mathf.PingPong(Time.time*.52f+i,2);
-                Vector3 target=new Vector3(x,0,z);
+                Vector3 target=i==0?MehrPoint:new Vector3(x,0,z);
                 bool near=(walker.transform.position-target).sqrMagnitude<144;
                 actor.gameObject.SetActive(near);
                 if(!near) continue;
-                Consider(actor);
                 if(actor==speaker) continue;
                 var t=actor.transform;
                 if(initial || (t.position-target).sqrMagnitude>9) t.position=target;
+                Consider(actor);
                 bool greeting=(t.position-walker.transform.position).sqrMagnitude<8;
                 actor.ReduceMotion=Option("reduce");
                 actor.Focus=greeting?walker.transform:null;
@@ -126,6 +177,7 @@ namespace Skycraft
                 if(d.sqrMagnitude>.001f) t.rotation=Quaternion.RotateTowards(t.rotation,Quaternion.LookRotation(d),30);
                 if(!greeting) t.position=Vector3.MoveTowards(t.position,target,.12f);
             }
+            if(!closest && friend && !ride) Consider(friend);
         }
     }
 }

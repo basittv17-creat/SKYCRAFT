@@ -12,6 +12,7 @@ namespace Skycraft
             if(!journal)
             {
                 if(!HudButton(new Rect(safe.x+12,Screen.height-safe.yMax+2.05f*u,2*u,.8f*u),Say("ڈائری","Journal"))) return false;
+                atCounter=false;
                 journal=true;
                 movement=lookInput=Vector2.zero;
                 walkingTo=false;
@@ -20,12 +21,13 @@ namespace Skycraft
             Fill(pane,Art.Paint.Ink);
             GUILayout.BeginArea(pane,GUI.skin.box);
             GUILayout.BeginHorizontal();
-            void CloseBook() { if(ActionButton("←",style,GUILayout.Width(u))) journal=false; }
+            void CloseBook() { if(ActionButton("←",style,GUILayout.Width(u))) journal=atCounter=false; }
             if(!Rtl) CloseBook();
             Readout("SKYCRAFT   "+Number(State.received.Count)+"/48    "+Number(State.credits)+" SC",style);
             if(Rtl) CloseBook();
             GUILayout.EndHorizontal();
             bookScroll=GUILayout.BeginScrollView(bookScroll);
+            if(atCounter) Counter(style);
             if(State.firstFlight)
             {
                 Readout(Say("ہماری پہلی پرواز","Our first flight")+" · 48/48 · ★★★",style);
