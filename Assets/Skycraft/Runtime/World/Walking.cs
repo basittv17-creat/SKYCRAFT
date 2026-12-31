@@ -89,13 +89,7 @@ namespace Skycraft
             BuildDistrict();
             yield return null;
             loadStep=Catalog.People[State.actor];
-            var actor=ActorRig.Child(State.actor,yard.transform);
-            actor.transform.position=Vector3.up*.04f;
-            actor.gameObject.layer=2;
-            walker=actor.gameObject.AddComponent<CharacterController>();
-            walker.height=1.6f;walker.radius=.27f;walker.center=Vector3.up*.8f;
-            walker.stepOffset=.28f;walker.skinWidth=.035f;
-            vertical=0;
+            CreateWalker();
             RestoreArrival();
             yield return null;
             Populate();

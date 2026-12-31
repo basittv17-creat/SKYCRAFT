@@ -124,8 +124,7 @@ namespace Skycraft
             int count=SystemInfo.systemMemorySize<=2048 ? 2 : 4;
             for(int i=1;i<count;i++)
                 locals[i]=ActorRig.Spawn(localIds[(offset+i-1)%localIds.Length],yard.transform);
-            friend=State.companion?ActorRig.Child(State.actor=="zara"?"ayaan":"zara",yard.transform):null;
-            if(friend) friend.transform.position=walker.transform.position-Vector3.forward;
+            AddCompanion();
             residentsAt=0;
             Residents(true);
         }

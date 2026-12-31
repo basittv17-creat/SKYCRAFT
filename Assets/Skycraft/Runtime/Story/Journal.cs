@@ -27,6 +27,7 @@ namespace Skycraft
             if(Rtl) CloseBook();
             GUILayout.EndHorizontal();
             bookScroll=GUILayout.BeginScrollView(bookScroll);
+            Membership(style);
             if(atCounter) Counter(style);
             if(State.firstFlight)
             {

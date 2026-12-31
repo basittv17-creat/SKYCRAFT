@@ -94,10 +94,7 @@ namespace Skycraft
                     if(Button("←")) Home();
                     if(Button(Names[choice>=0 && Codes[choice]==State.locale ? choice :
                         System.Array.IndexOf(Codes,State.locale)])) ShowLanguages();
-                    if(Button("↔ "+Catalog.People[State.actor]) &&
-                        RecordChange(()=>State.actor=State.actor=="zara"?"ayaan":"zara")) ClearYard();
-                    if(Button((State.companion?"✓ ":"○ ")+"Companion") &&
-                        RecordChange(()=>State.companion=!State.companion)) ClearYard();
+                    Membership(style);
                     if(Button(Say("والدین • اختیاری اپ ڈیٹ","Parents · Optional updates")))
                         Caption(Say("تمام کھیل آف لائن ہے۔ مفت اپ ڈیٹ کے لیے والدین پلے اسٹور دیکھ سکتے ہیں۔",
                             "All play is offline. A parent can check the Play Store for optional free updates."),5);
