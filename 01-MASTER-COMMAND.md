@@ -13,7 +13,7 @@
 
 ## کوڈنگ کا حتمی طریقۂ کار • 2.2
 
-**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 16/144 یعنی 11.11% • آخری S013 • اگلا S014 • [رجسٹر](#ledger)
+**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 17/144 یعنی 11.81% • آخری S014 • اگلا S015 • [رجسٹر](#ledger)
 
 ### ہر نشست کا اصول
 
@@ -791,7 +791,7 @@ flowchart LR
 
 ## مرکزی رجسٹر • main
 
-**مکمل 16 | ادھورے 67 | باقی 61 | کل نامکمل 128 | اگلا S014**
+**مکمل 17 | ادھورے 66 | باقی 61 | کل نامکمل 127 | اگلا S015**
 
 ہر قطار کا درجہ باقی، ادھورا یا مکمل ہوگا۔ مکمل کام کے ثبوت کے لیے اصل سورس کا راستہ اور main کی منفرد کمیٹ کلید لازم ہیں۔
 
@@ -810,7 +810,7 @@ flowchart LR
 | S011 | بصری بنیاد | روشنی، سائے اور فاصلہ وار تفصیل | مکمل | Assets/Skycraft/Runtime/Art/ScenicForm.cs, Assets/Skycraft/Runtime/World/Follow.cs, Assets/Skycraft/Runtime/World/Landscape.cs, Assets/Skycraft/Runtime/World/Walking.cs, Assets/Skycraft/Runtime/World/Climate.cs, Assets/Skycraft/Resources/SkySurface.shader | SKY-S011-r02 | — |
 | S012 | بصری بنیاد | کوڈ سے آئیکن، نشان، فریم اور نقشے کی لکیریں | مکمل | Assets/Skycraft/Runtime/Art/MapInk.cs, Assets/Skycraft/Runtime/Language/LanguagePicker.cs | SKY-S012-r01 | — |
 | S013 | کردار | جسم، چہرہ، ہاتھ اور جوڑ | مکمل | Assets/Skycraft/Runtime/Actors/ActorRig.cs, Assets/Skycraft/Runtime/Actors/Acting.cs, Assets/Skycraft/Runtime/World/Rides.cs | SKY-S013-r02 | — |
-| S014 | کردار | ایان اور زارا کے لباس و شناخت | ادھورا | Assets/Skycraft/Runtime/Actors/Children.cs | SKY-S014-r01 | زارا کا پچھلا پٹا اور ایان کا بیج |
+| S014 | کردار | ایان اور زارا کے لباس و شناخت | مکمل | Assets/Skycraft/Runtime/Actors/Children.cs | SKY-S014-r02 | — |
 | S015 | کردار | رحیم، مہر، بلال، حنا اور سمیر | ادھورا | Assets/Skycraft/Runtime/Actors/Cast.cs | SKY-S015-r01 | کرداروں کے پشت کے نشان اور مہر کا رجسٹر |
 | S016 | کردار | چال، تاثرات، نظریں اور گفتگو کی حرکت | ادھورا | Assets/Skycraft/Runtime/Actors/Acting.cs | SKY-S016-r01 | بولنے، اشارے اور رد عمل کا عملی ربط |
 | S017 | کنٹرول | مینو، آزاد سفر اور کہانی | ادھورا | Assets/Skycraft/Runtime/Interface/Home.cs, Assets/Skycraft/Runtime/Language/LanguagePicker.cs | SKY-S017-r01 | متحرک مینو، مشکل اور ترتیبات |
