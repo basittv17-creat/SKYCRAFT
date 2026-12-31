@@ -55,6 +55,7 @@ namespace Skycraft
             }
             else
             {
+                Art.MapInk.Plane(new Vector2(unit*.65f,unit*.4f),unit*.31f,Art.Paint.Gold);
                 GUILayout.Label("SKYCRAFT   /   Language",button,GUILayout.Height(unit*.8f));
                 scroll = GUILayout.BeginScrollView(scroll);
                 int columns = safe.width > unit * 13 ? 3 : 2;
