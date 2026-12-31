@@ -27,7 +27,9 @@ namespace Skycraft
                 choice = Array.FindIndex(Codes,c=>c.Split('-')[0] == system);
                 if (choice < 0) choice = 1;
             }
+            if(!Readable(choice)) choice=1;
             scroll = Vector2.zero;
+            movement=lookInput=Vector2.zero;
         }
 
         void OnGUI()
@@ -35,17 +37,22 @@ namespace Skycraft
             if (Slot != observing)
             {
                 observing = Slot;
-                if (Array.IndexOf(Codes,State.locale) < 0) ShowLanguages();
+                if (!Readable(Array.IndexOf(Codes,State.locale))) ShowLanguages();
                 else choosing = false;
             }
-            if (Slot >= 0 && !choosing) { Menu(); DrawCaption(); return; }
-#if UNITY_ANDROID && !UNITY_EDITOR
-            if (Slot >= 0 && NativePicker()) return;
-#endif
+            if (Slot >= 0 && !choosing)
+            {
+                Menu();
+                DrawCaption();
+                if(!InWorld || journal || localMap || showTasks || framing)
+                    Globe();
+                return;
+            }
             var safe = Screen.safeArea;
             float unit = Mathf.Clamp(safe.height / 8f,42f,120f);
             var button = new GUIStyle(GUI.skin.button) {
                 fontSize = Mathf.RoundToInt(unit * .39f * TextScale), wordWrap = true };
+            Fill(new Rect(0,0,Screen.width,Screen.height),Art.Paint.Ink);
             GUILayout.BeginArea(new Rect(safe.x,Screen.height-safe.yMax,safe.width,safe.height),GUI.skin.box);
             if (Slot < 0)
             {
@@ -57,6 +64,7 @@ namespace Skycraft
             {
                 Art.MapInk.Plane(new Vector2(unit*.65f,unit*.4f),unit*.31f,Art.Paint.Gold);
                 GUILayout.Label("SKYCRAFT   /   Language",button,GUILayout.Height(unit*.8f));
+                float space=safe.width-64;
                 scroll = GUILayout.BeginScrollView(scroll);
                 int columns = safe.width > unit * 13 ? 3 : 2;
                 for (int i=0;i<Codes.Length;i+=columns)
@@ -66,23 +74,45 @@ namespace Skycraft
                     {
                         var old = GUI.backgroundColor;
                         GUI.backgroundColor = j == choice ? new Color(1f,.72f,.23f) : new Color(.2f,.55f,.76f);
-                        if (GUILayout.Button(Names[j]+"  ·  "+Codes[j],button,
-                            GUILayout.Width((safe.width-60)/columns),GUILayout.MinHeight(unit))) choice=j;
+                        bool supported=Readable(j);
+                        string title=supported?Names[j]+"  ·  "+Codes[j]:Codes[j]+"  →  English";
+                        if(LanguageButton(title,Codes[j],button,space/columns-6,unit))
+                            choice=supported?j:1;
                         GUI.backgroundColor = old;
                     }
                     GUILayout.EndHorizontal();
                 }
                 GUILayout.EndScrollView();
                 if (SaveError != null) GUILayout.Label(TextFor(SaveError,Codes[choice]));
-                if (GUILayout.Button(TextFor("continue",Codes[choice]),button,GUILayout.MinHeight(unit)))
+                if (LanguageButton(TextFor("continue",Codes[choice]),Codes[choice],button,space,unit))
                 {
                     string previous = State.locale;
                     State.locale = Codes[choice];
-                    if (Save()) { choosing = false; Caption(Names[choice], 2f); }
+                    if (Save()) { ClearText(); choosing = false; Caption(Names[choice], 2f); }
                     else State.locale = previous;
                 }
             }
             GUILayout.EndArea();
+        }
+
+        void Globe()
+        {
+            Rect safe=Screen.safeArea;
+            float u=Mathf.Clamp(safe.height/9,38,100);
+            var rect=new Rect(safe.xMax-u,Screen.height-safe.yMin-u,u,u);
+            if(InWorld && !journal) rect.y=Screen.height-safe.yMax+(localMap || framing ? 0 : 4.6f*u);
+            if(GUI.Button(rect,GUIContent.none)) ShowLanguages();
+            for(int i=0;i<20;i++)
+            {
+                Vector2 P(int n,float ratio)
+                {
+                    float a=n*Mathf.PI/10;
+                    return rect.center+new Vector2(ratio*Mathf.Cos(a),Mathf.Sin(a))*u*.31f;
+                }
+                Art.MapInk.Line(P(i,1),P(i+1,1),2,Art.Paint.Gold);
+                Art.MapInk.Line(P(i,.42f),P(i+1,.42f),2,Art.Paint.Gold);
+            }
+            Art.MapInk.Line(rect.center-Vector2.right*u*.31f,rect.center+Vector2.right*u*.31f,2,Art.Paint.Gold);
         }
     }
 }

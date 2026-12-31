@@ -1,81 +1,84 @@
-#if UNITY_ANDROID && !UNITY_EDITOR
 using UnityEngine;
-using System.Threading;
+using System.Collections.Generic;
 
 namespace Skycraft
 {
     public sealed partial class SkySession
     {
-        int nativeBusy, accepted = -1, unavailable;
-        AndroidJavaObject dialogue;
-        Click action, confirm;
-
-        sealed class Click : AndroidJavaProxy
+        static bool RightToLeft(string code) => code=="ar" || code=="fa" || code=="ur-PK";
+        readonly Dictionary<string,bool> scriptSupport=new Dictionary<string,bool>();
+#if UNITY_ANDROID && !UNITY_EDITOR
+        AndroidJavaClass typeEngine;
+        AndroidJavaClass TextEngine => typeEngine ??= new AndroidJavaClass("skycraft.com.SkyText");
+#endif
+        bool Readable(int index)
         {
-            readonly System.Action<int> clicked;
-            public Click(System.Action<int> handler) : base("android.content.DialogInterface$OnClickListener")
-                => clicked = handler;
-            [UnityEngine.Scripting.Preserve]
-            public void onClick(AndroidJavaObject dialog, int index) => clicked(index);
+            if(index<0 || index>=Codes.Length) return false;
+            string code=Codes[index];
+            if(scriptSupport.TryGetValue(code,out bool supported)) return supported;
+            supported=true;
+#if UNITY_ANDROID && !UNITY_EDITOR
+            try { supported=TextEngine.CallStatic<bool>("readable",code,Names[index]+TextFor("continue",code)); }
+            catch(AndroidJavaException) { supported=code=="en"; }
+#endif
+            scriptSupport.Add(code,supported);
+            return supported;
         }
 
-        static string Isolate(string value) => "\u2068" + value + "\u2069";
-        static bool RightToLeft(string code) => code == "ar" || code == "fa" || code == "ur-PK";
-
-        bool NativePicker()
+        // Cache just the coverage channel. The platform does shaping and line layout.
+        readonly Dictionary<(string,string,int,int),Texture2D> labels=new Dictionary<(string,string,int,int),Texture2D>();
+        int glyphBytes;
+        void ClearText()
         {
-            int picked = Interlocked.Exchange(ref accepted,-1);
-            if (picked >= 0)
-            {
-                choice = picked;
-                string old = State.locale;
-                State.locale = Codes[picked];
-                if (Save()) { choosing = false; Caption(Names[choice],2f); return true; }
-                State.locale = old;
-                unavailable = 1;
-            }
-            if (Volatile.Read(ref unavailable) != 0) return false;
-            if (Interlocked.CompareExchange(ref nativeBusy,1,0) != 0) return true;
+            foreach(var texture in labels.Values) Destroy(texture);
+            labels.Clear();
+            glyphBytes=0;
+#if UNITY_ANDROID && !UNITY_EDITOR
+            typeEngine?.Dispose();
+            typeEngine=null;
+#endif
+        }
+
+        Texture2D Glyphs(string value,string code,int size,int width)
+        {
+#if UNITY_ANDROID && !UNITY_EDITOR
+            width=Mathf.Clamp(width,32,2048);
+            size=Mathf.Clamp(size,12,96);
+            var key=(value,code,size,width);
+            if(labels.TryGetValue(key,out var existing)) return existing;
             try
             {
-                using var player = new AndroidJavaClass("com.unity3d.player.UnityPlayer");
-                var activity = player.GetStatic<AndroidJavaObject>("currentActivity");
-                int selected = choice;
-                activity.Call("runOnUiThread",new AndroidJavaRunnable(() =>
-                {
-                    try
-                    {
-                        var labels = new string[Names.Length];
-                        for (int i=0;i<labels.Length;i++)
-                            labels[i] = Isolate(Names[i]) + "  ·  " + Isolate(Codes[i]);
-                        using var builder = new AndroidJavaObject("android.app.AlertDialog$Builder",activity);
-                        action = new Click(i =>
-                        {
-                            if (i < 0 || i >= Codes.Length) return;
-                            selected = i;
-                            using var button = dialogue.Call<AndroidJavaObject>("getButton",-1);
-                            button.Call("setText", TextFor("continue", Codes[i]));
-                            button.Call("setTextDirection", RightToLeft(Codes[i]) ? 4 : 3);
-                        });
-                        confirm = new Click(_ =>
-                        {
-                            Interlocked.Exchange(ref accepted,selected);
-                            Volatile.Write(ref nativeBusy,0);
-                        });
-                        builder.Call<AndroidJavaObject>("setTitle","SKYCRAFT · Language").Dispose();
-                        builder.Call<AndroidJavaObject>("setCancelable",false).Dispose();
-                        builder.Call<AndroidJavaObject>("setSingleChoiceItems",(object)labels,selected,action).Dispose();
-                        builder.Call<AndroidJavaObject>("setPositiveButton",TextFor("continue",Codes[selected]),confirm).Dispose();
-                        dialogue?.Dispose();
-                        dialogue = builder.Call<AndroidJavaObject>("show");
-                    }
-                    catch (System.Exception) { Volatile.Write(ref unavailable,1); }
-                    finally { activity.Dispose(); }
-                }));
+                int[] data=TextEngine.CallStatic<int[]>("label",value,code,size,width,RightToLeft(code));
+                if(data==null || data.Length<3) return null;
+                int w=data[0],h=data[1];
+                var alpha=new byte[w*h];
+                for(int y=0;y<h;y++)
+                    for(int x=0;x<w;x++)
+                        alpha[(h-y-1)*w+x]=(byte)((uint)data[2+y*w+x]>>24);
+                if(glyphBytes+alpha.Length>4194304 || labels.Count>=128) ClearText();
+                var result=new Texture2D(w,h,TextureFormat.Alpha8,false);
+                result.wrapMode=TextureWrapMode.Clamp;
+                result.LoadRawTextureData(alpha);
+                result.Apply(false,true);
+                labels.Add(key,result);
+                glyphBytes+=alpha.Length;
+                return result;
             }
-            catch (System.Exception) { Volatile.Write(ref unavailable,1); }
-            return unavailable == 0;
+            catch(AndroidJavaException) { return null; }
+#endif
+            return null;
+        }
+
+        bool LanguageButton(string text,string code,GUIStyle style,float width,float height)
+        {
+            var ink=Glyphs(text,code,style.fontSize,(int)width-24);
+            if(ink) height=Mathf.Max(height,ink.height+12);
+            var rect=GUILayoutUtility.GetRect(width,height,GUILayout.Width(width),GUILayout.Height(height));
+            bool hit=GUI.Button(rect,ink?"":text,style);
+            if(ink && Event.current.type==EventType.Repaint)
+                GUI.DrawTexture(new Rect(rect.center.x-ink.width*.5f,rect.center.y-ink.height*.5f,
+                    ink.width,ink.height),ink);
+            return hit;
         }
     }
 }
-#endif

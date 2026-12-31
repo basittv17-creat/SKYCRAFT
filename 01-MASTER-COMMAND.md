@@ -13,7 +13,7 @@
 
 ## کوڈنگ کا حتمی طریقۂ کار • 2.2
 
-**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 11/144 یعنی 7.64% • آخری S003 • اگلا S005 • [رجسٹر](#ledger)
+**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 12/144 یعنی 8.33% • آخری S005 • اگلا S007 • [رجسٹر](#ledger)
 
 ### ہر نشست کا اصول
 
@@ -791,7 +791,7 @@ flowchart LR
 
 ## مرکزی رجسٹر • main
 
-**مکمل 11 | ادھورے 72 | باقی 61 | کل نامکمل 133 | اگلا S005**
+**مکمل 12 | ادھورے 71 | باقی 61 | کل نامکمل 132 | اگلا S007**
 
 ہر قطار کا درجہ باقی، ادھورا یا مکمل ہوگا۔ مکمل کام کے ثبوت کے لیے اصل سورس کا راستہ اور main کی منفرد کمیٹ کلید لازم ہیں۔
 
@@ -801,7 +801,7 @@ flowchart LR
 | S002 | بنیاد | علاقوں، کرداروں اور اشیا کی مستقل شناخت | مکمل | Assets/Skycraft/Runtime/Core/Catalog.cs | SKY-S002-r01 | — |
 | S003 | بنیاد | مقامی حالت اور ورژن کی منتقلی | مکمل | Assets/Skycraft/Runtime/Core/Progress.cs | SKY-S003-r02 | — |
 | S004 | بنیاد | پروفائل، محفوظ نقل اور بحالی | مکمل | Assets/Skycraft/Runtime/Core/Profiles.cs | SKY-S004-r01 | — |
-| S005 | زبان | پہلی زبان کی اسکرین اور محفوظ ترجیح | ادھورا | Assets/Skycraft/Runtime/Language/LanguagePicker.cs | SKY-S005-r01 | پوری اسکرین، فونٹ اور ہر مینو سے زبان بدلنا |
+| S005 | زبان | پہلی زبان کی اسکرین اور محفوظ ترجیح | مکمل | Assets/Skycraft/Runtime/Core/SkySession.cs, Assets/Skycraft/Runtime/Language/LanguagePicker.cs, Assets/Skycraft/Runtime/Language/NativeText.cs, Assets/Skycraft/Runtime/Interface/TravelMap.cs, Assets/Plugins/Android/SkyText.java | SKY-S005-r02 | — |
 | S006 | زبان | متن کی کلیدیں، متبادل زبان اور اعداد | مکمل | Assets/Skycraft/Runtime/Language/LanguagePicker.cs, Assets/Skycraft/Runtime/Language/Strings.cs | SKY-S006-r01 | — |
 | S007 | زبان | اردو، عربی، مخلوط سمت اور رسم الخط کی ترتیب | ادھورا | Assets/Skycraft/Runtime/Language/LanguagePicker.cs, Assets/Skycraft/Runtime/Language/NativeText.cs | SKY-S007-r01 | مینو اور مکالمے میں حروف کا جوڑ، مخلوط اعداد اور سمت |
 | S008 | زبان | طویل متن، قابلِ توسیع بٹن اور سب ٹائٹل | ادھورا | Assets/Skycraft/Runtime/Language/LanguagePicker.cs, Assets/Skycraft/Runtime/Language/NativeText.cs, Assets/Skycraft/Runtime/Language/Captions.cs | SKY-S008-r01 | طویل متن، مکمل ٹچ اہداف اور اسکرول |
