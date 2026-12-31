@@ -51,6 +51,7 @@ namespace Skycraft
                     frameIndex=(frameIndex+1)%State.album.Count;
                     var f=State.album[frameIndex];
                     if(f.place!=currentPlace || f.actor!=State.actor) continue;
+                    follow.fieldOfView=f.zoom>0?f.zoom:oldFov;
                     follow.transform.SetPositionAndRotation(f.eye,f.rotation);
                     walker.transform.SetPositionAndRotation(f.subject,f.pose);
                     follow.backgroundColor=Color.Lerp(skyTones[f.hour],Color.gray,f.weather*.55f);
@@ -63,7 +64,7 @@ namespace Skycraft
                 if(full && frameIndex<0) { Caption("Album → choose a frame",3); return true; }
                 var shot=new Progress.Frame {place=currentPlace,actor=State.actor,eye=follow.transform.position,
                     rotation=follow.transform.rotation,subject=walker.transform.position,pose=walker.transform.rotation,
-                    hour=DayPeriod,weather=PlayerPrefs.GetInt(WeatherKey)};
+                    zoom=follow.fieldOfView,hour=DayPeriod,weather=PlayerPrefs.GetInt(WeatherKey)};
                 RecordChange(()=>{ if(full) State.album[frameIndex]=shot; else State.album.Add(shot); });
             }
             return true;

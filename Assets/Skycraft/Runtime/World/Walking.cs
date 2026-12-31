@@ -74,6 +74,7 @@ namespace Skycraft
                 new Vector3(4,i*.18f,.55f),Paint.Sand);
             Block(new Vector3(0,.45f,8),new Vector3(8,.9f,4.45f),Paint.Slate);
             ResetActivities();
+            LoadRoute();
             BuildDistrict();
             var actor=ActorRig.Child(State.actor,yard.transform);
             actor.transform.position=Vector3.up*.04f;
@@ -102,6 +103,7 @@ namespace Skycraft
             if(localMap || framing) return;
             float dt=Mathf.Min(.05f,Time.deltaTime);
             walker.GetComponent<ActorRig>().ReduceMotion=Option("reduce");
+            AdvanceRoute();
             Residents();
             var direction=TravelDirection();
             if(direction.sqrMagnitude>.001f)

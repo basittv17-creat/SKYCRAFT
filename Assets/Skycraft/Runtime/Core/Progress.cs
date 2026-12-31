@@ -16,6 +16,7 @@ namespace Skycraft
             public Vector3 eye, subject;
             public Quaternion rotation, pose;
             public int weather, hour;
+            public float zoom;
         }
         public List<Frame> album=new List<Frame>();
         public bool ownsVan, companion;

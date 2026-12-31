@@ -74,8 +74,10 @@ namespace Skycraft
             }
             Vector2 corner=Project(area,new Vector3(-4,0,10.225f));
             Fill(new Rect(corner.x,corner.y,size*.2f,size*4.45f/40),Paint.Slate);
+            if(route==null) return;
+            RoutePanel(area);
             var e=Event.current;
-            if(e.type==EventType.MouseDown && area.Contains(e.mousePosition))
+            if(e.type==EventType.MouseDown && area.Contains(e.mousePosition) && e.mousePosition.y<area.yMax-area.height*.095f)
             {
                 var uv=Rect.PointToNormalized(area,e.mousePosition);
                 int x=Mathf.Clamp(Mathf.RoundToInt(400*uv.x),4,396);
@@ -107,7 +109,10 @@ namespace Skycraft
 
         void DrawBearing(Rect safe,float u)
         {
-            if(!walker || !ReadPin(out var pin)) return;
+            if(!walker) return;
+            Vector3 pin;
+            if(racing) pin=route.nodes[targetNode];
+            else if(!ReadPin(out pin)) return;
             var offset=Quaternion.Inverse(Heading)*(pin-walker.transform.position);
             var flat=new Vector2(offset.x,-offset.z);
             var origin=new Vector2(safe.center.x,Screen.height-safe.yMax+u*.7f);
