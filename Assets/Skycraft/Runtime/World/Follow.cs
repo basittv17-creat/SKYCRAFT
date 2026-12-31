@@ -23,7 +23,7 @@ namespace Skycraft
                 follow.depth=20;
             }
             float dt=Mathf.Min(.05f,Time.deltaTime);
-            bearing=Mathf.Repeat(bearing+lookInput.x*92*dt,360);
+            bearing=Mathf.Repeat(bearing+lookInput.x*(Option("reduce")?44:92)*dt,360);
             zoom=Mathf.Clamp(zoom-lookInput.y*3*dt,1.6f,8);
             var focus=walker.transform.position+Vector3.up*1.21f;
             var rot=Heading*Quaternion.Euler(17,0,0);
@@ -38,7 +38,7 @@ namespace Skycraft
         void CameraPad()
         {
             float w=Mathf.Clamp(Screen.height*.1f,38,112);
-            float x=Screen.safeArea.xMax-2.2f*w,y=Screen.height-Screen.safeArea.yMin-2.2f*w;
+            float x=Option("swap")?Screen.safeArea.x+.2f*w:Screen.safeArea.xMax-2.2f*w,y=Screen.height-Screen.safeArea.yMin-2.2f*w;
             bool Key(int i,int j,string key)=>GUI.RepeatButton(new Rect(x+i*w,y+j*w,w,w),key);
             float spin=(Key(1,0,"↷")?1:0)-(Key(0,0,"↶")?1:0);
             float push=(Key(0,1,"+")?1:0)-(Key(1,1,"−")?1:0);

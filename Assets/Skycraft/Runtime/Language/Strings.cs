@@ -8,6 +8,9 @@ namespace Skycraft
     {
         static readonly Dictionary<string,string[]> Words = new Dictionary<string,string[]>
         {
+            ["mirror"] = new [] { "بٹنوں کی جگہ بدلیں", "Swap controls" },
+            ["tap"] = new [] { "زمین چھو کر چلیں", "Tap to walk" },
+            ["reduce"] = new [] { "کم حرکت", "Reduce motion" },
             ["continue"] = new [] { "جاری رکھیں","Continue","متابعة","जारी रखें","চালিয়ে যান",
                 "继续","Continuar","Continuar","Continuer","Weiter","Продолжить","続ける","계속",
                 "Lanjutkan","Devam","ادامه" },

@@ -36,6 +36,7 @@ namespace Skycraft
             {
                 WalkPad();
                 CameraPad();
+                TapGround();
                 if(GUI.Button(new Rect(safe.x+8,Screen.height-safe.yMax+8,u,u),"☰",style)) Home();
                 return;
             }
@@ -54,6 +55,7 @@ namespace Skycraft
                     if(Button(TextFor("profile")+" "+Number(Slot+1))) View=Page.Profiles;
                     if(Button(Names[choice>=0 && Codes[choice]==State.locale ? choice :
                         System.Array.IndexOf(Codes,State.locale)])) ShowLanguages();
+                    ControlsPanel(style,u);
                     TextScale=GUILayout.HorizontalSlider(TextScale,.85f,1.6f,GUILayout.Height(u*.5f));
                     break;
                 case Page.Destinations:

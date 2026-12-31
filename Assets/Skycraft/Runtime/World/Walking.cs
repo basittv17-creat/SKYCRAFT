@@ -77,11 +77,12 @@ namespace Skycraft
 
         void Update()
         {
-            if(!InWorld) { if(yard) yard.SetActive(false); movement=lookInput=Vector2.zero; return; }
+            if(!InWorld) { if(yard) yard.SetActive(false); walkingTo=false; movement=lookInput=Vector2.zero; return; }
             if(!yard || owner!=Slot || currentPlace!=State.region) SpawnYard();
             if(!yard.activeSelf) yard.SetActive(true);
             float dt=Mathf.Min(.05f,Time.deltaTime);
-            var direction=Heading*new Vector3(movement.x,0,movement.y);
+            walker.GetComponent<ActorRig>().ReduceMotion=Option("reduce");
+            var direction=TravelDirection();
             if(direction.sqrMagnitude>.001f)
                 walker.transform.rotation=Quaternion.RotateTowards(walker.transform.rotation,
                     Quaternion.LookRotation(direction),540*dt);
@@ -99,7 +100,7 @@ namespace Skycraft
         void WalkPad()
         {
             float size=Mathf.Clamp(Screen.height*.12f,40,135);
-            float x=Screen.safeArea.x+size*1.25f,y=Screen.height-Screen.safeArea.yMin-size*2.3f;
+            float x=Option("swap")?Screen.safeArea.xMax-size*2.25f:Screen.safeArea.x+size*1.25f,y=Screen.height-Screen.safeArea.yMin-size*2.3f;
             bool Pad(int dx,int dy,string key)=>GUI.RepeatButton(new Rect(x+dx*size,y+dy*size,size,size),key);
             float h=(Pad(1,0,"▶")?1:0)-(Pad(-1,0,"◀")?1:0);
             float v=(Pad(0,-1,"▲")?1:0)-(Pad(0,1,"▼")?1:0);
