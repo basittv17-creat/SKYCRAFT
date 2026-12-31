@@ -78,15 +78,24 @@ namespace Skycraft
             }
         }
         bool OnWater => riding=="boat" || riding=="ferry";
+        Material glass;
+        bool glassView;
+        float DeckHeight => riding=="ferry"?1.77f:.32f;
+        Vector3 DockPoint => currentPlace switch
+        {
+            "W2"=>new Vector3(10,.32f,12),
+            "W5"=>new Vector3(-11,.31f,-18),
+            _=>new Vector3(0,.09f,-5)
+        };
+
         void Sail(string id)
         {
             bool boarding=id!="";
             if(ride) Destroy(ride);
-            walker.enabled=false;
-            walker.transform.position=boarding?new Vector3(0,-.1f,-24):new Vector3(0,.15f,-5);
-            walker.enabled=true;
-            walkingTo=false;
             riding=id;
+            glassView=false;
+            PlaceSafely(boarding?new Vector3(DockPoint.x,DeckHeight,-25):DockPoint);
+            if(!boarding) Caption(Say("محفوظ گودی","Safe dock")+" · "+PlaceName(currentPlace),2);
             rideSpeed=3.5f;
             if(!boarding) return;
             bool ferry=id=="ferry";
@@ -94,12 +103,33 @@ namespace Skycraft
             ride=new GameObject(id);
             var t=ride.transform;
             t.SetParent(walker.transform,false);
-            Piece(t,"Hull",Vector3.zero,new Vector3(ferry?1.6f:.75f,.42f,ferry?3:1.7f),Paint.Copper,true);
-            Piece(t,"Deck",Vector3.up*.19f,new Vector3(ferry?2.7f:1.18f,.19f,ferry?5:2.8f),Paint.Cream);
+            t.localPosition=Vector3.down*DeckHeight;
+            bool clear=!ferry && currentPlace=="W5";
+            if(clear)
+            {
+                if(!glass) glass=new Material(Resources.Load<Shader>("GlassFloor"));
+                var floor=Piece(t,"Glass panel",Vector3.up*.16f,new Vector3(1.24f,.06f,2.74f),Paint.Sea);
+                floor.GetComponent<MeshRenderer>().sharedMaterial=glass;
+                for(int sign=-1;sign<=1;sign+=2)
+                {
+                    Piece(t,"Float",new Vector3(sign*.72f,0,0),new Vector3(.18f,.37f,1.74f),Paint.Copper,true);
+                    Piece(t,"Cross rail",new Vector3(0,.23f,sign*1.36f),new Vector3(1.61f,.16f,.21f),Paint.Sand);
+                }
+            }
+            else
+            {
+                Piece(t,"Hull",Vector3.zero,new Vector3(ferry?1.6f:.75f,.42f,ferry?3:1.7f),Paint.Copper,true);
+                Piece(t,"Deck",Vector3.up*.19f,new Vector3(ferry?2.7f:1.18f,.19f,ferry?5:2.8f),Paint.Cream);
+            }
             if(ferry)
             {
-                Piece(t,"Cabin",new Vector3(0,.88f,-1.45f),new Vector3(2.2f,1.2f,1.7f),Paint.Sea);
-                Piece(t,"Window",new Vector3(0,1,-.59f),new Vector3(1.8f,.56f,.03f),Paint.Sky);
+                Piece(t,"Cabin",new Vector3(0,.88f,-.52f),new Vector3(2.2f,1.2f,2.75f),Paint.Sea);
+                Piece(t,"Viewing deck",new Vector3(0,1.6f,-.42f),new Vector3(2.42f,.25f,3.14f),Paint.Cream);
+                for(int side=-1;side<=1;side+=2)
+                    Piece(t,"Guard rail",new Vector3(1.14f*side,2,-.42f),new Vector3(.09f,.66f,3.15f),Paint.Slate);
+                var captain=Actors.ActorRig.Spawn("rahim",t);
+                captain.transform.localPosition=new Vector3(0,.32f,1.5f);
+                Piece(t,"Window",new Vector3(0,1,.88f),new Vector3(1.8f,.56f,.03f),Paint.Sky);
             }
         }
         void SailStep(Vector3 d,float dt)
@@ -107,9 +137,9 @@ namespace Skycraft
             Vector3 target=walker.transform.position+d*rideSpeed*dt;
             target.x=Mathf.Clamp(target.x,-45,45);
             target.z=Mathf.Clamp(target.z,-46,-23);
-            target.y=-.1f;
+            target.y=DeckHeight;
             walker.Move(target-walker.transform.position);
-            if(ride && !Option("reduce")) ride.transform.localPosition=Vector3.up*.045f*Mathf.Sin(Time.time*2);
+            if(ride && !Option("reduce")) ride.transform.localPosition=Vector3.up*(.045f*Mathf.Sin(Time.time*2)-DeckHeight);
         }
         void RideButtons(Rect safe,float u)
         {
@@ -141,6 +171,8 @@ namespace Skycraft
             }
             if(riding!="")
             {
+                if(riding=="boat" && currentPlace=="W5" && HudButton(new Rect(r.x,r.y+u,r.width,r.height),
+                    glassView?Say("افق","Horizon"):Say("شفاف تہہ","Glass floor"))) glassView=!glassView;
                 if(HudButton(r,OnWater?"Dock":"Walk")) { if(OnWater) Sail(""); else Mount(""); }
                 return;
             }

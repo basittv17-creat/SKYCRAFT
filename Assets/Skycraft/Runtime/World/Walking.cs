@@ -60,6 +60,8 @@ namespace Skycraft
             if(nearRound && nearRound!=roundMesh) Destroy(nearRound);
             if(farRound) Destroy(farRound);
             if(roundMesh) Destroy(roundMesh);
+            if(glass) Destroy(glass);
+            glassView=false;
             if(block) Destroy(block);
             yardPaint?.Dispose();
             yardPaint=null;

@@ -88,6 +88,12 @@ namespace Skycraft
             EnsureCamera();
             SwipeCamera();
             float dt=Mathf.Min(.05f,Time.deltaTime);
+            if(glassView && OnWater)
+            {
+                follow.transform.SetPositionAndRotation(walker.transform.position+Heading*new Vector3(0,.84f,.78f),
+                    Heading*Quaternion.Euler(89,0,0));
+                return;
+            }
             if(Driving) lookInput=Vector2.zero;
             if(ByRail)
             {
