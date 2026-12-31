@@ -72,6 +72,10 @@ namespace Skycraft
                     if(Button(TextFor("profile")+" "+Number(Slot+1))) View=Page.Profiles;
                     if(Button(Names[choice>=0 && Codes[choice]==State.locale ? choice :
                         System.Array.IndexOf(Codes,State.locale)])) ShowLanguages();
+                    if(Button("↔ "+Catalog.People[State.actor]) &&
+                        RecordChange(()=>State.actor=State.actor=="zara"?"ayaan":"zara")) ClearYard();
+                    if(Button((State.companion?"✓ ":"○ ")+"Companion") &&
+                        RecordChange(()=>State.companion=!State.companion)) ClearYard();
                     ControlsPanel(style,u);
                     TextScale=GUILayout.HorizontalSlider(TextScale,.85f,1.6f,GUILayout.Height(u*.5f));
                     break;

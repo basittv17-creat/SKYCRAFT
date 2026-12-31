@@ -10,7 +10,7 @@ namespace Skycraft
     {
         public const int Schema = 2;
         public int version, credits, nextGate;
-        public bool ownsVan;
+        public bool ownsVan, companion;
         public List<string> cargo=new List<string>();
         public string region, actor, locale, vehicle, checkpoint, activeJob;
         public bool storyStarted, pageRecovered, firstFlight;

@@ -13,7 +13,7 @@
 
 ## کوڈنگ کا حتمی طریقۂ کار • 2.2
 
-**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 40/144 یعنی 27.78% • آخری S040 • اگلا S041 • [رجسٹر](#ledger)
+**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 41/144 یعنی 28.47% • آخری S041 • اگلا S042 • [رجسٹر](#ledger)
 
 ### ہر نشست کا اصول
 
@@ -791,7 +791,7 @@ flowchart LR
 
 ## مرکزی رجسٹر • main
 
-**مکمل 40 | ادھورے 0 | باقی 104 | اگلا S041**
+**مکمل 41 | ادھورے 0 | باقی 103 | اگلا S042**
 
 ہر قطار کا درجہ باقی، ادھورا یا مکمل ہوگا۔ مکمل کام کے ثبوت کے لیے اصل سورس کا راستہ اور main کی منفرد کمیٹ کلید لازم ہیں۔
 
@@ -837,7 +837,7 @@ flowchart LR
 | S038 | سفر | کشتی، فیری اور پانی پر حرکت | مکمل | Assets/Skycraft/Runtime/World/Rides.cs, Assets/Skycraft/Runtime/World/Walking.cs, Assets/Skycraft/Runtime/World/Landscape.cs | SKY-S038-r01 | — |
 | S039 | سفر | بس، ریل، وین، شٹل اور کرایے | مکمل | Assets/Skycraft/Runtime/Interface/Home.cs, Assets/Skycraft/Runtime/Interface/TravelMap.cs, Assets/Skycraft/Runtime/World/Tickets.cs | SKY-S039-r01 | — |
 | S040 | سفر | خرید، واپسی، گنجائش اور کارگو منتقلی | مکمل | Assets/Skycraft/Runtime/Core/Progress.cs, Assets/Skycraft/Runtime/World/Tickets.cs | SKY-S040-r01 | — |
-| S041 | آزاد کھیل | ایان یا زارا اور ساتھی کی تبدیلی | باقی | — | — | مکمل قطار |
+| S041 | آزاد کھیل | ایان یا زارا اور ساتھی کی تبدیلی | مکمل | Assets/Skycraft/Runtime/Core/Progress.cs, Assets/Skycraft/Runtime/Interface/Home.cs, Assets/Skycraft/Runtime/World/Residents.cs | SKY-S041-r01 | — |
 | S042 | آزاد کھیل | فوٹو موڈ اور منظر کے 12 محفوظ ریکارڈ | باقی | — | — | مکمل قطار |
 | S043 | آزاد کھیل | اپنا راستہ، آئیکن اور مقامی بہترین وقت | باقی | — | — | مکمل قطار |
 | S044 | آزاد کھیل | کلب کا جہاز، ظاہری تبدیلی اور مفت پرواز | باقی | — | — | مکمل قطار |
