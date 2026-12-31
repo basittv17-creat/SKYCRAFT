@@ -18,8 +18,10 @@ namespace Skycraft
         void Climate()
         {
             if(!walker || !follow || localMap) return;
-            int t=Mathf.Clamp(DayPeriod,0,3);
-            bool rain=PlayerPrefs.GetInt(WeatherKey)==1;
+            bool meeting=journal && !contractBoard && string.IsNullOrEmpty(State.activeJob) &&
+                currentPlace=="W2" && !State.pageRecovered && State.discoveries.Contains("harbour.meeting");
+            int t=meeting?3:Mathf.Clamp(DayPeriod,0,3);
+            bool rain=meeting || PlayerPrefs.GetInt(WeatherKey)==1;
             var tint=daylight[t];
             if(rain) tint=Vector4.Lerp(tint,new Vector4(.72f,.79f,.91f,1),.45f);
             Shader.SetGlobalVector(LightKey,tint);
