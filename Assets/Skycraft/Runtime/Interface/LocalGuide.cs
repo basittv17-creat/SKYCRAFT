@@ -29,7 +29,7 @@ namespace Skycraft
             new[]{new Stop("Observatory",-12,10),new Stop("West track",-9,5),
                 new Stop("South turn",1,-13),new Stop("East track",11,5)},
             new[]{new Stop("Boathouse",-10,-16),new Stop("Rock arch",0,8),new Stop("Jetty",-11,-18)},
-            new[]{new Stop("Lighthouse",0,10),new Stop("Ice",0,-8),new Stop("Lookout",9,4)}
+            new[]{new Stop("Lighthouse",0,10),new Stop("Ice",0,-8),new Stop("Fjord club",-7,6)}
         };
 
         static readonly string[] Interests={

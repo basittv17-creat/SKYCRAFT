@@ -13,7 +13,7 @@
 
 ## کوڈنگ کا حتمی طریقۂ کار • 2.2
 
-**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 36/144 یعنی 25.00% • آخری S034 • اگلا S035 • [رجسٹر](#ledger)
+**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 37/144 یعنی 25.69% • آخری S035 • اگلا S036 • [رجسٹر](#ledger)
 
 ### ہر نشست کا اصول
 
@@ -793,7 +793,7 @@ flowchart LR
 
 ## مرکزی رجسٹر • main
 
-**مکمل 36 | ادھورے 47 | باقی 61 | کل نامکمل 108 | اگلا S035**
+**مکمل 37 | ادھورے 46 | باقی 61 | کل نامکمل 107 | اگلا S036**
 
 ہر قطار کا درجہ باقی، ادھورا یا مکمل ہوگا۔ مکمل کام کے ثبوت کے لیے اصل سورس کا راستہ اور main کی منفرد کمیٹ کلید لازم ہیں۔
 
@@ -833,7 +833,7 @@ flowchart LR
 | S032 | W3–W4 | جھنڈوں کی ریس اور ستاروں کی پہیلی | مکمل | Assets/Skycraft/Runtime/World/DesertGames.cs, Assets/Skycraft/Runtime/World/District4.cs, Assets/Skycraft/Runtime/World/Activities.cs, Assets/Skycraft/Runtime/World/Rides.cs | SKY-S032-r02 | — |
 | S033 | W5–W6 | جھیل، جزیرے، کشتی گھر اور چٹانیں | مکمل | Assets/Skycraft/Runtime/World/District5.cs, Assets/Skycraft/Runtime/World/Walking.cs, Assets/Skycraft/Runtime/World/Festivals.cs, Assets/Skycraft/Runtime/Interface/LocalGuide.cs | SKY-S033-r02 | — |
 | S034 | W5–W6 | قوس کی تصویر اور بوئیاں | مکمل | Assets/Skycraft/Runtime/World/Activities.cs, Assets/Skycraft/Runtime/World/Festivals.cs, Assets/Skycraft/Runtime/Interface/TravelMap.cs | SKY-S034-r02 | — |
-| S035 | W5–W6 | برفانی ساحل، روشنی کا مینار اور شفق | ادھورا | Assets/Skycraft/Runtime/World/District6.cs, Assets/Skycraft/Runtime/World/Landscape.cs | SKY-S035-r01 | روشنی، رات کی شفق اور کلب |
+| S035 | W5–W6 | برفانی ساحل، روشنی کا مینار اور شفق | مکمل | Assets/Skycraft/Runtime/World/Walking.cs, Assets/Skycraft/Runtime/World/District6.cs, Assets/Skycraft/Runtime/Interface/LocalGuide.cs | SKY-S035-r02 | — |
 | S036 | W5–W6 | مینار کی تصویر اور برف کے عکس | ادھورا | Assets/Skycraft/Runtime/World/Activities.cs | SKY-S036-r01 | برف کی اصل شکل کا عکس اور فریم |
 | S037 | سفر | سائیکل اور بگی کی شکل و حرکت | ادھورا | Assets/Skycraft/Runtime/World/Rides.cs, Assets/Skycraft/Runtime/World/Walking.cs, Assets/Skycraft/Runtime/Interface/Home.cs | SKY-S037-r01 | بگی کی حد اور سوار کی گرفت |
 | S038 | سفر | کشتی، فیری اور پانی پر حرکت | ادھورا | Assets/Skycraft/Runtime/World/Rides.cs, Assets/Skycraft/Runtime/World/Walking.cs, Assets/Skycraft/Runtime/World/Landscape.cs | SKY-S038-r01 | فیری کی چھت، شفاف کشتی اور محفوظ واپسی |
@@ -959,3 +959,4 @@ flowchart LR
 - S032 · `SKY-S032-r02` · جھنڈوں کی ریس اور ستاروں کی پہیلی · 34/144 (23.61%) · نامکمل 110 · اگلا S033 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
 - S033 · `SKY-S033-r02` · جھیل، جزیرے، کشتی گھر اور چٹانیں · 35/144 (24.31%) · نامکمل 109 · اگلا S034 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
 - S034 · `SKY-S034-r02` · قوس کی تصویر اور بوئیاں · 36/144 (25.00%) · نامکمل 108 · اگلا S035 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
+- S035 · `SKY-S035-r02` · برفانی ساحل، روشنی کا مینار اور شفق · 37/144 (25.69%) · نامکمل 107 · اگلا S036 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔

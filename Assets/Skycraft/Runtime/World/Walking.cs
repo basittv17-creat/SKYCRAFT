@@ -119,6 +119,7 @@ namespace Skycraft
             walker.GetComponent<ActorRig>().ReduceMotion=Option("reduce");
             Festival();
             FaceBuoys();
+            NorthernLights(DayPeriod);
             AdvanceRoute();
             Residents();
             if(ByRail) { RailwayStep(dt); return; }
