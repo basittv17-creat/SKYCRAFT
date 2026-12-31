@@ -13,7 +13,7 @@
 
 ## کوڈنگ کا حتمی طریقۂ کار • 2.2
 
-**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 31/144 یعنی 21.53% • آخری S029 • اگلا S030 • [رجسٹر](#ledger)
+**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 32/144 یعنی 22.22% • آخری S030 • اگلا S031 • [رجسٹر](#ledger)
 
 ### ہر نشست کا اصول
 
@@ -793,7 +793,7 @@ flowchart LR
 
 ## مرکزی رجسٹر • main
 
-**مکمل 31 | ادھورے 52 | باقی 61 | کل نامکمل 113 | اگلا S030**
+**مکمل 32 | ادھورے 51 | باقی 61 | کل نامکمل 112 | اگلا S031**
 
 ہر قطار کا درجہ باقی، ادھورا یا مکمل ہوگا۔ مکمل کام کے ثبوت کے لیے اصل سورس کا راستہ اور main کی منفرد کمیٹ کلید لازم ہیں۔
 
@@ -828,7 +828,7 @@ flowchart LR
 | S027 | W1–W2 | بازار، فیری، بندرگاہ اور گودام | مکمل | Assets/Skycraft/Runtime/World/District2.cs | SKY-S027-r02 | — |
 | S028 | W1–W2 | گودی کے نشان اور گلی تلاش کرنا | مکمل | Assets/Skycraft/Runtime/World/Activities.cs, Assets/Skycraft/Runtime/Interface/Home.cs | SKY-S028-r02 | — |
 | S029 | W3–W4 | وادی، کھیت، ٹرین اور اسٹیشن | مکمل | Assets/Skycraft/Runtime/World/District3.cs, Assets/Skycraft/Runtime/World/Walking.cs, Assets/Skycraft/Runtime/World/Rides.cs, Assets/Skycraft/Runtime/World/Passage.cs, Assets/Skycraft/Runtime/World/Album.cs, Assets/Skycraft/Runtime/World/Follow.cs | SKY-S029-r02 | — |
-| S030 | W3–W4 | پل کا عکس اور ٹوکریوں کی ترسیل | ادھورا | Assets/Skycraft/Runtime/World/Activities.cs | SKY-S030-r01 | عکس اور ایک ہی اسٹاپ سے دونوں ٹوکریاں |
+| S030 | W3–W4 | پل کا عکس اور ٹوکریوں کی ترسیل | مکمل | Assets/Skycraft/Runtime/World/Activities.cs, Assets/Skycraft/Runtime/World/ValleyGames.cs | SKY-S030-r02 | — |
 | S031 | W3–W4 | صحرا، رصدگاہ اور بگی پارک | ادھورا | Assets/Skycraft/Runtime/World/District4.cs, Assets/Skycraft/Runtime/World/Landscape.cs | SKY-S031-r01 | بند ٹریک اور راستوں کا انتخاب |
 | S032 | W3–W4 | جھنڈوں کی ریس اور ستاروں کی پہیلی | ادھورا | Assets/Skycraft/Runtime/World/Activities.cs | SKY-S032-r01 | دو راستے اور چار ستارے |
 | S033 | W5–W6 | جھیل، جزیرے، کشتی گھر اور چٹانیں | ادھورا | Assets/Skycraft/Runtime/World/District5.cs, Assets/Skycraft/Runtime/World/Landscape.cs | SKY-S033-r01 | کشتی گھر، پانی پر بوئیاں اور راستہ |
@@ -954,3 +954,4 @@ flowchart LR
 - S027 · `SKY-S027-r02` · بازار، فیری، بندرگاہ اور گودام · 29/144 (20.14%) · نامکمل 115 · اگلا S028 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
 - S028 · `SKY-S028-r02` · گودی کے نشان اور گلی تلاش کرنا · 30/144 (20.83%) · نامکمل 114 · اگلا S029 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
 - S029 · `SKY-S029-r02` · وادی، کھیت، ٹرین اور اسٹیشن · 31/144 (21.53%) · نامکمل 113 · اگلا S030 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
+- S030 · `SKY-S030-r02` · پل کا عکس اور ٹوکریوں کی ترسیل · 32/144 (22.22%) · نامکمل 112 · اگلا S031 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔

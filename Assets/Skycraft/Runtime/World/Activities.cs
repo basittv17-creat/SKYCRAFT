@@ -49,8 +49,8 @@ namespace Skycraft
                     else ClockLane();
                     break;
                 case "W3":
-                    if(a) Match("Mirror the bridge  ▲ ■ ●  from right to left","●","■","▲");
-                    else Trail("Collect flowers + tea together, deliver at station",2);
+                    if(a) ReflectionGame();
+                    else Baskets();
                     break;
                 case "W4":
                     if(a) Trail("Take either track to all three flags",3);
