@@ -10,9 +10,7 @@ namespace Skycraft
         static readonly string[] Names = { "اردو","English","العربية","हिन्दी","বাংলা","简体中文",
             "Español","Português (Brasil)","Français","Deutsch","Русский","日本語","한국어",
             "Bahasa Indonesia","Türkçe","فارسی" };
-        static readonly string[] Accept = { "جاری رکھیں","Continue","متابعة","जारी रखें","চালিয়ে যান",
-            "继续","Continuar","Continuar","Continuer","Weiter","Продолжить","続ける","계속",
-            "Lanjutkan","Devam","ادامه" };
+
 
         int choice = -1, observing = -1;
         bool choosing;
@@ -48,9 +46,9 @@ namespace Skycraft
             GUILayout.BeginArea(new Rect(safe.x,Screen.height-safe.yMax,safe.width,safe.height),GUI.skin.box);
             if (Slot < 0)
             {
-                GUILayout.Label(SaveError ?? "SKYCRAFT");
+                GUILayout.Label(SaveError == null ? "SKYCRAFT" : TextFor(SaveError));
                 for (int i=0;i<3;i++)
-                    if (GUILayout.Button("Profile "+(i+1),button,GUILayout.Height(unit))) OpenProfile(i);
+                    if (GUILayout.Button(TextFor("profile")+" "+Number(i+1),button,GUILayout.Height(unit))) OpenProfile(i);
             }
             else
             {
@@ -71,8 +69,8 @@ namespace Skycraft
                     GUILayout.EndHorizontal();
                 }
                 GUILayout.EndScrollView();
-                if (SaveError != null) GUILayout.Label(SaveError);
-                if (GUILayout.Button(Accept[choice],button,GUILayout.Height(unit)))
+                if (SaveError != null) GUILayout.Label(TextFor(SaveError,Codes[choice]));
+                if (GUILayout.Button(TextFor("continue",Codes[choice]),button,GUILayout.Height(unit)))
                 {
                     string previous = State.locale;
                     State.locale = Codes[choice];
