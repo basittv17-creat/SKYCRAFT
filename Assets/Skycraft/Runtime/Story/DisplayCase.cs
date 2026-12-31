@@ -1,0 +1,193 @@
+using UnityEngine;
+using Skycraft.Art;
+
+namespace Skycraft
+{
+    public sealed partial class SkySession
+    {
+        // The case lives outside every district. Its single camera draws only the
+        // exhibit layer. No prefabs, captured images or saved render targets.
+        const int DisplayLayer = 30;
+        GameObject display;
+        Transform turntable, exhibit, movingPart;
+        Camera displayCamera;
+        RenderTexture displayTarget;
+        Mesh displaySphere, displayBlock, displayDisc;
+        Paints displayPaint;
+        string displayId;
+        bool installedView, wasFitted, lightCase;
+        int lastDisplayFrame;
+        float elevation = 12;
+        Vector3 restingPoint;
+        Quaternion restingRotation;
+        float snapTime = -10;
+
+        void ReleaseCase()
+        {
+            if (displayCamera) displayCamera.targetTexture = null;
+            if (display) { display.SetActive(false); Destroy(display); }
+            if (displayTarget) { displayTarget.Release(); Destroy(displayTarget); }
+            if (displaySphere) Destroy(displaySphere);
+            if (displayDisc) Destroy(displayDisc);
+            if (displayBlock) Destroy(displayBlock);
+            displayPaint?.Dispose();
+            displayPaint = null;
+            display = null;
+            displayId = null;
+            movingPart = null;
+        }
+
+        Transform DisplayNode(Transform parent, string title, Vector3 point)
+        {
+            var node = new GameObject(title) { layer = DisplayLayer }.transform;
+            node.SetParent(parent, false);
+            node.localPosition = point;
+            return node;
+        }
+
+        Transform Solid(Transform parent, Mesh mesh, Paint paint, Vector3 point, Vector3 scale)
+        {
+            var t = DisplayNode(parent, paint.ToString(), point);
+            t.localScale = scale;
+            t.gameObject.AddComponent<MeshFilter>().sharedMesh = mesh;
+            t.gameObject.AddComponent<MeshRenderer>().sharedMaterial = displayPaint.Shared(paint);
+            return t;
+        }
+
+        Transform Bar(Transform t, Paint p, float x,float y,float z,float w,float h,float d, float angle=0)
+        {
+            var b = Solid(t,displayBlock,p,new Vector3(x,y,z),new Vector3(w,h,d));
+            b.localRotation = Quaternion.Euler(0,0,angle);
+            return b;
+        }
+
+        Transform Ellipsoid(Transform t, Paint p, float x,float y,float z,float w,float h,float d) =>
+            Solid(t,displaySphere,p,new Vector3(x,y,z),new Vector3(w,h,d));
+
+        Transform Disc(Transform t, Paint p, float x,float y,float z,float radius,float depth)
+        {
+            var d = Solid(t,displayDisc,p,new Vector3(x,y,z),new Vector3(radius,depth,radius));
+            d.localRotation = Quaternion.Euler(90,0,0);
+            return d;
+        }
+
+        void CreateCase()
+        {
+            lightCase = SystemInfo.systemMemorySize <= 2048;
+            display = new GameObject("Club gallery") { layer = DisplayLayer };
+            display.transform.SetParent(transform,false);
+            display.transform.localPosition = Vector3.down * 400;
+            var eye = DisplayNode(display.transform,"Case camera",Vector3.back*5);
+            displayCamera = eye.gameObject.AddComponent<Camera>();
+            displayCamera.clearFlags = CameraClearFlags.SolidColor;
+            displayCamera.backgroundColor = Paints.Tint(Paint.Ink);
+            displayCamera.cullingMask = 1 << DisplayLayer;
+            displayCamera.allowHDR = displayCamera.allowMSAA = false;
+            displayCamera.orthographic = true;
+            displayCamera.orthographicSize = 1.65f;
+            displayCamera.nearClipPlane = .1f;
+            displayCamera.farClipPlane = 9;
+            displayCamera.depth = -10;
+            int side = lightCase ? 256 : 512;
+            displayTarget = new RenderTexture(side,side,16,RenderTextureFormat.ARGB32);
+            displayCamera.targetTexture = displayTarget;
+            displayPaint = new Paints();
+            displayBlock = Cube();
+            displaySphere = Surfaces.Oval(Vector3.one,lightCase?8:20);
+            displayDisc = Surfaces.Revolve("Medallion",lightCase?10:24,3,t=>
+                new Vector2(t==0 || t==1 ? 0 : 1,t<.5f?-.5f:.5f));
+            turntable = DisplayNode(display.transform,"Turntable",Vector3.zero);
+            Ellipsoid(turntable,Paint.Slate,0,-1.25f,0,1.18f,.025f,.84f);
+        }
+
+        void UpdateCase()
+        {
+            if (!display) return;
+            if (Time.frameCount-lastDisplayFrame>2 || !InWorld || !journal)
+            {
+                ReleaseCase();
+                return;
+            }
+            turntable.localRotation = Quaternion.Euler(elevation,modelTurn,0);
+            bool still = Option("reduce");
+            if (installedView)
+            {
+                float t = still ? 1 : Mathf.SmoothStep(0,1,(Time.unscaledTime-snapTime)*2);
+                exhibit.localPosition = restingPoint + Vector3.down*(1-t)*.45f;
+            }
+            if (movingPart)
+            {
+                float phase = still || installedView ? 0 : Time.unscaledTime*2.4f;
+                AnimateSample(displayId,phase);
+            }
+        }
+
+        void ShowPart(string id, GUIStyle style)
+        {
+            bool fitted = State.fitted.Contains(id);
+            if (!display) CreateCase();
+            lastDisplayFrame = Time.frameCount;
+            if (displayId!=id || wasFitted!=(installedView && fitted))
+            {
+                if (exhibit) { exhibit.parent.gameObject.SetActive(false); Destroy(exhibit.parent.gameObject); }
+                if (displayId!=id) { installedView=false; modelTurn=24; elevation=12; }
+                displayId=id;
+                wasFitted=installedView && fitted;
+                var set=DisplayNode(turntable,"Study",Vector3.zero);
+                exhibit=DisplayNode(set,id,Vector3.zero);
+                movingPart=null;
+                Sculpt(id,exhibit);
+                if(movingPart) restingRotation=movingPart.localRotation;
+                if(wasFitted)
+                {
+                    Trainer(set);
+                    PlacePart(id);
+                }
+                restingPoint=exhibit.localPosition;
+            }
+            float side=Mathf.Clamp(Screen.safeArea.height*.44f,128,440);
+            Rect r=GUILayoutUtility.GetRect(side,side,GUILayout.ExpandWidth(true));
+            var e=Event.current;
+            int handle=GUIUtility.GetControlID(FocusType.Passive,r);
+            if(e.type==EventType.MouseDown && r.Contains(e.mousePosition))
+            {
+                GUIUtility.hotControl=handle;
+                e.Use();
+            }
+            if(GUIUtility.hotControl==handle)
+            {
+                if(e.type==EventType.MouseDrag)
+                {
+                    modelTurn-=e.delta.x*180/side;
+                    elevation=Mathf.Clamp(elevation+e.delta.y*140/side,-65,65);
+                    e.Use();
+                }
+                if(e.type==EventType.MouseUp) { GUIUtility.hotControl=0; e.Use(); }
+            }
+            if(e.type==EventType.Repaint)
+            {
+                Fill(r,Paint.Ink);
+                GUI.DrawTexture(r,displayTarget,ScaleMode.ScaleToFit,false);
+                MapInk.Frame(r);
+            }
+            GUILayout.BeginHorizontal();
+            if(GUILayout.Button("↶",style)) modelTurn-=30;
+            if(GUILayout.Button("◎",style)) { modelTurn=0; elevation=0; }
+            if(GUILayout.Button("↷",style)) modelTurn+=30;
+            if(fitted && GUILayout.Button(installedView?"− "+id:"+ "+id,style))
+                installedView=!installedView;
+            GUILayout.EndHorizontal();
+        }
+
+        void Trainer(Transform t)
+        {
+            Ellipsoid(t,Paint.Cream,0,0,0,.26f,.28f,1.2f);
+            Ellipsoid(t,Paint.Sea,0,.16f,-.26f,.23f,.22f,.44f);
+            Ellipsoid(t,Paint.Sky,0,.36f,-.15f,1.44f,.055f,.34f);
+            Ellipsoid(t,Paint.Sky,0,.08f,.94f,.56f,.055f,.2f);
+            Ellipsoid(t,Paint.Cream,0,.25f,1,.045f,.35f,.24f);
+            for(int i=-1;i<=1;i+=2)
+                Bar(t,Paint.Slate,.56f*i,.12f,-.18f,.045f,.84f,.05f,-55*i);
+        }
+    }
+}

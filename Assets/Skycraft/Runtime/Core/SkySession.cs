@@ -35,6 +35,7 @@ namespace Skycraft
 
         void OnDestroy()
         {
+            ReleaseCase();
             ClearYard();
             if (Current == this) Current = null;
         }

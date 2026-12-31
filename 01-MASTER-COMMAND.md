@@ -13,7 +13,7 @@
 
 ## کوڈنگ کا حتمی طریقۂ کار • 2.2
 
-**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 82/144 یعنی 56.94% • آخری P-C06 • اگلا P-D01 • [رجسٹر](#ledger)
+**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 10/144 یعنی 6.94% • آخری P-D01 • اگلا S003 • [رجسٹر](#ledger)
 
 ### ہر نشست کا اصول
 
@@ -791,7 +791,7 @@ flowchart LR
 
 ## مرکزی رجسٹر • main
 
-**مکمل 82 | ادھورے 0 | باقی 62 | اگلا P-D01**
+**مکمل 10 | ادھورے 73 | باقی 61 | کل نامکمل 134 | اگلا S003**
 
 ہر قطار کا درجہ باقی، ادھورا یا مکمل ہوگا۔ مکمل کام کے ثبوت کے لیے اصل سورس کا راستہ اور main کی منفرد کمیٹ کلید لازم ہیں۔
 
@@ -799,68 +799,68 @@ flowchart LR
 |---|---|---|---|---|---|---|
 | S001 | بنیاد | سورس کی حدیں، فولڈرز اور آغاز کا مرکزی نقطہ | مکمل | Assets/Skycraft/Runtime/Core/SkySession.cs, Assets/Skycraft/Editor/AndroidIdentity.cs | SKY-S001-r01 | — |
 | S002 | بنیاد | علاقوں، کرداروں اور اشیا کی مستقل شناخت | مکمل | Assets/Skycraft/Runtime/Core/Catalog.cs | SKY-S002-r01 | — |
-| S003 | بنیاد | مقامی حالت اور ورژن کی منتقلی | مکمل | Assets/Skycraft/Runtime/Core/Progress.cs | SKY-S003-r01 | — |
+| S003 | بنیاد | مقامی حالت اور ورژن کی منتقلی | ادھورا | Assets/Skycraft/Runtime/Core/Progress.cs | SKY-S003-r01 | پرانے نصب اور زیر سفر کارڈ کا تصادم اور نامکمل محفوظ ریکارڈ |
 | S004 | بنیاد | پروفائل، محفوظ نقل اور بحالی | مکمل | Assets/Skycraft/Runtime/Core/Profiles.cs | SKY-S004-r01 | — |
-| S005 | زبان | پہلی زبان کی اسکرین اور محفوظ ترجیح | مکمل | Assets/Skycraft/Runtime/Language/LanguagePicker.cs | SKY-S005-r01 | — |
+| S005 | زبان | پہلی زبان کی اسکرین اور محفوظ ترجیح | ادھورا | Assets/Skycraft/Runtime/Language/LanguagePicker.cs | SKY-S005-r01 | پوری اسکرین، فونٹ اور ہر مینو سے زبان بدلنا |
 | S006 | زبان | متن کی کلیدیں، متبادل زبان اور اعداد | مکمل | Assets/Skycraft/Runtime/Language/LanguagePicker.cs, Assets/Skycraft/Runtime/Language/Strings.cs | SKY-S006-r01 | — |
-| S007 | زبان | اردو، عربی، مخلوط سمت اور رسم الخط کی ترتیب | مکمل | Assets/Skycraft/Runtime/Language/LanguagePicker.cs, Assets/Skycraft/Runtime/Language/NativeText.cs | SKY-S007-r01 | — |
-| S008 | زبان | طویل متن، قابلِ توسیع بٹن اور سب ٹائٹل | مکمل | Assets/Skycraft/Runtime/Language/LanguagePicker.cs, Assets/Skycraft/Runtime/Language/NativeText.cs, Assets/Skycraft/Runtime/Language/Captions.cs | SKY-S008-r01 | — |
+| S007 | زبان | اردو، عربی، مخلوط سمت اور رسم الخط کی ترتیب | ادھورا | Assets/Skycraft/Runtime/Language/LanguagePicker.cs, Assets/Skycraft/Runtime/Language/NativeText.cs | SKY-S007-r01 | مینو اور مکالمے میں حروف کا جوڑ، مخلوط اعداد اور سمت |
+| S008 | زبان | طویل متن، قابلِ توسیع بٹن اور سب ٹائٹل | ادھورا | Assets/Skycraft/Runtime/Language/LanguagePicker.cs, Assets/Skycraft/Runtime/Language/NativeText.cs, Assets/Skycraft/Runtime/Language/Captions.cs | SKY-S008-r01 | طویل متن، مکمل ٹچ اہداف اور اسکرول |
 | S009 | بصری بنیاد | ریاضی سے سطحیں، قوسیں اور جالی | مکمل | Assets/Skycraft/Runtime/Art/Surfaces.cs | SKY-S009-r01 | — |
 | S010 | بصری بنیاد | مشترکہ رنگ، سطحیں اور شیڈرز | مکمل | Assets/Skycraft/Runtime/Art/Paints.cs, Assets/Skycraft/Resources/SkySurface.shader | SKY-S010-r01 | — |
-| S011 | بصری بنیاد | روشنی، سائے اور فاصلہ وار تفصیل | مکمل | Assets/Skycraft/Runtime/Art/ScenicForm.cs | SKY-S011-r01 | — |
+| S011 | بصری بنیاد | روشنی، سائے اور فاصلہ وار تفصیل | ادھورا | Assets/Skycraft/Runtime/Art/ScenicForm.cs | SKY-S011-r01 | ScenicForm کا اصل مناظر سے ربط اور فاصلے کے سائے |
 | S012 | بصری بنیاد | کوڈ سے آئیکن، نشان، فریم اور نقشے کی لکیریں | مکمل | Assets/Skycraft/Runtime/Art/MapInk.cs, Assets/Skycraft/Runtime/Language/LanguagePicker.cs | SKY-S012-r01 | — |
-| S013 | کردار | جسم، چہرہ، ہاتھ اور جوڑ | مکمل | Assets/Skycraft/Runtime/Actors/ActorRig.cs | SKY-S013-r01 | — |
-| S014 | کردار | ایان اور زارا کے لباس و شناخت | مکمل | Assets/Skycraft/Runtime/Actors/Children.cs | SKY-S014-r01 | — |
-| S015 | کردار | رحیم، مہر، بلال، حنا اور سمیر | مکمل | Assets/Skycraft/Runtime/Actors/Cast.cs | SKY-S015-r01 | — |
-| S016 | کردار | چال، تاثرات، نظریں اور گفتگو کی حرکت | مکمل | Assets/Skycraft/Runtime/Actors/Acting.cs | SKY-S016-r01 | — |
-| S017 | کنٹرول | مینو، آزاد سفر اور کہانی | مکمل | Assets/Skycraft/Runtime/Interface/Home.cs, Assets/Skycraft/Runtime/Language/LanguagePicker.cs | SKY-S017-r01 | — |
+| S013 | کردار | جسم، چہرہ، ہاتھ اور جوڑ | ادھورا | Assets/Skycraft/Runtime/Actors/ActorRig.cs | SKY-S013-r01 | انگلیوں کے جوڑ اور گرفت |
+| S014 | کردار | ایان اور زارا کے لباس و شناخت | ادھورا | Assets/Skycraft/Runtime/Actors/Children.cs | SKY-S014-r01 | زارا کا پچھلا پٹا اور ایان کا بیج |
+| S015 | کردار | رحیم، مہر، بلال، حنا اور سمیر | ادھورا | Assets/Skycraft/Runtime/Actors/Cast.cs | SKY-S015-r01 | کرداروں کے پشت کے نشان اور مہر کا رجسٹر |
+| S016 | کردار | چال، تاثرات، نظریں اور گفتگو کی حرکت | ادھورا | Assets/Skycraft/Runtime/Actors/Acting.cs | SKY-S016-r01 | بولنے، اشارے اور رد عمل کا عملی ربط |
+| S017 | کنٹرول | مینو، آزاد سفر اور کہانی | ادھورا | Assets/Skycraft/Runtime/Interface/Home.cs, Assets/Skycraft/Runtime/Language/LanguagePicker.cs | SKY-S017-r01 | متحرک مینو، مشکل اور ترتیبات |
 | S018 | کنٹرول | پیدل حرکت، تصادم اور سیڑھیاں | مکمل | Assets/Skycraft/Runtime/World/Walking.cs, Assets/Skycraft/Runtime/Core/SkySession.cs, Assets/Skycraft/Runtime/Interface/Home.cs | SKY-S018-r01 | — |
-| S019 | کنٹرول | کیمرہ، زوم، دیوار سے بچاؤ | مکمل | Assets/Skycraft/Runtime/World/Follow.cs, Assets/Skycraft/Runtime/World/Walking.cs, Assets/Skycraft/Runtime/Interface/Home.cs | SKY-S019-r01 | — |
-| S020 | کنٹرول | ایک ہاتھ، کم حرکت، سمت اور کنٹرول کی تبدیلی | مکمل | Assets/Skycraft/Runtime/World/Access.cs, Assets/Skycraft/Runtime/Language/Strings.cs, Assets/Skycraft/Runtime/Interface/Home.cs, Assets/Skycraft/Runtime/World/Walking.cs, Assets/Skycraft/Runtime/World/Follow.cs | SKY-S020-r01 | — |
-| S021 | دنیا | عالمی و مقامی نقشے اور نشان | مکمل | Assets/Skycraft/Runtime/Interface/Home.cs, Assets/Skycraft/Runtime/Language/Strings.cs, Assets/Skycraft/Runtime/Interface/TravelMap.cs | SKY-S021-r01 | موجودہ صحن، علاقائی مناظر S025–S036 میں |
-| S022 | دنیا | علاقہ لوڈ، پرانے علاقے کی صفائی اور واپسی | مکمل | Assets/Skycraft/Runtime/World/Walking.cs, Assets/Skycraft/Runtime/Core/Profiles.cs, Assets/Skycraft/Runtime/Core/Progress.cs, Assets/Skycraft/Runtime/World/Arrival.cs | SKY-S022-r01 | — |
-| S023 | دنیا | قریبی کردار، روزمرہ معمول اور ہجوم | مکمل | Assets/Skycraft/Runtime/World/Residents.cs, Assets/Skycraft/Runtime/World/Walking.cs | SKY-S023-r01 | — |
-| S024 | دنیا | وقت، موسم اور مستقل مقامی تبدیلیاں | مکمل | Assets/Skycraft/Runtime/World/Climate.cs, Assets/Skycraft/Runtime/World/Walking.cs, Assets/Skycraft/Runtime/Interface/Home.cs, Assets/Skycraft/Runtime/Interface/TravelMap.cs | SKY-S024-r01 | — |
-| S025 | W1–W2 | قراقرم، گاؤں، پل اور ورکشاپ | مکمل | Assets/Skycraft/Runtime/World/District1.cs, Assets/Skycraft/Runtime/World/Walking.cs, Assets/Skycraft/Runtime/World/Landscape.cs | SKY-S025-r01 | — |
-| S026 | W1–W2 | پتنگ اور پہاڑی تصویر کی سرگرمیاں | مکمل | Assets/Skycraft/Runtime/World/Activities.cs, Assets/Skycraft/Runtime/World/Walking.cs, Assets/Skycraft/Runtime/Interface/Home.cs, Assets/Skycraft/Runtime/World/District1.cs | SKY-S026-r01 | — |
-| S027 | W1–W2 | بازار، فیری، بندرگاہ اور گودام | مکمل | Assets/Skycraft/Runtime/World/District2.cs, Assets/Skycraft/Runtime/World/Landscape.cs | SKY-S027-r01 | — |
-| S028 | W1–W2 | گودی کے نشان اور گلی تلاش کرنا | مکمل | Assets/Skycraft/Runtime/World/Activities.cs | SKY-S028-r01 | — |
-| S029 | W3–W4 | وادی، کھیت، ٹرین اور اسٹیشن | مکمل | Assets/Skycraft/Runtime/World/District3.cs, Assets/Skycraft/Runtime/World/Landscape.cs | SKY-S029-r01 | — |
-| S030 | W3–W4 | پل کا عکس اور ٹوکریوں کی ترسیل | مکمل | Assets/Skycraft/Runtime/World/Activities.cs | SKY-S030-r01 | — |
-| S031 | W3–W4 | صحرا، رصدگاہ اور بگی پارک | مکمل | Assets/Skycraft/Runtime/World/District4.cs, Assets/Skycraft/Runtime/World/Landscape.cs | SKY-S031-r01 | — |
-| S032 | W3–W4 | جھنڈوں کی ریس اور ستاروں کی پہیلی | مکمل | Assets/Skycraft/Runtime/World/Activities.cs | SKY-S032-r01 | — |
-| S033 | W5–W6 | جھیل، جزیرے، کشتی گھر اور چٹانیں | مکمل | Assets/Skycraft/Runtime/World/District5.cs, Assets/Skycraft/Runtime/World/Landscape.cs | SKY-S033-r01 | — |
-| S034 | W5–W6 | قوس کی تصویر اور بوئیاں | مکمل | Assets/Skycraft/Runtime/World/Activities.cs | SKY-S034-r01 | — |
-| S035 | W5–W6 | برفانی ساحل، روشنی کا مینار اور شفق | مکمل | Assets/Skycraft/Runtime/World/District6.cs, Assets/Skycraft/Runtime/World/Landscape.cs | SKY-S035-r01 | — |
-| S036 | W5–W6 | مینار کی تصویر اور برف کے عکس | مکمل | Assets/Skycraft/Runtime/World/Activities.cs | SKY-S036-r01 | — |
-| S037 | سفر | سائیکل اور بگی کی شکل و حرکت | مکمل | Assets/Skycraft/Runtime/World/Rides.cs, Assets/Skycraft/Runtime/World/Walking.cs, Assets/Skycraft/Runtime/Interface/Home.cs | SKY-S037-r01 | — |
-| S038 | سفر | کشتی، فیری اور پانی پر حرکت | مکمل | Assets/Skycraft/Runtime/World/Rides.cs, Assets/Skycraft/Runtime/World/Walking.cs, Assets/Skycraft/Runtime/World/Landscape.cs | SKY-S038-r01 | — |
-| S039 | سفر | بس، ریل، وین، شٹل اور کرایے | مکمل | Assets/Skycraft/Runtime/Interface/Home.cs, Assets/Skycraft/Runtime/Interface/TravelMap.cs, Assets/Skycraft/Runtime/World/Tickets.cs | SKY-S039-r01 | — |
-| S040 | سفر | خرید، واپسی، گنجائش اور کارگو منتقلی | مکمل | Assets/Skycraft/Runtime/Core/Progress.cs, Assets/Skycraft/Runtime/World/Tickets.cs | SKY-S040-r01 | — |
-| S041 | آزاد کھیل | ایان یا زارا اور ساتھی کی تبدیلی | مکمل | Assets/Skycraft/Runtime/Core/Progress.cs, Assets/Skycraft/Runtime/Interface/Home.cs, Assets/Skycraft/Runtime/World/Residents.cs | SKY-S041-r01 | — |
-| S042 | آزاد کھیل | فوٹو موڈ اور منظر کے 12 محفوظ ریکارڈ | مکمل | Assets/Skycraft/Runtime/Core/Progress.cs, Assets/Skycraft/Runtime/Interface/Home.cs, Assets/Skycraft/Runtime/World/Walking.cs, Assets/Skycraft/Runtime/World/Follow.cs, Assets/Skycraft/Runtime/World/Album.cs | SKY-S042-r01 | — |
+| S019 | کنٹرول | کیمرہ، زوم، دیوار سے بچاؤ | ادھورا | Assets/Skycraft/Runtime/World/Follow.cs, Assets/Skycraft/Runtime/World/Walking.cs, Assets/Skycraft/Runtime/Interface/Home.cs | SKY-S019-r01 | کیمرہ سوائپ اور حساسیت |
+| S020 | کنٹرول | ایک ہاتھ، کم حرکت، سمت اور کنٹرول کی تبدیلی | ادھورا | Assets/Skycraft/Runtime/World/Access.cs, Assets/Skycraft/Runtime/Language/Strings.cs, Assets/Skycraft/Runtime/Interface/Home.cs, Assets/Skycraft/Runtime/World/Walking.cs, Assets/Skycraft/Runtime/World/Follow.cs | SKY-S020-r01 | ایک ہاتھ کی رہنمائی، رخ کا اختیاری تیر |
+| S021 | دنیا | عالمی و مقامی نقشے اور نشان | ادھورا | Assets/Skycraft/Runtime/Interface/Home.cs, Assets/Skycraft/Runtime/Language/Strings.cs, Assets/Skycraft/Runtime/Interface/TravelMap.cs | SKY-S021-r01 | مقامی نشانیاں، کارخانے اور سفر کی تفصیل |
+| S022 | دنیا | علاقہ لوڈ، پرانے علاقے کی صفائی اور واپسی | ادھورا | Assets/Skycraft/Runtime/World/Walking.cs, Assets/Skycraft/Runtime/Core/Profiles.cs, Assets/Skycraft/Runtime/Core/Progress.cs, Assets/Skycraft/Runtime/World/Arrival.cs | SKY-S022-r01 | حد، محفوظ واپسی اور علاقائی لوڈ |
+| S023 | دنیا | قریبی کردار، روزمرہ معمول اور ہجوم | ادھورا | Assets/Skycraft/Runtime/World/Residents.cs, Assets/Skycraft/Runtime/World/Walking.cs | SKY-S023-r01 | روزمرہ معمول کی خدمات اور رہنمائی |
+| S024 | دنیا | وقت، موسم اور مستقل مقامی تبدیلیاں | ادھورا | Assets/Skycraft/Runtime/World/Climate.cs, Assets/Skycraft/Runtime/World/Walking.cs, Assets/Skycraft/Runtime/Interface/Home.cs, Assets/Skycraft/Runtime/Interface/TravelMap.cs | SKY-S024-r01 | ہر خطے کا مستقل انعامی منظر |
+| S025 | W1–W2 | قراقرم، گاؤں، پل اور ورکشاپ | ادھورا | Assets/Skycraft/Runtime/World/District1.cs, Assets/Skycraft/Runtime/World/Walking.cs, Assets/Skycraft/Runtime/World/Landscape.cs | SKY-S025-r01 | ورکشاپ کے اندر، صحن، میز، کاؤنٹر اور راستے |
+| S026 | W1–W2 | پتنگ اور پہاڑی تصویر کی سرگرمیاں | ادھورا | Assets/Skycraft/Runtime/World/Activities.cs, Assets/Skycraft/Runtime/World/Walking.cs, Assets/Skycraft/Runtime/Interface/Home.cs, Assets/Skycraft/Runtime/World/District1.cs | SKY-S026-r01 | پتنگ کی ڈور اور کیمرے کی سیدھ |
+| S027 | W1–W2 | بازار، فیری، بندرگاہ اور گودام | ادھورا | Assets/Skycraft/Runtime/World/District2.cs, Assets/Skycraft/Runtime/World/Landscape.cs | SKY-S027-r01 | فیری کی گودی، پانی اور بازار کی اصل نشانیاں |
+| S028 | W1–W2 | گودی کے نشان اور گلی تلاش کرنا | ادھورا | Assets/Skycraft/Runtime/World/Activities.cs | SKY-S028-r01 | کشتی کا نقش اور بغیر نقشے کی گلی |
+| S029 | W3–W4 | وادی، کھیت، ٹرین اور اسٹیشن | ادھورا | Assets/Skycraft/Runtime/World/District3.cs, Assets/Skycraft/Runtime/World/Landscape.cs | SKY-S029-r01 | ٹرین کی سواری اور کھیت کا راستہ |
+| S030 | W3–W4 | پل کا عکس اور ٹوکریوں کی ترسیل | ادھورا | Assets/Skycraft/Runtime/World/Activities.cs | SKY-S030-r01 | عکس اور ایک ہی اسٹاپ سے دونوں ٹوکریاں |
+| S031 | W3–W4 | صحرا، رصدگاہ اور بگی پارک | ادھورا | Assets/Skycraft/Runtime/World/District4.cs, Assets/Skycraft/Runtime/World/Landscape.cs | SKY-S031-r01 | بند ٹریک اور راستوں کا انتخاب |
+| S032 | W3–W4 | جھنڈوں کی ریس اور ستاروں کی پہیلی | ادھورا | Assets/Skycraft/Runtime/World/Activities.cs | SKY-S032-r01 | دو راستے اور چار ستارے |
+| S033 | W5–W6 | جھیل، جزیرے، کشتی گھر اور چٹانیں | ادھورا | Assets/Skycraft/Runtime/World/District5.cs, Assets/Skycraft/Runtime/World/Landscape.cs | SKY-S033-r01 | کشتی گھر، پانی پر بوئیاں اور راستہ |
+| S034 | W5–W6 | قوس کی تصویر اور بوئیاں | ادھورا | Assets/Skycraft/Runtime/World/Activities.cs | SKY-S034-r01 | منتخب ترتیب، روٹ کارڈ اور قوس کا فریم |
+| S035 | W5–W6 | برفانی ساحل، روشنی کا مینار اور شفق | ادھورا | Assets/Skycraft/Runtime/World/District6.cs, Assets/Skycraft/Runtime/World/Landscape.cs | SKY-S035-r01 | روشنی، رات کی شفق اور کلب |
+| S036 | W5–W6 | مینار کی تصویر اور برف کے عکس | ادھورا | Assets/Skycraft/Runtime/World/Activities.cs | SKY-S036-r01 | برف کی اصل شکل کا عکس اور فریم |
+| S037 | سفر | سائیکل اور بگی کی شکل و حرکت | ادھورا | Assets/Skycraft/Runtime/World/Rides.cs, Assets/Skycraft/Runtime/World/Walking.cs, Assets/Skycraft/Runtime/Interface/Home.cs | SKY-S037-r01 | بگی کی حد اور سوار کی گرفت |
+| S038 | سفر | کشتی، فیری اور پانی پر حرکت | ادھورا | Assets/Skycraft/Runtime/World/Rides.cs, Assets/Skycraft/Runtime/World/Walking.cs, Assets/Skycraft/Runtime/World/Landscape.cs | SKY-S038-r01 | فیری کی چھت، شفاف کشتی اور محفوظ واپسی |
+| S039 | سفر | بس، ریل، وین، شٹل اور کرایے | ادھورا | Assets/Skycraft/Runtime/Interface/Home.cs, Assets/Skycraft/Runtime/Interface/TravelMap.cs, Assets/Skycraft/Runtime/World/Tickets.cs | SKY-S039-r01 | بالغ ڈرائیور کا سفری منظر، کرایہ اور رسید |
+| S040 | سفر | خرید، واپسی، گنجائش اور کارگو منتقلی | ادھورا | Assets/Skycraft/Runtime/Core/Progress.cs, Assets/Skycraft/Runtime/World/Tickets.cs | SKY-S040-r01 | سامان سمیت وین کی فروخت اور تصدیق |
+| S041 | آزاد کھیل | ایان یا زارا اور ساتھی کی تبدیلی | ادھورا | Assets/Skycraft/Runtime/Core/Progress.cs, Assets/Skycraft/Runtime/Interface/Home.cs, Assets/Skycraft/Runtime/World/Residents.cs | SKY-S041-r01 | کلب میں تبدیلی اور اکیلے میں مدد |
+| S042 | آزاد کھیل | فوٹو موڈ اور منظر کے 12 محفوظ ریکارڈ | ادھورا | Assets/Skycraft/Runtime/Core/Progress.cs, Assets/Skycraft/Runtime/Interface/Home.cs, Assets/Skycraft/Runtime/World/Walking.cs, Assets/Skycraft/Runtime/World/Follow.cs, Assets/Skycraft/Runtime/World/Album.cs | SKY-S042-r01 | مکمل البم کا انتخاب اور علاقہ و اداکار کی بحالی |
 | S043 | آزاد کھیل | اپنا راستہ، آئیکن اور مقامی بہترین وقت | مکمل | Assets/Skycraft/Runtime/World/Routes.cs, Assets/Skycraft/Runtime/World/Walking.cs, Assets/Skycraft/Runtime/Interface/TravelMap.cs, Assets/Skycraft/Runtime/World/Album.cs, Assets/Skycraft/Runtime/Core/Progress.cs | SKY-S043-r01 | — |
-| S044 | آزاد کھیل | کلب کا جہاز، ظاہری تبدیلی اور مفت پرواز | مکمل | Assets/Skycraft/Runtime/World/Club.cs, Assets/Skycraft/Runtime/World/Walking.cs, Assets/Skycraft/Runtime/World/Follow.cs, Assets/Skycraft/Runtime/World/Rides.cs, Assets/Skycraft/Runtime/World/Album.cs | SKY-S044-r01 | — |
-| S045 | کہانی | افتتاح، ڈائری اور تین نشان | مکمل | Assets/Skycraft/Runtime/Interface/Home.cs, Assets/Skycraft/Runtime/World/Walking.cs, Assets/Skycraft/Runtime/Story/Journal.cs | SKY-S045-r01 | — |
-| S046 | کہانی | پہلا معاہدہ، لفافہ اور رسید | مکمل | Assets/Skycraft/Runtime/Story/Journal.cs | SKY-S046-r01 | — |
-| S047 | کہانی | مکالمے، اشارے، قبول، روکنا اور چھوڑنا | مکمل | Assets/Skycraft/Runtime/Story/Journal.cs, Assets/Skycraft/Runtime/Story/Offers.cs | SKY-S047-r01 | — |
-| S048 | کہانی | آٹھ سراغ، سمیر اور گم شدہ صفحہ | مکمل | Assets/Skycraft/Runtime/Story/Journal.cs, Assets/Skycraft/Runtime/Story/Mystery.cs | SKY-S048-r01 | — |
-| S049 | معیشت | بٹوہ اور منفرد رسید | مکمل | Assets/Skycraft/Runtime/Story/Wallet.cs, Assets/Skycraft/Runtime/Story/Journal.cs | SKY-S049-r01 | — |
-| S050 | معیشت | دکان، واؤچر، ذخیرہ اور ریک | مکمل | Assets/Skycraft/Runtime/Story/Journal.cs, Assets/Skycraft/Runtime/Story/Store.cs | SKY-S050-r01 | — |
-| S051 | معیشت | مطالعہ، ترسیل، سائنس میلہ اور والٹ | مکمل | Assets/Skycraft/Runtime/Story/Offers.cs | SKY-S051-r01 | — |
-| S052 | معیشت | اعتماد، انعام، اسٹیکر اور مفت متبادل | مکمل | Assets/Skycraft/Runtime/Story/Wallet.cs | SKY-S052-r01 | — |
-| S053 | صنعت | دھات، ہوا اور پہیوں کے مراکز | مکمل | Assets/Skycraft/Runtime/Story/Store.cs, Assets/Skycraft/Runtime/Story/Exhibits.cs | SKY-S053-r01 | — |
-| S054 | صنعت | توانائی، سرکٹ اور آلات کی نمائش | مکمل | Assets/Skycraft/Runtime/Story/Exhibits.cs | SKY-S054-r01 | — |
-| S055 | صنعت | کیبن، شفاف مادے اور سپلائی کاؤنٹر | مکمل | Assets/Skycraft/Runtime/Story/Exhibits.cs | SKY-S055-r01 | — |
-| S056 | صنعت | نمونے، موازنہ، مہر اور آرڈر | مکمل | Assets/Skycraft/Runtime/Story/Exhibits.cs | SKY-S056-r01 | — |
-| S057 | ورکشاپ | ایک وقت میں ایک قابلِ گردش ماڈل | مکمل | Assets/Skycraft/Runtime/Story/Store.cs, Assets/Skycraft/Runtime/Story/ModelView.cs | SKY-S057-r01 | — |
-| S058 | ورکشاپ | مقام کا خاکہ، غلطی اور درست ملاپ | مکمل | Assets/Skycraft/Runtime/Story/Store.cs, Assets/Skycraft/Runtime/Story/Fit.cs | SKY-S058-r01 | — |
-| S059 | ورکشاپ | نصب شکل، محفوظ حالت اور دونوں گنتیاں | مکمل | Assets/Skycraft/Runtime/Story/Store.cs, Assets/Skycraft/Runtime/Story/Fit.cs | SKY-S059-r01 | — |
-| S060 | ورکشاپ | آٹھ دہرائیاں، ورچوئل معائنہ اور بیج | مکمل | Assets/Skycraft/Runtime/Story/Journal.cs, Assets/Skycraft/Runtime/Story/Fit.cs | SKY-S060-r01 | — |
-| S061 | پرواز | جہاز کا جسم، پر، دم، پہیے اور متحرک پروپیلر | مکمل | Assets/Skycraft/Runtime/World/Club.cs, Assets/Skycraft/Runtime/Story/Fit.cs | SKY-S061-r01 | — |
-| S062 | پرواز | آرکیڈ حرکت، خودکار توازن اور کیمرے | مکمل | Assets/Skycraft/Runtime/World/Follow.cs, Assets/Skycraft/Runtime/World/Club.cs, Assets/Skycraft/Runtime/World/Rides.cs | SKY-S062-r01 | — |
-| S063 | پرواز | تین دائرے، مدد، بحالی اور واپسی | مکمل | Assets/Skycraft/Runtime/World/Club.cs, Assets/Skycraft/Runtime/World/Rides.cs, Assets/Skycraft/Runtime/World/Gates.cs, Assets/Skycraft/Runtime/World/Walking.cs | SKY-S063-r01 | — |
-| S064 | پرواز | ٹیم، اختتامی البم، کریڈٹس اور دوبارہ پرواز | مکمل | Assets/Skycraft/Runtime/Story/Journal.cs | SKY-S064-r01 | — |
+| S044 | آزاد کھیل | کلب کا جہاز، ظاہری تبدیلی اور مفت پرواز | ادھورا | Assets/Skycraft/Runtime/World/Club.cs, Assets/Skycraft/Runtime/World/Walking.cs, Assets/Skycraft/Runtime/World/Follow.cs, Assets/Skycraft/Runtime/World/Rides.cs, Assets/Skycraft/Runtime/World/Album.cs | SKY-S044-r01 | نقش، نشان اور تین نمائشی نمونے |
+| S045 | کہانی | افتتاح، ڈائری اور تین نشان | ادھورا | Assets/Skycraft/Runtime/Interface/Home.cs, Assets/Skycraft/Runtime/World/Walking.cs, Assets/Skycraft/Runtime/Story/Journal.cs | SKY-S045-r01 | آمد، مکالمے، ڈائری کا منظر اور سبق |
+| S046 | کہانی | پہلا معاہدہ، لفافہ اور رسید | ادھورا | Assets/Skycraft/Runtime/Story/Journal.cs | SKY-S046-r01 | پہلے معاہدے کے اقدامات اور پہلے حاصل کارڈ کی مطابقت |
+| S047 | کہانی | مکالمے، اشارے، قبول، روکنا اور چھوڑنا | ادھورا | Assets/Skycraft/Runtime/Story/Journal.cs, Assets/Skycraft/Runtime/Story/Offers.cs | SKY-S047-r01 | پیشکش، مشکل، محفوظ قدم اور مفت واپسی |
+| S048 | کہانی | آٹھ سراغ، سمیر اور گم شدہ صفحہ | ادھورا | Assets/Skycraft/Runtime/Story/Journal.cs, Assets/Skycraft/Runtime/Story/Mystery.cs | SKY-S048-r01 | بارش کا معمہ، ملاقات اور دستخط |
+| S049 | معیشت | بٹوہ اور منفرد رسید | ادھورا | Assets/Skycraft/Runtime/Story/Wallet.cs, Assets/Skycraft/Runtime/Story/Journal.cs | SKY-S049-r01 | ہر خرچ اور انعام کی علیحدہ رسید |
+| S050 | معیشت | دکان، واؤچر، ذخیرہ اور ریک | ادھورا | Assets/Skycraft/Runtime/Story/Journal.cs, Assets/Skycraft/Runtime/Story/Store.cs | SKY-S050-r01 | مفت واؤچر کا سوال اور تصدیق |
+| S051 | معیشت | مطالعہ، ترسیل، سائنس میلہ اور والٹ | ادھورا | Assets/Skycraft/Runtime/Story/Offers.cs | SKY-S051-r01 | مطالعے کے تین حصے اور اگلا چیلنج |
+| S052 | معیشت | اعتماد، انعام، اسٹیکر اور مفت متبادل | ادھورا | Assets/Skycraft/Runtime/Story/Wallet.cs | SKY-S052-r01 | اصل اسٹیکر، اسکارف اور رنگ، خودکار گروپ انعام |
+| S053 | صنعت | دھات، ہوا اور پہیوں کے مراکز | ادھورا | Assets/Skycraft/Runtime/Story/Store.cs, Assets/Skycraft/Runtime/Story/Exhibits.cs | SKY-S053-r01 | متحرک مقامی نمائش اور متعلقہ کارخانہ |
+| S054 | صنعت | توانائی، سرکٹ اور آلات کی نمائش | ادھورا | Assets/Skycraft/Runtime/Story/Exhibits.cs | SKY-S054-r01 | متحرک مقامی نمائش اور متعلقہ کارخانہ |
+| S055 | صنعت | کیبن، شفاف مادے اور سپلائی کاؤنٹر | ادھورا | Assets/Skycraft/Runtime/Story/Exhibits.cs | SKY-S055-r01 | متحرک مقامی نمائش اور متعلقہ کارخانہ |
+| S056 | صنعت | نمونے، موازنہ، مہر اور آرڈر | ادھورا | Assets/Skycraft/Runtime/Story/Exhibits.cs | SKY-S056-r01 | دو نمونے، درست انتخاب، مہر اور واؤچر |
+| S057 | ورکشاپ | ایک وقت میں ایک قابلِ گردش ماڈل | ادھورا | Assets/Skycraft/Runtime/Story/Store.cs, Assets/Skycraft/Runtime/Story/ModelView.cs | SKY-S057-r01 | انگلی اور تیروں سے گردش، مکمل ماڈل کا ربط |
+| S058 | ورکشاپ | مقام کا خاکہ، غلطی اور درست ملاپ | ادھورا | Assets/Skycraft/Runtime/Story/Store.cs, Assets/Skycraft/Runtime/Story/Fit.cs | SKY-S058-r01 | علامتی خاکہ اور ملاپ کی وضاحت |
+| S059 | ورکشاپ | نصب شکل، محفوظ حالت اور دونوں گنتیاں | ادھورا | Assets/Skycraft/Runtime/Story/Store.cs, Assets/Skycraft/Runtime/Story/Fit.cs | SKY-S059-r01 | پہلے اور بعد میں اصل نصب شکل اور گنتیاں |
+| S060 | ورکشاپ | آٹھ دہرائیاں، ورچوئل معائنہ اور بیج | ادھورا | Assets/Skycraft/Runtime/Story/Journal.cs, Assets/Skycraft/Runtime/Story/Fit.cs | SKY-S060-r01 | ہر گروپ کا پہلا سوال اور نامکمل قطار سے راستہ |
+| S061 | پرواز | جہاز کا جسم، پر، دم، پہیے اور متحرک پروپیلر | ادھورا | Assets/Skycraft/Runtime/World/Club.cs, Assets/Skycraft/Runtime/Story/Fit.cs | SKY-S061-r01 | بلند پر، پہیے، متحرک کنٹرول اور تیار جہاز |
+| S062 | پرواز | آرکیڈ حرکت، خودکار توازن اور کیمرے | ادھورا | Assets/Skycraft/Runtime/World/Follow.cs, Assets/Skycraft/Runtime/World/Club.cs, Assets/Skycraft/Runtime/World/Rides.cs | SKY-S062-r01 | روانگی، کیمرہ، کنٹرول اور مدد |
+| S063 | پرواز | تین دائرے، مدد، بحالی اور واپسی | ادھورا | Assets/Skycraft/Runtime/World/Club.cs, Assets/Skycraft/Runtime/World/Rides.cs, Assets/Skycraft/Runtime/World/Gates.cs, Assets/Skycraft/Runtime/World/Walking.cs | SKY-S063-r01 | راستہ چھوٹنے پر مدد اور پچھلے دائرے سے بحالی |
+| S064 | پرواز | ٹیم، اختتامی البم، کریڈٹس اور دوبارہ پرواز | ادھورا | Assets/Skycraft/Runtime/Story/Journal.cs | SKY-S064-r01 | اختتام، محفوظ انعام، ٹیم اور آزاد پرواز |
 | S065 | تعلیم | ذاتی علم کی ڈائری اور اصطلاحات | باقی | — | — | مکمل قطار |
 | S066 | تعلیم | تصویری موازنہ اور وجہ کی وضاحت | باقی | — | — | مکمل قطار |
 | S067 | تعلیم | نئی مثال، مشق اور یاد دہانی | باقی | — | — | مکمل قطار |
@@ -877,25 +877,25 @@ flowchart LR
 | S078 | مکمل ربط | کسی بھی ترتیب میں پہلے حاصل شدہ پرزوں کی مطابقت | باقی | — | — | مکمل قطار |
 | S079 | مکمل ربط | آزاد سفر اور کہانی کے درمیان مشترک پیش رفت | باقی | — | — | مکمل قطار |
 | S080 | مکمل ربط | اختتام کے بعد مستقل دنیا، آف لائن مدد اور تمام مینو کا ربط | باقی | — | — | مکمل قطار |
-| P-A01 | پرزہ | Body frame • A01 | مکمل | Assets/Skycraft/Runtime/Story/ModelView.cs | SKY-P-A01-r01 | — |
-| P-A02 | پرزہ | Bulkhead set • A02 | مکمل | Assets/Skycraft/Runtime/Story/ModelView.cs | SKY-P-A02-r01 | — |
-| P-A03 | پرزہ | Stringer/longitudinal member set • A03 | مکمل | Assets/Skycraft/Runtime/Story/ModelView.cs | SKY-P-A03-r01 | — |
-| P-A04 | پرزہ | Fuselage exterior panels • A04 | مکمل | Assets/Skycraft/Runtime/Story/ModelView.cs | SKY-P-A04-r01 | — |
-| P-A05 | پرزہ | Cabin floor structure • A05 | مکمل | Assets/Skycraft/Runtime/Story/ModelView.cs | SKY-P-A05-r01 | — |
-| P-A06 | پرزہ | Door/window frame set • A06 | مکمل | Assets/Skycraft/Runtime/Story/ModelView.cs | SKY-P-A06-r01 | — |
-| P-B01 | پرزہ | Left wing structural carrier • B01 | مکمل | Assets/Skycraft/Runtime/Story/ModelView.cs | SKY-P-B01-r01 | — |
-| P-B02 | پرزہ | Right wing structural carrier • B02 | مکمل | Assets/Skycraft/Runtime/Story/ModelView.cs | SKY-P-B02-r01 | — |
-| P-B03 | پرزہ | Spar set • B03 | مکمل | Assets/Skycraft/Runtime/Story/ModelView.cs | SKY-P-B03-r01 | — |
-| P-B04 | پرزہ | Rib set • B04 | مکمل | Assets/Skycraft/Runtime/Story/ModelView.cs | SKY-P-B04-r01 | — |
-| P-B05 | پرزہ | Wing exterior panel set • B05 | مکمل | Assets/Skycraft/Runtime/Story/ModelView.cs | SKY-P-B05-r01 | — |
-| P-B06 | پرزہ | Wing strut set • B06 | مکمل | Assets/Skycraft/Runtime/Story/ModelView.cs | SKY-P-B06-r01 | — |
-| P-C01 | پرزہ | Horizontal stabilizer • C01 | مکمل | Assets/Skycraft/Runtime/Story/ModelView.cs | SKY-P-C01-r01 | — |
-| P-C02 | پرزہ | Elevator • C02 | مکمل | Assets/Skycraft/Runtime/Story/ModelView.cs | SKY-P-C02-r01 | — |
-| P-C03 | پرزہ | Vertical stabilizer • C03 | مکمل | Assets/Skycraft/Runtime/Story/ModelView.cs | SKY-P-C03-r01 | — |
-| P-C04 | پرزہ | Rudder • C04 | مکمل | Assets/Skycraft/Runtime/Story/ModelView.cs | SKY-P-C04-r01 | — |
-| P-C05 | پرزہ | Aileron set • C05 | مکمل | Assets/Skycraft/Runtime/Story/ModelView.cs | SKY-P-C05-r01 | — |
-| P-C06 | پرزہ | Flap set • C06 | مکمل | Assets/Skycraft/Runtime/Story/ModelView.cs | SKY-P-C06-r01 | — |
-| P-D01 | پرزہ | Main landing gear leg set • D01 | باقی | — | — | مکمل قطار |
+| P-A01 | پرزہ | Body frame • A01 | ادھورا | Assets/Skycraft/Runtime/Story/ModelView.cs | SKY-P-A01-r01 | مخصوص پہیلی، وضاحت، حرکتی مثال اور نصب شکل |
+| P-A02 | پرزہ | Bulkhead set • A02 | ادھورا | Assets/Skycraft/Runtime/Story/ModelView.cs | SKY-P-A02-r01 | مخصوص پہیلی، وضاحت، حرکتی مثال اور نصب شکل |
+| P-A03 | پرزہ | Stringer/longitudinal member set • A03 | ادھورا | Assets/Skycraft/Runtime/Story/ModelView.cs | SKY-P-A03-r01 | مخصوص پہیلی، وضاحت، حرکتی مثال اور نصب شکل |
+| P-A04 | پرزہ | Fuselage exterior panels • A04 | ادھورا | Assets/Skycraft/Runtime/Story/ModelView.cs | SKY-P-A04-r01 | مخصوص پہیلی، وضاحت، حرکتی مثال اور نصب شکل |
+| P-A05 | پرزہ | Cabin floor structure • A05 | ادھورا | Assets/Skycraft/Runtime/Story/ModelView.cs | SKY-P-A05-r01 | مخصوص پہیلی، وضاحت، حرکتی مثال اور نصب شکل |
+| P-A06 | پرزہ | Door/window frame set • A06 | ادھورا | Assets/Skycraft/Runtime/Story/ModelView.cs | SKY-P-A06-r01 | مخصوص پہیلی، وضاحت، حرکتی مثال اور نصب شکل |
+| P-B01 | پرزہ | Left wing structural carrier • B01 | ادھورا | Assets/Skycraft/Runtime/Story/ModelView.cs | SKY-P-B01-r01 | مخصوص پہیلی، وضاحت، حرکتی مثال اور نصب شکل |
+| P-B02 | پرزہ | Right wing structural carrier • B02 | ادھورا | Assets/Skycraft/Runtime/Story/ModelView.cs | SKY-P-B02-r01 | مخصوص پہیلی، وضاحت، حرکتی مثال اور نصب شکل |
+| P-B03 | پرزہ | Spar set • B03 | ادھورا | Assets/Skycraft/Runtime/Story/ModelView.cs | SKY-P-B03-r01 | مخصوص پہیلی، وضاحت، حرکتی مثال اور نصب شکل |
+| P-B04 | پرزہ | Rib set • B04 | ادھورا | Assets/Skycraft/Runtime/Story/ModelView.cs | SKY-P-B04-r01 | مخصوص پہیلی، وضاحت، حرکتی مثال اور نصب شکل |
+| P-B05 | پرزہ | Wing exterior panel set • B05 | ادھورا | Assets/Skycraft/Runtime/Story/ModelView.cs | SKY-P-B05-r01 | مخصوص پہیلی، وضاحت، حرکتی مثال اور نصب شکل |
+| P-B06 | پرزہ | Wing strut set • B06 | ادھورا | Assets/Skycraft/Runtime/Story/ModelView.cs | SKY-P-B06-r01 | مخصوص پہیلی، وضاحت، حرکتی مثال اور نصب شکل |
+| P-C01 | پرزہ | Horizontal stabilizer • C01 | ادھورا | Assets/Skycraft/Runtime/Story/ModelView.cs | SKY-P-C01-r01 | مخصوص پہیلی، وضاحت، حرکتی مثال اور نصب شکل |
+| P-C02 | پرزہ | Elevator • C02 | ادھورا | Assets/Skycraft/Runtime/Story/ModelView.cs | SKY-P-C02-r01 | مخصوص پہیلی، وضاحت، حرکتی مثال اور نصب شکل |
+| P-C03 | پرزہ | Vertical stabilizer • C03 | ادھورا | Assets/Skycraft/Runtime/Story/ModelView.cs | SKY-P-C03-r01 | مخصوص پہیلی، وضاحت، حرکتی مثال اور نصب شکل |
+| P-C04 | پرزہ | Rudder • C04 | ادھورا | Assets/Skycraft/Runtime/Story/ModelView.cs | SKY-P-C04-r01 | مخصوص پہیلی، وضاحت، حرکتی مثال اور نصب شکل |
+| P-C05 | پرزہ | Aileron set • C05 | ادھورا | Assets/Skycraft/Runtime/Story/ModelView.cs | SKY-P-C05-r01 | مخصوص پہیلی، وضاحت، حرکتی مثال اور نصب شکل |
+| P-C06 | پرزہ | Flap set • C06 | ادھورا | Assets/Skycraft/Runtime/Story/ModelView.cs | SKY-P-C06-r01 | مخصوص پہیلی، وضاحت، حرکتی مثال اور نصب شکل |
+| P-D01 | پرزہ | Main landing gear leg set • D01 | مکمل | Assets/Skycraft/Runtime/Core/SkySession.cs, Assets/Skycraft/Runtime/World/Walking.cs, Assets/Skycraft/Runtime/Story/ModelView.cs, Assets/Skycraft/Runtime/Story/PartGallery.cs, Assets/Skycraft/Runtime/Story/DisplayCase.cs, Assets/Skycraft/Runtime/Story/LearningCards.cs, Assets/Skycraft/Runtime/Story/Store.cs, Assets/Skycraft/Runtime/Story/Exhibits.cs, Assets/Skycraft/Runtime/Story/Fit.cs | SKY-P-D01-r01 | — |
 | P-D02 | پرزہ | Nose gear unit • D02 | باقی | — | — | مکمل قطار |
 | P-D03 | پرزہ | Main wheel assemblies • D03 | باقی | — | — | مکمل قطار |
 | P-D04 | پرزہ | Nose wheel assembly • D04 | باقی | — | — | مکمل قطار |

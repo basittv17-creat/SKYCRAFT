@@ -7,6 +7,7 @@ namespace Skycraft
         float modelTurn=24;
         void InspectModel(string id,GUIStyle style)
         {
+            if (Cards.ContainsKey(id)) { ShowPart(id,style); return; }
             var rect=GUILayoutUtility.GetRect(120,Mathf.Clamp(Screen.height*.28f,112,300),GUILayout.ExpandWidth(true));
             modelTurn=GUILayout.HorizontalSlider(modelTurn,-180,180);
             if(Event.current.type!=EventType.Repaint) return;

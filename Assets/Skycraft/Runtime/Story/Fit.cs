@@ -53,7 +53,12 @@ namespace Skycraft
                 if(GUILayout.Button(Zones[i],s))
                 {
                     if(i!=part[0]-'A') Caption(Zones[i]+" → "+Demonstrations[i],4);
-                    else RecordChange(()=>State.fitted.Add(part));
+                    else if(RecordChange(()=>State.fitted.Add(part)))
+                    {
+                        installedView=true;
+                        snapTime=Time.unscaledTime;
+                        Caption("✓ "+part+" · "+Functions[IndexOfPart(part)],3);
+                    }
                     return;
                 }
         }

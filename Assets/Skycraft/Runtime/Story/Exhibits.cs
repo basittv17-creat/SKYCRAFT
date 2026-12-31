@@ -117,6 +117,7 @@ namespace Skycraft
         };
         void Exhibit(string part,GUIStyle s)
         {
+            if(Cards.TryGetValue(part,out var card)) { PartLesson(part,card,s); return; }
             int g=part[0]-'A';
             if(g>=Sites.Length) return;
             GUILayout.Label(Sites[g]+" · "+Samples[g],s);

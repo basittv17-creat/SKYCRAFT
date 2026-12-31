@@ -31,7 +31,11 @@ namespace Skycraft
             if(State.received.Contains(part) || State.cargo.Contains(part)) return;
             if(!State.lessons.Contains(part)) { GUILayout.Label("→ "+Say("تعلیمی کارڈ","Learning card"),s); return; }
             bool free=part=="A01" || State.receipts.Contains("voucher."+part);
-            if(!free && GUILayout.Button("Voucher · "+JournalIndex[part],s))
+            if(!free && Cards.TryGetValue(part,out var lesson))
+            {
+                if(PickSample(part,lesson,s,true)) return;
+            }
+            else if(!free && GUILayout.Button("Voucher · "+JournalIndex[part],s))
                 RecordChange(()=>State.receipts.Add("voucher."+part));
             if(GUILayout.Button(free?"Collect · 0 SC":"Order · 30 SC",s))
             {
