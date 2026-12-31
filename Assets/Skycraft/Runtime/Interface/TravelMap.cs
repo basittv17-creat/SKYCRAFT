@@ -41,9 +41,9 @@ namespace Skycraft
                 float size=Mathf.Min(u*.28f,field.height*.065f);
                 MapInk.Marker(p,size);
                 if(id==State.region) MapInk.Plane(p+Vector2.right*size*2,size,Paint.Gold);
-                string title=State.locale=="ur-PK"?UrduPlaces[i]:Destinations[id];
+                string title=PlaceName(id);
                 var box=new Rect(p.x-width/2,p.y+4,width,field.height*.23f);
-                if(HudButton(box,id+" · "+title,label)) { ChooseTravel(id); return; }
+                if(HudButton(box,id+" · "+title+"\n"+Interests[i],label)) { ChooseTravel(id); return; }
             }
         }
 
@@ -75,6 +75,7 @@ namespace Skycraft
             Vector2 corner=Project(area,new Vector3(-4,0,10.225f));
             Fill(new Rect(corner.x,corner.y,size*.2f,size*4.45f/40),Paint.Slate);
             if(route==null) return;
+            MapScenery(area);
             RoutePanel(area);
             var e=Event.current;
             if(e.type==EventType.MouseDown && area.Contains(e.mousePosition) && e.mousePosition.y<area.yMax-area.height*.095f)
@@ -94,17 +95,9 @@ namespace Skycraft
             }
             MapInk.Plane(here,u*.21f,Paint.Snow);
             float right=area.xMax+8, width=safe.xMax-right-6;
-            WeatherPanel(new Rect(right,top+5.5f*u+26,width,.85f*u),style);
-            if(HudButton(new Rect(right,top+8,width-u,u),"←  "+State.region,style)) localMap=false;
-            HudLabel(new Rect(right,top+u+12,width,2*u),TextFor("placePin"),style);
-            if(HudButton(new Rect(right,top+3*u+18,width,1.2f*u),TextFor("clearPin"),style))
-                PlayerPrefs.DeleteKey(PinKey);
-            if(HudButton(new Rect(right,top+4.2f*u+24,width,1.2f*u),TextFor("roam"),style))
-            {
-                localMap=false;
-                listMode=false;
-                View=Page.Destinations;
-            }
+            if(HudButton(new Rect(right,top+5,width-u,u),"← "+PlaceName(State.region),style)) localMap=false;
+            MapTools(new Rect(right,top+u+10,width,safe.height-3*u-18),style,u);
+            WeatherPanel(new Rect(right,top+safe.height-2*u,width,.91f*u),style);
         }
 
         void DrawBearing(Rect safe,float u)

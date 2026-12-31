@@ -31,7 +31,8 @@ namespace Skycraft
         void TicketPanel(GUIStyle style,float u)
         {
             if(ActionButton("←",style)) { View=Page.Destinations; return; }
-            Readout(Destinations[destination]+" · "+Number(State.credits)+" SC",style);
+            Readout(Interests[RegionNumber(destination)],style);
+            Readout(PlaceName(destination)+" · "+Number(State.credits)+" SC",style);
             int boxes=State.cargo.Count;
             Readout("Cargo "+Number(boxes)+" / 6");
             if(ActionButton(State.ownsVan?"Trade in  +240 SC":"Buy van  −480 SC",style))
@@ -52,7 +53,10 @@ namespace Skycraft
                 if(services[i]=="van" && !State.ownsVan) continue;
                 if(boxes>capacities[i] && i!=0) continue;
                 int fare=fares[i];
-                string info=(i==0 && boxes>1?Number(boxes)+" trips · ":"")+Catalog.Vehicles[services[i]]+" · "+Number(capacities[i])+" boxes · "
+                int trips=i==0?Mathf.Max(1,boxes):1;
+                int minutes=(Mathf.Abs(RegionNumber(destination)-RegionNumber(State.region))+1)
+                    *new[]{8,6,4,5,5}[i]*trips;
+                string info=Number(minutes)+" min · "+(i==0 && boxes>1?Number(boxes)+" trips · ":"")+Catalog.Vehicles[services[i]]+" · "+Number(capacities[i])+" boxes · "
                     + Number(fare)+" SC → "+Number(State.credits-fare);
                 GUI.enabled=State.credits>=fare;
                 bool hit=ActionButton(info,style,GUILayout.MinHeight(u));

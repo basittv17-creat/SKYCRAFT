@@ -35,6 +35,7 @@ namespace Skycraft
             {
                 float w=Screen.safeArea.width;
                 if(View==Page.Home || View==Page.DifficultyChoice) return Mathf.Min(w*.49f,Screen.safeArea.height*1.1f)-64;
+                if(localMap) return w-Mathf.Min(Screen.safeArea.height-24,w*.61f)-96;
                 if(journal) return w*.86f-72;
                 if(showTasks && InWorld) return Mathf.Min(w*.42f,Screen.safeArea.height*.575f)-36;
                 return Mathf.Min(w*.88f,Screen.safeArea.height*1.1f)-72;
