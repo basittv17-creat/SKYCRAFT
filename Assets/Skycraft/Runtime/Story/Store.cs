@@ -25,6 +25,7 @@ namespace Skycraft
             string part=selectedPart;
             GUILayout.Label(part+" · "+JournalIndex[part],s);
             InspectModel(part,s);
+            if(State.received.Contains(part)) FitPanel(part,s);
             Exhibit(part,s);
             if(State.received.Contains(part) || State.cargo.Contains(part)) return;
             if(!State.lessons.Contains(part)) { GUILayout.Label("→ "+Say("تعلیمی کارڈ","Learning card"),s); return; }
