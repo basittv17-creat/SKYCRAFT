@@ -1,0 +1,61 @@
+using UnityEngine;
+namespace Skycraft
+{
+    public sealed partial class SkySession
+    {
+        bool journal;
+        Vector2 bookScroll;
+        string Say(string ur,string en)=>State.locale=="ur-PK"?ur:en;
+        bool Book(Rect safe,float u,GUIStyle style)
+        {
+            if(localMap || framing || riding!="") return false;
+            if(!journal)
+            {
+                if(!GUI.Button(new Rect(safe.x+12,Screen.height-safe.yMax+2.05f*u,2*u,.8f*u),Say("ڈائری","Journal"))) return false;
+                journal=true;
+                movement=lookInput=Vector2.zero;
+                walkingTo=false;
+            }
+            var pane=new Rect(safe.x+safe.width*.07f,Screen.height-safe.yMax+8,safe.width*.86f,safe.height-16);
+            Fill(pane,Art.Paint.Ink);
+            GUILayout.BeginArea(pane,GUI.skin.box);
+            GUILayout.BeginHorizontal();
+            if(GUILayout.Button("←",style,GUILayout.Width(u))) journal=false;
+            GUILayout.Label("SKYCRAFT   "+Number(State.received.Count)+"/48    "+Number(State.credits)+" SC",style);
+            GUILayout.EndHorizontal();
+            bookScroll=GUILayout.BeginScrollView(bookScroll);
+            if(!State.storyStarted)
+            {
+                if(GUILayout.Button(TextFor("story"),style)) RecordChange(()=>State.storyStarted=true);
+            }
+            else StoryPage(style);
+            GUILayout.EndScrollView();
+            GUILayout.EndArea();
+            return true;
+        }
+
+        void StoryPage(GUIStyle s)
+        {
+            string[] symbols={Say("پر","Wing"),Say("پروپیلر","Propeller"),Say("پہیے","Wheels")};
+            string[] clues={Say("لفٹ بنانے میں کیا مدد دیتا ہے؟","Which helps create lift?"),
+                Say("کون ہوا پیچھے دھکیلتا ہے؟","Which pushes air backwards?"),
+                Say("زمین پر وزن کون سنبھالتا ہے؟","Which supports weight on the ground?")};
+            for(int i=0;i<3;i++)
+            {
+                string key="intro."+i;
+                if(State.lessons.Contains(key)) continue;
+                GUILayout.Label(Say("زارا: صفحہ غائب ہے۔ نیچے تین نشان ہیں۔","Zara: A page is missing. Three symbols remain."),s);
+                GUILayout.Label(clues[i],s);
+                for(int j=0;j<3;j++)
+                    if(GUILayout.Button(symbols[j],s))
+                    {
+                        if(j==i) RecordChange(()=>State.lessons.Add(key));
+                        else Caption(symbols[j]+" → "+clues[j],3);
+                        return;
+                    }
+                return;
+            }
+            GUILayout.Label(Say("استاد رحیم کے پاس لفافہ ہے۔","Rahim has an envelope."),s);
+        }
+    }
+}

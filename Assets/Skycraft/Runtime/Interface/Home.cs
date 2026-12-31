@@ -17,7 +17,7 @@ namespace Skycraft
             bool started=State.storyStarted;
             State.region=region;
             if(page==Page.Story) State.storyStarted=true;
-            if(Save()) View=page;
+            if(Save()) { View=page; journal=page==Page.Story; }
             else
             {
                 State.region=prior;
@@ -39,6 +39,7 @@ namespace Skycraft
             }
             if(InWorld)
             {
+                if(Book(safe,u,style)) return;
                 if(PhotoPanel(safe,u,style)) return;
                 if(localMap) { LocalMap(safe,u,style); return; }
                 if(GUI.Button(new Rect(safe.x+u+14,Screen.height-safe.yMax+8,2.3f*u,u),TextFor("map"),style))

@@ -100,7 +100,7 @@ namespace Skycraft
             }
             if(!yard) SpawnYard();
             if(!yard.activeSelf) yard.SetActive(true);
-            if(localMap || framing) return;
+            if(localMap || framing || journal) return;
             float dt=Mathf.Min(.05f,Time.deltaTime);
             walker.GetComponent<ActorRig>().ReduceMotion=Option("reduce");
             AdvanceRoute();
