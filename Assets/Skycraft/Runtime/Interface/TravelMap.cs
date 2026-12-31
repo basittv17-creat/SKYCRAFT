@@ -1,0 +1,118 @@
+using UnityEngine;
+using Skycraft.Art;
+
+namespace Skycraft
+{
+    public sealed partial class SkySession
+    {
+        bool localMap, listMode;
+        static readonly string[] RegionOrder={"W1","W2","W3","W4","W5","W6"};
+        static readonly string[] UrduPlaces={"قراقرم","ساحلی شہر","سبز وادی","صحرا","مرجان جھیل","شمالی خلیج"};
+        static readonly int[] Circuit={0,1,2,5,4,3,0};
+        string PinKey => "sky.pin."+Slot+"."+State.region;
+        static Vector2 Node(Rect r,int i) =>
+            new Vector2(r.x+r.width*((i%3+.5f)/3f),r.y+r.height*(i<3?.23f:.72f));
+
+        static void Fill(Rect area,Paint ink)
+        {
+            var previous=GUI.color;
+            GUI.color=Paints.Tint(ink);
+            GUI.DrawTexture(area,Texture2D.whiteTexture);
+            GUI.color=previous;
+        }
+
+        void WorldMap(Rect safe,float u,GUIStyle style)
+        {
+            var bounds=new Rect(safe.x+6,Screen.height-safe.yMax+6,safe.width-12,safe.height-12);
+            Fill(bounds,Paint.Ink);
+            MapInk.Frame(bounds);
+            if(GUI.Button(new Rect(bounds.x,bounds.y,u,u),"←",style)) { Home(); return; }
+            if(GUI.Button(new Rect(bounds.xMax-3*u,bounds.y,3*u,u),TextFor("list"),style))
+                listMode=true;
+            var field=new Rect(bounds.x,bounds.y+u,bounds.width,bounds.height-u);
+            for(int i=1;i<Circuit.Length;i++)
+                MapInk.Route(Node(field,Circuit[i-1]),Node(field,Circuit[i]));
+            var label=new GUIStyle(style){fontSize=Mathf.Min(style.fontSize,(int)(field.width/33))};
+            float width=field.width*.285f;
+            for(int i=0;i<RegionOrder.Length;i++)
+            {
+                var id=RegionOrder[i];
+                var p=Node(field,i);
+                float size=Mathf.Min(u*.28f,field.height*.065f);
+                MapInk.Marker(p,size);
+                if(id==State.region) MapInk.Plane(p+Vector2.right*size*2,size,Paint.Gold);
+                string title=State.locale=="ur-PK"?UrduPlaces[i]:Destinations[id];
+                var box=new Rect(p.x-width/2,p.y+4,width,field.height*.23f);
+                if(GUI.Button(box,id+" · "+title,label)) { Enter(id,Page.Explore); return; }
+            }
+        }
+
+        // The current courtyard covers [-20,20] on both ground axes. North is +Z.
+        static Vector2 Project(Rect r,Vector3 p) =>
+            new Vector2(r.x+r.width*Mathf.InverseLerp(-20,20,p.x),
+                        r.y+r.height*Mathf.InverseLerp(20,-20,p.z));
+
+        bool ReadPin(out Vector3 point)
+        {
+            int key=PlayerPrefs.GetInt(PinKey,-1);
+            point=new Vector3((key%401-200)*.1f,0,(key/401-200)*.1f);
+            return key>=0 && key<401*401;
+        }
+
+        void LocalMap(Rect safe,float u,GUIStyle style)
+        {
+            float top=Screen.height-safe.yMax;
+            float size=Mathf.Min(safe.height-24,safe.width*.61f);
+            var area=new Rect(safe.x+10,top+(safe.height-size)/2,size,size);
+            Fill(new Rect(safe.x,top,safe.width,safe.height),Paint.Ink);
+            Fill(area,Paint.Pine);
+            MapInk.Frame(area);
+            for(int i=1;i<=5;i++)
+            {
+                Vector2 edge=Project(area,new Vector3(-2,0,3+i*.55f));
+                MapInk.Line(edge,edge+Vector2.right*size*.1f,size*.009f,Paint.Sand);
+            }
+            Vector2 corner=Project(area,new Vector3(-4,0,10.225f));
+            Fill(new Rect(corner.x,corner.y,size*.2f,size*4.45f/40),Paint.Slate);
+            var e=Event.current;
+            if(e.type==EventType.MouseDown && area.Contains(e.mousePosition))
+            {
+                var uv=Rect.PointToNormalized(area,e.mousePosition);
+                int x=Mathf.Clamp(Mathf.RoundToInt(400*uv.x),4,396);
+                int z=Mathf.Clamp(Mathf.RoundToInt(400*(1-uv.y)),4,396);
+                PlayerPrefs.SetInt(PinKey,z*401+x);
+                e.Use();
+            }
+            Vector2 here=Project(area,walker?walker.transform.position:Vector3.zero);
+            if(ReadPin(out var pin))
+            {
+                var at=Project(area,pin);
+                MapInk.Route(here,at);
+                MapInk.Marker(at,u*.17f);
+            }
+            MapInk.Plane(here,u*.21f,Paint.Snow);
+            float right=area.xMax+8, width=safe.xMax-right-6;
+            if(GUI.Button(new Rect(right,top+8,width,u),"←  "+State.region,style)) localMap=false;
+            GUI.Label(new Rect(right,top+u+12,width,2*u),TextFor("placePin"),style);
+            if(GUI.Button(new Rect(right,top+3*u+18,width,1.2f*u),TextFor("clearPin"),style))
+                PlayerPrefs.DeleteKey(PinKey);
+            if(GUI.Button(new Rect(right,top+4.2f*u+24,width,1.2f*u),TextFor("roam"),style))
+            {
+                localMap=false;
+                listMode=false;
+                View=Page.Destinations;
+            }
+        }
+
+        void DrawBearing(Rect safe,float u)
+        {
+            if(!walker || !ReadPin(out var pin)) return;
+            var offset=Quaternion.Inverse(Heading)*(pin-walker.transform.position);
+            var flat=new Vector2(offset.x,-offset.z);
+            var origin=new Vector2(safe.center.x,Screen.height-safe.yMax+u*.7f);
+            if(flat.magnitude>.6f)
+                MapInk.Line(origin,origin+flat.normalized*u*.45f,4,Paint.Gold);
+            GUI.Label(new Rect(origin.x+u*.5f,origin.y-12,110,32),Number(Mathf.RoundToInt(flat.magnitude))+" m");
+        }
+    }
+}

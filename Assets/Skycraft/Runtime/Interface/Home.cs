@@ -9,7 +9,7 @@ namespace Skycraft
         public Page View { get; private set; }
         public bool InWorld => !PickingLanguage && (View==Page.Explore || View==Page.Story);
         Vector2 menuScroll;
-        public void Home() { View=Page.Home; menuScroll=Vector2.zero; }
+        public void Home() { localMap=false; listMode=false; View=Page.Home; menuScroll=Vector2.zero; }
 
         void Enter(string region,Page page)
         {
@@ -32,8 +32,22 @@ namespace Skycraft
             float u=Mathf.Clamp(safe.height/8,38,118);
             var style=new GUIStyle(GUI.skin.button){fontSize=Mathf.RoundToInt(u*.37f*TextScale),wordWrap=true};
             bool Button(string s) => GUILayout.Button(s,style,GUILayout.MinHeight(u));
+            if(View==Page.Destinations && !listMode)
+            {
+                WorldMap(safe,u,style);
+                return;
+            }
             if(InWorld)
             {
+                if(localMap) { LocalMap(safe,u,style); return; }
+                if(GUI.Button(new Rect(safe.x+u+14,Screen.height-safe.yMax+8,2.3f*u,u),TextFor("map"),style))
+                {
+                    localMap=true;
+                    movement=lookInput=Vector2.zero;
+                    walkingTo=false;
+                    return;
+                }
+                DrawBearing(safe,u);
                 WalkPad();
                 CameraPad();
                 TapGround();
@@ -49,7 +63,7 @@ namespace Skycraft
             switch(View)
             {
                 case Page.Home:
-                    if(Button(TextFor("roam"))) View=Page.Destinations;
+                    if(Button(TextFor("roam"))) { listMode=false; View=Page.Destinations; }
                     if(Button(TextFor("story"))) Enter(State.storyStarted?State.region:Catalog.Home,Page.Story);
                     if(State.revision>1 && Button(TextFor("continue"))) Enter(State.region,Page.Explore);
                     if(Button(TextFor("profile")+" "+Number(Slot+1))) View=Page.Profiles;
@@ -60,6 +74,7 @@ namespace Skycraft
                     break;
                 case Page.Destinations:
                     if(Button("←")) Home();
+                    if(Button(TextFor("map"))) listMode=false;
                     foreach(var place in Destinations)
                         if(Button(place.Key+"   "+place.Value)) Enter(place.Key,Page.Explore);
                     break;

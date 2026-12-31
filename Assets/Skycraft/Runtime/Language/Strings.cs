@@ -8,6 +8,10 @@ namespace Skycraft
     {
         static readonly Dictionary<string,string[]> Words = new Dictionary<string,string[]>
         {
+            ["map"] = new [] { "نقشہ", "Map" },
+            ["list"] = new [] { "فہرست", "List" },
+            ["clearPin"] = new [] { "نشان ہٹائیں", "Clear pin" },
+            ["placePin"] = new [] { "نشان لگانے کے لیے نقشہ چھوئیں", "Tap map to pin" },
             ["mirror"] = new [] { "بٹنوں کی جگہ بدلیں", "Swap controls" },
             ["tap"] = new [] { "زمین چھو کر چلیں", "Tap to walk" },
             ["reduce"] = new [] { "کم حرکت", "Reduce motion" },
