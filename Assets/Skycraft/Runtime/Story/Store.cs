@@ -24,6 +24,7 @@ namespace Skycraft
             }
             string part=selectedPart;
             GUILayout.Label(part+" · "+JournalIndex[part],s);
+            Exhibit(part,s);
             if(State.received.Contains(part) || State.cargo.Contains(part)) return;
             if(!State.lessons.Contains(part)) { GUILayout.Label("→ "+Say("تعلیمی کارڈ","Learning card"),s); return; }
             bool free=part=="A01" || State.receipts.Contains("voucher."+part);
