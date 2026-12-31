@@ -13,7 +13,7 @@
 
 ## کوڈنگ کا حتمی طریقۂ کار • 2.2
 
-**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 20/144 یعنی 13.89% • آخری S017 • اگلا S019 • [رجسٹر](#ledger)
+**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 21/144 یعنی 14.58% • آخری S019 • اگلا S020 • [رجسٹر](#ledger)
 
 ### ہر نشست کا اصول
 
@@ -791,7 +791,7 @@ flowchart LR
 
 ## مرکزی رجسٹر • main
 
-**مکمل 20 | ادھورے 63 | باقی 61 | کل نامکمل 124 | اگلا S019**
+**مکمل 21 | ادھورے 62 | باقی 61 | کل نامکمل 123 | اگلا S020**
 
 ہر قطار کا درجہ باقی، ادھورا یا مکمل ہوگا۔ مکمل کام کے ثبوت کے لیے اصل سورس کا راستہ اور main کی منفرد کمیٹ کلید لازم ہیں۔
 
@@ -815,7 +815,7 @@ flowchart LR
 | S016 | کردار | چال، تاثرات، نظریں اور گفتگو کی حرکت | مکمل | Assets/Skycraft/Runtime/Actors/Acting.cs, Assets/Skycraft/Runtime/World/Residents.cs, Assets/Skycraft/Runtime/World/Album.cs, Assets/Skycraft/Runtime/World/Walking.cs, Assets/Skycraft/Runtime/Interface/Home.cs | SKY-S016-r02 | — |
 | S017 | کنٹرول | مینو، آزاد سفر اور کہانی | مکمل | Assets/Skycraft/Runtime/Interface/Home.cs, Assets/Skycraft/Runtime/Interface/FrontPorch.cs, Assets/Skycraft/Runtime/World/Walking.cs, Assets/Skycraft/Runtime/Language/Typesetting.cs, Assets/Skycraft/Runtime/Core/SkySession.cs, Assets/Skycraft/Runtime/Story/LearningCards.cs | SKY-S017-r02 | — |
 | S018 | کنٹرول | پیدل حرکت، تصادم اور سیڑھیاں | مکمل | Assets/Skycraft/Runtime/World/Walking.cs, Assets/Skycraft/Runtime/Core/SkySession.cs, Assets/Skycraft/Runtime/Interface/Home.cs | SKY-S018-r01 | — |
-| S019 | کنٹرول | کیمرہ، زوم، دیوار سے بچاؤ | ادھورا | Assets/Skycraft/Runtime/World/Follow.cs, Assets/Skycraft/Runtime/World/Walking.cs, Assets/Skycraft/Runtime/Interface/Home.cs | SKY-S019-r01 | کیمرہ سوائپ اور حساسیت |
+| S019 | کنٹرول | کیمرہ، زوم، دیوار سے بچاؤ | مکمل | Assets/Skycraft/Runtime/World/Follow.cs, Assets/Skycraft/Runtime/World/Arrival.cs, Assets/Skycraft/Runtime/World/Access.cs | SKY-S019-r02 | — |
 | S020 | کنٹرول | ایک ہاتھ، کم حرکت، سمت اور کنٹرول کی تبدیلی | ادھورا | Assets/Skycraft/Runtime/World/Access.cs, Assets/Skycraft/Runtime/Language/Strings.cs, Assets/Skycraft/Runtime/Interface/Home.cs, Assets/Skycraft/Runtime/World/Walking.cs, Assets/Skycraft/Runtime/World/Follow.cs | SKY-S020-r01 | ایک ہاتھ کی رہنمائی، رخ کا اختیاری تیر |
 | S021 | دنیا | عالمی و مقامی نقشے اور نشان | ادھورا | Assets/Skycraft/Runtime/Interface/Home.cs, Assets/Skycraft/Runtime/Language/Strings.cs, Assets/Skycraft/Runtime/Interface/TravelMap.cs | SKY-S021-r01 | مقامی نشانیاں، کارخانے اور سفر کی تفصیل |
 | S022 | دنیا | علاقہ لوڈ، پرانے علاقے کی صفائی اور واپسی | ادھورا | Assets/Skycraft/Runtime/World/Walking.cs, Assets/Skycraft/Runtime/Core/Profiles.cs, Assets/Skycraft/Runtime/Core/Progress.cs, Assets/Skycraft/Runtime/World/Arrival.cs | SKY-S022-r01 | حد، محفوظ واپسی اور علاقائی لوڈ |

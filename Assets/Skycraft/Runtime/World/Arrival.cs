@@ -17,6 +17,7 @@ namespace Skycraft
         void RestoreArrival()
         {
             bearing=0;
+            orbitPitch=17;
             zoom=reach=4.6f;
             var entry=State.arrivals.Find(x=>x!=null && x.region==currentPlace);
             if(entry==null) return;

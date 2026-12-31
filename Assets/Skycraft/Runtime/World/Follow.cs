@@ -7,6 +7,65 @@ namespace Skycraft
         bool cockpit,levelAssist;
         float bearing, zoom=4.6f, reach=4.6f;
         Vector2 lookInput;
+        float orbitPitch=17;
+        string SensitivityKey => "sky.look."+Slot;
+        float Sensitivity => Mathf.Clamp(PlayerPrefs.GetFloat(SensitivityKey,1),.35f,2);
+        bool draggingView;
+        Vector2 dragStart;
+
+        void Orbit(Vector2 delta)
+        {
+            float scale=155*Sensitivity/Mathf.Max(1,Screen.safeArea.height);
+            if(Option("reduce")) scale*=.5f;
+            bearing=Mathf.Repeat(bearing+delta.x*scale,360);
+            orbitPitch=Mathf.Clamp(orbitPitch-delta.y*scale,-8,65);
+            walkingTo=false;
+        }
+
+        bool ViewArea(Vector2 point)
+        {
+            Rect r=Screen.safeArea;
+            var uv=Rect.PointToNormalized(r,point);
+            float side=Option("swap")?1-uv.x:uv.x;
+            return side>.5f && side<.8f && uv.y>.26f && uv.y<.62f;
+        }
+
+        void SwipeCamera()
+        {
+            if(Flying || !follow || showTasks) { draggingView=false; return; }
+#if ENABLE_INPUT_SYSTEM
+            var screen=UnityEngine.InputSystem.Touchscreen.current;
+            if(screen!=null)
+            {
+                foreach(var touch in screen.touches)
+                {
+                    if(!touch.press.isPressed || !ViewArea(touch.startPosition.ReadValue())) continue;
+                    Vector2 delta=touch.delta.ReadValue();
+                    if(delta.sqrMagnitude>0) Orbit(delta);
+                }
+                return;
+            }
+#endif
+        }
+
+        void MouseOrbit()
+        {
+#if ENABLE_INPUT_SYSTEM
+            if(UnityEngine.InputSystem.Touchscreen.current!=null) return;
+#endif
+            var e=Event.current;
+            if(e.type==EventType.MouseDown)
+            {
+                dragStart=e.mousePosition;
+                draggingView=!Flying && !showTasks && ViewArea(new Vector2(dragStart.x,Screen.height-dragStart.y));
+            }
+            if(e.rawType==EventType.MouseUp) draggingView=false;
+            if(draggingView && e.type==EventType.MouseDrag && (e.mousePosition-dragStart).sqrMagnitude>36)
+            {
+                Orbit(new Vector2(e.delta.x,-e.delta.y));
+                e.Use();
+            }
+        }
         Quaternion Heading => Quaternion.Euler(0,bearing,0);
 
         void EnsureCamera()
@@ -25,8 +84,9 @@ namespace Skycraft
 
         void LateUpdate()
         {
-            if(!InWorld || !walker || framing) return;
+            if(!InWorld || !walker || framing || journal || localMap) return;
             EnsureCamera();
+            SwipeCamera();
             float dt=Mathf.Min(.05f,Time.deltaTime);
             if(Flying)
             {
@@ -40,10 +100,10 @@ namespace Skycraft
                     Heading*Quaternion.Euler(18,0,0));
                 return;
             }
-            bearing=Mathf.Repeat(bearing+lookInput.x*(Option("reduce")?44:92)*dt,360);
-            zoom=Mathf.Clamp(zoom-lookInput.y*3*dt,1.6f,8);
+            bearing=Mathf.Repeat(bearing+lookInput.x*Sensitivity*(Option("reduce")?44:92)*dt,360);
+            zoom=Mathf.Clamp(zoom-lookInput.y*Sensitivity*3*dt,1.6f,8);
             var focus=walker.transform.position+Vector3.up*1.21f;
-            var rot=Heading*Quaternion.Euler(17,0,0);
+            var rot=Heading*Quaternion.Euler(orbitPitch,0,0);
             var back=rot*Vector3.back;
             float free=zoom;
             if(Physics.SphereCast(focus,.14f,back,out var hit,zoom,~(1<<2),QueryTriggerInteraction.Ignore))
@@ -54,6 +114,7 @@ namespace Skycraft
 
         void CameraPad()
         {
+            MouseOrbit();
             float w=Mathf.Clamp(Screen.height*.1f,38,112);
             float x=Option("swap")?Screen.safeArea.x+.2f*w:Screen.safeArea.xMax-2.2f*w,y=Screen.height-Screen.safeArea.yMin-2.2f*w;
             bool Key(int i,int j,string key)=>GUI.RepeatButton(new Rect(x+i*w,y+j*w,w,w),key);

@@ -14,6 +14,9 @@ namespace Skycraft
                 if(ActionButton((initial?"✓  ":"○  ")+title,style,GUILayout.MinHeight(height)))
                     PlayerPrefs.SetInt("sky."+Slot+"."+key,initial?0:1);
             }
+            Readout(Say("کیمرے کی حساسیت","Camera sensitivity"),style);
+            float next=GUILayout.HorizontalSlider(Sensitivity,.35f,2,GUILayout.Height(height*.55f));
+            if(!Mathf.Approximately(next,Sensitivity)) PlayerPrefs.SetFloat(SensitivityKey,next);
             Toggle("swap","⇄  "+TextFor("mirror"));
             Toggle("tap","◎  "+TextFor("tap"));
             Toggle("reduce","≈  "+TextFor("reduce"));
