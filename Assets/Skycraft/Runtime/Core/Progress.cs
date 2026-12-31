@@ -30,6 +30,7 @@ namespace Skycraft
             public float zoom;
         }
         public List<Frame> album=new List<Frame>();
+        public SkySession.Finish finish;
         public bool ownsVan, companion;
         public List<string> cargo=new List<string>();
         public string region, actor, locale, vehicle, checkpoint, activeJob;

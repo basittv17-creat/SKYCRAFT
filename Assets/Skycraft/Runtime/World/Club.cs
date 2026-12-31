@@ -24,7 +24,12 @@ namespace Skycraft
             walker.enabled=true;
             walker.GetComponent<Actors.ActorRig>().enabled=false;
             foreach(var renderer in walker.GetComponentsInChildren<MeshRenderer>()) renderer.enabled=false;
-            Paint trim=new[]{Paint.Sea,Paint.Copper,Paint.Gold}[PlayerPrefs.GetInt(FinishKey)%3];
+            Airframe(root,personal,Livery);
+        }
+
+        void Airframe(Transform root,bool personal,Finish finish)
+        {
+            Paint trim=Trims[Mathf.Clamp(finish.colour,0,Trims.Length-1)];
             Piece(root,"Body",Vector3.zero,new Vector3(.54f,.6f,2.6f),Paint.Cream,true);
             Piece(root,"Canopy",new Vector3(0,.46f,.4f),new Vector3(.4f,.4f,.87f),Paint.Ink,true);
             Piece(root,"Wing",new Vector3(0,0,.24f),new Vector3(4,.12f,.73f),trim,true);
@@ -44,7 +49,7 @@ namespace Skycraft
             propeller=Piece(root,"Propeller",new Vector3(0,0,2.63f),new Vector3(.095f,1,.055f),Paint.Ink,true);
             for(int i=-1;i<=1;i+=2)
             {
-                Piece(root,"Stripe",new Vector3(i*2.58f,.095f,.24f),new Vector3(.24f,.03f,1),Paint.Snow);
+                Markings(root,finish,i);
                 Piece(root,"Wheel",new Vector3(i*.44f,-.62f,.31f),new Vector3(.09f,.21f,.21f),Paint.Ink,true);
             }
         }

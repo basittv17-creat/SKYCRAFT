@@ -44,7 +44,7 @@ namespace Skycraft
             {
                 Menu();
                 if(!cleanView) DrawCaption();
-                if(!cleanView && (!InWorld || journal || localMap || showTasks || framing))
+                if(!cleanView && (!InWorld || salon || journal || localMap || showTasks || framing))
                     Globe();
                 return;
             }

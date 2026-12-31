@@ -166,8 +166,7 @@ namespace Skycraft
                 var launch=new Rect(safe.x+u*.15f,Screen.height-safe.yMax+u*1.2f,u*2,.75f*u);
                 if(HudButton(launch,"Fly")) { LaunchClub(); return; }
                 launch.x+=launch.width;
-                if(HudButton(launch,"Paint "+Number(PlayerPrefs.GetInt(FinishKey)+1)))
-                    PlayerPrefs.SetInt(FinishKey,(PlayerPrefs.GetInt(FinishKey)+1)%3);
+                if(HudButton(launch,Say("ڈیزائن","Design"))) OpenSalon();
             }
             if(riding!="")
             {

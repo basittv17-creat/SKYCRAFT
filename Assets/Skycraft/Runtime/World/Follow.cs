@@ -86,6 +86,7 @@ namespace Skycraft
         {
             if(!InWorld || !walker || framing || aligned || journal || localMap) return;
             EnsureCamera();
+            if(salon) { StudioEye(); return; }
             SwipeCamera();
             float dt=Mathf.Min(.05f,Time.deltaTime);
             if(glassView && OnWater)
