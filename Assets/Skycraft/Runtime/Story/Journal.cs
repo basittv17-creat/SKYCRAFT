@@ -14,6 +14,9 @@ namespace Skycraft
                 if(!HudButton(new Rect(safe.x+12,Screen.height-safe.yMax+2.05f*u,2*u,.8f*u),Say("ڈائری","Journal"))) return false;
                 atCounter=false;
                 journal=true;
+                previewJob=-1;
+                contractBoard=false;
+                bookScroll=Vector2.zero;
                 movement=lookInput=Vector2.zero;
                 walkingTo=false;
             }
@@ -21,12 +24,29 @@ namespace Skycraft
             Fill(pane,Art.Paint.Ink);
             GUILayout.BeginArea(pane,GUI.skin.box);
             GUILayout.BeginHorizontal();
-            void CloseBook() { if(ActionButton("←",style,GUILayout.Width(u))) journal=atCounter=false; }
+            void CloseBook() { if(ActionButton("←",style,GUILayout.Width(u)) &&
+                (string.IsNullOrEmpty(State.activeJob) || RecordChange(ParkJob)))
+            {
+                journal=atCounter=contractBoard=false;
+                previewJob=-1;
+            } }
             if(!Rtl) CloseBook();
             Readout("SKYCRAFT   "+Number(State.received.Count)+"/48    "+Number(State.credits)+" SC",style);
             if(Rtl) CloseBook();
             GUILayout.EndHorizontal();
             bookScroll=GUILayout.BeginScrollView(bookScroll);
+            if(contractBoard || System.Array.IndexOf(offers,State.activeJob)>=0)
+            {
+                JobBoard(style);
+                GUILayout.EndScrollView();
+                GUILayout.EndArea();
+                return true;
+            }
+            for(int i=0;i<offers.Length;i++)
+                if(State.pausedJobs.Contains(offers[i]) &&
+                    ActionButton(Say("مفت واپسی","Resume free")+" · "+JobTitle(i)+" · 0 SC",style))
+                    TakeJob(i);
+            if(ActionButton(Say("پیشکشیں","Job board"),style)) OpenOffers();
             Membership(style);
             if(atCounter) Counter(style);
             if(State.firstFlight)
@@ -52,7 +72,6 @@ namespace Skycraft
             WorkshopStore(style);
             Inspection(style);
             Wallet(style);
-            if(!contractBoard || State.discoveries.Contains("contract.route") || !State.receipts.Contains("mehr")) JobBoard(style);
             GUILayout.EndScrollView();
             GUILayout.EndArea();
             return true;

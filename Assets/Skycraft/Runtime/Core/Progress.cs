@@ -36,6 +36,7 @@ namespace Skycraft
         public string region, actor, locale, vehicle, checkpoint, activeJob;
         public bool storyStarted, pageRecovered, firstFlight;
         public List<string> received, fitted, receipts, lessons, pausedJobs, discoveries;
+        public List<string> jobBriefings=new List<string>();
         public long revision;
         public List<Arrival> arrivals = new List<Arrival>();
         [Serializable] public sealed class Arrival
@@ -132,6 +133,8 @@ namespace Skycraft
             pausedJobs = Unique(pausedJobs);
             discoveries = Unique(discoveries);
             pausedJobs.Remove(activeJob);
+            jobBriefings = Unique(jobBriefings);
+            jobBriefings.RemoveAll(id=>id!=activeJob && !pausedJobs.Contains(id));
             nextGate = Mathf.Clamp(nextGate, 0, 2);
         }
     }

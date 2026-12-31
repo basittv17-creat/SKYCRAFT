@@ -71,8 +71,7 @@ namespace Skycraft
                 Readout(Say("ایان • دو صندوق ساتھ لے جانے کے لیے کیا انتخاب کریں؟",
                     "Ayaan · Which route could carry two boxes together?"),s);
                 if(ActionButton(Say("چار پیشکشیں دیکھیں","Compare four offers"),s))
-                    contractBoard=!contractBoard;
-                if(contractBoard) JobBoard(s);
+                    OpenOffers();
                 if(ActionButton(Say("استاد کی مفت شٹل • دھات گھر","Mentor shuttle · Metal Works")+" · 0 SC",s))
                 {
                     if(RecordChange(()=>
