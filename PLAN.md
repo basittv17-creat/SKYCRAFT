@@ -1,6 +1,8 @@
 # SKYCRAFT – Design Roadmap
 **Level 01: The First Flight**  
-**Status:** Design phase only / ابتدائی تصویری خاکے (Revised visual style: original humanized 3D cartoon)  
+**Status:** [ماسٹر کمانڈ 2.0](01-MASTER-COMMAND.md#campaign) میں تمام 18 حصوں کا منصوبہ موجود ہے۔ گیم کی کوڈنگ شروع نہیں ہوئی۔
+
+![First Flight Atlas](Designs/Posters/03-First-Flight-Atlas.png)
 **Target:** Android, landscape touch controls  
 **Planned stack:** Unity + C#, URP, Blender
 
@@ -44,7 +46,7 @@
 **01B New Game:** Explorer (اضافی رہنمائی)، Engineer (متوازن)، Expert (کم اشارے اور زیادہ پیچیدہ فیصلے)۔ تمام اہم چیلنجز قابل حل رہیں گے۔  
 **01C Opening Story:** اصل 3D کارٹون مرکزی کردار اپنے اسی انداز کے بزرگ استاد سے ملتا ہے اور ورکشاپ کی ذمہ داری قبول کرتا ہے۔  
 **01D First Mission:** ورک بینچ کا معائنہ، نوٹ بک کی دریافت، مشن جرنل میں اگلا مقصد۔  
-**موجودہ حالت:** ڈیزائن کا آغاز؛ صارف کی ہدایت کے مطابق پہلی اسکرینوں کا نیا 3D کارٹون کانسیپٹ تیار ہو چکا ہے۔ تصویری خاکہ اصل گیم یا حتمی اثاثہ نہیں۔
+**موجودہ حالت** — پہلی مہم کے تمام مراحل کا تفصیلی ڈیزائن ماسٹر کمانڈ میں دیکھیں۔
 
 ## بعد کے GitHub مراحل (ابھی کوڈنگ شروع نہیں کرنی)
 1. ہر ڈیزائن کا جائزہ اور صارف کی منظوری؛ تغیرات کو اسی حصے میں درج کرنا۔
