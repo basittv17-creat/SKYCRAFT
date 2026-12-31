@@ -5,7 +5,7 @@ namespace Skycraft
 {
     public sealed partial class SkySession
     {
-        public enum Page { Home, Destinations, Story, Explore, Profiles }
+        public enum Page { Home, Destinations, Story, Explore, Profiles, Transit }
         public Page View { get; private set; }
         public bool InWorld => !PickingLanguage && (View==Page.Explore || View==Page.Story);
         Vector2 menuScroll;
@@ -79,7 +79,10 @@ namespace Skycraft
                     if(Button("←")) Home();
                     if(Button(TextFor("map"))) listMode=false;
                     foreach(var place in Destinations)
-                        if(Button(place.Key+"   "+place.Value)) Enter(place.Key,Page.Explore);
+                        if(Button(place.Key+"   "+place.Value)) ChooseTravel(place.Key);
+                    break;
+                case Page.Transit:
+                    TicketPanel(style,u);
                     break;
                 case Page.Profiles:
                     if(Button("←")) Home();

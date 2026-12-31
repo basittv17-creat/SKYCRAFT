@@ -43,7 +43,7 @@ namespace Skycraft
                 if(id==State.region) MapInk.Plane(p+Vector2.right*size*2,size,Paint.Gold);
                 string title=State.locale=="ur-PK"?UrduPlaces[i]:Destinations[id];
                 var box=new Rect(p.x-width/2,p.y+4,width,field.height*.23f);
-                if(GUI.Button(box,id+" · "+title,label)) { Enter(id,Page.Explore); return; }
+                if(GUI.Button(box,id+" · "+title,label)) { ChooseTravel(id); return; }
             }
         }
 
