@@ -10,6 +10,8 @@ namespace Skycraft
     {
         public const int Schema = 2;
         public int version, credits, nextGate;
+        public bool ownsVan;
+        public List<string> cargo=new List<string>();
         public string region, actor, locale, vehicle, checkpoint, activeJob;
         public bool storyStarted, pageRecovered, firstFlight;
         public List<string> received, fitted, receipts, lessons, pausedJobs, discoveries;
@@ -71,6 +73,8 @@ namespace Skycraft
             if (credits < 0 || revision < 0) throw new InvalidDataException("Invalid ledger");
             arrivals ??= new List<Arrival>();
             received = Unique(received, true);
+            cargo = Unique(cargo,true);
+            cargo.RemoveAll(id=>received.Contains(id));
             fitted = Unique(fitted, true);
             foreach (var id in fitted) if (!received.Contains(id)) received.Add(id);
             receipts = Unique(receipts);

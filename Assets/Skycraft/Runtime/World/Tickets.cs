@@ -5,8 +5,8 @@ namespace Skycraft
     public sealed partial class SkySession
     {
         string destination;
-        readonly string[] services={"shuttle","bus","train","pickup"};
-        readonly int[] fares={0,20,40,70}, capacities={1,2,4,6};
+        readonly string[] services={"shuttle","bus","train","pickup","van"};
+        readonly int[] fares={0,20,40,70,0}, capacities={1,2,4,6,6};
         void ChooseTravel(string id)
         {
             if(id==State.region) { Enter(id,Page.Explore); return; }
@@ -23,14 +23,36 @@ namespace Skycraft
             Caption(TextFor(SaveError),4);
             return false;
         }
+        void Unload()
+        {
+            foreach(var id in State.cargo) if(!State.received.Contains(id)) State.received.Add(id);
+            State.cargo.Clear();
+        }
         void TicketPanel(GUIStyle style,float u)
         {
             if(GUILayout.Button("←",style)) { View=Page.Destinations; return; }
             GUILayout.Label(Destinations[destination]+" · "+Number(State.credits)+" SC",style);
+            int boxes=State.cargo.Count;
+            GUILayout.Label("Cargo "+Number(boxes)+" / 6");
+            if(GUILayout.Button(State.ownsVan?"Trade in  +240 SC":"Buy van  −480 SC",style))
+            {
+                if(State.ownsVan || State.credits>=480)
+                    RecordChange(()=>{ State.credits+=State.ownsVan?240:-480; State.ownsVan=!State.ownsVan; });
+                else Caption("480 SC",2);
+                return;
+            }
+            if(boxes>0 && GUILayout.Button("Freight → W1  −"+Number(15*boxes)+" SC",style))
+            {
+                if(State.credits>=15*boxes) RecordChange(()=>{State.credits-=15*boxes; Unload();});
+                else Caption("Free shuttle → W1",3);
+                return;
+            }
             for(int i=0;i<services.Length;i++)
             {
+                if(services[i]=="van" && !State.ownsVan) continue;
+                if(boxes>capacities[i] && i!=0) continue;
                 int fare=fares[i];
-                string info=Catalog.Vehicles[services[i]]+" · "+Number(capacities[i])+" boxes · "
+                string info=(i==0 && boxes>1?Number(boxes)+" trips · ":"")+Catalog.Vehicles[services[i]]+" · "+Number(capacities[i])+" boxes · "
                     + Number(fare)+" SC → "+Number(State.credits-fare);
                 GUI.enabled=State.credits>=fare;
                 bool hit=GUILayout.Button(info,style,GUILayout.MinHeight(u));
@@ -39,7 +61,8 @@ namespace Skycraft
                 if(RecordChange(()=>{
                     State.credits-=fare;
                     State.region=destination;
-                    State.vehicle=services[i];
+                    State.vehicle=services[i]=="pickup"?"":services[i];
+                    if(destination==Catalog.Home) Unload();
                 })) { View=Page.Explore; Caption(info,3); }
                 return;
             }
