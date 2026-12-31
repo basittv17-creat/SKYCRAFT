@@ -26,6 +26,7 @@ namespace Skycraft
         {
             if(ride) Destroy(ride);
             riding=id;
+            walker.GetComponent<Actors.ActorRig>().HoldingBar=id=="cycle" || id=="buggy";
             rideSpeed=3.5f;
             System.Array.Clear(wheels,0,4);
             if(id=="") return;
@@ -35,8 +36,8 @@ namespace Skycraft
             bool buggy=id=="buggy";
             rideSpeed=buggy?8:5;
             Piece(root,"Frame",new Vector3(0,.52f,0),new Vector3(buggy?1.28f:.13f,.23f,1.45f),Paint.Gold);
-            Piece(root,"Bar",new Vector3(0,.89f,.55f),new Vector3(.84f,.08f,.09f),Paint.Ink);
-            Piece(root,"Stem",new Vector3(0,.62f,.55f),new Vector3(.09f,.6f,.09f),Paint.Slate);
+            Piece(root,"Bar",new Vector3(0,.89f,.43f),new Vector3(.84f,.08f,.09f),Paint.Ink);
+            Piece(root,"Stem",new Vector3(0,.62f,.43f),new Vector3(.09f,.6f,.09f),Paint.Slate);
             if(buggy)
             {
                 Piece(root,"Bonnet",new Vector3(0,.75f,.62f),new Vector3(1.22f,.28f,.65f),Paint.Copper);

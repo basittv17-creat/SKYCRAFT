@@ -22,7 +22,8 @@ namespace Skycraft.Actors
             motion=Mathf.MoveTowards(motion,speed>12?0:Mathf.Clamp01(speed/2.5f),dt*7);
             phase=Mathf.Repeat(phase+dt*motion*10,2*Mathf.PI);
             life=Mathf.Repeat(life+dt,12);
-            float sway=ReduceMotion?0:motion*Mathf.Sin(phase);
+            grip=Mathf.MoveTowards(grip,HoldingBar?1:0,ReduceMotion?1:dt*7);
+            float sway=ReduceMotion?0:motion*Mathf.Sin(phase)*(1-grip);
             chest.localPosition=Vector3.up*(.62f+.036f*Mathf.Abs(sway));
             float blink=ReduceMotion?1:Mathf.Clamp((Mathf.Abs(life%4-3.5f))/.092f,.08f,1);
             float eyeSize=Expression==Mood.Surprised?1.18f:Expression==Mood.Happy?.83f:1f;
@@ -31,7 +32,8 @@ namespace Skycraft.Actors
                 float sign=i*2-1;
                 legs[i].localRotation=Quaternion.Euler(29*sign*sway,0,0);
                 float gesture=Speaking && !ReduceMotion && i==1 ? 21+9*Mathf.Sin(life*5):0;
-                arms[i].localRotation=Quaternion.Euler(-23*sign*sway-gesture,0,sign*10);
+                arms[i].localRotation=Quaternion.Euler(Mathf.Lerp(-23*sign*sway-gesture,-62,grip),0,sign*10);
+                Hold(i,grip);
                 eyes[i].localScale=new Vector3(1,blink*eyeSize,1);
             }
             mouth.localScale=new Vector3(Expression==Mood.Happy?.08f:.054f,

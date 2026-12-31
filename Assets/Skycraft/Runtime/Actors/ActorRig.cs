@@ -8,6 +8,25 @@ namespace Skycraft.Actors
         Mesh sphere;
         Transform chest,head,mouth;
         readonly Transform[] arms=new Transform[2], legs=new Transform[2], eyes=new Transform[2];
+        readonly Transform[] elbows=new Transform[2],hands=new Transform[2],thumbs=new Transform[2];
+        readonly Transform[,] fingers=new Transform[2,4],tips=new Transform[2,4];
+        public bool HoldingBar { get; set; }
+        float grip;
+
+        void Hold(int side,float amount)
+        {
+            float sign=side*2-1;
+            elbows[side].localRotation=Quaternion.Euler(-43*amount,0,0);
+            hands[side].localRotation=Quaternion.Euler(22*amount,-12*sign*amount,0);
+            for(int j=0;j<4;j++)
+            {
+                float bend=(.08f+amount*.92f)*(1-.04f*j);
+                fingers[side,j].localRotation=Quaternion.Euler(-66*bend,0,(j-1.5f)*4*(1-amount));
+                tips[side,j].localRotation=Quaternion.Euler(-78*bend,0,0);
+            }
+            thumbs[side].localRotation=Quaternion.Euler(-24*amount,-sign*48*amount,sign*28*amount);
+        }
+
         Transform Joint(Transform parent,string title,float x,float y,float z)
         {
             Transform t=new GameObject(title).transform;
@@ -27,7 +46,7 @@ namespace Skycraft.Actors
 
         void Awake()
         {
-            sphere=Surfaces.Oval(Vector3.one,16);
+            sphere=Surfaces.Oval(Vector3.one,SystemInfo.systemMemorySize<=2048?8:16);
             chest=Joint(transform,"Spine",0,.62f,0);
             head=Joint(chest,"Head",0,.62f,0);
             Shape(head,"Face",Paint.Sand,Vector3.zero,new Vector3(.255f,.275f,.23f));
@@ -43,14 +62,20 @@ namespace Skycraft.Actors
                 Shape(eyes[i],"Glint",Paint.Snow,new Vector3(-.01f,.02f,.032f),Vector3.one*.009f);
                 Shape(head,"Brow",Paint.Ink,new Vector3(s*.095f,.11f,.19f),new Vector3(.056f,.012f,.016f));
                 arms[i]=Joint(chest,"Shoulder",s*.196f,.31f,0);
-                var elbow=Joint(arms[i],"Elbow",0,-.21f,0);
+                var elbow=elbows[i]=Joint(arms[i],"Elbow",0,-.21f,0);
                 Shape(elbow,"Forearm",Paint.Sand,new Vector3(0,-.085f,0),new Vector3(.055f,.13f,.057f));
-                var palm=Joint(elbow,"Hand",0,-.225f,0);
+                var palm=hands[i]=Joint(elbow,"Hand",0,-.225f,0);
                 Shape(palm,"Palm",Paint.Sand,Vector3.zero,new Vector3(.046f,.059f,.04f));
                 for(int j=0;j<4;j++)
-                    Shape(palm,"Finger",Paint.Sand,new Vector3((j-1.5f)*.021f,-.058f,.01f),
-                        new Vector3(.011f,.035f-.004f*Mathf.Abs(j-1),.014f));
-                Shape(palm,"Thumb",Paint.Sand,new Vector3(-s*.041f,-.01f,.026f),new Vector3(.018f,.039f,.018f));
+                {
+                    float length=.036f-.004f*Mathf.Abs(j-1);
+                    var digit=fingers[i,j]=Joint(palm,"Knuckle",(j-1.5f)*.021f,-.035f,0);
+                    Shape(digit,"Finger",Paint.Sand,Vector3.down*(length*.5f),new Vector3(.011f,length*.64f,.013f));
+                    var tip=tips[i,j]=Joint(digit,"Tip",0,-length,0);
+                    Shape(tip,"Pad",Paint.Sand,Vector3.down*.012f,new Vector3(.01f,.017f,.011f));
+                }
+                thumbs[i]=Joint(palm,"Thumb base",-s*.038f,.01f,.02f);
+                Shape(thumbs[i],"Thumb",Paint.Sand,new Vector3(0,-.02f,.006f),new Vector3(.018f,.039f,.018f));
                 legs[i]=Joint(chest,"Hip",s*.095f,0,0);
                 Shape(legs[i],"Trousers",Paint.Slate,new Vector3(0,-.23f,0),new Vector3(.093f,.31f,.102f));
                 Shape(legs[i],"Boot",Paint.Ink,new Vector3(0,-.54f,.036f),new Vector3(.095f,.082f,.148f));
