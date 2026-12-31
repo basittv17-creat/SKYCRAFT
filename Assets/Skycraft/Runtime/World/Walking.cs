@@ -79,6 +79,7 @@ namespace Skycraft
             walker.stepOffset=.28f;walker.skinWidth=.035f;
             vertical=0;
             RestoreArrival();
+            Populate();
         }
 
         void Update()
@@ -94,6 +95,7 @@ namespace Skycraft
             if(localMap) return;
             float dt=Mathf.Min(.05f,Time.deltaTime);
             walker.GetComponent<ActorRig>().ReduceMotion=Option("reduce");
+            Residents();
             var direction=TravelDirection();
             if(direction.sqrMagnitude>.001f)
                 walker.transform.rotation=Quaternion.RotateTowards(walker.transform.rotation,
