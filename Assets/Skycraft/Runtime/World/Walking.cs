@@ -1,0 +1,107 @@
+using UnityEngine;
+using Skycraft.Actors;
+using Skycraft.Art;
+namespace Skycraft
+{
+    public sealed partial class SkySession
+    {
+        GameObject yard;
+        CharacterController walker;
+        Paints yardPaint;
+        Mesh block;
+        string currentPlace;
+        int owner;
+        float vertical;
+        Vector2 movement;
+
+        void Block(Vector3 center,Vector3 size,Paint tint)
+        {
+            var obj=new GameObject("Walkable");
+            obj.transform.SetParent(yard.transform,false);
+            obj.transform.localPosition=center;
+            obj.transform.localScale=size;
+            obj.AddComponent<BoxCollider>();
+            obj.AddComponent<MeshFilter>().sharedMesh=block;
+            obj.AddComponent<MeshRenderer>().sharedMaterial=yardPaint.Shared(tint);
+        }
+
+        static Mesh Cube()
+        {
+            var m=new Mesh();
+            var p=new Vector3[24];
+            var t=new int[36];
+            var axes=new[]{Vector3.right,Vector3.up,Vector3.forward};
+            for(int f=0;f<6;f++)
+            {
+                int a=f*4,k=f*6;
+                float s=f<3?1:-1;
+                var n=axes[f%3]*s*.5f;
+                var u=axes[(f+1)%3]*.5f;
+                var v=axes[(f+2)%3]*s*.5f;
+                p[a]=n-u-v;p[a+1]=n+u-v;p[a+2]=n+u+v;p[a+3]=n-u+v;
+                t[k]=a;t[k+1]=a+1;t[k+2]=a+2;t[k+3]=a;t[k+4]=a+2;t[k+5]=a+3;
+            }
+            m.vertices=p;m.triangles=t;m.RecalculateNormals();return m;
+        }
+
+        void ClearYard()
+        {
+            if(yard) { yard.SetActive(false); Destroy(yard); }
+            if(block) Destroy(block);
+            yardPaint?.Dispose();
+            yardPaint=null;
+        }
+
+        void SpawnYard()
+        {
+            ClearYard();
+            owner=Slot;
+            currentPlace=State.region;
+            yard=new GameObject(currentPlace);
+            yard.transform.SetParent(transform,false);
+            yardPaint=new Paints();
+            block=Cube();
+            Block(new Vector3(0,-.25f,0),new Vector3(40,.5f,40),Paint.Pine);
+            for(int i=1;i<=5;i++) Block(new Vector3(0,i*.09f,3+i*.55f),
+                new Vector3(4,i*.18f,.55f),Paint.Sand);
+            Block(new Vector3(0,.45f,8),new Vector3(8,.9f,4.45f),Paint.Slate);
+            var actor=ActorRig.Child(State.actor,yard.transform);
+            actor.transform.position=Vector3.up*.04f;
+            walker=actor.gameObject.AddComponent<CharacterController>();
+            walker.height=1.6f;walker.radius=.27f;walker.center=Vector3.up*.8f;
+            walker.stepOffset=.28f;walker.skinWidth=.035f;
+            vertical=0;
+        }
+
+        void Update()
+        {
+            if(!InWorld) { if(yard) yard.SetActive(false); movement=Vector2.zero; return; }
+            if(!yard || owner!=Slot || currentPlace!=State.region) SpawnYard();
+            if(!yard.activeSelf) yard.SetActive(true);
+            float dt=Mathf.Min(.05f,Time.deltaTime);
+            var direction=new Vector3(movement.x,0,movement.y);
+            if(direction.sqrMagnitude>.001f)
+                walker.transform.rotation=Quaternion.RotateTowards(walker.transform.rotation,
+                    Quaternion.LookRotation(direction),540*dt);
+            vertical=walker.isGrounded?-2:Mathf.Max(vertical-18*dt,-25);
+            walker.Move((direction*3.5f+Vector3.up*vertical)*dt);
+            if(walker.transform.position.y < -4)
+            {
+                walker.enabled=false;
+                walker.transform.position=Vector3.up*.1f;
+                walker.enabled=true;
+                vertical=0;
+            }
+        }
+
+        void WalkPad()
+        {
+            float size=Mathf.Clamp(Screen.height*.12f,40,135);
+            float x=Screen.safeArea.x+size*1.25f,y=Screen.height-Screen.safeArea.yMin-size*2.3f;
+            bool Pad(int dx,int dy,string key)=>GUI.RepeatButton(new Rect(x+dx*size,y+dy*size,size,size),key);
+            float h=(Pad(1,0,"▶")?1:0)-(Pad(-1,0,"◀")?1:0);
+            float v=(Pad(0,-1,"▲")?1:0)-(Pad(0,1,"▼")?1:0);
+            if(Event.current.type==EventType.Repaint) movement=Vector2.ClampMagnitude(new Vector2(h,v),1);
+        }
+    }
+}

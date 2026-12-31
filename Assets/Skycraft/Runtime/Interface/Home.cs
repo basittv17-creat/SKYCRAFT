@@ -34,6 +34,7 @@ namespace Skycraft
             bool Button(string s) => GUILayout.Button(s,style,GUILayout.MinHeight(u));
             if(InWorld)
             {
+                WalkPad();
                 if(GUI.Button(new Rect(safe.x+8,Screen.height-safe.yMax+8,u,u),"☰",style)) Home();
                 return;
             }
