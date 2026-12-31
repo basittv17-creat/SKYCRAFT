@@ -24,6 +24,14 @@ namespace Skycraft
             GUILayout.Label("SKYCRAFT   "+Number(State.received.Count)+"/48    "+Number(State.credits)+" SC",style);
             GUILayout.EndHorizontal();
             bookScroll=GUILayout.BeginScrollView(bookScroll);
+            if(State.firstFlight)
+            {
+                GUILayout.Label(Say("ہماری پہلی پرواز","Our first flight")+" · 48/48 · ★★★",style);
+                foreach(var person in Catalog.People) GUILayout.Label("✓ "+person.Value);
+                GUILayout.Label("SKYCRAFT · "+Say("قراقرم فلائٹ کلب","Karakoram Flight Club"),style);
+                if(!State.receipts.Contains("flight") && GUILayout.Button("+300 SC",style)) PayOnce("flight",300);
+                if(walker && GUILayout.Button(Say("دوبارہ پرواز","Replay flight"),style)) { journal=false; LaunchClub(true); }
+            }
             if(!State.storyStarted)
             {
                 if(GUILayout.Button(TextFor("story"),style)) RecordChange(()=>State.storyStarted=true);

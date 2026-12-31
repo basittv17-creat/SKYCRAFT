@@ -13,7 +13,7 @@
 
 ## کوڈنگ کا حتمی طریقۂ کار • 2.2
 
-**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 63/144 یعنی 43.75% • آخری S063 • اگلا S064 • [رجسٹر](#ledger)
+**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 64/144 یعنی 44.44% • آخری S064 • اگلا S065 • [رجسٹر](#ledger)
 
 ### ہر نشست کا اصول
 
@@ -791,7 +791,7 @@ flowchart LR
 
 ## مرکزی رجسٹر • main
 
-**مکمل 63 | ادھورے 0 | باقی 81 | اگلا S064**
+**مکمل 64 | ادھورے 0 | باقی 80 | اگلا S065**
 
 ہر قطار کا درجہ باقی، ادھورا یا مکمل ہوگا۔ مکمل کام کے ثبوت کے لیے اصل سورس کا راستہ اور main کی منفرد کمیٹ کلید لازم ہیں۔
 
@@ -860,7 +860,7 @@ flowchart LR
 | S061 | پرواز | جہاز کا جسم، پر، دم، پہیے اور متحرک پروپیلر | مکمل | Assets/Skycraft/Runtime/World/Club.cs, Assets/Skycraft/Runtime/Story/Fit.cs | SKY-S061-r01 | — |
 | S062 | پرواز | آرکیڈ حرکت، خودکار توازن اور کیمرے | مکمل | Assets/Skycraft/Runtime/World/Follow.cs, Assets/Skycraft/Runtime/World/Club.cs, Assets/Skycraft/Runtime/World/Rides.cs | SKY-S062-r01 | — |
 | S063 | پرواز | تین دائرے، مدد، بحالی اور واپسی | مکمل | Assets/Skycraft/Runtime/World/Club.cs, Assets/Skycraft/Runtime/World/Rides.cs, Assets/Skycraft/Runtime/World/Gates.cs, Assets/Skycraft/Runtime/World/Walking.cs | SKY-S063-r01 | — |
-| S064 | پرواز | ٹیم، اختتامی البم، کریڈٹس اور دوبارہ پرواز | باقی | — | — | مکمل قطار |
+| S064 | پرواز | ٹیم، اختتامی البم، کریڈٹس اور دوبارہ پرواز | مکمل | Assets/Skycraft/Runtime/Story/Journal.cs | SKY-S064-r01 | — |
 | S065 | تعلیم | ذاتی علم کی ڈائری اور اصطلاحات | باقی | — | — | مکمل قطار |
 | S066 | تعلیم | تصویری موازنہ اور وجہ کی وضاحت | باقی | — | — | مکمل قطار |
 | S067 | تعلیم | نئی مثال، مشق اور یاد دہانی | باقی | — | — | مکمل قطار |
