@@ -14,6 +14,13 @@ namespace Skycraft
         public bool storyStarted, pageRecovered, firstFlight;
         public List<string> received, fitted, receipts, lessons, pausedJobs, discoveries;
         public long revision;
+        public List<Arrival> arrivals = new List<Arrival>();
+        [Serializable] public sealed class Arrival
+        {
+            public string region;
+            public Vector3 point;
+            public float heading;
+        }
 
         [Serializable]
         sealed class Legacy
@@ -62,6 +69,7 @@ namespace Skycraft
             if (!Catalog.Playable(actor)) actor = Catalog.Pilot;
             if (!Catalog.Vehicles.ContainsKey(vehicle ?? "")) vehicle = "";
             if (credits < 0 || revision < 0) throw new InvalidDataException("Invalid ledger");
+            arrivals ??= new List<Arrival>();
             received = Unique(received, true);
             fitted = Unique(fitted, true);
             foreach (var id in fitted) if (!received.Contains(id)) received.Add(id);

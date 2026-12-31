@@ -47,6 +47,11 @@ namespace Skycraft
         void ClearYard()
         {
             if(yard) { yard.SetActive(false); Destroy(yard); }
+            walker=null;
+            follow=null;
+            yard=null;
+            walkingTo=false;
+            movement=lookInput=Vector2.zero;
             if(block) Destroy(block);
             yardPaint?.Dispose();
             yardPaint=null;
@@ -73,13 +78,20 @@ namespace Skycraft
             walker.height=1.6f;walker.radius=.27f;walker.center=Vector3.up*.8f;
             walker.stepOffset=.28f;walker.skinWidth=.035f;
             vertical=0;
+            RestoreArrival();
         }
 
         void Update()
         {
             if(!InWorld) { if(yard) yard.SetActive(false); walkingTo=false; movement=lookInput=Vector2.zero; return; }
-            if(!yard || owner!=Slot || currentPlace!=State.region) SpawnYard();
+            if(yard && (owner!=Slot || currentPlace!=State.region))
+            {
+                ClearYard();
+                return;
+            }
+            if(!yard) SpawnYard();
             if(!yard.activeSelf) yard.SetActive(true);
+            if(localMap) return;
             float dt=Mathf.Min(.05f,Time.deltaTime);
             walker.GetComponent<ActorRig>().ReduceMotion=Option("reduce");
             var direction=TravelDirection();

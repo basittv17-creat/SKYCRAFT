@@ -64,6 +64,7 @@ namespace Skycraft
             int target = latest == 0 ? 1 : 0;
             string file = PathFor(Slot,target);
             string temporary = file + ".tmp";
+            RememberArrival();
             long prior = State.revision;
             try
             {
