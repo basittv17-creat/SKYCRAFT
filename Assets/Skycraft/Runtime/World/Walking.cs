@@ -52,6 +52,7 @@ namespace Skycraft
             yard=null;
             walkingTo=false;
             movement=lookInput=Vector2.zero;
+            if(roundMesh) Destroy(roundMesh);
             if(block) Destroy(block);
             yardPaint?.Dispose();
             yardPaint=null;
@@ -67,10 +68,11 @@ namespace Skycraft
             yard.transform.SetParent(transform,false);
             yardPaint=new Paints();
             block=Cube();
-            Block(new Vector3(0,-.25f,0),new Vector3(40,.5f,40),Paint.Pine);
+            Block(new Vector3(0,-.25f,0),new Vector3(40,.5f,40),GroundTint);
             for(int i=1;i<=5;i++) Block(new Vector3(0,i*.09f,3+i*.55f),
                 new Vector3(4,i*.18f,.55f),Paint.Sand);
             Block(new Vector3(0,.45f,8),new Vector3(8,.9f,4.45f),Paint.Slate);
+            BuildDistrict();
             var actor=ActorRig.Child(State.actor,yard.transform);
             actor.transform.position=Vector3.up*.04f;
             actor.gameObject.layer=2;
