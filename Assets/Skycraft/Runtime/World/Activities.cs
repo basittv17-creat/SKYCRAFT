@@ -7,7 +7,7 @@ namespace Skycraft
         bool showTasks;
         Vector2 taskScroll;
         string TaskId(int n)=>currentPlace+"."+n;
-        void ResetActivities() { ReleaseFraming(); flagRun=false; showTasks=false; taskIndex=stage=visited=0; }
+        void ResetActivities() { routeLength=0; ReleaseFraming(); flagRun=false; showTasks=false; taskIndex=stage=visited=0; }
 
         void Activities(Rect safe,float u,GUIStyle style)
         {
@@ -28,7 +28,7 @@ namespace Skycraft
             }
             else
             {
-                if(ActionButton("←")) { ReleaseFraming(); flagRun=false; taskIndex=stage=visited=0; }
+                if(ActionButton("←")) { ReleaseFraming(); routeLength=0; flagRun=false; taskIndex=stage=visited=0; }
                 else RunTask();
             }
             GUILayout.EndScrollView();
@@ -58,7 +58,7 @@ namespace Skycraft
                     break;
                 case "W5":
                     if(a) PhotoTask("Two cliffs + arch",false);
-                    else Trail("Choose your own buoy order",3,true);
+                    else BuoyRoute();
                     break;
                 case "W6":
                     if(a) PhotoTask("Lamp + northern lights at night",true);
@@ -181,36 +181,58 @@ namespace Skycraft
             GUILayout.EndHorizontal();
         }
 
-        void Trail(string title,int total,bool any=false)
+        static readonly string[] BuoySymbols={"○","△","□"};
+        readonly int[] courseBuoys=new int[3];
+        int routeLength;
+        bool NavigatingBuoys => currentPlace=="W5" && taskIndex==2 && showTasks &&
+            routeLength==3 && OnWater;
+        void BuoyRoute()
         {
-            Readout(title);
-            GUILayout.BeginHorizontal();
-            for(int i=0;i<total;i++)
+            Readout(Say("تین بوئیوں کی ترتیب چنیں۔","Plan a course through three buoys."));
+            string chart="";
+            for(int i=0;i<routeLength;i++)
+                chart+=(i==stage?"▶ ":" ")+BuoySymbols[courseBuoys[i]]+(i<stage?" ✓":"");
+            Readout(chart);
+            if(routeLength<3)
             {
-                if((visited&(1<<i))!=0) continue;
-                var p=flags[i];
-                float distance=Vector3.Distance(walker.transform.position,p);
-                if(!ActionButton(Number(i+1)+" · "+Number(Mathf.RoundToInt(distance))+"m",GUILayout.MinHeight(42))) continue;
-                if(distance>2.6f)
+                GUILayout.BeginHorizontal();
+                for(int i=0;i<3;i++)
                 {
-                    PlayerPrefs.SetInt(PinKey,Mathf.RoundToInt(200+p.z*10)*401+Mathf.RoundToInt(200+p.x*10));
-                    Caption("→ "+Number(i+1),2);
+                    if(System.Array.IndexOf(courseBuoys,i,0,routeLength)>=0) continue;
+                    if(ActionButton(BuoySymbols[i])) { courseBuoys[routeLength++]=i; break; }
                 }
-                else if(any || i==stage)
-                {
-                    if(any && currentPlace=="W5" && !State.discoveries.Contains(TaskId(taskIndex)))
-                    {
-                        string prefix="buoy."+stage+".";
-                        State.discoveries.RemoveAll(x=>x.StartsWith(prefix,System.StringComparison.Ordinal));
-                        State.discoveries.Add(prefix+i);
-                    }
-                    if(stage+1==total) Award();
-                    else { visited|=1<<i; stage++; }
-                }
-                else Caption("→ "+Number(stage+1),2);
-                break;
+                GUILayout.EndHorizontal();
             }
-            GUILayout.EndHorizontal();
+            else if(!OnWater)
+            {
+                if(riding=="")
+                {
+                    if(ActionButton(Say("کشتی میں جائیں","Board the boat"))) Sail("boat");
+                }
+                else Readout(Say("سواری سے اتر کر کشتی لیں۔","Leave the ride to board a boat."));
+            }
+            else
+            {
+                int index=courseBuoys[stage];
+                float d=Vector3.Distance(walker.transform.position,flags[index]);
+                Readout(BuoySymbols[index]+" · "+Number(Mathf.RoundToInt(d))+" m");
+                if(ActionButton(Say("نشان لیں","Check in")))
+                {
+                    if(d>3) Caption(Say("کچھ اور قریب جائیں۔","Sail a little closer."),2);
+                    else if(stage<2) stage++;
+                    else
+                    {
+                        if(!State.discoveries.Contains(TaskId(2)))
+                        {
+                            State.discoveries.RemoveAll(v=>v.StartsWith("buoy.",System.StringComparison.Ordinal));
+                            for(int i=0;i<3;i++) State.discoveries.Add("buoy."+i+"."+courseBuoys[i]);
+                        }
+                        Award();
+                        return;
+                    }
+                }
+            }
+            if(ActionButton("↺")) stage=routeLength=0;
         }
     }
 }

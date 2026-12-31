@@ -76,9 +76,15 @@ namespace Skycraft
                     for(int i=0;i<3;i++)
                     {
                         int buoy=SavedBuoy(i);
-                        Prop("Route stop",buoy==0?Paint.Gold:buoy==1?Paint.Sky:Paint.Copper,
-                            (i-1)*.76f,0,-.15f,.28f,.28f,.06f,buoy==0)
-                            .localRotation=Quaternion.Euler(0,0,buoy==1?45:0);
+                        float x=(i-1)*.76f;
+                        int sides=buoy==0?10:buoy==1?3:4;
+                        for(int j=0;j<sides;j++)
+                        {
+                            var q=Quaternion.Euler(0,0,j*360f/sides+(buoy==1?60:0));
+                            Piece(root,"Route stop",new Vector3(x,0,-.14f)+q*Vector3.up*(.31f*Mathf.Cos(Mathf.PI/sides)),
+                                new Vector3(.62f*Mathf.Sin(Mathf.PI/sides)+.03f,.055f,.04f),
+                                buoy==0?Paint.Gold:buoy==1?Paint.Sky:Paint.Copper).localRotation=q;
+                        }
                     }
                     break;
                 case "W6":

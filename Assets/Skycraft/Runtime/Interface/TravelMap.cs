@@ -104,7 +104,8 @@ namespace Skycraft
         {
             if(!walker || Option("hideArrow")) return;
             Vector3 pin;
-            if(walkingTo) pin=goal;
+            if(NavigatingBuoys) pin=flags[courseBuoys[stage]];
+            else if(walkingTo) pin=goal;
             else if(racing) pin=route.nodes[targetNode];
             else if(!ReadPin(out pin)) return;
             var offset=Quaternion.Inverse(Heading)*(pin-walker.transform.position);
