@@ -4,7 +4,7 @@
 **Project:** SKYCRAFT — Level 01: The First Flight  
 **Phase:** DESIGN & RESEARCH ONLY — GAME CODING NOT AUTHORIZED YET  
 **Repository:** basittv17-creat/SKYCRAFT  
-**Document version:** 1.2 · 2026-12-31 · Fully offline core, child-led narrative, and Scene 01 concept  
+**Document version:** 1.3 · 2026-12-31 · 48-module aircraft quest, mission economy and research-backed educational blueprint  
 **Companion:** [PLAN.md](PLAN.md)
 
 > یہ گیم کے لیے پہلا ماسٹر کمانڈ اور تکنیکی منصوبہ ہے۔ موجودہ مرحلے میں صرف تحقیق، تصویری خاکے، سین ڈیزائن اور دستاویزات کی اجازت ہے۔ Unity پروجیکٹ، گیم کوڈ، APK، AAB، سکرپٹس، خودکار builds یا deployment ابھی شروع نہیں کرنے۔ ہر نیا تکنیکی فیصلہ گیم کی اصل ضروریات، حقیقی ڈیوائس ٹیسٹ اور صارف کی منظوری کے مطابق دستاویزی شکل میں درج ہوگا۔
@@ -278,3 +278,230 @@ The journal shows three educational icons. **Wing / پر**، **Propeller / پر�
 
 **End state:** first tutorial completed; the player knows basic touch movement and has learned the three aircraft-part functions, and the missing journal page remains the overarching mystery. Continue the next numbered scene only after review.
 
+
+
+
+# Level 01 — The Aircraft Quest: Research-backed parts, open-world journeys and mission economy
+
+**Status:** DESIGN ONLY, broad system blueprint; no code, assets for production, playable level, aircraft build or completed gameplay.  
+**Scope:** The next master-plan expansion after Scene 01 (The Missing Page). It establishes the collection list and mission architecture across Designs 03, 05–14; each detailed scene and poster is still to be planned in order.  
+**Aircraft concept:** fictional original civilian strut-equipped high-wing single-piston-engine propeller training aircraft with fixed tricycle landing gear. The game's full-size 3D representation should look structurally credible with recognizable exterior parts, but its fit slots, dependencies, dimensions and mechanics are fictional and not an actual aircraft engineering blueprint.
+
+## A. Research basis — real parts versus game modules
+
+FAA's introductory aeronautical material describes common major structures including fuselage, wings, empennage, landing gear and powerplant. Its overview of aircraft systems further covers engines/propellers, fuel, electrical, ignition, cooling, lubrication and environmental systems. NASA's educational materials explain wing lift, stabilizers, ailerons, rudder, elevator, propulsion and other recognizable parts. Individual part counts are model/configuration dependent; counting fasteners and internal pieces leads to large catalogs. No authoritative fixed number applies to all airplanes, and we have not obtained or reproduced a manufacturer's parts catalog. The 48 below are **48 proposed collectible game modules**, not a real complete bill of materials. One module can represent a paired component or a collection of internal parts; all are presented at conceptual teaching level.
+
+The real-world sources support names and functions. Locations, mission tasks, crafting tokens, economy figures, slots and rewards are invented for SKYCRAFT. Real aircraft production and airworthiness require qualified engineers/technicians, model-specific approved data and appropriate regulatory inspection; the game does not supply dimensions, specifications, actual fabrication instructions, operating procedures or certification. Children never perform dangerous machinery, fuel-handling, electrical or flight operations in real life; all such play is abstract virtual learning under story mentor guidance.
+
+## B. Visual concept board
+
+![SKYCRAFT Level 01 — The Aircraft Quest, eight mobile concept screens](Designs/Posters/02-The-Aircraft-Quest.png)
+
+This new original generated concept board is the exact image shared in chat. Eight screens: parts journal, route/budget planner, earning credits, authorized bank-themed vault logic contest, travel and transport, supervised factory visit, cargo/inventory and virtual assembly. The image is a design reference, not actual gameplay and must not be packaged into the mobile runtime.
+
+Exact original PNG fingerprint (SHA-256): `fa26b105875e9e2a1f5922303ff29e47d14a76d6e52fa580e6675f67b08cee26`.
+
+## C. Complete Level 01 collectible module catalog — 8 systems × 6 modules
+
+Each ID is permanent for design and saves. The source column identifies a fictional approved supplier/education zone; the puzzle column describes the game's safe virtual learning interaction. Every module has its own inspectable 3D model, short general function card (Urdu and English), acquisition milestone and visible pending/obtained/assembled status. Obtainable units may be delivered as a sealed kit; no real sourcing specification or actual construction sequence is implied.
+
+### Group A — Fuselage / بنیادی باڈی (6)
+
+| ID | Module | General purpose | Fictional source and challenge |
+|---|---|---|---|
+| A01 | Body frame | Supports the aircraft's body | Metal Works: identify structural versus cosmetic sample cards |
+| A02 | Bulkhead set | Separates/supports structural sections | Metal Works: match cross-section silhouettes |
+| A03 | Stringer/longitudinal member set | Supports body structure along its length | Metal Works: pattern completion on a toy structural model |
+| A04 | Fuselage exterior panels | Create the outer body surface | Materials Lab: compare general properties of aluminum, steel and composite sample icons |
+| A05 | Cabin floor structure | Supports the cabin interior | Workshop supply depot: distribute fictional cargo weights on a training diagram |
+| A06 | Door/window frame set | Supports openings in the body | Metal Works: match a labeled frame to shape silhouettes |
+
+### Group B — Wings / پَر (6)
+
+| ID | Module | General purpose | Fictional source and challenge |
+|---|---|---|---|
+| B01 | Left wing structural carrier | Represents the left wing structure | Aero Factory: identify left/right model silhouettes |
+| B02 | Right wing structural carrier | Represents the right wing structure | Aero Factory: mirrored pattern logic |
+| B03 | Spar set | Main lengthwise structural members of the wing | Aero Factory: identify the highlighted member by function |
+| B04 | Rib set | Helps give a wing its shape and structure | Aero Factory: sequence abstract shape cards |
+| B05 | Wing exterior panel set | Represents wing outer surfaces | Materials Lab: visual surface-quality comparison |
+| B06 | Wing strut set | External support on the selected strut-equipped concept | Metal Works: match support icons to annotated toy model |
+
+Structural carriers are game-level collection abstractions, not physical extra assemblies counted on top of actual spars and ribs.
+
+### Group C — Tail & flight-control surfaces / دم اور سمت (6)
+
+| ID | Module | General purpose | Fictional source and challenge |
+|---|---|---|---|
+| C01 | Horizontal stabilizer | Helps longitudinal stability | Aero Factory: recognize the horizontal tail surface |
+| C02 | Elevator | Helps control pitch | Learning Lab: associate pitch with a short toy-plane animation |
+| C03 | Vertical stabilizer | Helps directional stability | Aero Factory: match vertical-tail silhouette |
+| C04 | Rudder | Helps control yaw | Learning Lab: arrow-direction matching with a toy plane |
+| C05 | Aileron set | Helps control roll | Learning Lab: identify roll versus pitch versus yaw |
+| C06 | Flap set | Changes wing lift and drag characteristics | Wind exhibit: compare simplified before/after airflow visualization |
+
+### Group D — Landing gear / زمین پر حرکت اور لینڈنگ (6)
+
+| ID | Module | General purpose | Fictional source and challenge |
+|---|---|---|---|
+| D01 | Main landing gear leg set | Supports the airplane on ground | Gear Works: identify load-support icon |
+| D02 | Nose gear unit | Supports front of selected tricycle concept | Gear Works: match front/side silhouette |
+| D03 | Main wheel assemblies | Allow ground movement | Wheel Works: shape/symmetry classification |
+| D04 | Nose wheel assembly | Supports front ground movement | Wheel Works: crate label reasoning |
+| D05 | Brake module | Helps slow ground movement | Learning Lab: friction concept matching with toy wheels |
+| D06 | Tire set | Contact between wheel and surface | Polymer Works: match flexibility and grip sample cards |
+
+### Group E — Powerplant / حرکت پیدا کرنے کا نظام (6)
+
+| ID | Module | General purpose | Fictional source and challenge |
+|---|---|---|---|
+| E01 | Sealed piston engine unit | Produces mechanical power for the propeller | Powerplant Museum: energy-conversion concept quiz, sealed approved game kit |
+| E02 | Propeller unit | Provides thrust by moving air | Wind exhibit: match thrust arrow to a toy propeller animation |
+| E03 | Engine mount module | Represents support for engine | Powerplant supplier: recognize mounting function on an abstract 3D model |
+| E04 | Cowling module | Covers engine area | Powerplant supplier: compare exterior shape cards |
+| E05 | Cooling module | Helps manage engine heat | Training lab: compare heat-transfer sample animations |
+| E06 | Intake/exhaust educational module | Represents air entry and exhaust flow | Powerplant Museum: arrange labeled input/output concept icons, no real routing or fitting |
+
+The engine kit includes its internal parts/lubrication as a simplified sealed module. Never expose actual internal engine-building, fuel handling, tuning, mechanical tolerances, exhaust routing, fastening or test procedures.
+
+### Group F — Fuel & electrical / توانائی اور بجلی (6)
+
+| ID | Module | General purpose | Fictional source and challenge |
+|---|---|---|---|
+| F01 | Fuel tank set | Represents fuel storage | Systems Lab: label a sealed inert model tank |
+| F02 | Fuel delivery module | Represents fuel supply to powerplant | Systems Lab: general supply-to-consumer concept animation, no actual configuration |
+| F03 | Ignition module | Represents system that initiates combustion | Powerplant Museum: identify an energy-conversion concept card |
+| F04 | Battery module | Stores electrical energy | Circuit Center: identify energy storage icon |
+| F05 | Charging module | Helps replenish electrical energy | Circuit Center: compare consumption and replenishment using virtual tokens |
+| F06 | Electrical distribution/wiring module | Represents transfer of electrical power to systems | Circuit Center: connect abstract matching symbols in a puzzle, no real wiring diagram |
+
+No fuel, battery or electrical work is performed physically by the children; real hazards stay outside the interactive mechanics.
+
+### Group G — Flight controls & instruments / کنٹرول اور معلومات (6)
+
+| ID | Module | General purpose | Fictional source and challenge |
+|---|---|---|---|
+| G01 | Control stick/yoke | Pilot input device | Aviation Learning Center: match input to virtual pitch/roll animation |
+| G02 | Pedal set | Pilot directional-control input | Training exhibit: recognize left/right motion |
+| G03 | Flight-control linkage module | Represents transfer of control input | Learning Center: connect abstract same-color puzzle tiles |
+| G04 | Engine-control console | General power-related user input | Simulator exhibit: distinguish purpose of controls on clearly fictional UI |
+| G05 | Flight instrument panel | Presents speed, altitude, attitude and other information | Avionics Lab: match instrument names to purpose |
+| G06 | Radio/navigation unit | Supports communications and navigation | Avionics Lab: fictional map-direction and message recognition |
+
+### Group H — Cabin, finishing & safety / اندرونی حصہ اور حفاظت (6)
+
+| ID | Module | General purpose | Fictional source and challenge |
+|---|---|---|---|
+| H01 | Windshield/window set | Clear viewing surfaces | Glass & Polymer Lab: compare transparency samples |
+| H02 | Seat set | Supports occupants | Cabin Works: fit a seat silhouette into the cabin illustration |
+| H03 | Restraint set | Helps secure occupants | Cabin Works: identify seat belts and safety labels |
+| H04 | Aircraft light set | Helps visibility and identification | Circuit Center: match visual purpose cards rather than real wiring |
+| H05 | Cabin ventilation module | Represents movement of air in cabin | Cabin Works: general airflow illustration challenge |
+| H06 | Hardware and finishing kit | Represents multiple small approved fasteners and protective finishing items | Supply Depot: sort symbolic labels to their purpose (no actual installation parameters) |
+
+Total: **48 modules**. Paired parts count as one game module where specified. Catalog statuses distinguish "knowledge unlocked", "part obtained", "at workshop", "virtual fit complete" so the player never sees a misleading count. Show 0–48 obtained and 0–48 fitted separately. An optional educational glossary can reveal additional real component names without increasing the mandatory count.
+
+## D. Open-world zones, resources and factory learning
+
+All regions in this level are fictional, inspired by broad industrial and mountain environments. No actual supplier or security-sensitive location is used. World map shows travel time, route cost, region unlock requirements, cargo capacity, suppliers and known mission offers. Locations are streamed cells and all required zones are available offline after installation.
+
+| Region/facility | What the player learns and finds | Abstract educational technology |
+|---|---|---|
+| Karakoram Workshop & Village | Mission board, study, journal clues, basic storage, assembly, mentor | Materials cards, virtual measuring/recognition, model inspection |
+| North Metal Works | Group A, B06 and some hardware | General metal properties, forming/shaping as a visual exhibit, quality comparison |
+| Aero Factory and Wind Exhibit | Groups B/C and thrust lessons | General shape, air flow, structural concepts, abstract shape-forming/inspection mini-games |
+| Gear & Wheel Works | Group D | Mechanical support, friction, rubber/metal property demonstration |
+| Powerplant Museum/Supplier | Group E plus sealed systems units | Energy transformation, thrust and heat-management concepts |
+| Circuit Center & Avionics Lab | Groups F/G and H04 | Low-voltage concepts demonstrated with graphical symbols, sensors, instrumentation, electrical energy |
+| Glass/Polymer & Cabin Works | Group H | Transparency, flexibility, material properties, comfort/safety |
+| Port/Depot and Transit Hub | Authorized supplier pickup, packaging and transport | Manifests, inventory, fictional shipping and budget planning |
+| Aviation Learning Center / Training Airfield | Knowledge missions, safe virtual inspection and eventual arcade first flight | Four forces, navigation concepts, virtual civil aviation safety |
+
+Common factory mission flow (fictional game logic):
+- Learn the component's name and general job from a mentor or display.
+- Find an approved supplier on the journal map, choose a travel method, gather fictional resource tokens or qualify for a sealed game kit, and compare displayed cost/reward.
+- Visit the site safely under supervision. Watch a short optional local animated overview of the general material/manufacturing category (shaping, molding, electronics assembly, testing) from the visitor area. No machine settings, process recipes or real construction tolerances are provided.
+- Solve an inspection/shape/material/property/logic mini-game. If failed, give feedback/hints, repeat, or take a valid alternative route. Earn a stamped fictional delivery card.
+- Order, collect or win the corresponding game module, transport it with a suitable fictional cargo slot, and receive it at the workshop. Do not treat ordinary raw metal or found components as real aviation-grade material. Children themselves are never shown operating hazardous machinery.
+- Each module has a small educational animation and knowledge entry. Reuse visuals across groups at Lite quality; no need to reproduce every industrial machine individually.
+
+Resource categories are symbolic: aluminum/metal sample tokens, composite/fabric sample cards, rubber/polymer, clear glazing, electrical/circuit tokens, general workshop supplies, sealed specialist kits and game credits. No actual measurements, chemical recipes, wiring/fastening details, ingredient ratios, tool settings or instructions for making a flightworthy airplane.
+
+## E. Free-choice missions, economy and transportation
+
+### Economy rules
+- Use earned in-game **SkyCredits**, not real money, gambling or paid shortcuts. Start with a small mentor grant (illustrative 600 credits, to be balanced). Clear price labels for fares, authorized rentals, vehicle purchase, cargo freight, contract/order fees and optional cosmetic items. Study and service missions may award a part directly or reduce its game cost.
+- Proposed sample rewards (playtesting required): lesson/quiz 40–100; approved small delivery 100–180; multi-step research 150–300; science-fair/logic contest 200–350; factory contract 200–400 or one module; mentor grant/loan alternative where necessary. Costs and rewards must be tuned so no essential module requires repetitive grinding or one particular mission.
+- Illustrative route choice: a delivery worth 180 credits, bus fare of 60 and cargo charge of 90 leaves 30 net; choosing a grouped shipment or free study award may be better. Show total cost before confirming; no trap choices or irreversible bankruptcy. A free fallback travel method/mentor help is always available when broke.
+- Offers are local and deterministic offline; track quest completion and avoid infinite reward duplication. Replay for learning/practice, with repeatable rewards balanced. No forced ads, accounts, online bidding or paid virtual currency. Optional future free updates are manual only.
+
+### Mission types (mix study, action, story and strategy)
+| Type | Example | Reward |
+|---|---|---|
+| Study | Match parts to functions, airflow and energy concepts | Credits, knowledge stamp, supplier discount |
+| Community service | Help an adult sort nonhazardous cargo labels, deliver a package with approved transport | Credits or module |
+| Logic mystery | Compare harmless witness clues and records about the missing journal page | Story clue, new region |
+| Factory challenge | Identify mismatched symbolic quality card | Part collection authorization |
+| Transport challenge | Choose time/capacity/cost-efficient route or complete a safe arcade course | Credits or delivery waiver |
+| Friendly competition | Timed or untimed science fair, model-plane competition, skill course or nonviolent racing on designated track | Token/credits |
+| Trading | Compare authorized vehicle offers, sell owned in-game vehicles/items, choose freight contracts | Budget strategy |
+| Recovery side story | An antagonist misplaces or steals a harmless clue; return it with a mentor by solving symbolic evidence puzzles | Reputation and reward |
+| Vault challenge | Optional authorized puzzle exhibition with a fictional bank-themed vault set | Contest credits; alternative to other jobs |
+
+### Bank-mystery thrill option — Vault of Patterns
+The main adventure is suitable for children. A bank-themed caper/mystery scene can provide tension, suspense, powerful choices and cinematic security imagery while remaining a wholly fictional, authorized **science-fair escape-room contest**. A story may mention a fictitious theft by an antagonist and the heroes' peaceful recovery of a clue with responsible adults, but they do not rob a real bank, threaten people or earn money from theft. The game never teaches or rewards real lock-breaking, security bypass, surveillance avoidance, entry-point exploitation, alarm disabling, escape routes, violent intimidation or carjacking.
+
+- The contest host grants permission; a clearly fake puzzle chamber uses fantastical colored symbols, light paths, riddles and logic sequences, with theatrical alarms and an optional countdown that can be turned off. Win by solving a self-contained abstract puzzle, not by defeating a real lock or realistic security mechanism. Earn a predetermined contest prize equal to a comparable lawful mission.
+- The player can choose **Vault of Patterns**, **Delivery Contract**, **Research Scholarship** or **Friendly Engineering Contest**. All are valid routes to the same budget/part progression; the vault is completely optional.
+- Mild suspense and mystery are conveyed by rain, distant sound, mysterious notes, a ticking fictional puzzle timer, atmospheric light and story revelations. No jump scares, graphic harm, real-world robbery plans, realistic bank layouts or instructions to evade authorities.
+
+### Vehicles and journeys
+- Start on foot at workshop/village. Later use bus, freight pickup, rented/owned car, rail/coach and authorized cargo vehicle; long-distance journeys use a compact animated map transition. Adult NPCs handle road transport in the child story. The player may control safe fictional arcade driving on a supervised closed course or vehicle mini-game; no real-world driving training or driving without permission.
+- Buy, rent, borrow with authorization, return and trade owned vehicles; transport cargo based on slots and cost. If a story has a vehicle theft or chase, represent the incident through noninstructional cutscenes and a stylized nonviolent recovery/observation puzzle with adults. No stealing vehicles, realistic theft mechanics, attack, police evasion, or reward for harm.
+- Provide free route/mentor help so a player without credits cannot be stranded. Route selection considers destination, affordability, cargo and mission access; travel challenges never hide ways to resume core story.
+- On Lite, map travel between cells, fewer decorative vehicles, simpler traffic and low-detail background props; preserve identical missions and choices. On High/Ultra, optional richer traffic/background movement and scenery.
+
+## F. Virtual workshop assembly and educational progression
+
+1. Journal modules start undiscovered/locked or available, then researched, ordered, collected, delivered, fitted and virtually checked. Duplicate items are prevented by ID; any lost/damaged fictional load can be recovered through a free retry or mentor support. Show both **collected / 48** and **fitted / 48**.
+2. At the workshop, select a collected module card, inspect a rotatable stylized 3D representation and learn its general purpose. The virtual model highlights a broad color-coded semantic destination (aircraft body, wing, tail, ground system, propulsion, cockpit, etc.).
+3. Use swipe/rotate/select to match the symbol and silhouette in a deliberately simplified, non-engineering game slot. The correct virtual answer snaps into a harmless animation showing broad exterior conceptual location. Incorrect choices receive explanation and retry. Do not show actual manufacturing diagrams, exact connection geometry, joint layout, real equipment settings, measurements, torque, fastening sequences, fuel/electrical routing or steps sufficient for construction outside the game.
+4. Show high-quality before/after exterior preview; on Lite use reduced meshes, texture variants and a lightweight static preview when not actively inspecting. One educational model at a time; stream unloaded modules from local install. Mark a module complete only after the puzzle feedback is presented.
+5. A fictional mentor-approved virtual checklist confirms all 48 game modules, completed lessons and abstract quality checks. It is an in-game achievement, never real-world airworthiness certification. Unlock the safe virtual training-airfield chapter and arcade first-flight challenge under mentor guidance.
+6. Player choices affect optional route, cost, credits, clues, reputation and quiz difficulty, not real part correctness or access to essential story. Provide structured data design for each mission and module (ID, title, region, prerequisites, allowed routes, hint, reward, costs, save status, education card, Lite asset variant); no code during planning.
+
+## G. Level 01 milestone map and design-status register
+
+| Milestone | Content | Status |
+|---|---|---|
+| L01-00 | Opening, main menu, story and first educational puzzle | Scene 01 poster and detailed design drafted; no implementation |
+| L01-01 | Map, journal, economy, first supplier and transport | System blueprint drafted in this section; individual scene/UI detailed designs pending |
+| L01-02 | Body modules A01–A06 (6/48) | Catalog and acquisition concept drafted; individual missions pending |
+| L01-03 | Wing modules B01–B06 (12/48) | Catalog and acquisition concept drafted; individual missions pending |
+| L01-04 | Tail/control modules C01–C06 (18/48) | Catalog and acquisition concept drafted; individual missions pending |
+| L01-05 | Landing gear D01–D06 (24/48) | Catalog and acquisition concept drafted; individual missions pending |
+| L01-06 | Powerplant E01–E06 (30/48) | Catalog and acquisition concept drafted; individual missions pending |
+| L01-07 | Fuel/electrical F01–F06 (36/48) | Catalog and acquisition concept drafted; individual missions pending |
+| L01-08 | Flight control/instrument G01–G06 (42/48) | Catalog and acquisition concept drafted; individual missions pending |
+| L01-09 | Cabin/safety H01–H06 (48/48) | Catalog and acquisition concept drafted; individual missions pending |
+| L01-10 | Virtual assembly, inspection and final tutorial flight | Overview drafted; screens, detailed mission and acceptance design pending |
+
+This table is a proposed progression, not a rigid real aircraft assembly order. Some areas and modules can be collected in another valid order, missions can branch, and required educational dependencies must remain comprehensible. **There are zero completed playable levels and zero implemented scenes.** Design 01 (opening) and this cross-system research/visual blueprint have been documented; Design 02 (full character turnaround sheets) and individual detailed roadmap designs 03–18 remain to be completed. The cross-system overview partially informs those future designs, but does not count as completion of each. Future larger aircraft levels remain conceptual only.
+
+### Next individually detailed scene recommendation
+L01-01: **The First Contract** — workshop journal shows 48-module goal, first map opens, the player receives the mentor grant, chooses a study/delivery/contest route and visits the first approved local supplier. This is the next scene to script and illustrate after review of the present blueprint. No code until the owner approves implementation after the master plan is ready.
+
+## H. New blueprint quality and offline acceptance
+For every factory, supplier, mission, route and puzzle, specify its expected learner outcome, optional hint, safe failure/retry, cost and alternative, local assets, Lite representation and save checkpoint. All mandatory content and alternatives are part of the initially installed offline game. Preserve user-visible total collected/fitted counts and credit ledger across region changes and app restart. Verify actual first-level download/installed size and real-device memory before any marketing promise; concept posters are documentation only. No source code, builds, implementation or actual playable content in this phase.
+
+## I. Research references (official educational/general sources, reviewed 2026-12-31)
+
+1. [NASA — Airplane Parts and Function](https://www.nasa.gov/aeronautics/aeronautics-stem/bga/airplane-parts-and-function/) — general aircraft parts and control surfaces.
+2. [NASA — Parts of an Airplane, Grades K–4](https://www.nasa.gov/wp-content/uploads/2023/06/parts-of-an-airplane-k-4.pdf) — child-appropriate part recognition and learning.
+3. [FAA — Pilot’s Handbook of Aeronautical Knowledge, aircraft construction overview](https://www.faa.gov/regulationspolicies/handbooks_manuals/aviation/phak/chapter-3-aircraft-construction) — major aircraft structural categories.
+4. [FAA — Flight Controls](https://www.faa.gov/regulationspolicies/handbooks_manuals/aviation/phak/chapter-6-flight-controls) — general control-system terminology.
+5. [FAA — Aircraft Systems](https://www.faa.gov/regulationspolicies/handbooks_manuals/aviation/phak/chapter-7-aircraft-systems) — general system terminology.
+6. [FAA — Flight Instruments](https://www.faa.gov/regulationspolicies/handbooks_manuals/aviation/phak/chapter-8-flight-instruments) — general instrument categories.
+7. [FAA — Amateur-Built Aircraft Airworthiness Certification](https://www.faa.gov/aircraft/gen_av/ultralights/amateur_built/aw) — explains why real aircraft require formal approval and inspection; cited for distinction from in-game virtual checks.
+
+These links are for the design team's factual grounding, not a real-world construction or flight tutorial to be embedded in children's gameplay. All in-game mission economics, counts and sequences are fictional design proposals.
