@@ -48,6 +48,16 @@ namespace Skycraft
                     if(a) Match("Mirror the bridge  ▲ ■ ●  from right to left","●","■","▲");
                     else Trail("Collect flowers + tea together, deliver at station",2);
                     break;
+                case "W4":
+                    if(a) Trail("Take either track to all three flags",3);
+                    else
+                    {
+                        GUILayout.Label("Rotate the constellation to face north");
+                        GUILayout.Label(new[]{"★ → ★","★ ↓ ★","★ ← ★","★ ↑ ★"}[stage]);
+                        if(GUILayout.Button("Rotate 90°")) stage=(stage+1)%4;
+                        if(GUILayout.Button("Confirm")) { if(stage==3) Award(); else Caption("↑",2); }
+                    }
+                    break;
             }
         }
         void Award()
