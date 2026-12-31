@@ -65,13 +65,89 @@ namespace Skycraft
             "Cabin Works: general airflow illustration challenge",
             "Supply Depot: sort symbolic labels to their purpose (no actual installation parameters)",
         };
+        static readonly string[] Functions={
+            "Supports the aircraft's body",
+            "Separates/supports structural sections",
+            "Supports body structure along its length",
+            "Create the outer body surface",
+            "Supports the cabin interior",
+            "Supports openings in the body",
+            "Represents the left wing structure",
+            "Represents the right wing structure",
+            "Main lengthwise structural members of the wing",
+            "Helps give a wing its shape and structure",
+            "Represents wing outer surfaces",
+            "External support on the selected strut-equipped concept",
+            "Helps longitudinal stability",
+            "Helps control pitch",
+            "Helps directional stability",
+            "Helps control yaw",
+            "Helps control roll",
+            "Changes wing lift and drag characteristics",
+            "Supports the airplane on ground",
+            "Supports front of selected tricycle concept",
+            "Allow ground movement",
+            "Supports front ground movement",
+            "Helps slow ground movement",
+            "Contact between wheel and surface",
+            "Produces mechanical power for the propeller",
+            "Provides thrust by moving air",
+            "Represents support for engine",
+            "Covers engine area",
+            "Helps manage engine heat",
+            "Represents air entry and exhaust flow",
+            "Represents fuel storage",
+            "Represents fuel supply to powerplant",
+            "Represents system that initiates combustion",
+            "Stores electrical energy",
+            "Helps replenish electrical energy",
+            "Represents transfer of electrical power to systems",
+            "Pilot input device",
+            "Pilot directional-control input",
+            "Represents transfer of control input",
+            "General power-related user input",
+            "Presents speed, altitude, attitude and other information",
+            "Supports communications and navigation",
+            "Clear viewing surfaces",
+            "Supports occupants",
+            "Helps secure occupants",
+            "Helps visibility and identification",
+            "Represents movement of air in cabin",
+            "Represents multiple small approved fasteners and protective finishing items",
+        };
         void Exhibit(string part,GUIStyle s)
         {
             int g=part[0]-'A';
             if(g>=Sites.Length) return;
             GUILayout.Label(Sites[g]+" · "+Samples[g],s);
             GUILayout.Label(Demonstrations[g],s);
-            GUILayout.Label(Notes[g*6+part[2]-'1'],s);
+            int pos=g*6+part[2]-'1';
+            GUILayout.Label(Notes[pos],s);
+            string stamp="sample."+part;
+            if(!State.discoveries.Contains(stamp))
+            {
+                GUILayout.Label("Which sample belongs to this gallery?",s);
+                for(int i=0;i<3;i++)
+                {
+                    int opt=(g+(i+pos)%3)%8;
+                    if(!GUILayout.Button(Samples[opt],s)) continue;
+                    if(opt==g) RecordChange(()=>State.discoveries.Add(stamp));
+                    else Caption(Demonstrations[g],3);
+                    return;
+                }
+                return;
+            }
+            GUILayout.Label("✓ "+Samples[g],s);
+            if(State.lessons.Contains(part)) { GUILayout.Label(Functions[pos],s); return; }
+            GUILayout.Label("What does "+JournalIndex[part]+" do?",s);
+            for(int j=0;j<3;j++)
+            {
+                int answer=(pos+(j+pos)%3*7)%48;
+                if(!GUILayout.Button(Functions[answer],s)) continue;
+                if(answer==pos) RecordChange(()=>State.lessons.Add(part));
+                else Caption(Functions[pos],4);
+                return;
+            }
         }
     }
 }
