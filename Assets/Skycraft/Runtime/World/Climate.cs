@@ -9,12 +9,20 @@ namespace Skycraft
             new Color(.98f,.52f,.33f),new Color(.055f,.08f,.19f)};
         readonly string[] hours={"Morning","Noon","Sunset","Night"};
         readonly string[] hoursUr={"صبح","دوپہر","شام","رات"};
+        static readonly int LightKey=Shader.PropertyToID("_SkyDaylight");
+        static readonly Vector4[] daylight={
+            new Vector4(1.08f,1,.87f,1),new Vector4(1,1,1,1),
+            new Vector4(1.1f,.78f,.61f,1),new Vector4(.49f,.61f,.85f,1)
+        };
         GameObject landmark;
         void Climate()
         {
             if(!walker || !follow || localMap) return;
             int t=Mathf.Clamp(DayPeriod,0,3);
             bool rain=PlayerPrefs.GetInt(WeatherKey)==1;
+            var tint=daylight[t];
+            if(rain) tint=Vector4.Lerp(tint,new Vector4(.72f,.79f,.91f,1),.45f);
+            Shader.SetGlobalVector(LightKey,tint);
             follow.backgroundColor=Color.Lerp(skyTones[t],Color.gray,rain?.55f:0);
             if(landmark) landmark.SetActive(State.discoveries.Contains(currentPlace+".1") &&
                 State.discoveries.Contains(currentPlace+".2"));

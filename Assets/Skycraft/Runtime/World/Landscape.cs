@@ -4,13 +4,16 @@ namespace Skycraft
 {
     public sealed partial class SkySession
     {
-        Mesh roundMesh;
+        Mesh roundMesh,nearRound,farRound;
         readonly Vector3[] photoPoints=new Vector3[3], flags=new Vector3[3];
         Paint GroundTint => currentPlace=="W4"?Paint.Sand:currentPlace=="W6"?Paint.Snow:
             currentPlace=="W2"?Paint.Slate:currentPlace=="W5"?Paint.Sky:Paint.Pine;
         void BuildDistrict()
         {
+            EnsureCamera();
             roundMesh=Surfaces.Oval(Vector3.one,12);
+            farRound=Surfaces.Oval(Vector3.one,7);
+            nearRound=SystemInfo.systemMemorySize<=2048?roundMesh:Surfaces.Oval(Vector3.one,24);
             switch(currentPlace) { case "W6": District6(); break;  case "W5": District5(); break;  case "W4": District4(); break;  case "W3": District3(); break;  case "W2": District2(); break;  case "W1": District1(); break; }
         }
         Transform Box(string title,float x,float y,float z,float w,float h,float d,Paint color)
@@ -18,12 +21,20 @@ namespace Skycraft
             Block(new Vector3(x,y,z),new Vector3(w,h,d),color);
             var t=yard.transform.GetChild(yard.transform.childCount-1);
             t.name=title;
+            if(title=="House" || title=="Carriage" || title=="Market stall" || title=="Bark")
+                Detail(t,block,block,w*.73f,d*.73f);
             return t;
+        }
+        void Detail(Transform t,Mesh near,Mesh far,float w,float d)
+        {
+            float range=SystemInfo.systemMemorySize<=2048?9:21;
+            t.gameObject.AddComponent<ScenicForm>().Configure(follow,yardPaint,near,far,
+                farRound,new Vector2(w,d),range,0);
         }
         void Round(string title,float x,float y,float z,float a,float b,float c,Paint color)
         {
             var t=Box(title,x,y,z,a,b,c,color);
-            t.GetComponent<MeshFilter>().sharedMesh=roundMesh;
+            Detail(t,nearRound,farRound,y-b<=.2f || title=="Crown"?a:0,c);
             t.GetComponent<BoxCollider>().size=Vector3.one*1.45f;
         }
         void Peak(float x,float z,float height,Paint cap=Paint.Snow)

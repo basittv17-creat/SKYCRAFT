@@ -53,6 +53,8 @@ namespace Skycraft
             yard=null;
             walkingTo=false;
             movement=lookInput=Vector2.zero;
+            if(nearRound && nearRound!=roundMesh) Destroy(nearRound);
+            if(farRound) Destroy(farRound);
             if(roundMesh) Destroy(roundMesh);
             if(block) Destroy(block);
             yardPaint?.Dispose();

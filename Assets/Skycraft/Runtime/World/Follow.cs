@@ -9,20 +9,24 @@ namespace Skycraft
         Vector2 lookInput;
         Quaternion Heading => Quaternion.Euler(0,bearing,0);
 
+        void EnsureCamera()
+        {
+            if(follow) return;
+            var obj=new GameObject("Valley camera");
+            obj.transform.SetParent(yard.transform,false);
+            follow=obj.AddComponent<Camera>();
+            follow.clearFlags=CameraClearFlags.SolidColor;
+            follow.backgroundColor=Art.Paints.Tint(Art.Paint.Sky);
+            follow.nearClipPlane=.05f;
+            follow.farClipPlane=180;
+            follow.depth=20;
+            follow.cullingMask &= ~(1<<DisplayLayer);
+        }
+
         void LateUpdate()
         {
             if(!InWorld || !walker || framing) return;
-            if(!follow)
-            {
-                var obj=new GameObject("Valley camera");
-                obj.transform.SetParent(yard.transform,false);
-                follow=obj.AddComponent<Camera>();
-                follow.clearFlags=CameraClearFlags.SolidColor;
-                follow.backgroundColor=Art.Paints.Tint(Art.Paint.Sky);
-                follow.nearClipPlane=.05f;
-                follow.farClipPlane=180;
-                follow.depth=20;
-            }
+            EnsureCamera();
             float dt=Mathf.Min(.05f,Time.deltaTime);
             if(Flying)
             {

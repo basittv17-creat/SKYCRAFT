@@ -13,7 +13,7 @@
 
 ## کوڈنگ کا حتمی طریقۂ کار • 2.2
 
-**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 14/144 یعنی 9.72% • آخری S008 • اگلا S011 • [رجسٹر](#ledger)
+**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 15/144 یعنی 10.42% • آخری S011 • اگلا S013 • [رجسٹر](#ledger)
 
 ### ہر نشست کا اصول
 
@@ -791,7 +791,7 @@ flowchart LR
 
 ## مرکزی رجسٹر • main
 
-**مکمل 14 | ادھورے 69 | باقی 61 | کل نامکمل 130 | اگلا S011**
+**مکمل 15 | ادھورے 68 | باقی 61 | کل نامکمل 129 | اگلا S013**
 
 ہر قطار کا درجہ باقی، ادھورا یا مکمل ہوگا۔ مکمل کام کے ثبوت کے لیے اصل سورس کا راستہ اور main کی منفرد کمیٹ کلید لازم ہیں۔
 
@@ -807,7 +807,7 @@ flowchart LR
 | S008 | زبان | طویل متن، قابلِ توسیع بٹن اور سب ٹائٹل | مکمل | Assets/Skycraft/Runtime/Language/Captions.cs, Assets/Skycraft/Runtime/Language/Typesetting.cs, Assets/Skycraft/Runtime/World/Activities.cs | SKY-S008-r02 | — |
 | S009 | بصری بنیاد | ریاضی سے سطحیں، قوسیں اور جالی | مکمل | Assets/Skycraft/Runtime/Art/Surfaces.cs | SKY-S009-r01 | — |
 | S010 | بصری بنیاد | مشترکہ رنگ، سطحیں اور شیڈرز | مکمل | Assets/Skycraft/Runtime/Art/Paints.cs, Assets/Skycraft/Resources/SkySurface.shader | SKY-S010-r01 | — |
-| S011 | بصری بنیاد | روشنی، سائے اور فاصلہ وار تفصیل | ادھورا | Assets/Skycraft/Runtime/Art/ScenicForm.cs | SKY-S011-r01 | ScenicForm کا اصل مناظر سے ربط اور فاصلے کے سائے |
+| S011 | بصری بنیاد | روشنی، سائے اور فاصلہ وار تفصیل | مکمل | Assets/Skycraft/Runtime/Art/ScenicForm.cs, Assets/Skycraft/Runtime/World/Follow.cs, Assets/Skycraft/Runtime/World/Landscape.cs, Assets/Skycraft/Runtime/World/Walking.cs, Assets/Skycraft/Runtime/World/Climate.cs, Assets/Skycraft/Resources/SkySurface.shader | SKY-S011-r02 | — |
 | S012 | بصری بنیاد | کوڈ سے آئیکن، نشان، فریم اور نقشے کی لکیریں | مکمل | Assets/Skycraft/Runtime/Art/MapInk.cs, Assets/Skycraft/Runtime/Language/LanguagePicker.cs | SKY-S012-r01 | — |
 | S013 | کردار | جسم، چہرہ، ہاتھ اور جوڑ | ادھورا | Assets/Skycraft/Runtime/Actors/ActorRig.cs | SKY-S013-r01 | انگلیوں کے جوڑ اور گرفت |
 | S014 | کردار | ایان اور زارا کے لباس و شناخت | ادھورا | Assets/Skycraft/Runtime/Actors/Children.cs | SKY-S014-r01 | زارا کا پچھلا پٹا اور ایان کا بیج |
