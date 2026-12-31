@@ -13,7 +13,7 @@
 
 ## کوڈنگ کا حتمی طریقۂ کار • 2.2
 
-**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 8/144 یعنی 5.56% • آخری S008 • اگلا S009 • [رجسٹر](#ledger)
+**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 9/144 یعنی 6.25% • آخری S009 • اگلا S010 • [رجسٹر](#ledger)
 
 ### ہر نشست کا اصول
 
@@ -791,7 +791,7 @@ flowchart LR
 
 ## مرکزی رجسٹر • main
 
-**مکمل 8 | ادھورے 0 | باقی 136 | اگلا S009**
+**مکمل 9 | ادھورے 0 | باقی 135 | اگلا S010**
 
 ہر قطار کا درجہ باقی، ادھورا یا مکمل ہوگا۔ مکمل کام کے ثبوت کے لیے اصل سورس کا راستہ اور main کی منفرد کمیٹ کلید لازم ہیں۔
 
@@ -805,7 +805,7 @@ flowchart LR
 | S006 | زبان | متن کی کلیدیں، متبادل زبان اور اعداد | مکمل | Assets/Skycraft/Runtime/Language/LanguagePicker.cs, Assets/Skycraft/Runtime/Language/Strings.cs | SKY-S006-r01 | — |
 | S007 | زبان | اردو، عربی، مخلوط سمت اور رسم الخط کی ترتیب | مکمل | Assets/Skycraft/Runtime/Language/LanguagePicker.cs, Assets/Skycraft/Runtime/Language/NativeText.cs | SKY-S007-r01 | — |
 | S008 | زبان | طویل متن، قابلِ توسیع بٹن اور سب ٹائٹل | مکمل | Assets/Skycraft/Runtime/Language/LanguagePicker.cs, Assets/Skycraft/Runtime/Language/NativeText.cs, Assets/Skycraft/Runtime/Language/Captions.cs | SKY-S008-r01 | — |
-| S009 | بصری بنیاد | ریاضی سے سطحیں، قوسیں اور جالی | باقی | — | — | مکمل قطار |
+| S009 | بصری بنیاد | ریاضی سے سطحیں، قوسیں اور جالی | مکمل | Assets/Skycraft/Runtime/Art/Surfaces.cs | SKY-S009-r01 | — |
 | S010 | بصری بنیاد | مشترکہ رنگ، سطحیں اور شیڈرز | باقی | — | — | مکمل قطار |
 | S011 | بصری بنیاد | روشنی، سائے اور فاصلہ وار تفصیل | باقی | — | — | مکمل قطار |
 | S012 | بصری بنیاد | کوڈ سے آئیکن، نشان، فریم اور نقشے کی لکیریں | باقی | — | — | مکمل قطار |
