@@ -38,7 +38,7 @@ namespace Skycraft
                 if (Array.IndexOf(Codes,State.locale) < 0) ShowLanguages();
                 else choosing = false;
             }
-            if (Slot >= 0 && !choosing) { DrawCaption(); return; }
+            if (Slot >= 0 && !choosing) { Menu(); DrawCaption(); return; }
 #if UNITY_ANDROID && !UNITY_EDITOR
             if (Slot >= 0 && NativePicker()) return;
 #endif

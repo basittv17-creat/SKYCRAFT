@@ -1,0 +1,77 @@
+using UnityEngine;
+using Skycraft.Art;
+
+namespace Skycraft
+{
+    public sealed partial class SkySession
+    {
+        public enum Page { Home, Destinations, Story, Explore, Profiles }
+        public Page View { get; private set; }
+        public bool InWorld => !PickingLanguage && (View==Page.Explore || View==Page.Story);
+        Vector2 menuScroll;
+        public void Home() { View=Page.Home; menuScroll=Vector2.zero; }
+
+        void Enter(string region,Page page)
+        {
+            string prior=State.region;
+            bool started=State.storyStarted;
+            State.region=region;
+            if(page==Page.Story) State.storyStarted=true;
+            if(Save()) View=page;
+            else
+            {
+                State.region=prior;
+                State.storyStarted=started;
+                Caption(TextFor(SaveError),4);
+            }
+        }
+
+        void Menu()
+        {
+            Rect safe=Screen.safeArea;
+            float u=Mathf.Clamp(safe.height/8,38,118);
+            var style=new GUIStyle(GUI.skin.button){fontSize=Mathf.RoundToInt(u*.37f*TextScale),wordWrap=true};
+            bool Button(string s) => GUILayout.Button(s,style,GUILayout.MinHeight(u));
+            if(InWorld)
+            {
+                if(GUI.Button(new Rect(safe.x+8,Screen.height-safe.yMax+8,u,u),"☰",style)) Home();
+                return;
+            }
+            float w=Mathf.Min(safe.width*.92f,u*9);
+            var panel=new Rect(safe.center.x-w*.5f,Screen.height-safe.yMax+8,w,safe.height-16);
+            MapInk.Frame(panel);
+            GUILayout.BeginArea(panel,GUI.skin.box);
+            menuScroll=GUILayout.BeginScrollView(menuScroll);
+            GUILayout.Label("SKYCRAFT",new GUIStyle(style){fontSize=(int)(u*.54f)});
+            switch(View)
+            {
+                case Page.Home:
+                    if(Button(TextFor("roam"))) View=Page.Destinations;
+                    if(Button(TextFor("story"))) Enter(State.storyStarted?State.region:Catalog.Home,Page.Story);
+                    if(State.revision>1 && Button(TextFor("continue"))) Enter(State.region,Page.Explore);
+                    if(Button(TextFor("profile")+" "+Number(Slot+1))) View=Page.Profiles;
+                    if(Button(Names[choice>=0 && Codes[choice]==State.locale ? choice :
+                        System.Array.IndexOf(Codes,State.locale)])) ShowLanguages();
+                    TextScale=GUILayout.HorizontalSlider(TextScale,.85f,1.6f,GUILayout.Height(u*.5f));
+                    break;
+                case Page.Destinations:
+                    if(Button("←")) Home();
+                    foreach(var place in Destinations)
+                        if(Button(place.Key+"   "+place.Value)) Enter(place.Key,Page.Explore);
+                    break;
+                case Page.Profiles:
+                    if(Button("←")) Home();
+                    for(int i=0;i<3;i++)
+                        if(Button(TextFor("profile")+" "+Number(i+1)))
+                        {
+                            if(OpenProfile(i)) Home();
+                            else Caption(TextFor(SaveError),4);
+                            break;
+                        }
+                    break;
+            }
+            GUILayout.EndScrollView();
+            GUILayout.EndArea();
+        }
+    }
+}
