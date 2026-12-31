@@ -55,6 +55,7 @@ namespace Skycraft
         void SpawnYard()
         {
             ClearYard();
+            follow=null;
             owner=Slot;
             currentPlace=State.region;
             yard=new GameObject(currentPlace);
@@ -67,6 +68,7 @@ namespace Skycraft
             Block(new Vector3(0,.45f,8),new Vector3(8,.9f,4.45f),Paint.Slate);
             var actor=ActorRig.Child(State.actor,yard.transform);
             actor.transform.position=Vector3.up*.04f;
+            actor.gameObject.layer=2;
             walker=actor.gameObject.AddComponent<CharacterController>();
             walker.height=1.6f;walker.radius=.27f;walker.center=Vector3.up*.8f;
             walker.stepOffset=.28f;walker.skinWidth=.035f;
@@ -75,11 +77,11 @@ namespace Skycraft
 
         void Update()
         {
-            if(!InWorld) { if(yard) yard.SetActive(false); movement=Vector2.zero; return; }
+            if(!InWorld) { if(yard) yard.SetActive(false); movement=lookInput=Vector2.zero; return; }
             if(!yard || owner!=Slot || currentPlace!=State.region) SpawnYard();
             if(!yard.activeSelf) yard.SetActive(true);
             float dt=Mathf.Min(.05f,Time.deltaTime);
-            var direction=new Vector3(movement.x,0,movement.y);
+            var direction=Heading*new Vector3(movement.x,0,movement.y);
             if(direction.sqrMagnitude>.001f)
                 walker.transform.rotation=Quaternion.RotateTowards(walker.transform.rotation,
                     Quaternion.LookRotation(direction),540*dt);

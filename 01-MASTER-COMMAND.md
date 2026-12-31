@@ -13,7 +13,7 @@
 
 ## کوڈنگ کا حتمی طریقۂ کار • 2.2
 
-**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 18/144 یعنی 12.50% • آخری S018 • اگلا S019 • [رجسٹر](#ledger)
+**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 19/144 یعنی 13.19% • آخری S019 • اگلا S020 • [رجسٹر](#ledger)
 
 ### ہر نشست کا اصول
 
@@ -791,7 +791,7 @@ flowchart LR
 
 ## مرکزی رجسٹر • main
 
-**مکمل 18 | ادھورے 0 | باقی 126 | اگلا S019**
+**مکمل 19 | ادھورے 0 | باقی 125 | اگلا S020**
 
 ہر قطار کا درجہ باقی، ادھورا یا مکمل ہوگا۔ مکمل کام کے ثبوت کے لیے اصل سورس کا راستہ اور main کی منفرد کمیٹ کلید لازم ہیں۔
 
@@ -815,7 +815,7 @@ flowchart LR
 | S016 | کردار | چال، تاثرات، نظریں اور گفتگو کی حرکت | مکمل | Assets/Skycraft/Runtime/Actors/Acting.cs | SKY-S016-r01 | — |
 | S017 | کنٹرول | مینو، آزاد سفر اور کہانی | مکمل | Assets/Skycraft/Runtime/Interface/Home.cs, Assets/Skycraft/Runtime/Language/LanguagePicker.cs | SKY-S017-r01 | — |
 | S018 | کنٹرول | پیدل حرکت، تصادم اور سیڑھیاں | مکمل | Assets/Skycraft/Runtime/World/Walking.cs, Assets/Skycraft/Runtime/Core/SkySession.cs, Assets/Skycraft/Runtime/Interface/Home.cs | SKY-S018-r01 | — |
-| S019 | کنٹرول | کیمرہ، زوم، دیوار سے بچاؤ | باقی | — | — | مکمل قطار |
+| S019 | کنٹرول | کیمرہ، زوم، دیوار سے بچاؤ | مکمل | Assets/Skycraft/Runtime/World/Follow.cs, Assets/Skycraft/Runtime/World/Walking.cs, Assets/Skycraft/Runtime/Interface/Home.cs | SKY-S019-r01 | — |
 | S020 | کنٹرول | ایک ہاتھ، کم حرکت، سمت اور کنٹرول کی تبدیلی | باقی | — | — | مکمل قطار |
 | S021 | دنیا | عالمی و مقامی نقشے اور نشان | باقی | — | — | مکمل قطار |
 | S022 | دنیا | علاقہ لوڈ، پرانے علاقے کی صفائی اور واپسی | باقی | — | — | مکمل قطار |

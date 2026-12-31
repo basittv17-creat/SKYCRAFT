@@ -35,6 +35,7 @@ namespace Skycraft
             if(InWorld)
             {
                 WalkPad();
+                CameraPad();
                 if(GUI.Button(new Rect(safe.x+8,Screen.height-safe.yMax+8,u,u),"☰",style)) Home();
                 return;
             }
