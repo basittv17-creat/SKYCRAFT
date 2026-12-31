@@ -39,6 +39,7 @@ namespace Skycraft
             }
             if(InWorld)
             {
+                if(PhotoPanel(safe,u,style)) return;
                 if(localMap) { LocalMap(safe,u,style); return; }
                 if(GUI.Button(new Rect(safe.x+u+14,Screen.height-safe.yMax+8,2.3f*u,u),TextFor("map"),style))
                 {

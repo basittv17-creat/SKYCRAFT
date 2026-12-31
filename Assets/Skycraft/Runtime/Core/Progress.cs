@@ -10,6 +10,14 @@ namespace Skycraft
     {
         public const int Schema = 2;
         public int version, credits, nextGate;
+        [Serializable] public sealed class Frame
+        {
+            public string place, actor;
+            public Vector3 eye, subject;
+            public Quaternion rotation, pose;
+            public int weather, hour;
+        }
+        public List<Frame> album=new List<Frame>();
         public bool ownsVan, companion;
         public List<string> cargo=new List<string>();
         public string region, actor, locale, vehicle, checkpoint, activeJob;
@@ -71,6 +79,7 @@ namespace Skycraft
             if (!Catalog.Playable(actor)) actor = Catalog.Pilot;
             if (!Catalog.Vehicles.ContainsKey(vehicle ?? "")) vehicle = "";
             if (credits < 0 || revision < 0) throw new InvalidDataException("Invalid ledger");
+            album ??= new List<Frame>();
             arrivals ??= new List<Arrival>();
             received = Unique(received, true);
             cargo = Unique(cargo,true);

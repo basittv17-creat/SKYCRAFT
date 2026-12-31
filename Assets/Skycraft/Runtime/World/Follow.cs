@@ -10,7 +10,7 @@ namespace Skycraft
 
         void LateUpdate()
         {
-            if(!InWorld || !walker) return;
+            if(!InWorld || !walker || framing) return;
             if(!follow)
             {
                 var obj=new GameObject("Valley camera");
