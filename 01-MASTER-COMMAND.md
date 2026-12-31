@@ -13,7 +13,7 @@
 
 ## کوڈنگ کا حتمی طریقۂ کار • 2.2
 
-**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 67/144 یعنی 46.53% • آخری P-A03 • اگلا P-A04 • [رجسٹر](#ledger)
+**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 68/144 یعنی 47.22% • آخری P-A04 • اگلا P-A05 • [رجسٹر](#ledger)
 
 ### ہر نشست کا اصول
 
@@ -791,7 +791,7 @@ flowchart LR
 
 ## مرکزی رجسٹر • main
 
-**مکمل 67 | ادھورے 0 | باقی 77 | اگلا P-A04**
+**مکمل 68 | ادھورے 0 | باقی 76 | اگلا P-A05**
 
 ہر قطار کا درجہ باقی، ادھورا یا مکمل ہوگا۔ مکمل کام کے ثبوت کے لیے اصل سورس کا راستہ اور main کی منفرد کمیٹ کلید لازم ہیں۔
 
@@ -880,7 +880,7 @@ flowchart LR
 | P-A01 | پرزہ | Body frame • A01 | مکمل | Assets/Skycraft/Runtime/Story/ModelView.cs | SKY-P-A01-r01 | — |
 | P-A02 | پرزہ | Bulkhead set • A02 | مکمل | Assets/Skycraft/Runtime/Story/ModelView.cs | SKY-P-A02-r01 | — |
 | P-A03 | پرزہ | Stringer/longitudinal member set • A03 | مکمل | Assets/Skycraft/Runtime/Story/ModelView.cs | SKY-P-A03-r01 | — |
-| P-A04 | پرزہ | Fuselage exterior panels • A04 | باقی | — | — | مکمل قطار |
+| P-A04 | پرزہ | Fuselage exterior panels • A04 | مکمل | Assets/Skycraft/Runtime/Story/ModelView.cs | SKY-P-A04-r01 | — |
 | P-A05 | پرزہ | Cabin floor structure • A05 | باقی | — | — | مکمل قطار |
 | P-A06 | پرزہ | Door/window frame set • A06 | باقی | — | — | مکمل قطار |
 | P-B01 | پرزہ | Left wing structural carrier • B01 | باقی | — | — | مکمل قطار |
