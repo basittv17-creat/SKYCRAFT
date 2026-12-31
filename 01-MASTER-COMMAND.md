@@ -13,7 +13,7 @@
 
 ## کوڈنگ کا حتمی طریقۂ کار • 2.2
 
-**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 46/144 یعنی 31.94% • آخری S046 • اگلا S047 • [رجسٹر](#ledger)
+**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 47/144 یعنی 32.64% • آخری S047 • اگلا S048 • [رجسٹر](#ledger)
 
 ### ہر نشست کا اصول
 
@@ -791,7 +791,7 @@ flowchart LR
 
 ## مرکزی رجسٹر • main
 
-**مکمل 46 | ادھورے 0 | باقی 98 | اگلا S047**
+**مکمل 47 | ادھورے 0 | باقی 97 | اگلا S048**
 
 ہر قطار کا درجہ باقی، ادھورا یا مکمل ہوگا۔ مکمل کام کے ثبوت کے لیے اصل سورس کا راستہ اور main کی منفرد کمیٹ کلید لازم ہیں۔
 
@@ -843,7 +843,7 @@ flowchart LR
 | S044 | آزاد کھیل | کلب کا جہاز، ظاہری تبدیلی اور مفت پرواز | مکمل | Assets/Skycraft/Runtime/World/Club.cs, Assets/Skycraft/Runtime/World/Walking.cs, Assets/Skycraft/Runtime/World/Follow.cs, Assets/Skycraft/Runtime/World/Rides.cs, Assets/Skycraft/Runtime/World/Album.cs | SKY-S044-r01 | — |
 | S045 | کہانی | افتتاح، ڈائری اور تین نشان | مکمل | Assets/Skycraft/Runtime/Interface/Home.cs, Assets/Skycraft/Runtime/World/Walking.cs, Assets/Skycraft/Runtime/Story/Journal.cs | SKY-S045-r01 | — |
 | S046 | کہانی | پہلا معاہدہ، لفافہ اور رسید | مکمل | Assets/Skycraft/Runtime/Story/Journal.cs | SKY-S046-r01 | — |
-| S047 | کہانی | مکالمے، اشارے، قبول، روکنا اور چھوڑنا | باقی | — | — | مکمل قطار |
+| S047 | کہانی | مکالمے، اشارے، قبول، روکنا اور چھوڑنا | مکمل | Assets/Skycraft/Runtime/Story/Journal.cs, Assets/Skycraft/Runtime/Story/Offers.cs | SKY-S047-r01 | — |
 | S048 | کہانی | آٹھ سراغ، سمیر اور گم شدہ صفحہ | باقی | — | — | مکمل قطار |
 | S049 | معیشت | بٹوہ اور منفرد رسید | باقی | — | — | مکمل قطار |
 | S050 | معیشت | دکان، واؤچر، ذخیرہ اور ریک | باقی | — | — | مکمل قطار |

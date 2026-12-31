@@ -29,6 +29,7 @@ namespace Skycraft
                 if(GUILayout.Button(TextFor("story"),style)) RecordChange(()=>State.storyStarted=true);
             }
             else StoryPage(style);
+            JobBoard(style);
             GUILayout.EndScrollView();
             GUILayout.EndArea();
             return true;
