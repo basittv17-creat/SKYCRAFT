@@ -45,8 +45,8 @@ namespace Skycraft
                     else KiteTable();
                     break;
                 case "W2":
-                    if(a) Match("Dock labels: star then wave","★","≈");
-                    else Trail("Gold bell → blue roof → clock",3);
+                    if(a) Berths();
+                    else ClockLane();
                     break;
                 case "W3":
                     if(a) Match("Mirror the bridge  ▲ ■ ●  from right to left","●","■","▲");
@@ -72,6 +72,54 @@ namespace Skycraft
                     break;
             }
         }
+        bool ExploringLane => currentPlace=="W2" && showTasks && taskIndex==2;
+        void Berths()
+        {
+            Readout(Say("کشتی کے دونوں نشان گودی پر ملائیں۔","Match both boat markings to the dock."));
+            Readout(stage==0?"▱  ★  ≈":"▱  ✓  ≈");
+            string[] choices={"≈ ★","★ ≈","★ ●"};
+            if(stage==0)
+            {
+                for(int i=0;i<choices.Length;i++)
+                {
+                    if(!ActionButton(choices[i])) continue;
+                    if(i==1) stage=1;
+                    else Caption(i==0?Say("پہلے ستارہ ہے۔","The star comes first."):
+                        Say("دوسرا نشان لہر ہے۔","Look for a wave in second place."),3);
+                    return;
+                }
+            }
+            else
+            {
+                Readout(Say("پہلے نشان کے دائیں کون سا نشان ہے؟","Which sign is right of the first one?"));
+                if(ActionButton("★")) Caption("★ → ≈",2);
+                if(ActionButton("≈")) Award();
+            }
+        }
+
+        void ClockLane()
+        {
+            Readout(Say("بغیر نقشے کے بازار میں ڈھونڈیں۔","Explore the market by sight."));
+            string[] places={Say("سنہری گھنٹی","Gold bell"),Say("نیلی چھت","Blue roof"),Say("گھڑی","Clock")};
+            Readout(Number(stage+1)+" / 3 · "+places[stage]);
+            if(ActionButton(Say("یہاں دیکھیں","Look here")))
+            {
+                if((walker.transform.position-flags[stage]).sqrMagnitude>9)
+                    Caption(Say("دکانوں کے سامنے نشان تلاش کریں۔","Look along the front of the stalls."),3);
+                else if(stage==2) Award();
+                else { Caption("✓ "+places[stage],2); stage++; }
+            }
+            if(ActionButton(TextFor("map")))
+            {
+                // The player may always leave the map-free challenge.
+                showTasks=false;
+                stage=0;
+                localMap=true;
+                movement=lookInput=Vector2.zero;
+                walkingTo=false;
+            }
+        }
+
         void Award()
         {
             var id=TaskId(taskIndex);

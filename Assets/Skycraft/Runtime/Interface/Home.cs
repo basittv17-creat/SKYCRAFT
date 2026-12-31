@@ -47,14 +47,14 @@ namespace Skycraft
                 if(Book(safe,u,style)) return;
                 if(PhotoPanel(safe,u,style)) return;
                 if(localMap) { LocalMap(safe,u,style); return; }
-                if(HudButton(new Rect(safe.x+u+14,Screen.height-safe.yMax+8,2.3f*u,u),TextFor("map"),style))
+                if(!ExploringLane && HudButton(new Rect(safe.x+u+14,Screen.height-safe.yMax+8,2.3f*u,u),TextFor("map"),style))
                 {
                     localMap=true;
                     movement=lookInput=Vector2.zero;
                     walkingTo=false;
                     return;
                 }
-                DrawBearing(safe,u);
+                if(!ExploringLane) DrawBearing(safe,u);
                 Climate();
                 Activities(safe,u,style);
                 if(!WorkshopAction(safe,u,style)) Talk(safe,u,style);
