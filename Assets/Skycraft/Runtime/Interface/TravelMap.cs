@@ -109,15 +109,23 @@ namespace Skycraft
 
         void DrawBearing(Rect safe,float u)
         {
-            if(!walker) return;
+            if(!walker || Option("hideArrow")) return;
             Vector3 pin;
-            if(racing) pin=route.nodes[targetNode];
+            if(walkingTo) pin=goal;
+            else if(racing) pin=route.nodes[targetNode];
             else if(!ReadPin(out pin)) return;
             var offset=Quaternion.Inverse(Heading)*(pin-walker.transform.position);
             var flat=new Vector2(offset.x,-offset.z);
             var origin=new Vector2(safe.center.x,Screen.height-safe.yMax+u*.7f);
             if(flat.magnitude>.6f)
-                MapInk.Line(origin,origin+flat.normalized*u*.45f,4,Paint.Gold);
+            {
+                var direction=flat.normalized;
+                var tip=origin+direction*u*.45f;
+                var wing=new Vector2(-direction.y,direction.x)*u*.13f;
+                MapInk.Line(origin,tip,4,Paint.Gold);
+                MapInk.Line(tip,tip-direction*u*.17f+wing,4,Paint.Gold);
+                MapInk.Line(tip,tip-direction*u*.17f-wing,4,Paint.Gold);
+            }
             HudLabel(new Rect(origin.x+u*.5f,origin.y-12,110,32),Number(Mathf.RoundToInt(flat.magnitude))+" m");
         }
     }
