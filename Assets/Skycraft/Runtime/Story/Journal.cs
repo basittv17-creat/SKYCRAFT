@@ -30,6 +30,7 @@ namespace Skycraft
             }
             else StoryPage(style);
             if(State.storyStarted && State.receipts.Contains("mehr")) Mystery(style);
+            Wallet(style);
             JobBoard(style);
             GUILayout.EndScrollView();
             GUILayout.EndArea();
@@ -60,7 +61,7 @@ namespace Skycraft
             if(!State.receipts.Contains("grant"))
             {
                 if(GUILayout.Button(Say("رحیم کا لفافہ کھولیں","Open Rahim’s envelope")+" +600",s))
-                    RecordChange(()=>{State.credits+=600; State.receipts.Add("grant");});
+                    PayOnce("grant",600);
                 return;
             }
             if(!State.receipts.Contains("mehr"))
