@@ -31,7 +31,7 @@ namespace Skycraft
                     && ActionButton("★ "+((char)('A'+g))+" +200 SC",s)) PayOnce("group."+g,200);
             if(State.region!="W1" && ActionButton("Shuttle → W1 · 0 SC",s))
             {
-                if(RecordChange(()=>{ Unload(); State.region="W1"; State.vehicle="shuttle"; })) journal=false;
+                RideTo("W1",0);
                 return;
             }
             if(ledger) foreach(string id in State.receipts) Readout(id,s);

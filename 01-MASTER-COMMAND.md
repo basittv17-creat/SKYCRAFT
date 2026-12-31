@@ -13,7 +13,7 @@
 
 ## کوڈنگ کا حتمی طریقۂ کار • 2.2
 
-**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 40/144 یعنی 27.78% • آخری S038 • اگلا S039 • [رجسٹر](#ledger)
+**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 41/144 یعنی 28.47% • آخری S039 • اگلا S040 • [رجسٹر](#ledger)
 
 ### ہر نشست کا اصول
 
@@ -793,7 +793,7 @@ flowchart LR
 
 ## مرکزی رجسٹر • main
 
-**مکمل 40 | ادھورے 43 | باقی 61 | کل نامکمل 104 | اگلا S039**
+**مکمل 41 | ادھورے 42 | باقی 61 | کل نامکمل 103 | اگلا S040**
 
 ہر قطار کا درجہ باقی، ادھورا یا مکمل ہوگا۔ مکمل کام کے ثبوت کے لیے اصل سورس کا راستہ اور main کی منفرد کمیٹ کلید لازم ہیں۔
 
@@ -837,7 +837,7 @@ flowchart LR
 | S036 | W5–W6 | مینار کی تصویر اور برف کے عکس | مکمل | Assets/Skycraft/Runtime/World/Activities.cs | SKY-S036-r02 | — |
 | S037 | سفر | سائیکل اور بگی کی شکل و حرکت | مکمل | Assets/Skycraft/Runtime/World/Rides.cs, Assets/Skycraft/Runtime/Actors/ActorRig.cs, Assets/Skycraft/Runtime/Actors/Acting.cs | SKY-S037-r02 | — |
 | S038 | سفر | کشتی، فیری اور پانی پر حرکت | مکمل | Assets/Skycraft/Runtime/World/Rides.cs, Assets/Skycraft/Runtime/World/Follow.cs, Assets/Skycraft/Runtime/World/Walking.cs, Assets/Skycraft/Resources/GlassFloor.shader | SKY-S038-r02 | — |
-| S039 | سفر | بس، ریل، وین، شٹل اور کرایے | ادھورا | Assets/Skycraft/Runtime/Interface/Home.cs, Assets/Skycraft/Runtime/Interface/TravelMap.cs, Assets/Skycraft/Runtime/World/Tickets.cs | SKY-S039-r01 | بالغ ڈرائیور کا سفری منظر، کرایہ اور رسید |
+| S039 | سفر | بس، ریل، وین، شٹل اور کرایے | مکمل | Assets/Skycraft/Runtime/World/Journey.cs, Assets/Skycraft/Runtime/World/Tickets.cs, Assets/Skycraft/Runtime/Interface/Home.cs, Assets/Skycraft/Runtime/Interface/FrontPorch.cs, Assets/Skycraft/Runtime/Story/Wallet.cs | SKY-S039-r02 | — |
 | S040 | سفر | خرید، واپسی، گنجائش اور کارگو منتقلی | ادھورا | Assets/Skycraft/Runtime/Core/Progress.cs, Assets/Skycraft/Runtime/World/Tickets.cs | SKY-S040-r01 | سامان سمیت وین کی فروخت اور تصدیق |
 | S041 | آزاد کھیل | ایان یا زارا اور ساتھی کی تبدیلی | ادھورا | Assets/Skycraft/Runtime/Core/Progress.cs, Assets/Skycraft/Runtime/Interface/Home.cs, Assets/Skycraft/Runtime/World/Residents.cs | SKY-S041-r01 | کلب میں تبدیلی اور اکیلے میں مدد |
 | S042 | آزاد کھیل | فوٹو موڈ اور منظر کے 12 محفوظ ریکارڈ | ادھورا | Assets/Skycraft/Runtime/Core/Progress.cs, Assets/Skycraft/Runtime/Interface/Home.cs, Assets/Skycraft/Runtime/World/Walking.cs, Assets/Skycraft/Runtime/World/Follow.cs, Assets/Skycraft/Runtime/World/Album.cs | SKY-S042-r01 | مکمل البم کا انتخاب اور علاقہ و اداکار کی بحالی |
@@ -963,3 +963,4 @@ flowchart LR
 - S036 · `SKY-S036-r02` · مینار کی تصویر اور برف کے عکس · 38/144 (26.39%) · نامکمل 106 · اگلا S037 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
 - S037 · `SKY-S037-r02` · سائیکل اور بگی کی شکل و حرکت · 39/144 (27.08%) · نامکمل 105 · اگلا S038 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
 - S038 · `SKY-S038-r02` · کشتی، فیری اور پانی پر حرکت · 40/144 (27.78%) · نامکمل 104 · اگلا S039 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
+- S039 · `SKY-S039-r02` · بس، ریل، وین، شٹل اور کرایے · 41/144 (28.47%) · نامکمل 103 · اگلا S040 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔

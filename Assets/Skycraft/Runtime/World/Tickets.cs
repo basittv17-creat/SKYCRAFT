@@ -10,6 +10,7 @@ namespace Skycraft
         void ChooseTravel(string id)
         {
             if(id==State.region) { Enter(id,Page.Explore); return; }
+            offerIndex=-1;
             destination=id;
             menuScroll=Vector2.zero;
             View=Page.Transit;
@@ -59,16 +60,15 @@ namespace Skycraft
                 string info=Number(minutes)+" min · "+(i==0 && boxes>1?Number(boxes)+" trips · ":"")+Catalog.Vehicles[services[i]]+" · "+Number(capacities[i])+" boxes · "
                     + Number(fare)+" SC → "+Number(State.credits-fare);
                 GUI.enabled=State.credits>=fare;
-                bool hit=ActionButton(info,style,GUILayout.MinHeight(u));
+                if(ActionButton(info,style,GUILayout.MinHeight(u))) offerIndex=i;
                 GUI.enabled=true;
-                if(!hit) continue;
-                if(RecordChange(()=>{
-                    State.credits-=fare;
-                    State.region=destination;
-                    State.vehicle=services[i]=="pickup"?"":services[i];
-                    if(destination==Catalog.Home) Unload();
-                })) { View=Page.Explore; Caption(info,3); }
-                return;
+                if(offerIndex!=i) continue;
+                Readout(PlaceName(destination)+" · "+Number(boxes)+" / "+Number(trips*capacities[i]),style);
+                if(ActionButton("✓ "+Say("تصدیق","Confirm")+" · "+Number(fare)+" SC",style))
+                {
+                    RideTo(destination,i);
+                    return;
+                }
             }
         }
     }

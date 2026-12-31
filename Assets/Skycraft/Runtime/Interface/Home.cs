@@ -5,7 +5,7 @@ namespace Skycraft
 {
     public sealed partial class SkySession
     {
-        public enum Page { Home, Destinations, Story, Explore, Profiles, Transit, Settings, DifficultyChoice }
+        public enum Page { Home, Destinations, Story, Explore, Profiles, Transit, Journey, Settings, DifficultyChoice }
         public Page View { get; private set; }
         public bool InWorld => !PickingLanguage && (View==Page.Explore || View==Page.Story);
         Vector2 menuScroll;
@@ -35,6 +35,7 @@ namespace Skycraft
             float u=Mathf.Clamp(safe.height/8,38,118);
             var style=new GUIStyle(GUI.skin.button){fontSize=Mathf.RoundToInt(u*.37f*TextScale),wordWrap=true};
             bool Button(string s) => ActionButton(s,style,GUILayout.MinHeight(u));
+            if(View==Page.Journey) { TravelScene(safe,u,style); return; }
             if(View==Page.Destinations && !listMode)
             {
                 WorldMap(safe,u,style);
