@@ -105,6 +105,7 @@ namespace Skycraft
             walker.GetComponent<ActorRig>().ReduceMotion=Option("reduce");
             AdvanceRoute();
             Residents();
+            if(Flying) { ClubStep(dt); return; }
             var direction=TravelDirection();
             if(direction.sqrMagnitude>.001f)
                 walker.transform.rotation=Quaternion.RotateTowards(walker.transform.rotation,

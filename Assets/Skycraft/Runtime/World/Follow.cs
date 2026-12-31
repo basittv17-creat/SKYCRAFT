@@ -23,6 +23,12 @@ namespace Skycraft
                 follow.depth=20;
             }
             float dt=Mathf.Min(.05f,Time.deltaTime);
+            if(Flying)
+            {
+                follow.transform.SetPositionAndRotation(walker.transform.position+Heading*new Vector3(0,4,-10),
+                    Heading*Quaternion.Euler(18,0,0));
+                return;
+            }
             bearing=Mathf.Repeat(bearing+lookInput.x*(Option("reduce")?44:92)*dt,360);
             zoom=Mathf.Clamp(zoom-lookInput.y*3*dt,1.6f,8);
             var focus=walker.transform.position+Vector3.up*1.21f;

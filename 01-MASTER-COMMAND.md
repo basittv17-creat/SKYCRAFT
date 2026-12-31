@@ -13,7 +13,7 @@
 
 ## کوڈنگ کا حتمی طریقۂ کار • 2.2
 
-**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 43/144 یعنی 29.86% • آخری S043 • اگلا S044 • [رجسٹر](#ledger)
+**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 44/144 یعنی 30.56% • آخری S044 • اگلا S045 • [رجسٹر](#ledger)
 
 ### ہر نشست کا اصول
 
@@ -791,7 +791,7 @@ flowchart LR
 
 ## مرکزی رجسٹر • main
 
-**مکمل 43 | ادھورے 0 | باقی 101 | اگلا S044**
+**مکمل 44 | ادھورے 0 | باقی 100 | اگلا S045**
 
 ہر قطار کا درجہ باقی، ادھورا یا مکمل ہوگا۔ مکمل کام کے ثبوت کے لیے اصل سورس کا راستہ اور main کی منفرد کمیٹ کلید لازم ہیں۔
 
@@ -840,7 +840,7 @@ flowchart LR
 | S041 | آزاد کھیل | ایان یا زارا اور ساتھی کی تبدیلی | مکمل | Assets/Skycraft/Runtime/Core/Progress.cs, Assets/Skycraft/Runtime/Interface/Home.cs, Assets/Skycraft/Runtime/World/Residents.cs | SKY-S041-r01 | — |
 | S042 | آزاد کھیل | فوٹو موڈ اور منظر کے 12 محفوظ ریکارڈ | مکمل | Assets/Skycraft/Runtime/Core/Progress.cs, Assets/Skycraft/Runtime/Interface/Home.cs, Assets/Skycraft/Runtime/World/Walking.cs, Assets/Skycraft/Runtime/World/Follow.cs, Assets/Skycraft/Runtime/World/Album.cs | SKY-S042-r01 | — |
 | S043 | آزاد کھیل | اپنا راستہ، آئیکن اور مقامی بہترین وقت | مکمل | Assets/Skycraft/Runtime/World/Routes.cs, Assets/Skycraft/Runtime/World/Walking.cs, Assets/Skycraft/Runtime/Interface/TravelMap.cs, Assets/Skycraft/Runtime/World/Album.cs, Assets/Skycraft/Runtime/Core/Progress.cs | SKY-S043-r01 | — |
-| S044 | آزاد کھیل | کلب کا جہاز، ظاہری تبدیلی اور مفت پرواز | باقی | — | — | مکمل قطار |
+| S044 | آزاد کھیل | کلب کا جہاز، ظاہری تبدیلی اور مفت پرواز | مکمل | Assets/Skycraft/Runtime/World/Club.cs, Assets/Skycraft/Runtime/World/Walking.cs, Assets/Skycraft/Runtime/World/Follow.cs, Assets/Skycraft/Runtime/World/Rides.cs, Assets/Skycraft/Runtime/World/Album.cs | SKY-S044-r01 | — |
 | S045 | کہانی | افتتاح، ڈائری اور تین نشان | باقی | — | — | مکمل قطار |
 | S046 | کہانی | پہلا معاہدہ، لفافہ اور رسید | باقی | — | — | مکمل قطار |
 | S047 | کہانی | مکالمے، اشارے، قبول، روکنا اور چھوڑنا | باقی | — | — | مکمل قطار |

@@ -10,7 +10,7 @@ namespace Skycraft
         float oldFov;
         bool PhotoPanel(Rect safe,float u,GUIStyle style)
         {
-            if(!walker || !follow || localMap || currentPlace!=State.region) return false;
+            if(Flying || !walker || !follow || localMap || currentPlace!=State.region) return false;
             Rect r=new Rect(safe.center.x-1.5f*u,Screen.height-safe.yMax+u*1.4f,3*u,.7f*u);
             if(!framing)
             {

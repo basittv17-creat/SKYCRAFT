@@ -91,6 +91,19 @@ namespace Skycraft
         {
             if(!walker || showTasks) return;
             var r=new Rect(safe.xMax-2.5f*u,Screen.height-safe.yMax+u,2.4f*u,.7f*u);
+            if(Flying)
+            {
+                if(GUI.Button(r,"Return")) LandClub();
+                return;
+            }
+            if(riding=="")
+            {
+                var launch=new Rect(safe.x+u*.15f,Screen.height-safe.yMax+u*1.2f,u*2,.75f*u);
+                if(GUI.Button(launch,"Fly")) { LaunchClub(); return; }
+                launch.x+=launch.width;
+                if(GUI.Button(launch,"Paint "+Number(PlayerPrefs.GetInt(FinishKey)+1)))
+                    PlayerPrefs.SetInt(FinishKey,(PlayerPrefs.GetInt(FinishKey)+1)%3);
+            }
             if(riding!="")
             {
                 if(GUI.Button(r,OnWater?"Dock":"Walk")) { if(OnWater) Sail(""); else Mount(""); }
