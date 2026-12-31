@@ -49,6 +49,7 @@ namespace Skycraft
                 }
                 DrawBearing(safe,u);
                 Climate();
+                Activities(safe,u,style);
                 WalkPad();
                 CameraPad();
                 TapGround();

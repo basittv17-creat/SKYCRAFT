@@ -1,0 +1,133 @@
+using UnityEngine;
+namespace Skycraft
+{
+    public sealed partial class SkySession
+    {
+        int taskIndex,stage,visited;
+        bool showTasks;
+        string TaskId(int n)=>currentPlace+"."+n;
+        void ResetActivities() { showTasks=false; taskIndex=stage=visited=0; }
+
+        void Activities(Rect safe,float u,GUIStyle style)
+        {
+            if(!walker || !follow || currentPlace!=State.region || owner!=Slot) return;
+            var button=new Rect(safe.xMax-2.5f*u,Screen.height-safe.yMax+5,2.45f*u,u*.8f);
+            if(GUI.Button(button,showTasks?"×":(State.locale=="ur-PK"?"سرگرمیاں":"Tasks"),style))
+                showTasks=!showTasks;
+            if(!showTasks) return;
+            float w=Mathf.Min(4.6f*u,safe.width*.42f);
+            GUILayout.BeginArea(new Rect(safe.xMax-w,button.yMax,w,u*3.9f),GUI.skin.box);
+            if(taskIndex==0)
+            {
+                for(int i=1;i<=2;i++)
+                    if(GUILayout.Button(currentPlace+" · "+Number(i)+(State.discoveries.Contains(TaskId(i))?" ✓":" +50"),style,GUILayout.Height(u)))
+                    { taskIndex=i; stage=visited=0; }
+            }
+            else
+            {
+                if(GUILayout.Button("←")) { taskIndex=stage=visited=0; }
+                else RunTask();
+            }
+            GUILayout.EndArea();
+        }
+
+        void RunTask()
+        {
+            bool a=taskIndex==1;
+            switch(currentPlace)
+            {
+                case "W1":
+                    if(a) PhotoTask("Bridge + roof + peak",false);
+                    else Match("Kite tails: triangle, square, circle","▲","■","●");
+                    break;
+            }
+        }
+        void Award()
+        {
+            var id=TaskId(taskIndex);
+            if(!State.discoveries.Contains(id))
+            {
+                State.discoveries.Add(id);
+                State.credits+=50;
+                if(!Save())
+                {
+                    State.credits-=50;
+                    State.discoveries.Remove(id);
+                    Caption(TextFor(SaveError),4);
+                    return;
+                }
+                Caption("+50 · "+id,3);
+            }
+            else Caption("✓ "+id,2);
+            ResetActivities();
+        }
+        void PhotoTask(string title,bool night)
+        {
+            GUILayout.Label(title);
+            int count=0;
+            foreach(var p in photoPoints)
+            {
+                var v=follow.WorldToViewportPoint(p);
+                if(v.z>0 && v.x>.01f && v.x<.99f && v.y>.01f && v.y<.99f) count++;
+            }
+            GUILayout.Label(Number(count)+" / 3");
+            if(GUILayout.Button("◎",GUILayout.MinHeight(38)))
+            {
+                if(count==3 && (!night || DayPeriod==3))
+                {
+                    PlayerPrefs.SetString("sky.frame."+Slot+"."+TaskId(taskIndex),
+                        JsonUtility.ToJson(new Shot{position=follow.transform.position,rotation=follow.transform.rotation,period=DayPeriod}));
+                    Award();
+                }
+                else Caption(night && DayPeriod!=3?"Map → Night":"Move back and rotate the camera",3);
+            }
+        }
+        [System.Serializable] sealed class Shot { public Vector3 position; public Quaternion rotation; public int period; }
+
+        void Match(string prompt,params string[] items)
+        {
+            GUILayout.Label(prompt);
+            GUILayout.Label(Number(stage)+" / "+Number(items.Length));
+            GUILayout.BeginHorizontal();
+            for(int j=0;j<items.Length;j++)
+            {
+                int i=(j+1)%items.Length;
+                if(!GUILayout.Button(items[i],GUILayout.MinHeight(38))) continue;
+                if(i==stage)
+                {
+                    if(stage+1==items.Length) Award();
+                    else stage++;
+                }
+                else Caption("→ "+items[stage],2);
+                break;
+            }
+            GUILayout.EndHorizontal();
+        }
+
+        void Trail(string title,int total,bool any=false)
+        {
+            GUILayout.Label(title);
+            GUILayout.BeginHorizontal();
+            for(int i=0;i<total;i++)
+            {
+                if((visited&(1<<i))!=0) continue;
+                var p=flags[i];
+                float distance=Vector3.Distance(walker.transform.position,p);
+                if(!GUILayout.Button(Number(i+1)+" · "+Number(Mathf.RoundToInt(distance))+"m",GUILayout.MinHeight(42))) continue;
+                if(distance>2.6f)
+                {
+                    PlayerPrefs.SetInt(PinKey,Mathf.RoundToInt(200+p.z*10)*401+Mathf.RoundToInt(200+p.x*10));
+                    Caption("→ "+Number(i+1),2);
+                }
+                else if(any || i==stage)
+                {
+                    if(stage+1==total) Award();
+                    else { visited|=1<<i; stage++; }
+                }
+                else Caption("→ "+Number(stage+1),2);
+                break;
+            }
+            GUILayout.EndHorizontal();
+        }
+    }
+}

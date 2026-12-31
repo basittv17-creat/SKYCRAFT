@@ -14,7 +14,7 @@ namespace Skycraft
             Box("Workshop shutters",11,1.15f,10.94f,3,2.3f,.1f,Paint.Sea);
             Bridge();
             for(int i=-3;i<=3;i++) Tree(i*5,18);
-            PhotoTargets("Bridge", "Workshop", "Peak");
+            PhotoTargets("Bridge", "Workshop shutters", "Peak");
         }
     }
 }

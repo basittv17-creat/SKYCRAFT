@@ -13,7 +13,7 @@
 
 ## کوڈنگ کا حتمی طریقۂ کار • 2.2
 
-**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 25/144 یعنی 17.36% • آخری S025 • اگلا S026 • [رجسٹر](#ledger)
+**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 26/144 یعنی 18.06% • آخری S026 • اگلا S027 • [رجسٹر](#ledger)
 
 ### ہر نشست کا اصول
 
@@ -791,7 +791,7 @@ flowchart LR
 
 ## مرکزی رجسٹر • main
 
-**مکمل 25 | ادھورے 0 | باقی 119 | اگلا S026**
+**مکمل 26 | ادھورے 0 | باقی 118 | اگلا S027**
 
 ہر قطار کا درجہ باقی، ادھورا یا مکمل ہوگا۔ مکمل کام کے ثبوت کے لیے اصل سورس کا راستہ اور main کی منفرد کمیٹ کلید لازم ہیں۔
 
@@ -822,7 +822,7 @@ flowchart LR
 | S023 | دنیا | قریبی کردار، روزمرہ معمول اور ہجوم | مکمل | Assets/Skycraft/Runtime/World/Residents.cs, Assets/Skycraft/Runtime/World/Walking.cs | SKY-S023-r01 | — |
 | S024 | دنیا | وقت، موسم اور مستقل مقامی تبدیلیاں | مکمل | Assets/Skycraft/Runtime/World/Climate.cs, Assets/Skycraft/Runtime/World/Walking.cs, Assets/Skycraft/Runtime/Interface/Home.cs, Assets/Skycraft/Runtime/Interface/TravelMap.cs | SKY-S024-r01 | — |
 | S025 | W1–W2 | قراقرم، گاؤں، پل اور ورکشاپ | مکمل | Assets/Skycraft/Runtime/World/District1.cs, Assets/Skycraft/Runtime/World/Walking.cs, Assets/Skycraft/Runtime/World/Landscape.cs | SKY-S025-r01 | — |
-| S026 | W1–W2 | پتنگ اور پہاڑی تصویر کی سرگرمیاں | باقی | — | — | مکمل قطار |
+| S026 | W1–W2 | پتنگ اور پہاڑی تصویر کی سرگرمیاں | مکمل | Assets/Skycraft/Runtime/World/Activities.cs, Assets/Skycraft/Runtime/World/Walking.cs, Assets/Skycraft/Runtime/Interface/Home.cs, Assets/Skycraft/Runtime/World/District1.cs | SKY-S026-r01 | — |
 | S027 | W1–W2 | بازار، فیری، بندرگاہ اور گودام | باقی | — | — | مکمل قطار |
 | S028 | W1–W2 | گودی کے نشان اور گلی تلاش کرنا | باقی | — | — | مکمل قطار |
 | S029 | W3–W4 | وادی، کھیت، ٹرین اور اسٹیشن | باقی | — | — | مکمل قطار |

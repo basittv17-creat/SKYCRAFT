@@ -72,6 +72,7 @@ namespace Skycraft
             for(int i=1;i<=5;i++) Block(new Vector3(0,i*.09f,3+i*.55f),
                 new Vector3(4,i*.18f,.55f),Paint.Sand);
             Block(new Vector3(0,.45f,8),new Vector3(8,.9f,4.45f),Paint.Slate);
+            ResetActivities();
             BuildDistrict();
             var actor=ActorRig.Child(State.actor,yard.transform);
             actor.transform.position=Vector3.up*.04f;
