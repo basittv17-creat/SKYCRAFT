@@ -53,7 +53,11 @@ namespace Skycraft
                 if(ActionButton(Zones[i],s))
                 {
                     if(i!=part[0]-'A') Caption(Zones[i]+" → "+Demonstrations[i],4);
-                    else if(RecordChange(()=>State.fitted.Add(part)))
+                    else if(RecordChange(()=>
+                    {
+                        State.fitted.Add(part);
+                        if(part=="A01" && !State.discoveries.Contains("blue.chest")) State.discoveries.Add("blue.chest");
+                    }))
                     {
                         installedView=true;
                         snapTime=Time.unscaledTime;

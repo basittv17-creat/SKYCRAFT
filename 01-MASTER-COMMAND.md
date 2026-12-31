@@ -13,7 +13,7 @@
 
 ## کوڈنگ کا حتمی طریقۂ کار • 2.2
 
-**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 46/144 یعنی 31.94% • آخری S045 • اگلا S046 • [رجسٹر](#ledger)
+**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 47/144 یعنی 32.64% • آخری S046 • اگلا S047 • [رجسٹر](#ledger)
 
 ### ہر نشست کا اصول
 
@@ -793,7 +793,7 @@ flowchart LR
 
 ## مرکزی رجسٹر • main
 
-**مکمل 46 | ادھورے 37 | باقی 61 | کل نامکمل 98 | اگلا S046**
+**مکمل 47 | ادھورے 36 | باقی 61 | کل نامکمل 97 | اگلا S047**
 
 ہر قطار کا درجہ باقی، ادھورا یا مکمل ہوگا۔ مکمل کام کے ثبوت کے لیے اصل سورس کا راستہ اور main کی منفرد کمیٹ کلید لازم ہیں۔
 
@@ -844,7 +844,7 @@ flowchart LR
 | S043 | آزاد کھیل | اپنا راستہ، آئیکن اور مقامی بہترین وقت | مکمل | Assets/Skycraft/Runtime/World/Routes.cs, Assets/Skycraft/Runtime/World/Walking.cs, Assets/Skycraft/Runtime/Interface/TravelMap.cs, Assets/Skycraft/Runtime/World/Album.cs, Assets/Skycraft/Runtime/Core/Progress.cs | SKY-S043-r01 | — |
 | S044 | آزاد کھیل | کلب کا جہاز، ظاہری تبدیلی اور مفت پرواز | مکمل | Assets/Skycraft/Runtime/World/Livery.cs, Assets/Skycraft/Runtime/World/Club.cs, Assets/Skycraft/Runtime/World/Rides.cs, Assets/Skycraft/Runtime/World/Follow.cs, Assets/Skycraft/Runtime/World/Walking.cs, Assets/Skycraft/Runtime/Core/Progress.cs, Assets/Skycraft/Runtime/Interface/Home.cs, Assets/Skycraft/Runtime/Language/LanguagePicker.cs | SKY-S044-r02 | — |
 | S045 | کہانی | افتتاح، ڈائری اور تین نشان | مکمل | Assets/Skycraft/Runtime/Story/Opening.cs, Assets/Skycraft/Runtime/Story/Journal.cs, Assets/Skycraft/Runtime/Core/Progress.cs, Assets/Skycraft/Runtime/Interface/Home.cs, Assets/Skycraft/Runtime/Interface/FrontPorch.cs, Assets/Skycraft/Runtime/World/Walking.cs, Assets/Skycraft/Runtime/World/Follow.cs, Assets/Skycraft/Runtime/World/Arrival.cs | SKY-S045-r02 | — |
-| S046 | کہانی | پہلا معاہدہ، لفافہ اور رسید | ادھورا | Assets/Skycraft/Runtime/Story/Journal.cs | SKY-S046-r01 | پہلے معاہدے کے اقدامات اور پہلے حاصل کارڈ کی مطابقت |
+| S046 | کہانی | پہلا معاہدہ، لفافہ اور رسید | مکمل | Assets/Skycraft/Runtime/Story/Journal.cs, Assets/Skycraft/Runtime/Story/Contract.cs, Assets/Skycraft/Runtime/Story/Offers.cs, Assets/Skycraft/Runtime/Story/Fit.cs | SKY-S046-r02 | — |
 | S047 | کہانی | مکالمے، اشارے، قبول، روکنا اور چھوڑنا | ادھورا | Assets/Skycraft/Runtime/Story/Journal.cs, Assets/Skycraft/Runtime/Story/Offers.cs | SKY-S047-r01 | پیشکش، مشکل، محفوظ قدم اور مفت واپسی |
 | S048 | کہانی | آٹھ سراغ، سمیر اور گم شدہ صفحہ | ادھورا | Assets/Skycraft/Runtime/Story/Journal.cs, Assets/Skycraft/Runtime/Story/Mystery.cs | SKY-S048-r01 | بارش کا معمہ، ملاقات اور دستخط |
 | S049 | معیشت | بٹوہ اور منفرد رسید | ادھورا | Assets/Skycraft/Runtime/Story/Wallet.cs, Assets/Skycraft/Runtime/Story/Journal.cs | SKY-S049-r01 | ہر خرچ اور انعام کی علیحدہ رسید |
@@ -969,3 +969,4 @@ flowchart LR
 - S042 · `SKY-S042-r02` · فوٹو موڈ اور منظر کے 12 محفوظ ریکارڈ · 44/144 (30.56%) · نامکمل 100 · اگلا S044 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
 - S044 · `SKY-S044-r02` · کلب کا جہاز، ظاہری تبدیلی اور مفت پرواز · 45/144 (31.25%) · نامکمل 99 · اگلا S045 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
 - S045 · `SKY-S045-r02` · افتتاح، ڈائری اور تین نشان · 46/144 (31.94%) · نامکمل 98 · اگلا S046 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
+- S046 · `SKY-S046-r02` · پہلا معاہدہ، لفافہ اور رسید · 47/144 (32.64%) · نامکمل 97 · اگلا S047 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔

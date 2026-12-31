@@ -14,7 +14,13 @@ namespace Skycraft
                     if(State.receipts.Contains("job."+id)) { Readout("✓ "+id); continue; }
                     if(ActionButton((State.pausedJobs.Contains(id)?"▶ ":"+ ")+id,s))
                     {
-                        RecordChange(()=>{ State.activeJob=id; State.pausedJobs.Remove(id); });
+                        RecordChange(()=>
+                        {
+                            State.activeJob=id;
+                            State.pausedJobs.Remove(id);
+                            if(State.receipts.Contains("mehr") && !State.discoveries.Contains("contract.route"))
+                                State.discoveries.Add("contract.route");
+                        });
                         return;
                     }
                 }

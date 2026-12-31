@@ -52,7 +52,7 @@ namespace Skycraft
             WorkshopStore(style);
             Inspection(style);
             Wallet(style);
-            JobBoard(style);
+            if(!contractBoard || State.discoveries.Contains("contract.route") || !State.receipts.Contains("mehr")) JobBoard(style);
             GUILayout.EndScrollView();
             GUILayout.EndArea();
             return true;
@@ -102,25 +102,7 @@ namespace Skycraft
                     }
                 return;
             }
-            if(!State.receipts.Contains("grant"))
-            {
-                if(ActionButton(Say("رحیم کا لفافہ کھولیں","Open Rahim’s envelope")+" +600",s))
-                    PayOnce("grant",600);
-                return;
-            }
-            if(!State.receipts.Contains("mehr"))
-            {
-                Readout(Say("مہر: نیلا پر اور تین نقطے ملاؤ۔","Mehr: Find the blue wing with three dots."),s);
-                foreach(string card in new[]{"Blue wing ••","Blue wing •••","Blue bird •••"})
-                    if(ActionButton(card,s))
-                    {
-                        if(card=="Blue wing •••") RecordChange(()=>State.receipts.Add("mehr"));
-                        else Caption(Say("نقطے اور شکل دونوں دیکھو۔","Check both shape and count."),3);
-                        return;
-                    }
-                return;
-            }
-            Readout("A01 · "+JournalIndex["A01"]+(State.received.Contains("A01")?" ✓":" → W1"),s);
+            FirstContract(s);
         }
     }
 }
