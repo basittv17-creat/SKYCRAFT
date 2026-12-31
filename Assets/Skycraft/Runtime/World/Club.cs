@@ -10,6 +10,7 @@ namespace Skycraft
         string FinishKey=>"sky.finish."+Slot;
         void LaunchClub(bool personal=false)
         {
+            cockpit=false;
             runway=walker.transform.position;
             riding="club";
             walkingTo=false;
@@ -63,7 +64,7 @@ namespace Skycraft
             if(point.x*point.x+point.z*point.z>36*36)
                 bearing=Mathf.MoveTowardsAngle(bearing,Mathf.Atan2(-point.x,-point.z)*Mathf.Rad2Deg,dt*160);
             var offset=Heading*Vector3.forward*(dt*8);
-            offset.y=Mathf.Clamp(point.y+movement.y*dt*5,17,32)-point.y;
+            offset.y=Mathf.Clamp(levelAssist?Mathf.MoveTowards(point.y,20,dt*4):point.y+movement.y*dt*5,17,32)-point.y;
             walker.Move(offset);
             walker.transform.rotation=Heading*Quaternion.Euler(-movement.y*14,0,-movement.x*22);
             if(!Option("reduce")) propeller.Rotate(0,0,dt*680);

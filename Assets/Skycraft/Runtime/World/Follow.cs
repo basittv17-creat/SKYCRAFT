@@ -4,6 +4,7 @@ namespace Skycraft
     public sealed partial class SkySession
     {
         Camera follow;
+        bool cockpit,levelAssist;
         float bearing, zoom=4.6f, reach=4.6f;
         Vector2 lookInput;
         Quaternion Heading => Quaternion.Euler(0,bearing,0);
@@ -25,6 +26,12 @@ namespace Skycraft
             float dt=Mathf.Min(.05f,Time.deltaTime);
             if(Flying)
             {
+                if(cockpit)
+                {
+                    follow.transform.SetPositionAndRotation(walker.transform.position+Heading*new Vector3(0,.91f,.55f),
+                        Heading*Quaternion.Euler(5-movement.y*8,0,-movement.x*12));
+                    return;
+                }
                 follow.transform.SetPositionAndRotation(walker.transform.position+Heading*new Vector3(0,4,-10),
                     Heading*Quaternion.Euler(18,0,0));
                 return;
