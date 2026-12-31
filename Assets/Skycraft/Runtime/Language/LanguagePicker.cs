@@ -39,6 +39,9 @@ namespace Skycraft
                 else choosing = false;
             }
             if (Slot >= 0 && !choosing) return;
+#if UNITY_ANDROID && !UNITY_EDITOR
+            if (Slot >= 0 && NativePicker()) return;
+#endif
             var safe = Screen.safeArea;
             float unit = Mathf.Clamp(safe.height / 8f,42f,120f);
             var button = new GUIStyle(GUI.skin.button) {
