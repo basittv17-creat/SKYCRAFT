@@ -11,7 +11,7 @@ namespace Skycraft
         void BuildDistrict()
         {
             roundMesh=Surfaces.Oval(Vector3.one,12);
-            switch(currentPlace) { case "W1": District1(); break; }
+            switch(currentPlace) { case "W2": District2(); break;  case "W1": District1(); break; }
         }
         Transform Box(string title,float x,float y,float z,float w,float h,float d,Paint color)
         {
