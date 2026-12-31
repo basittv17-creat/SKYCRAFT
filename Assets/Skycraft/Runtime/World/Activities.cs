@@ -44,6 +44,10 @@ namespace Skycraft
                     if(a) Match("Dock labels: star then wave","★","≈");
                     else Trail("Gold bell → blue roof → clock",3);
                     break;
+                case "W3":
+                    if(a) Match("Mirror the bridge  ▲ ■ ●  from right to left","●","■","▲");
+                    else Trail("Collect flowers + tea together, deliver at station",2);
+                    break;
             }
         }
         void Award()
