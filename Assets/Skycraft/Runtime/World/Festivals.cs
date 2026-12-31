@@ -71,7 +71,7 @@ namespace Skycraft
                     }
                     break;
                 case "W5":
-                    root.localPosition=new Vector3(-11,1.4f,12);
+                    root.localPosition=new Vector3(-11,1.4f,-18);
                     Prop("Route card",Paint.Ink,0,0,0,2.6f,1.2f,.14f);
                     for(int i=0;i<3;i++)
                     {

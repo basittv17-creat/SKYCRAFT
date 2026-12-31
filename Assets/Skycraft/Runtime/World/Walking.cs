@@ -118,6 +118,7 @@ namespace Skycraft
             float dt=Mathf.Min(.05f,Time.deltaTime);
             walker.GetComponent<ActorRig>().ReduceMotion=Option("reduce");
             Festival();
+            FaceBuoys();
             AdvanceRoute();
             Residents();
             if(ByRail) { RailwayStep(dt); return; }

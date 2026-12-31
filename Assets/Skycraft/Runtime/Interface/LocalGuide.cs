@@ -28,7 +28,7 @@ namespace Skycraft
                 new Stop("Mirror bridge",0,12)},
             new[]{new Stop("Observatory",-12,10),new Stop("West track",-9,5),
                 new Stop("South turn",1,-13),new Stop("East track",11,5)},
-            new[]{new Stop("Boathouse",-13,6),new Stop("Rock arch",0,8),new Stop("Jetty",-11,14)},
+            new[]{new Stop("Boathouse",-10,-16),new Stop("Rock arch",0,8),new Stop("Jetty",-11,-18)},
             new[]{new Stop("Lighthouse",0,10),new Stop("Ice",0,-8),new Stop("Lookout",9,4)}
         };
 
