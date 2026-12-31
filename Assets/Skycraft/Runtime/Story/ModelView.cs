@@ -28,9 +28,46 @@ namespace Skycraft
                     if((i&4)==0) Draw(a,a+Vector3.forward*size.z,paint);
                 }
             }
-            float ratio=(id[2]-'0')*.06f;
-            Cuboid(Vector3.zero,new Vector3(2,.35f+ratio,.8f),Paint.Sky);
-            Cuboid(Vector3.up*.3f,new Vector3(1.1f,ratio,.5f),Paint.Gold);
+            int segments=SystemInfo.systemMemorySize<=2048?10:22;
+            void Beam(float x,float y,float z,float a,float b,float c) =>
+                Cuboid(new Vector3(x,y,z),new Vector3(a,b,c),Paint.Sky);
+            void Line3(float x,float y,float z,float a,float b,float c) =>
+                Draw(new Vector3(x,y,z),new Vector3(a,b,c),Paint.Gold);
+            void Frame(float x,float y,float a,float b)
+            {
+                for(int i=-1;i<=1;i+=2)
+                {
+                    Beam(x+i*a/2,y,0,.055f,b,.11f);
+                    Beam(x,y+i*b/2,0,a,.055f,.11f);
+                }
+            }
+            void Ring(float x,float y,float z,float a,float b)
+            {
+                Vector3 last=new Vector3(x+a,y,z);
+                for(int i=1;i<=segments;i++)
+                {
+                    float t=2*Mathf.PI*i/segments;
+                    Vector3 v=new Vector3(x+a*Mathf.Cos(t),y+b*Mathf.Sin(t),z);
+                    Draw(last,v,Paint.Gold);
+                    last=v;
+                }
+            }
+            void Wheel(float x,float y,float a)
+            {
+                Ring(x,y,0,a,a); Ring(x,y,0,a*.48f,a*.48f);
+                Ring(x,y,.25f,a,a);
+                Line3(x-a,y,0,x+a,y,0); Line3(x,y-a,0,x,y+a,0);
+            }
+            void Wing(int sign)
+            {
+                for(int j=0;j<5;j++)
+                    Beam(sign*(j+.5f)*.26f,0,j*.035f,.25f,.12f,.88f-.09f*j);
+            }
+            switch(id)
+            {
+                case "A01": { for(int j=-2;j<=2;j++) Ring(0,0,j*.55f,.6f,.5f); for(int i=-1;i<=1;i+=2) Beam(i*.6f,0,0,.04f,.05f,2.3f); break; }
+                default: Frame(0,0,1,1); break;
+            }
         }
     }
 }
