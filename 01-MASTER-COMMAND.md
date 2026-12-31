@@ -4,10 +4,53 @@
 **Project:** SKYCRAFT — Level 01: The First Flight  
 **Phase:** DESIGN & RESEARCH ONLY — GAME CODING NOT AUTHORIZED YET  
 **Repository:** basittv17-creat/SKYCRAFT  
-**Document version:** 2.1 · [آزاد دنیا](#world) · 2026-12-31 · [مکمل مہم، نقشے اور تصویری خاکے](#campaign)  
+**Document version:** 2.2 · [کوڈنگ اصول](#coding) · [پیش رفت](#ledger) · [آزاد دنیا](#world) · 2026-12-31 · [مکمل مہم، نقشے اور تصویری خاکے](#campaign)  
 **Companion:** [PLAN.md](PLAN.md)
 
-> یہ گیم کے لیے پہلا ماسٹر کمانڈ اور تکنیکی منصوبہ ہے۔ موجودہ مرحلے میں صرف تحقیق، تصویری خاکے، سین ڈیزائن اور دستاویزات کی اجازت ہے۔ Unity پروجیکٹ، گیم کوڈ، APK، AAB، سکرپٹس، خودکار builds یا deployment ابھی شروع نہیں کرنے۔ ہر نیا تکنیکی فیصلہ گیم کی اصل ضروریات، حقیقی ڈیوائس ٹیسٹ اور صارف کی منظوری کے مطابق دستاویزی شکل میں درج ہوگا۔
+<a name="coding"></a>
+
+## کوڈنگ کا حتمی طریقۂ کار • 2.2
+
+**موجودہ حالت** — منصوبہ تیار ہے۔ مالک کے اگلے پیغام میں کوڈنگ شروع کرنے کی ہدایت کا انتظار ہے۔ اس وقت سورس کی پیش رفت **0/144 یعنی 0.00%** ہے۔ پہلا کام **S001** ہے۔ آخری مکمل کام کوئی نہیں۔ [مکمل رجسٹر](#ledger) میں ہر قطار الگ درج ہے۔
+
+### ہر نشست کا اصول
+
+1. صرف `basittv17-creat/SKYCRAFT` کی `main` پر کام کریں۔ کوئی دوسری برانچ، فورک، پل ریکویسٹ، ٹیگ، ریلیز یا فورس پُش نہیں۔ ہر نشست میں تازہ ماسٹر، PLAN، متعلقہ سورس اور موجودہ main کی تاریخ پڑھیں۔ چیٹ کی یادداشت پر انحصار نہ کریں۔
+2. **صرف سورس اور اسی ماسٹر کا پیش رفت والا حصہ** پُش کریں۔ کوئی بلڈ، کمپائل، گیم رن، ایڈیٹر لانچ، ٹیسٹ، ٹیسٹ فائل، خودکار جانچ، بینچ مارک، ورک فلو، CI، APK، AAB، بائنری یا تعیناتی نہیں۔ نئی خودکار کارروائی نظر آئے تو اسے چلانے والا پُش نہ کریں۔ غیر متعلقہ کام محفوظ رکھیں۔ پہلے کی تمام متضاد ہدایات پر یہ فیصلہ مقدم ہے۔
+3. ایک وقت میں ایک ID لیں۔ اس کی متعلقہ ڈیزائن تفصیل، پوسٹر، سابقہ انحصار اور باقی کوڈ پڑھیں۔ ایک ID کی تبدیلی کئی متعلقہ سورس فائلوں پر مشتمل ہو سکتی ہے۔ ادھورا کام الگ نشاندہی کے ساتھ محفوظ کریں، اسے نمبر نہ دیں۔ خالی فنکشن، صرف عنوان، فرضی ڈیٹا، ڈیزائن یا الگ پڑا غیر مربوط فیچر مکمل شمار نہیں ہوتا۔
+4. اسی ایک کمیٹ میں سورس، قطار کا درجہ، فائل کے راستے، باقی ذیلی کام، اوپر کا خلاصہ اور اگلی ID لکھیں۔ پیغام میں منفرد کلید مثلاً `SKY-S001-r01` اور اصل کام لکھیں۔ رجسٹر میں یہی کلید درج کریں۔ اپنے ہی کمیٹ کا فرضی SHA مت لکھیں۔ اصل SHA پُش کے جواب اور تاریخ سے ملے گا اور اگلی تبدیلی پر پچھلی قطار میں درج کیا جا سکتا ہے۔
+5. صرف پہلے پڑھی ہوئی main کی حالت کے مقابل براہ راست محفوظ پُش کریں۔ اگر main آگے بڑھ گئی ہو تو تازہ دستاویز اور متعلقہ سورس دوبارہ پڑھ کر اختلاف محفوظ طریقے سے ملائیں۔ ناکام پُش پر فیصد نہ بڑھائیں۔ GitHub کی رسید اور main پر فائل کے اندراج سے ہی پُش کی خبر دیں۔ یہ صرف ریکارڈ پڑھنا ہے۔ گیم یا کوئی جانچ نہ چلائیں۔
+6. ہر پُش کے بعد اردو میں کام، متعلقہ فائلیں، کمیٹ کا لنک، پُش شدہ تعداد، فیصد، باقی تعداد، اگلا کام اور «بلڈ اور ٹیسٹ نہیں چلائے گئے» لکھیں۔ رکاوٹ پر مخصوص وجہ لکھ کر قطار ادھوری رکھیں۔ اگلی نشست وہیں سے شروع ہو۔ پہلے والا کام دوبارہ شمار نہ کریں۔
+
+### پیش رفت کا حساب
+
+144 برابر اکائیاں ہیں۔ 80 بنیادی نظام اور مناظر، 48 انفرادی تعلیمی پرزے اور 16 زبانیں۔ **فیصد = main پر مکمل منفرد قطاریں × 100 ÷ 144**۔ صرف دکھاتے وقت دو اعشاریوں تک گول کریں۔ پہلی قطار 0.69%، 72 قطاریں 50%، تمام 144 قطاریں 100%۔ یہ سورس کی فہرست کا تناسب ہے۔ محنت کے گھنٹے، کارکردگی، خرابیوں سے پاک ہونے یا اسٹور پر اشاعت کا پیمانہ الگ ہے۔ کوئی قطار دوبارہ کھلے تو شمار سے نکالیں۔ اضافی اصلاح کو نئی اکائی نہ بنائیں۔ نئی لازمی ضرورت پر مالک کی منظوری سے کل تعداد اور سابقہ تناسب کی تبدیلی درج کریں۔
+
+**دائرہ** — پہلی ریلیز کی چھ آزاد دنیائیں، بارہ سرگرمیاں، پوری پہلی کہانی، پانچ تصوری پوسٹروں کے متعلقہ مناظر، تمام سسٹم اور ترجمے۔ 02 تا 04 کی مجوزہ اضافی مہمات، اسٹور کی حقیقی تصاویر اور اشاعت الگ ہیں۔ پہلی ریلیز کے 100% کو ان اضافی مہمات کی تکمیل نہ کہیں۔
+
+**ترتیب** — S001–S056، پھر S057–S068 کی مشترکہ منطق، پھر P-A01 سے P-H06، پھر S069–S076 اور تمام L قطاریں، آخر میں S077–S080 کا مکمل ربط۔ مشترکہ نظام پہلے تیار ہونے پر بھی اس سے بننے والی ہر چیز کی الگ قطار باقی رہے گی۔ یہ تعمیر کی ترتیب ہے۔ کھلاڑی کسی بھی ترتیب سے پرزے حاصل کر سکتا ہے۔
+
+### تمام مناظر سورس سے
+
+- Unity کے لیے C#، ضرورت کے مطابق ShaderLab/HLSL۔ ترتیب، متن، نقشے اور مواد کی تعریفیں سورس میں ہوں۔ گیم میں PNG، JPG، WebP، SVG فائل، تصویر کی چھپی Base64 نقل، درآمد شدہ ٹیکسچر، 3D ماڈل، تیار اینیمیشن، ریکارڈ شدہ آڈیو یا ویڈیو شامل نہ کریں۔ پرانے پانچ PNG صرف GitHub کی دستاویزات میں رہیں گے۔ انہیں لوڈ، پیکیج، ٹریس یا پکسل ڈیٹا کے طور پر شامل نہ کریں۔
+- چہرے، بال، انگلیاں، لباس، ہاتھوں کی گرفت اور تاثرات کے لیے قابلِ تبدیلی خم، سطحیں، جوڑ اور کوڈ سے حرکت۔ عمارات کے لیے مشترکہ چھت، دروازہ، کھڑکی، کالم اور علاقائی نقش۔ زمین کے لیے مستقل عددی بیج، بلندی، ساحل اور پگڈنڈیاں۔ ایک جیسی دنیا میں ہر بار اہم مقام اور راستہ ایک ہی جگہ رہے۔ آرائش کم ہو تو بھی ضروری راستہ، علامت اور کردار نمایاں رہیں۔
+- ہر پرزے کی P قطار میں الگ قابل شناخت شکل، بنیادی منظر، ہلکی شکل، گردش، کام، فیکٹری، مواد کا اشارہ، پہیلی، وجہ، دوبارہ کوشش، انوینٹری، ورچوئل مقام، نصب منظر اور محفوظ ID لازم ہیں۔ کسی دوسرے پرزے کا نام بدل کر شمار نہ کریں۔ ہر منظر کے لیے دور اور قریب کی تفصیل، سائے، مختصر حرکت اور کم حرکت والا متبادل اسی سورس میں رکھیں۔
+- فوٹو موڈ میں تصویر کی فائل کے بجائے خطہ، وقت، کیمرہ، اداکاروں کی حالت اور منظر کا بیج محفوظ کریں۔ البم کھلنے پر منظر دوبارہ بنے۔ مینو اور نقشہ بھی کوڈ کے خطوط، شکلوں اور ڈیوائس کے دستیاب حروف سے بنیں۔ آواز کے اشارے کوڈ سے پیدا ہوں۔ آف لائن آواز دستیاب نہ ہو تو تمام معلومات متن اور نشان سے ملیں۔
+- پوسٹر 01 کا تعلق S017–S020 اور S045 سے، 02 کا S037–S040 اور S046–S060 سے، 03 کا S013–S016 اور S061–S064 سے، 04 کا S021–S036 سے، 05 کا S025–S044 سے ہے۔ S009–S012 سب کے مشترکہ بصری اوزار ہیں۔ تصویری انداز ہدف ہے، عین وہی تصویری معیار ابھی ثابت نہیں۔
+
+### پہلی اسکرین اور زبانیں
+
+پہلی بار پوری اسکرین پر زبانوں کے مقامی نام دکھائیں۔ فون کی زبان صرف تجویز ہو۔ منتخب زبان میں «جاری رکھیں» کا فوری نمونہ دکھائیں۔ انتخاب پروفائل میں محفوظ ہو۔ ہر مینو میں دنیا کے نشان سے زبان دوبارہ بدل سکے۔ تبدیلی پر مشن، بٹوہ اور موجودہ جگہ برقرار رہیں۔ ترجمے مقامی سورس میں ہوں۔ انٹرنیٹ یا مشینی ترجمے کی سروس درکار نہ ہو۔
+
+ہر L قطار کا دائرہ مینو، ڈائری، مکالمے، اشیا، تمام 48 پرزے، اشارے، نقشے، سبق، کنٹرول، غلطی اور کامیابی کے پیغامات ہیں۔ صرف زبان کا نام درج کرنا تکمیل نہیں۔ مقامی نام کے ساتھ انگریزی فنی اصطلاح اختیاری ہے۔ اردو، عربی اور فارسی میں جوڑ، مخلوط اعداد، دائیں سے بائیں ترتیب اور لمبی سطروں کا خیال رکھیں۔ سمت کے تیر اور جغرافیہ نہ پلٹیں۔ فون پر متعلقہ رسم الخط نہ ملے تو واضح متبادل زبان منتخب کروائیں۔ متن غائب ہونے پر انگریزی دکھائیں اور نامکمل قطار کھلی رکھیں۔ 16 زبانیں مجوزہ ابتدائی انتخاب ہیں۔ ہر زبان میں ریکارڈ شدہ ڈبنگ شامل نہیں۔
+
+### کھلاڑی کیا سیکھ کر جائے گا
+
+کھلاڑی پرواز یا آزاد سفر فوراً چن سکتا ہے۔ علم کی ڈائری کسی مشن کی شرط کے بغیر کھلے۔ ہر پرزے کا نام، ایک جملے میں کام، اس کی متحرک مثال، ایک عام غلط فہمی اور روزمرہ سے تعلق دکھائیں۔ سبق کے اختتام پر «کیا دیکھا؟»، «ایسا کیوں ہوا؟» اور «یہ بات کہاں اور کام آئے گی؟» کا انتخاب دیں۔ 
+
+مثال کے طور پر پہیوں کے باب میں ایک ہی کھلونا دو مختلف سطحوں پر حرکت کرتا ہے۔ کھلاڑی فرق دیکھتا ہے، رگڑ کی وضاحت پڑھتا ہے اور پھر دوسری سطح کے بارے میں اندازہ لگاتا ہے۔ بجٹ کے باب میں دو سفر اور ایک مشترکہ ترسیل کا خرچ سامنے رکھتا ہے۔ آخری صفحے پر آٹھ عنوانوں میں «دیکھا»، «مدد سے سمجھا» اور «خود سمجھایا» الگ ہوں۔ صرف پرزہ ملنے سے علم کا درجہ خود نہ بڑھے۔ ہر عنوان سے مختصر مشق اور متعلقہ مقام دوبارہ کھلے۔ ہر اگلی مہم میں یہی ڈائری نئے موضوع کے ساتھ استعمال ہو۔ کوئی لازمی امتحان یا آن لائن درجہ بندی نہیں۔
+
+
 
 <a name="world"></a>
 
@@ -65,17 +108,11 @@
 - کلب پر «میرا راستہ» سے تین تا چھ نشان چنیں، نام کی جگہ آئیکن لگائیں، خود آزمائیں۔ اپنی بہترین مقامی کارکردگی سے مقابلہ اختیاری ہو۔ تصویر موڈ میں دنیا رک جائے، انٹرفیس چھپے، زوم اور زاویہ بدلیں۔ 12 مقامی تصویروں کی حد پر اگلی تصویر سے پہلے انتخاب دیں۔ فون کے کیمرے، عوامی شیئرنگ یا رابطوں تک رسائی درکار نہیں۔
 - ایک ہاتھ کے لیے مقام دبانے سے چلنا، پرواز کے لیے خودکار توازن اور اختیاری سمت کا تیر۔ خاموش کھیل میں گھنٹی کی جگہ لہروں کا نشان ہو۔ رنگ کے ساتھ ہر پتنگ پر الگ شکل ہو۔ فوٹو چیلنج میں واضح فریم اور خودکار سیدھ دستیاب ہوں۔ اسکرین پر ایک وقت میں صرف قریب کا فعل نمایاں ہو۔
 
-### فنی حدود اور آزمائش
+### فنی حدود اور محفوظ حالت
 
 چھوٹے فون پر ایک ہی فعال خطہ، باقی دنیا کے لیے نقشہ۔ پرانے 65 MB علاقائی بجٹ میں 23 مشترکہ، 12 قراقرم، 10 ساحل اور باقی چار کے لیے 5 فی خطہ تجویز ہیں۔ مختلف علاقوں کے لیے مشترکہ عمارتیں، الگ چھتیں، نباتات اور رنگ۔ سجاوٹ کم کرتے وقت کسی سرگرمی کا نشان نہ ہٹے۔ اگر ہدف پورا نہ ہو تو پہلے اصل فون کے نتائج کے ساتھ منصوبہ دوبارہ دیکھیں۔ لازمی مواد کو خاموشی سے آن لائن نہ منتقل کریں۔
 
 ہر مقامی پروفائل میں مقام، سواری، منتخب وقت، نشان، پسندیدہ راستے، سرگرمی کی رسیدیں، فعال اور رکے کام، کہانی کی علیحدہ حالت اور البم محفوظ کریں۔ پرانے سیو پر نئے چھ علاقے کھولیں، پہلے کے 48 نمبروں اور بٹوے کو نہ چھیڑیں۔
-
-1. نئے پروفائل، صفر کریڈٹ اور ہوائی جہاز موڈ میں چھ خطے، مفت کلب پرواز، کشتی اور بگی آزمائیں۔ کوئی سبق لازم نہیں۔
-2. پہلے H06، پھر A01 حاصل کرکے کہانی کھولیں۔ دونوں موجود، 600 کا تحفہ صرف ایک دفعہ، ڈائری کے سراغ درست ترتیب میں ہوں۔
-3. سامان کے ساتھ کہانی روکیں، آزاد سفر کریں، فون بند کرکے دوبارہ کھولیں۔ ادائیگی، نشان اور سامان دوبارہ شمار نہ ہوں۔
-4. تمام 12 سرگرمیاں مکمل کرکے 600 اضافی کریڈٹ اور چھ مقامی تبدیلیاں گنیں۔ دوبارہ کھیلنے سے رقم نہ بڑھے۔
-5. مجوزہ تجرباتی ہدف ہے کہ پانچ نئے آزمائشی کھلاڑیوں میں سے کم از کم چار بیرونی مدد کے بغیر پہلی منزل چنیں، کام روکیں اور دوبارہ تلاش کریں۔ ہر ناکام کوشش کی وجہ نوٹ کریں۔ کوئی نتیجہ ابھی ناپا نہیں گیا۔
 
 ### پلے اسٹور سے حاصل کردہ ڈیزائن فیصلے
 
@@ -105,7 +142,7 @@
 - Use child-led adventure storytelling, friendship, intelligence, humor, curiosity, mild mystery, suspense and varied atmosphere. Fictional disappearance/theft of non-dangerous clues and investigation can add gentle mystery; no glamorization or instruction in wrongdoing, realistic weapon use, graphic injury, extreme horror, threatening jump scares or cruelty. Children investigate with responsible adult guidance, safe virtual activities and appropriate help. Emotional stakes come from discovery and problem-solving.
 - Every chapter teaches a general aviation or material-science concept (aircraft part identification, purpose, material properties, simplified virtual factory stages, quality reasoning, safety awareness and planning). Explain concepts in approachable language and use progressively challenging puzzles with optional hints and feedback. Fictional production simulations are educational abstractions, not actionable real-aircraft construction instructions. Do not use a real engineering blueprint or claim that an in-game build is safe or flight-certified.
 - Keep scenes varied: scenic travel, discoveries, dialogue, logic, optional observation challenges, gentle suspense, workshops, animated lessons and rewarding achievements. Do not repeatedly ask the player to collect glowing objects in empty spaces. Avoid time-pressure barriers preventing children from learning; adjust hint level, optional complexity and resource-management challenge, while all difficulty modes retain the complete educational story.
-- Offline acceptance: perform a complete fresh-install launch and a full released-story route in airplane mode, including save/exit/relaunch, all regions, all mandatory missions, educational text/audio and completion. Test the optional updates flow without internet; it must provide a clear dismissible message and leave main gameplay available. Do not mark this requirement complete until verified.
+- All six regions, education cards, menus and saves work offline by design.
 
 ## 2. Android compatibility objective and actual limits
 
@@ -113,18 +150,7 @@
 
 **Important:** RAM alone does not prove compatibility. The minimum for running an engine is not a promise that a large 3D game runs smoothly. Available process memory, GPU and driver support, CPU architecture, OS version, storage throughput, thermal headroom, screen resolution and battery state all matter. Android shares physical memory between processes and GPU resources. The game must never advertise universal support or guaranteed frame rates before physical-device testing.
 
-### Engine-version decision (before implementation)
-
-| Candidate | Documented Android player baseline | Decision |
-|---|---|---|
-| Unity 6.3 LTS (6000.3) | Android 7.1/API 25+, ARMv7 NEON or ARM64, GLES 3.0+ or Vulkan, 1 GB+ RAM | Preferred compatibility candidate to benchmark if wider legacy coverage remains necessary. |
-| Unity 6.7 LTS (6000.7) | Android 8/API 26+, ARMv7 NEON or ARM64, GLES 3.1+ or Vulkan, 1 GB+ RAM | Preferred newer candidate if it meets the required coverage and real-device performance. |
-| Future supported Unity LTS | Re-evaluate official OS, graphics and ABI requirements | Upgrade only after comparing compatibility, tooling, regressions, release compliance, and actual player results. |
-
-The expanded 1 GB requirement changes the earlier provisional preference for Unity 6.7. The selected Unity version must be supported and use its latest tested patch at implementation time. Unity 6.7 cannot support GLES 3.0-only devices lacking Vulkan. Do not silently drop such devices or promise to support them without evidence. Compare compatible versions using the same lightweight prototype and representative assets after design approval. Record results and lock the supported OS/API/GPU/ABI matrix before production; never ship an unsupported or insecure obsolete toolchain merely to widen device coverage.
-
-Minimum SDK and target SDK are distinct. Current Play submission target is API 36 or newer as of 2026-12-31; re-verify at release. This requirement does not imply that the minimum supported OS is Android 16.
-
+Use the Unity C# and URP source baseline described below. Engine version, hardware compatibility and release requirements remain unconfirmed. No tooling runs in this phase.
 ## 3. Languages, engines and technology stack
 
 | Area | Planned technology | Scope |
@@ -134,13 +160,11 @@ Minimum SDK and target SDK are distinct. Current Play submission target is API 3
 | Android compatibility | ARM64 IL2CPP; ARMv7 IL2CPP where supported by selected toolchain/device coverage | 64-bit Play support is mandatory; consider 32-bit for compatible legacy devices only after testing. |
 | Android native bridge | Kotlin or Java only where a required platform function is not covered by Unity | Narrow, optional and version-guarded interfaces. No second gameplay framework. |
 | Native performance | C/C++ only for a verified, necessary native plugin or profiled bottleneck | Prefer Unity's managed architecture and measured optimization. IL2CPP generates native code as part of the build. |
-| Art pipeline | Blender, glTF/FBX as appropriate, compressed textures and rigged models | Original stylized 3D characters, modular environments, vehicles and civilian aircraft; offline authoring only. |
-| Data | ScriptableObjects and versioned JSON or other validated data formats | Data-driven content, localization, quests, inventory and save migrations. |
-| Interface | Unity UI Toolkit or uGUI, chosen after touch, localization and performance tests | Landscape-first, scalable, high-contrast UI; support safe areas and readable Urdu/English text. |
+| Visuals | Procedural geometry, code-defined rigs and shaders | Source only, including maps and interface artwork |
+| Data | Source-defined catalogs and versioned local saves | Ship no separate asset datasets |
+| Interface | C# generated layouts and system text | Scalable multilingual landscape controls |
 | Mobile input | Unity Input System | Touch controls and optional accessible alternatives. |
-| Audio | Unity Audio with streamed long clips, compressed short effects and bounded voices | Original or authorized audio; quality and voices scale without interrupting gameplay. |
-| Build and release | Unity Hub Android tooling, Android SDK/NDK/JDK, Gradle, APK test builds and signed AAB | Pin compatible versions when implementation is authorized. |
-| Profiling | Unity Profiler, Memory Profiler, Android Studio/Perfetto, Android Vitals | Compare release-like builds on actual devices. |
+| Sound | Procedural cues and environmental synthesis | Bounded voices, captions and offline device speech when available |
 
 Flutter/Dart is not part of the 3D runtime. Do not introduce additional frameworks solely because they are modern. Apply Jobs/Burst, GPU instancing and other advanced packages only if supported and profiling verifies a useful performance gain; preserve fallback paths.
 
@@ -148,7 +172,7 @@ Flutter/Dart is not part of the 3D runtime. Do not introduce additional framewor
 
 Design a device capability and quality controller as a first-class system. It must not classify using only the phone brand, CPU name, core count or RAM number.
 
-1. **First launch:** read supported graphics APIs/features, approximate total RAM and low-memory classification, ABI, Android version, display size/refresh rate, available storage and GPU capabilities. Use a conservative default; keep the initial UI/boot scene lightweight. Perform a brief benchmark only when useful and avoid intrusive delays.
+1. **First launch:** read supported graphics APIs/features, approximate total RAM and low-memory classification, ABI, Android version, display size/refresh rate, available storage and GPU capabilities. Use a conservative default; keep the initial UI/boot scene lightweight. Use normal gameplay feedback only.
 2. **Choose a tier:** use the weakest critical resource and validated device behavior. A phone with 8 GB RAM but a weak GPU can select a lower tier. Use a tested Vulkan path on modern devices and GLES fallback when supported by that engine and device. Validate manifests and distribution filters; do not assume a renderer fallback can bypass an unsupported API.
 3. **Runtime feedback:** monitor rolling CPU and GPU frame times, frame pacing, memory pressure, GC/allocation spikes, temperature/thermal state where supported, and asset loading. Use Unity Adaptive Performance/Android ADPF when a compatible provider/API is available; otherwise use measured frame-time and memory-based fallbacks. The deprecated Android Memory Advice beta must not be a dependency.
 4. **Automatic scaling:** reduce settings in a controlled order based on whether the bottleneck is GPU, CPU or memory. Gradual adjustments, hysteresis, settling time and a cooldown prevent rapid quality oscillation and repeated asset loading.
@@ -162,19 +186,18 @@ Design a device capability and quality controller as a first-class system. It mu
 
 ## 5. Graphics profiles and initial engineering budgets
 
-RAM bands below are approximate eligibility hints only; measured capability selects final quality. These figures are **provisional design budgets, not benchmark results or device guarantees**. Revise after actual profiling; no release claim based solely on these numbers. Internal resolution scale is relative to the configured render surface; UI remains legible at the device's native UI scale.
+RAM bands below are approximate eligibility hints only; measured capability selects final quality. These figures are **provisional design budgets, not benchmark results or device guarantees**. no release claim based solely on these numbers. Internal resolution scale is relative to the configured render surface; UI remains legible at the device's native UI scale.
 
 | Profile | Nominal device | FPS target | Initial internal scale | Art and rendering policy |
 |---|---|---|---|---|
-| Ultra Low / Lite | 1 GB RAM, compatible weak CPU/GPU | 30, validate first; emergency lower cap only as a temporary recovery | 0.50–0.65 | Minimal forward URP, very small streamed sectors, baked lighting, compressed low-resolution textures, few background NPCs, no costly post-effects, simple contact/blob shadows if affordable. |
-| Low | 2–3 GB | 30 | 0.65–0.75 | Lightweight textures and mesh LODs, short shadow distance or baked shadows, modest vegetation and particles. |
+| Ultra Low / Lite | 1 GB RAM, compatible weak CPU/GPU | 30 proposed; emergency lower cap only as a temporary recovery | 0.50–0.65 | Minimal forward URP, very small streamed sectors, procedural lighting, procedural surface colors, few background NPCs, no costly post-effects, simple contact/blob shadows if affordable. |
+| Low | 2–3 GB | 30 | 0.65–0.75 | Lightweight textures and mesh LODs, short shadow distance or procedural shadows, modest vegetation and particles. |
 | Balanced | 4–5 GB | 30; 45 only on suitable tested refresh rate | 0.75–0.90 | Medium LODs, controlled real-time shadows and effects, moderate background density. |
 | High | 6–8 GB | 30/60 selectable where sustained | 0.90–1.00 | Richer textures, improved lighting, detailed landscapes, more background life and shadows. |
 | Ultra | 12 GB+ and proven fast GPU/CPU, or other validated high-capability hardware | 60 target; higher refresh optional only if validated | Up to 1.00 | Highest validated art assets and effects, greater view distance, quality shadows and weather; never assume RAM alone qualifies. |
 
-Initial profiling experiment for Lite: target a small base installation and a representative active gameplay memory footprint of approximately 200–250 MiB PSS steady-state, with a provisional short peak ceiling of 300 MiB; use actual OS memory-pressure/termination observations to establish the device-safe limit. These are aggressive planning goals, not guaranteed Unity usage. Track native/GPU memory and platform metrics alongside PSS because one metric alone does not represent all memory pressure. For higher profiles, establish measured budgets for each asset category and peak using real device telemetry rather than multiplying by total RAM. If the Lite target cannot be reached, optimize content and streaming first; if it still fails, report the confirmed minimum honestly and get a decision on narrowing supported hardware versus further design simplification before shipping. A 1 GB target must never be marked complete without a physical-device pass.
 
-For asset delivery, use small boot/base content, install-time packs for ALL required released story gameplay, and optional high-definition or future expansion packs. Revised provisional goal: target a compressed initial download near 80–120 MB, preferably 100 MB or less if feasible. Follow the explicit whole-level footprint targets and measurement rules in Section 5A. Lite users must never automatically download unused high-resolution packs.
+Use a self-contained offline source design. Generate detail on demand and release inactive geometry.
 
 Frame-time budgets: 30 FPS ≈ 33.3 ms; 45 FPS ≈ 22.2 ms; 60 FPS ≈ 16.7 ms. Target consistent presentation using Android optimized frame pacing and refresh-rate-compatible caps. Report measured sustained rates and slow frames instead of assuming peak FPS is representative.
 
@@ -190,13 +213,12 @@ Frame-time budgets: 30 FPS ≈ 33.3 ms; 45 FPS ≈ 22.2 ms; 60 FPS ≈ 16.7 ms. 
 | Full mandatory Level 01 Lite content, including the initial download | At most 250 MB total compressed download if feasible |
 | Full Level 01 Lite installed footprint | Aim for 500 MB or less after installation, excluding separately elected HD packs; measure actual disk space, updates and temporary space |
 | 1 GB devices, active gameplay memory | Aim for 200–250 MiB PSS steady-state; initial short peak target at or below 300 MiB, subject to actual device-safe measurements and native/GPU metrics |
-| Optional future expansions and HD packs | Separate, explicitly sized, downloadable only when freely elected; every region required for the currently released story is included at installation |
 
 These are strict planning ambitions to test, optimize and revise transparently, not evidence that the complete game currently fits the budgets. Report initial store download, total required download for Level 01, installed footprint, optional packs, cache/save data and temporary install/update requirements separately. Never market a small base app as the complete game if additional mandatory downloads are required. Preserve the core Level 01 gameplay on every validated profile; no hidden mandatory high-resolution downloads.
 
 ### Footprint optimization requirements
 
-1. Design a **Lite-first asset baseline**, then explicitly add enhanced High/Ultra assets. Reuse modular character rigs, environmental pieces, atlas textures, materials and animations. Keep the same recognizable character style, narrative and core puzzles across tiers.
+1. Generate a lightweight baseline and vary geometry density, material complexity and movement by profile.
 2. Every asset must justify its installed size, runtime memory cost and visual benefit. Use small validated meshes and LODs, appropriate texture sizes and GPU-native compression, optimized skeletal animation data and compressed audio. Do not package large source Blender files, poster images, reference art, duplicate unused models, editor-only files or redundant textures into the game runtime.
 3. Establish a size and memory budget before approving each scene and asset category. During actual development, inspect Unity build reports, device-specific AAB download estimates and real installed packages to identify oversized content and dependency bloat. Keep only required packages and supported native dependencies; strip unused code and shader variants safely. Retain 64-bit compatibility and validated low-end fallback.
 4. Separate compressed downloads from in-use RAM. Loading a compact file can require considerably more memory after decompression. Use small, asynchronously loaded sectors; limit concurrent decoding/loading, release unused assets predictably and avoid simultaneous high-memory copies. Never load every region, factory, vehicle, voice clip or aircraft at boot.
@@ -213,8 +235,8 @@ These are strict planning ambitions to test, optimize and revise transparently, 
 - Use Unity Addressables/additive asynchronous loading where appropriate; independently load/unload terrain cells, NPC groups, workshop interiors, aircraft models, localization and audio. Limit concurrent operations according to profile; avoid synchronous loading and loading spikes.
 - Use model LOD groups, collision proxies, occlusion/frustum/distance culling, terrain LODs, instancing/batching, atlases and modular reuse. Profile SRP Batcher, GPU instancing and other optimizations; choose compatible strategies, don't assume every combination improves performance.
 - Original art assets must be designed with mobile triangle, material, draw-call, animation, texture and memory budgets. Create explicit Lite/Low/High variants; keep recognizable silhouette and color. Use mipmaps and GPU-native compression; ETC2 fallback on compatible GLES devices and ASTC where supported, with Play texture-compression targeting as validated. Avoid runtime decompression of unsupported formats.
-- Prefer baked lighting and inexpensive stylized material design as the baseline. Higher tiers may enable additional lighting/shadows/weather/particles only if supported. Avoid expensive real-time global illumination, ray tracing, excessive render passes, large HDR render targets and unnecessary depth/opaque texture copies on baseline hardware.
-- Stream or prefetch longer audio where appropriate, cap nonessential simultaneous voices and recycle short sound effects. Pool recurring effects and NPC objects; avoid creating and destroying excessive objects during play.
+- Compute simplified lighting and shading procedurally.
+- Bound synthesized voices and reuse audio buffers.
 - Keep core world state separate from rendering and persistent across unload/reload. Only nearby entities need detailed animation/AI; distant entities maintain simple simulation states. Puzzle clues and important interactables must stay readable and accessible on all profiles.
 
 ## 7. Software architecture and content rules (for future implementation)
@@ -228,40 +250,9 @@ Design modular systems with clear boundaries: game bootstrap; capability/quality
 - Family-friendly content and accessibility: non-punitive hint system, readable contrast, comfortable touch targets, adjustable text/volume and camera sensitivity; localize Urdu/English layout and test right-to-left text. Preserve clear challenge feedback and rewarding progress.
 - High quality means a coherent world, reliable gameplay, visual consistency and measured stable performance. Do not prioritize decorative graphics at the expense of usability, memory safety or core gameplay.
 
-## 8. Mandatory real-device validation and acceptance gates
+## 8–10. Repository scope
 
-Before coding begins, agree on a device test matrix and a representative performance vertical slice. After implementation is authorized, do not claim support until tests pass.
-
-| Required category | Representative validation |
-|---|---|
-| 1 GB compatible device / Android Go when available | Physical low-memory device, weak CPU/GPU, relevant OS/API and ABI; install, startup, tutorial, travel, workshop, NPC/puzzle, save/reload. |
-| 2–3 GB | Old-to-mid architecture, storage and GPU; full representative gameplay cycle, memory pressure and quality fallback. |
-| 4–6 GB | Mainstream phones, at least two different supported GPU families where practical; measure Balanced/High. |
-| 8–12 GB+ | Modern Vulkan-capable phone, varied refresh rates and resolution; verify 60 FPS target only when sustainable. |
-| Android compatibility | Oldest supported OS, current Android, both validated ABIs, supported graphics backends and 16 KB native memory page-size devices/builds. |
-
-Measure using release-like Android builds, actual hardware and consistent test conditions; editor/emulators alone are insufficient for physical performance claims. Test cold start, warm resume, repeated region changes, crowds, factory interaction, assembly/flight, 30-minute sustained sessions, battery saver/thermal pressure, process death, low storage, memory warnings and offline mode. Record device, OS, ABI, graphics API, selected tier, scene, elapsed time, median/p95 frame time, slow frames, FPS, memory (PSS/native/GPU/platform metrics as available), maximum observed footprint, loading and errors. Report loading time separately.
-
-Proposed target for a claimed 30 FPS profile: sustained target in representative active gameplay, with frame-time distributions near 33.3 ms and no recurring freezes; inspect and address p95/slow-frame outliers. A transient lower-FPS emergency fallback is not evidence of a passing 30 FPS profile. For High/Ultra, apply the same test at selected validated frame rate. No reproducible crash, ANR, OS low-memory termination in the agreed normal test suite, progress loss, blocked puzzle or severe quality oscillation. Profile repeatedly and fix bottlenecks at the source; do not hide failures by disabling essential game features. Document exceptions and any revised target for owner approval.
-
-For every device tier claimed, retain a test report. Track Android Vitals crash, ANR, slow-session and memory indicators during any approved closed tests and after release. The 1 GB ambition is a mandatory research/validation item, not a marketing guarantee.
-
-## 9. Android distribution readiness (future, not now)
-
-- Android App Bundle for Google Play; APK only for appropriate device testing. Sign using owner-controlled release materials kept out of Git. ARM64 support and verified 16 KB page-size compatibility across the engine and native dependencies; include ARMv7 only if validated.
-- Target API 36+ per the current Play requirement, and check updated policy, SDK/NDK/JDK and dependency compatibility again at release. Set minimum SDK from actual chosen engine and tested device matrix. Validate manifests/hardware feature filters and Google Play device catalog rather than forcing unsupported installs.
-- Use Play Asset Delivery/texture-compression targeting where appropriate; mandatory content must be install-time, not on-demand after launching. Validate complete install, storage, interruption recovery and offline play from first launch through the final mission in airplane mode. High-resolution packs optional for capable devices.
-- Play Console quality, Data Safety, privacy policy, content rating, target-audience settings and any applicable personal-account closed-test requirements must be reviewed at release. Do not publish, configure ads, create cloud services or introduce analytics without separate owner direction. Public GitHub does not mean the game has been released.
-
-## 10. Repository operating order — design phase only
-
-This document is the first technical master command; the existing PLAN.md remains the 18-part design roadmap. For each subsequent approved design, prepare a numbered design specification, screenshot/poster concept reference, game-flow/UX detail, asset list, performance implications for each profile and open decisions. Do not begin implementation until the owner explicitly changes the project's phase.
-
-- Preserve original plans and approved design references; number and version changes, and record justification when evidence requires altering earlier choices.
-- During design, use Markdown and visual concept assets only. Do not add scaffolding, engine project files, source code, build workflows or build outputs. Do not create issues, releases or other repository changes unrelated to the current authorized design task.
-- For future implementation, work in small reviewed milestones, document tests, provide reproducible verification, and use Git history/branches to avoid overwriting approved work. Do not claim completion without a real result.
-- At each step, report what was added, what was verified, what remains and any untested assumption. If a technical constraint conflicts with the 1 GB objective, explain the evidence and give viable options to the owner before changing the confirmed support target.
-
+[Source-only work order](#coding) governs future implementation. Build, testing and distribution are excluded.
 ## 11. Research references (official sources)
 
 The following references support platform facts and recommended approaches. The graphics settings, budgets, milestones and gameplay design above are project-specific proposals, not measured performance or official requirements unless marked as such.
@@ -320,7 +311,7 @@ This is the original generated concept poster, not an actual screenshot or final
 
 ### Proposed timing and pacing
 
-Boot and transition animation may be about 2–5 seconds on a ready device, but actual startup must be measured, no forced minimum wait. Display menu promptly after local assets are available. Main menu has no forced cinematic. Arrival cinematic about 25–35 seconds and journal reveal about 15–25 seconds, with skip/advance and subtitles; first playable tutorial about 2–4 minutes depending on player. All timings are design targets and can be adjusted after usability/performance testing.
+Boot and transition animation may be about 2–5 seconds on a ready device, but actual startup must be measured, no forced minimum wait. Display menu promptly after local assets are available. Main menu has no forced cinematic. Arrival cinematic about 25–35 seconds and journal reveal about 15–25 seconds, with skip/advance and subtitles; first playable tutorial about 2–4 minutes depending on player. All timings are design targets and can be adjusted as a provisional design estimate.
 
 ## C. Narrative script (proposed Urdu dialogue with English UI equivalents)
 
@@ -349,7 +340,7 @@ The journal shows three educational icons. **Wing / پر**، **Propeller / پر�
 ## E. Offline, mobile performance and accessibility checklist for Scene 01
 
 - All six states and their required assets are bundled at install time, including offline Urdu/English text, icons, required audio/subtitles and save metadata. No initial content downloads, remote config, login, ad or network wait. Settings/Optional Updates available independent of the opening sequence. If offline, show a brief dismissible message only when the player voluntarily requests updates; gameplay continues.
-- Keep boot/title/menu asset count small. Main menu reuses character rigs and a compact workshop exterior rather than loading the world. On 1 GB Lite profile, use a static background or minimal animated loop, baked light, low-poly LODs and a lightweight fade; preserve exactly the same menu, story and puzzle. High profile may add foliage/motion, lighting and particles. Avoid high-resolution pre-rendered intro videos and duplicate assets.
+- Keep boot/title/menu asset count small. Main menu reuses character rigs and a compact workshop exterior rather than loading the world. On 1 GB Lite profile, use a static background or minimal animated loop, procedural light, low-poly LODs and a lightweight fade; preserve exactly the same menu, story and puzzle. High profile may add foliage/motion, lighting and particles. Avoid high-resolution pre-rendered intro videos and duplicate assets.
 - Loading: initialize conservative device profile, preload only necessary local assets, avoid large memory spikes. Main gameplay workshop cell loaded asynchronously and never waits for internet. Unload cinematic-only assets on entry. Keep touch controls readable and responsive. Reduced motion, text readability, subtitles, larger buttons and clear skip navigation.
 - Save checkpoints: after difficulty/intro start, after the journal discovery, and after first puzzle completion. Restore accurately after pause, process kill, app close and airplane-mode relaunch. Invalid/missing save disables Continue; handle recovery gracefully.
 - Asset scope: Ayaan, Zara, Rahim, character rig/animations (walk, wave, point, inspect, talk), modular workshop exterior/interior, small mountain vista, paper glider prop, journal/pages and three educational icons; amber/charcoal UI widgets and localized text. Optional cosmetic details never hide clues or affect success.
@@ -511,7 +502,7 @@ Resource categories are symbolic: aluminum/metal sample tokens, composite/fabric
 
 ### Economy rules
 - Use earned in-game **SkyCredits**, not real money, gambling or paid shortcuts. Start with a small mentor grant (illustrative 600 credits, to be balanced). Clear price labels for fares, authorized rentals, vehicle purchase, cargo freight, contract/order fees and optional cosmetic items. Study and service missions may award a part directly or reduce its game cost.
-- Proposed sample rewards (playtesting required): lesson/quiz 40–100; approved small delivery 100–180; multi-step research 150–300; science-fair/logic contest 200–350; factory contract 200–400 or one module; mentor grant/loan alternative where necessary. Costs and rewards must be tuned so no essential module requires repetitive grinding or one particular mission.
+- Proposed sample rewards (provisional): lesson/quiz 40–100; approved small delivery 100–180; multi-step research 150–300; science-fair/logic contest 200–350; factory contract 200–400 or one module; mentor grant/loan alternative where necessary. Costs and rewards must be tuned so no essential module requires repetitive grinding or one particular mission.
 - Illustrative route choice: a delivery worth 180 credits, bus fare of 20 and cargo charge of 90 leaves 70 net; choosing a grouped shipment or free study award may be better. Show total cost before confirming; no trap choices or irreversible bankruptcy. A free fallback travel method/mentor help is always available when broke.
 - Offers are local and deterministic offline; track quest completion and avoid infinite reward duplication. Replay for learning/practice, with repeatable rewards balanced. No forced ads, accounts, online bidding or paid virtual currency. Optional future free updates are manual only.
 
@@ -766,7 +757,7 @@ flowchart LR
 
 ## 16 | اینڈرائیڈ، سیو اور رسائی
 
-- پہلی بار اردو اور English کا انتخاب، پھر آزاد سفر، کہانی، جاری رکھیں اور ترتیبات۔ دائیں سے بائیں اردو ترتیب میں متن اور بٹن بدلیں، جغرافیائی سمت، جہاز کا رخ اور نمبر برقرار رہیں۔ بڑے حروف، بلند تضاد، رنگ کے ساتھ شکل، بائیں ہاتھ کا موڈ، کم حرکت، بغیر وقت اور کیمرے کی حساسیت دیں۔
+- پہلی بار 16 مجوزہ زبانوں میں سے اپنی زبان کا انتخاب، پھر آزاد سفر، کہانی، جاری رکھیں اور ترتیبات۔ دائیں سے بائیں اردو ترتیب میں متن اور بٹن بدلیں، جغرافیائی سمت، جہاز کا رخ اور نمبر برقرار رہیں۔ بڑے حروف، بلند تضاد، رنگ کے ساتھ شکل، بائیں ہاتھ کا موڈ، کم حرکت، بغیر وقت اور کیمرے کی حساسیت دیں۔
 - پیدل حرکت میں بایاں پیڈ، دائیں خالی حصے سے کیمرہ، قریب پہنچنے پر ایک واضح فعل۔ ایک ہاتھ کے موڈ میں منزل دبانے سے خود چلنا۔ نقشہ، جرنل، سامان، مدد، توقف اور واپسی ہر فعال علاقے سے میسر ہوں۔ فون کا بیک پہلے اوپر والی کھڑکی بند کرے۔
 - تین مقامی پروفائل، ہر ایک کی موجودہ اور پچھلی درست محفوظ حالت۔ پروفائل صرف کارٹون نشان سے منتخب ہوں۔ نئی گیم بھرے خانے کو دوسری تصدیق کے بغیر نہ مٹائے۔ محفوظ حالت میں ورژن، علاقہ، آخری محفوظ مقام، منتخب کہانی، رسیدیں، ہر ID کی حالت، استعمال شدہ انعام، کرنسی، گاڑی، سبق، اشارے، گفتگو اور آخری دائرہ شامل ہیں۔
 - سفر کا خرچ، صندوق کی منتقلی اور انعام الگ الگ دوبارہ وصول نہ ہوں۔ مکمل تبدیلی محفوظ ہو تبھی کامیابی دکھائیں۔ بندش کے بعد آخری درست حالت کھلے۔ فائل خراب ہو تو پہلے نقل سے بحال کریں۔ کم جگہ پر واضح پیغام، دوبارہ کوشش اور پرانی محفوظ حالت برقرار رہے۔ نئی اپ ڈیٹ کی منتقلی سے پہلے پرانی نقل رکھیں۔
@@ -792,15 +783,159 @@ flowchart LR
 
 **اسٹور کی مجوزہ ترتیب** — اصل قابلِ کھیل ورژن سے ڈائری، نقشہ، فیکٹری، ورکشاپ، معائنہ اور پرواز کی چھ تصویریں لی جائیں۔ 30 سیکنڈ کی ویڈیو میں پہلے 4 سیکنڈ آزاد پرواز، اگلے 6 سفر اور ڈائری، 6 پہیلی، 6 ورچوئل اسمبلی اور آخری 8 پرواز اور نام ہوں۔ اس وقت موجود تصویریں تصوراتی ہیں۔ ریلیز پر اس وقت کے Google Play قواعد، بچوں کی عمر کا انتخاب، معلومات کی تفصیل، لائسنس اور اصل ڈیوائس نتائج چیک کیے جائیں۔
 
-### کام کی ترتیب اور قبولیت
+**دائرۂ کار** — موجودہ مرحلہ صرف دستاویزات ہے۔ آئندہ سورس پُش کے لیے اوپر درج 2.2 کے اصول نافذ ہوں گے۔
 
-| مرحلہ | منظوری کے بعد بننے والا حصہ | پاس ہونے کی شرط |
-|---|---|---|
-| 1 | چھوٹا قابلِ کھیل نمونہ | زبان، آغاز، رسید، A01، ریک، نصب اور دوبارہ کھولنے پر 1/48 درست |
-| 2 | تمام علاقے اور مشن | پہلے دن ساحل پر جائیں، پھر کسی بھی ترتیب سے گروپ آزمائیں۔ باقی گروپ چھوڑنے پر آخری منظر قبل از وقت نہ کھلے۔ |
-| 3 | معیشت اور محفوظ حالت | صفر رقم، مکمل ریک، دورانِ سفر بندش، دہرے ٹیپ اور پرانے سیو پر نہ رقم ضائع ہو نہ انعام دو بار ملے۔ ریک میں تمام 48 کے مستقل خانے ہوں۔ |
-| 4 | معائنہ اور پرواز | 47 پر متعلقہ کارڈ کھلے۔ 48، اسباق اور صفحے کے بعد درست معائنہ، تین دائرے، واپسی اور انعام صرف ایک دفعہ۔ |
-| 5 | رسائی اور آف لائن | خاموش، بڑے اردو متن، بائیں ہاتھ، تمام مدد فعال اور بغیر نیٹ کے مکمل مہم۔ ہر پہیلی کا راستہ قابلِ استعمال ہو۔ |
-| 6 | کارکردگی اور ریلیز | کم، درمیانے اور اعلیٰ حقیقی فون پر پہلے چارٹر کی پیمائش۔ ناکام فون کو تصدیق شدہ فہرست میں شامل نہ کریں۔ اصل تصاویر اور رازداری کی جانچ کے بعد ہی اشاعت۔ |
+<a name="ledger"></a>
 
-**ڈیزائن رجسٹر** — 01 تا 18 کی منصوبہ بندی، کہانی، ورلڈ اور مقامی نقشے، 48 ماڈیول، 11 مرکزی مراحل اور اختتامی فیصلہ یہاں یکجا ہیں۔ تمام اضافی قیمتیں اور مستقبل کی مہمات مجوزہ ہیں۔ منصوبہ بندی کے بعد الگ منظوری تک گیم کوڈ، اصل 3D اثاثہ سازی، بلڈ، حقیقی ٹیسٹ اور اسٹور پر اشاعت شروع نہ کی جائے۔
+## مرکزی رجسٹر • main
+
+**مکمل 0 | ادھورے 0 | باقی 144 | اگلا S001**
+
+ہر قطار کا درجہ باقی، ادھورا یا مکمل ہوگا۔ مکمل کام کے ثبوت کے لیے اصل سورس کا راستہ اور main کی منفرد کمیٹ کلید لازم ہیں۔
+
+| ID | حصہ | مطلوبہ سورس | درجہ | فائل | کمیٹ کلید | باقی ذیلی کام |
+|---|---|---|---|---|---|---|
+| S001 | بنیاد | سورس کی حدیں، فولڈرز اور آغاز کا مرکزی نقطہ | باقی | — | — | مکمل قطار |
+| S002 | بنیاد | علاقوں، کرداروں اور اشیا کی مستقل شناخت | باقی | — | — | مکمل قطار |
+| S003 | بنیاد | مقامی حالت اور ورژن کی منتقلی | باقی | — | — | مکمل قطار |
+| S004 | بنیاد | پروفائل، محفوظ نقل اور بحالی | باقی | — | — | مکمل قطار |
+| S005 | زبان | پہلی زبان کی اسکرین اور محفوظ ترجیح | باقی | — | — | مکمل قطار |
+| S006 | زبان | متن کی کلیدیں، متبادل زبان اور اعداد | باقی | — | — | مکمل قطار |
+| S007 | زبان | اردو، عربی، مخلوط سمت اور رسم الخط کی ترتیب | باقی | — | — | مکمل قطار |
+| S008 | زبان | طویل متن، قابلِ توسیع بٹن اور سب ٹائٹل | باقی | — | — | مکمل قطار |
+| S009 | بصری بنیاد | ریاضی سے سطحیں، قوسیں اور جالی | باقی | — | — | مکمل قطار |
+| S010 | بصری بنیاد | مشترکہ رنگ، سطحیں اور شیڈرز | باقی | — | — | مکمل قطار |
+| S011 | بصری بنیاد | روشنی، سائے اور فاصلہ وار تفصیل | باقی | — | — | مکمل قطار |
+| S012 | بصری بنیاد | کوڈ سے آئیکن، نشان، فریم اور نقشے کی لکیریں | باقی | — | — | مکمل قطار |
+| S013 | کردار | جسم، چہرہ، ہاتھ اور جوڑ | باقی | — | — | مکمل قطار |
+| S014 | کردار | ایان اور زارا کے لباس و شناخت | باقی | — | — | مکمل قطار |
+| S015 | کردار | رحیم، مہر، بلال، حنا اور سمیر | باقی | — | — | مکمل قطار |
+| S016 | کردار | چال، تاثرات، نظریں اور گفتگو کی حرکت | باقی | — | — | مکمل قطار |
+| S017 | کنٹرول | مینو، آزاد سفر اور کہانی | باقی | — | — | مکمل قطار |
+| S018 | کنٹرول | پیدل حرکت، تصادم اور سیڑھیاں | باقی | — | — | مکمل قطار |
+| S019 | کنٹرول | کیمرہ، زوم، دیوار سے بچاؤ | باقی | — | — | مکمل قطار |
+| S020 | کنٹرول | ایک ہاتھ، کم حرکت، سمت اور کنٹرول کی تبدیلی | باقی | — | — | مکمل قطار |
+| S021 | دنیا | عالمی و مقامی نقشے اور نشان | باقی | — | — | مکمل قطار |
+| S022 | دنیا | علاقہ لوڈ، پرانے علاقے کی صفائی اور واپسی | باقی | — | — | مکمل قطار |
+| S023 | دنیا | قریبی کردار، روزمرہ معمول اور ہجوم | باقی | — | — | مکمل قطار |
+| S024 | دنیا | وقت، موسم اور مستقل مقامی تبدیلیاں | باقی | — | — | مکمل قطار |
+| S025 | W1–W2 | قراقرم، گاؤں، پل اور ورکشاپ | باقی | — | — | مکمل قطار |
+| S026 | W1–W2 | پتنگ اور پہاڑی تصویر کی سرگرمیاں | باقی | — | — | مکمل قطار |
+| S027 | W1–W2 | بازار، فیری، بندرگاہ اور گودام | باقی | — | — | مکمل قطار |
+| S028 | W1–W2 | گودی کے نشان اور گلی تلاش کرنا | باقی | — | — | مکمل قطار |
+| S029 | W3–W4 | وادی، کھیت، ٹرین اور اسٹیشن | باقی | — | — | مکمل قطار |
+| S030 | W3–W4 | پل کا عکس اور ٹوکریوں کی ترسیل | باقی | — | — | مکمل قطار |
+| S031 | W3–W4 | صحرا، رصدگاہ اور بگی پارک | باقی | — | — | مکمل قطار |
+| S032 | W3–W4 | جھنڈوں کی ریس اور ستاروں کی پہیلی | باقی | — | — | مکمل قطار |
+| S033 | W5–W6 | جھیل، جزیرے، کشتی گھر اور چٹانیں | باقی | — | — | مکمل قطار |
+| S034 | W5–W6 | قوس کی تصویر اور بوئیاں | باقی | — | — | مکمل قطار |
+| S035 | W5–W6 | برفانی ساحل، روشنی کا مینار اور شفق | باقی | — | — | مکمل قطار |
+| S036 | W5–W6 | مینار کی تصویر اور برف کے عکس | باقی | — | — | مکمل قطار |
+| S037 | سفر | سائیکل اور بگی کی شکل و حرکت | باقی | — | — | مکمل قطار |
+| S038 | سفر | کشتی، فیری اور پانی پر حرکت | باقی | — | — | مکمل قطار |
+| S039 | سفر | بس، ریل، وین، شٹل اور کرایے | باقی | — | — | مکمل قطار |
+| S040 | سفر | خرید، واپسی، گنجائش اور کارگو منتقلی | باقی | — | — | مکمل قطار |
+| S041 | آزاد کھیل | ایان یا زارا اور ساتھی کی تبدیلی | باقی | — | — | مکمل قطار |
+| S042 | آزاد کھیل | فوٹو موڈ اور منظر کے 12 محفوظ ریکارڈ | باقی | — | — | مکمل قطار |
+| S043 | آزاد کھیل | اپنا راستہ، آئیکن اور مقامی بہترین وقت | باقی | — | — | مکمل قطار |
+| S044 | آزاد کھیل | کلب کا جہاز، ظاہری تبدیلی اور مفت پرواز | باقی | — | — | مکمل قطار |
+| S045 | کہانی | افتتاح، ڈائری اور تین نشان | باقی | — | — | مکمل قطار |
+| S046 | کہانی | پہلا معاہدہ، لفافہ اور رسید | باقی | — | — | مکمل قطار |
+| S047 | کہانی | مکالمے، اشارے، قبول، روکنا اور چھوڑنا | باقی | — | — | مکمل قطار |
+| S048 | کہانی | آٹھ سراغ، سمیر اور گم شدہ صفحہ | باقی | — | — | مکمل قطار |
+| S049 | معیشت | بٹوہ اور منفرد رسید | باقی | — | — | مکمل قطار |
+| S050 | معیشت | دکان، واؤچر، ذخیرہ اور ریک | باقی | — | — | مکمل قطار |
+| S051 | معیشت | مطالعہ، ترسیل، سائنس میلہ اور والٹ | باقی | — | — | مکمل قطار |
+| S052 | معیشت | اعتماد، انعام، اسٹیکر اور مفت متبادل | باقی | — | — | مکمل قطار |
+| S053 | صنعت | دھات، ہوا اور پہیوں کے مراکز | باقی | — | — | مکمل قطار |
+| S054 | صنعت | توانائی، سرکٹ اور آلات کی نمائش | باقی | — | — | مکمل قطار |
+| S055 | صنعت | کیبن، شفاف مادے اور سپلائی کاؤنٹر | باقی | — | — | مکمل قطار |
+| S056 | صنعت | نمونے، موازنہ، مہر اور آرڈر | باقی | — | — | مکمل قطار |
+| S057 | ورکشاپ | ایک وقت میں ایک قابلِ گردش ماڈل | باقی | — | — | مکمل قطار |
+| S058 | ورکشاپ | مقام کا خاکہ، غلطی اور درست ملاپ | باقی | — | — | مکمل قطار |
+| S059 | ورکشاپ | نصب شکل، محفوظ حالت اور دونوں گنتیاں | باقی | — | — | مکمل قطار |
+| S060 | ورکشاپ | آٹھ دہرائیاں، ورچوئل معائنہ اور بیج | باقی | — | — | مکمل قطار |
+| S061 | پرواز | جہاز کا جسم، پر، دم، پہیے اور متحرک پروپیلر | باقی | — | — | مکمل قطار |
+| S062 | پرواز | آرکیڈ حرکت، خودکار توازن اور کیمرے | باقی | — | — | مکمل قطار |
+| S063 | پرواز | تین دائرے، مدد، بحالی اور واپسی | باقی | — | — | مکمل قطار |
+| S064 | پرواز | ٹیم، اختتامی البم، کریڈٹس اور دوبارہ پرواز | باقی | — | — | مکمل قطار |
+| S065 | تعلیم | ذاتی علم کی ڈائری اور اصطلاحات | باقی | — | — | مکمل قطار |
+| S066 | تعلیم | تصویری موازنہ اور وجہ کی وضاحت | باقی | — | — | مکمل قطار |
+| S067 | تعلیم | نئی مثال، مشق اور یاد دہانی | باقی | — | — | مکمل قطار |
+| S068 | تعلیم | لیول کا خلاصہ، باقی سبق اور آزاد مطالعہ | باقی | — | — | مکمل قطار |
+| S069 | آواز و رسائی | کوڈ سے ماحول اور حرکتی آوازیں | باقی | — | — | مکمل قطار |
+| S070 | آواز و رسائی | اشاروں کی آواز، بصری متبادل اور الگ کنٹرول | باقی | — | — | مکمل قطار |
+| S071 | آواز و رسائی | رنگ کے ساتھ شکل، متن کا سائز اور تضاد | باقی | — | — | مکمل قطار |
+| S072 | آواز و رسائی | توقف، واپس جانا اور رکا ہوا کام بحال کرنا | باقی | — | — | مکمل قطار |
+| S073 | موبائل | مقامی صلاحیت اور خودکار گرافکس | باقی | — | — | مکمل قطار |
+| S074 | موبائل | کم میموری، محدود ذخیرہ اور اشیا کا دوبارہ استعمال | باقی | — | — | مکمل قطار |
+| S075 | موبائل | حرارت اور فریم وقت کے مطابق منظر کی تبدیلی | باقی | — | — | مکمل قطار |
+| S076 | موبائل | ایپ پس منظر، کم جگہ اور محفوظ واپسی | باقی | — | — | مکمل قطار |
+| S077 | مکمل ربط | آغاز سے ہر علاقے تک براہ راست ربط | باقی | — | — | مکمل قطار |
+| S078 | مکمل ربط | کسی بھی ترتیب میں پہلے حاصل شدہ پرزوں کی مطابقت | باقی | — | — | مکمل قطار |
+| S079 | مکمل ربط | آزاد سفر اور کہانی کے درمیان مشترک پیش رفت | باقی | — | — | مکمل قطار |
+| S080 | مکمل ربط | اختتام کے بعد مستقل دنیا، آف لائن مدد اور تمام مینو کا ربط | باقی | — | — | مکمل قطار |
+| P-A01 | پرزہ | Body frame • A01 | باقی | — | — | مکمل قطار |
+| P-A02 | پرزہ | Bulkhead set • A02 | باقی | — | — | مکمل قطار |
+| P-A03 | پرزہ | Stringer/longitudinal member set • A03 | باقی | — | — | مکمل قطار |
+| P-A04 | پرزہ | Fuselage exterior panels • A04 | باقی | — | — | مکمل قطار |
+| P-A05 | پرزہ | Cabin floor structure • A05 | باقی | — | — | مکمل قطار |
+| P-A06 | پرزہ | Door/window frame set • A06 | باقی | — | — | مکمل قطار |
+| P-B01 | پرزہ | Left wing structural carrier • B01 | باقی | — | — | مکمل قطار |
+| P-B02 | پرزہ | Right wing structural carrier • B02 | باقی | — | — | مکمل قطار |
+| P-B03 | پرزہ | Spar set • B03 | باقی | — | — | مکمل قطار |
+| P-B04 | پرزہ | Rib set • B04 | باقی | — | — | مکمل قطار |
+| P-B05 | پرزہ | Wing exterior panel set • B05 | باقی | — | — | مکمل قطار |
+| P-B06 | پرزہ | Wing strut set • B06 | باقی | — | — | مکمل قطار |
+| P-C01 | پرزہ | Horizontal stabilizer • C01 | باقی | — | — | مکمل قطار |
+| P-C02 | پرزہ | Elevator • C02 | باقی | — | — | مکمل قطار |
+| P-C03 | پرزہ | Vertical stabilizer • C03 | باقی | — | — | مکمل قطار |
+| P-C04 | پرزہ | Rudder • C04 | باقی | — | — | مکمل قطار |
+| P-C05 | پرزہ | Aileron set • C05 | باقی | — | — | مکمل قطار |
+| P-C06 | پرزہ | Flap set • C06 | باقی | — | — | مکمل قطار |
+| P-D01 | پرزہ | Main landing gear leg set • D01 | باقی | — | — | مکمل قطار |
+| P-D02 | پرزہ | Nose gear unit • D02 | باقی | — | — | مکمل قطار |
+| P-D03 | پرزہ | Main wheel assemblies • D03 | باقی | — | — | مکمل قطار |
+| P-D04 | پرزہ | Nose wheel assembly • D04 | باقی | — | — | مکمل قطار |
+| P-D05 | پرزہ | Brake module • D05 | باقی | — | — | مکمل قطار |
+| P-D06 | پرزہ | Tire set • D06 | باقی | — | — | مکمل قطار |
+| P-E01 | پرزہ | Sealed piston engine unit • E01 | باقی | — | — | مکمل قطار |
+| P-E02 | پرزہ | Propeller unit • E02 | باقی | — | — | مکمل قطار |
+| P-E03 | پرزہ | Engine mount module • E03 | باقی | — | — | مکمل قطار |
+| P-E04 | پرزہ | Cowling module • E04 | باقی | — | — | مکمل قطار |
+| P-E05 | پرزہ | Cooling module • E05 | باقی | — | — | مکمل قطار |
+| P-E06 | پرزہ | Intake/exhaust educational module • E06 | باقی | — | — | مکمل قطار |
+| P-F01 | پرزہ | Fuel tank set • F01 | باقی | — | — | مکمل قطار |
+| P-F02 | پرزہ | Fuel delivery module • F02 | باقی | — | — | مکمل قطار |
+| P-F03 | پرزہ | Ignition module • F03 | باقی | — | — | مکمل قطار |
+| P-F04 | پرزہ | Battery module • F04 | باقی | — | — | مکمل قطار |
+| P-F05 | پرزہ | Charging module • F05 | باقی | — | — | مکمل قطار |
+| P-F06 | پرزہ | Electrical distribution/wiring module • F06 | باقی | — | — | مکمل قطار |
+| P-G01 | پرزہ | Control stick/yoke • G01 | باقی | — | — | مکمل قطار |
+| P-G02 | پرزہ | Pedal set • G02 | باقی | — | — | مکمل قطار |
+| P-G03 | پرزہ | Flight-control linkage module • G03 | باقی | — | — | مکمل قطار |
+| P-G04 | پرزہ | Engine-control console • G04 | باقی | — | — | مکمل قطار |
+| P-G05 | پرزہ | Flight instrument panel • G05 | باقی | — | — | مکمل قطار |
+| P-G06 | پرزہ | Radio/navigation unit • G06 | باقی | — | — | مکمل قطار |
+| P-H01 | پرزہ | Windshield/window set • H01 | باقی | — | — | مکمل قطار |
+| P-H02 | پرزہ | Seat set • H02 | باقی | — | — | مکمل قطار |
+| P-H03 | پرزہ | Restraint set • H03 | باقی | — | — | مکمل قطار |
+| P-H04 | پرزہ | Aircraft light set • H04 | باقی | — | — | مکمل قطار |
+| P-H05 | پرزہ | Cabin ventilation module • H05 | باقی | — | — | مکمل قطار |
+| P-H06 | پرزہ | Hardware and finishing kit • H06 | باقی | — | — | مکمل قطار |
+| L01 | زبان | ur-PK اردو | باقی | — | — | مکمل قطار |
+| L02 | زبان | en English | باقی | — | — | مکمل قطار |
+| L03 | زبان | ar العربية | باقی | — | — | مکمل قطار |
+| L04 | زبان | hi हिन्दी | باقی | — | — | مکمل قطار |
+| L05 | زبان | bn বাংলা | باقی | — | — | مکمل قطار |
+| L06 | زبان | zh-Hans 简体中文 | باقی | — | — | مکمل قطار |
+| L07 | زبان | es Español | باقی | — | — | مکمل قطار |
+| L08 | زبان | pt-BR Português (Brasil) | باقی | — | — | مکمل قطار |
+| L09 | زبان | fr Français | باقی | — | — | مکمل قطار |
+| L10 | زبان | de Deutsch | باقی | — | — | مکمل قطار |
+| L11 | زبان | ru Русский | باقی | — | — | مکمل قطار |
+| L12 | زبان | ja 日本語 | باقی | — | — | مکمل قطار |
+| L13 | زبان | ko 한국어 | باقی | — | — | مکمل قطار |
+| L14 | زبان | id Bahasa Indonesia | باقی | — | — | مکمل قطار |
+| L15 | زبان | tr Türkçe | باقی | — | — | مکمل قطار |
+| L16 | زبان | fa فارسی | باقی | — | — | مکمل قطار |
