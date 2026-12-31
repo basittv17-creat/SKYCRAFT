@@ -46,6 +46,8 @@ namespace Skycraft
 
         void ClearYard()
         {
+            EndSpeech();
+            closest=null;
             if(yard) { yard.SetActive(false); Destroy(yard); }
             course=false; ring=null; riding=""; ride=null; rideSpeed=3.5f;
             walker=null;

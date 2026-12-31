@@ -13,7 +13,7 @@
 
 ## کوڈنگ کا حتمی طریقۂ کار • 2.2
 
-**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 18/144 یعنی 12.50% • آخری S015 • اگلا S016 • [رجسٹر](#ledger)
+**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 19/144 یعنی 13.19% • آخری S016 • اگلا S017 • [رجسٹر](#ledger)
 
 ### ہر نشست کا اصول
 
@@ -791,7 +791,7 @@ flowchart LR
 
 ## مرکزی رجسٹر • main
 
-**مکمل 18 | ادھورے 65 | باقی 61 | کل نامکمل 126 | اگلا S016**
+**مکمل 19 | ادھورے 64 | باقی 61 | کل نامکمل 125 | اگلا S017**
 
 ہر قطار کا درجہ باقی، ادھورا یا مکمل ہوگا۔ مکمل کام کے ثبوت کے لیے اصل سورس کا راستہ اور main کی منفرد کمیٹ کلید لازم ہیں۔
 
@@ -812,7 +812,7 @@ flowchart LR
 | S013 | کردار | جسم، چہرہ، ہاتھ اور جوڑ | مکمل | Assets/Skycraft/Runtime/Actors/ActorRig.cs, Assets/Skycraft/Runtime/Actors/Acting.cs, Assets/Skycraft/Runtime/World/Rides.cs | SKY-S013-r02 | — |
 | S014 | کردار | ایان اور زارا کے لباس و شناخت | مکمل | Assets/Skycraft/Runtime/Actors/Children.cs | SKY-S014-r02 | — |
 | S015 | کردار | رحیم، مہر، بلال، حنا اور سمیر | مکمل | Assets/Skycraft/Runtime/Actors/Cast.cs | SKY-S015-r02 | — |
-| S016 | کردار | چال، تاثرات، نظریں اور گفتگو کی حرکت | ادھورا | Assets/Skycraft/Runtime/Actors/Acting.cs | SKY-S016-r01 | بولنے، اشارے اور رد عمل کا عملی ربط |
+| S016 | کردار | چال، تاثرات، نظریں اور گفتگو کی حرکت | مکمل | Assets/Skycraft/Runtime/Actors/Acting.cs, Assets/Skycraft/Runtime/World/Residents.cs, Assets/Skycraft/Runtime/World/Album.cs, Assets/Skycraft/Runtime/World/Walking.cs, Assets/Skycraft/Runtime/Interface/Home.cs | SKY-S016-r02 | — |
 | S017 | کنٹرول | مینو، آزاد سفر اور کہانی | ادھورا | Assets/Skycraft/Runtime/Interface/Home.cs, Assets/Skycraft/Runtime/Language/LanguagePicker.cs | SKY-S017-r01 | متحرک مینو، مشکل اور ترتیبات |
 | S018 | کنٹرول | پیدل حرکت، تصادم اور سیڑھیاں | مکمل | Assets/Skycraft/Runtime/World/Walking.cs, Assets/Skycraft/Runtime/Core/SkySession.cs, Assets/Skycraft/Runtime/Interface/Home.cs | SKY-S018-r01 | — |
 | S019 | کنٹرول | کیمرہ، زوم، دیوار سے بچاؤ | ادھورا | Assets/Skycraft/Runtime/World/Follow.cs, Assets/Skycraft/Runtime/World/Walking.cs, Assets/Skycraft/Runtime/Interface/Home.cs | SKY-S019-r01 | کیمرہ سوائپ اور حساسیت |

@@ -4,6 +4,8 @@ namespace Skycraft.Actors
     public sealed partial class ActorRig
     {
         public enum Mood { Calm, Happy, Curious, Surprised, Thinking }
+        public enum Gesture { Rest, Wave, Point, Explain, Reflect, Inspect }
+        public Gesture Pose { get; set; }
         public Mood Expression { get; set; }
         public Transform Focus { get; set; }
         public bool Speaking { get; set; }
@@ -14,7 +16,7 @@ namespace Skycraft.Actors
         void LateUpdate()
         {
             float dt=Time.deltaTime;
-            if(dt<=0) return;
+            if(dt<=0 || (SkySession.Current && SkySession.Current.PhotoPaused)) return;
             Vector3 delta=transform.position-last;
             last=transform.position;
             delta.y=0;
@@ -34,11 +36,40 @@ namespace Skycraft.Actors
                 float gesture=Speaking && !ReduceMotion && i==1 ? 21+9*Mathf.Sin(life*5):0;
                 arms[i].localRotation=Quaternion.Euler(Mathf.Lerp(-23*sign*sway-gesture,-62,grip),0,sign*10);
                 Hold(i,grip);
+                if(grip<=0 && i==1)
+                {
+                    float beat=ReduceMotion?0:Mathf.Sin(life*6);
+                    switch(Pose)
+                    {
+                        case Gesture.Wave:
+                            arms[i].localRotation=Quaternion.Euler(-36,0,86);
+                            elbows[i].localRotation=Quaternion.Euler(0,0,82+beat*17);
+                            break;
+                        case Gesture.Point:
+                            arms[i].localRotation=Quaternion.Euler(-84,0,13);
+                            for(int j=1;j<4;j++) fingers[i,j].localRotation=Quaternion.Euler(-72,0,0);
+                            break;
+                        case Gesture.Explain:
+                            arms[i].localRotation=Quaternion.Euler(-36+beat*5,0,25);
+                            elbows[i].localRotation=Quaternion.Euler(-56,0,0);
+                            hands[i].localRotation=Quaternion.Euler(0,85,0);
+                            break;
+                        case Gesture.Reflect:
+                            arms[i].localRotation=Quaternion.Euler(-24,0,6);
+                            elbows[i].localRotation=Quaternion.Euler(-142,25,-20);
+                            break;
+                        case Gesture.Inspect:
+                            arms[i].localRotation=Quaternion.Euler(-56,0,0);
+                            elbows[i].localRotation=Quaternion.Euler(-77,18,0);
+                            hands[i].localRotation=Quaternion.Euler(0,beat*30,0);
+                            break;
+                    }
+                }
                 eyes[i].localScale=new Vector3(1,blink*eyeSize,1);
             }
             mouth.localScale=new Vector3(Expression==Mood.Happy?.08f:.054f,
                 Speaking&&!ReduceMotion?.024f+.012f*Mathf.Sin(life*22):Expression==Mood.Surprised?.03f:.012f,.012f);
-            Vector3 look=Focus?transform.InverseTransformDirection(Focus.position-head.position):Vector3.forward;
+            Vector3 look=Focus?transform.InverseTransformDirection(Focus.position+Vector3.up*1.26f-head.position):Vector3.forward;
             float yaw=Mathf.Clamp(Mathf.Atan2(look.x,look.z)*Mathf.Rad2Deg,-48,48);
             float pitch=-Mathf.Clamp(Mathf.Atan2(look.y,new Vector2(look.x,look.z).magnitude)*Mathf.Rad2Deg,-23,23);
             float tilt=Expression==Mood.Curious?10:Expression==Mood.Thinking?-8:0;

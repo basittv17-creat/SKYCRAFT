@@ -9,6 +9,63 @@ namespace Skycraft
         int DayPeriod => PlayerPrefs.GetInt("sky.clock."+Slot,0);
         float residentsAt;
         ActorRig friend;
+        ActorRig listener, speaker, closest;
+        float speechEnds;
+
+        void EndSpeech()
+        {
+            if(speaker)
+            {
+                speaker.Speaking=false;
+                speaker.Pose=ActorRig.Gesture.Rest;
+                speaker.Expression=ActorRig.Mood.Calm;
+                speaker.Focus=null;
+            }
+            if(listener)
+            {
+                listener.Focus=null;
+                listener.Expression=ActorRig.Mood.Calm;
+                listener.Pose=ActorRig.Gesture.Rest;
+            }
+            speaker=listener=null;
+        }
+
+        void Speak(ActorRig from,ActorRig to,string line,ActorRig.Gesture pose)
+        {
+            EndSpeech();
+            speaker=from;
+            listener=to;
+            speaker.Speaking=true;
+            speaker.Focus=to.transform;
+            speaker.Pose=pose;
+            speaker.Expression=ActorRig.Mood.Happy;
+            listener.Expression=ActorRig.Mood.Thinking;
+            listener.Pose=listener.Identity=="ayaan"?ActorRig.Gesture.Reflect:ActorRig.Gesture.Inspect;
+            listener.Focus=from.transform;
+            Caption(Catalog.People[from.Identity]+" · "+line,4);
+            speechEnds=expires;
+        }
+
+        void Talk(Rect safe,float unit,GUIStyle style)
+        {
+            if(!closest || ride || showTasks || !walker || speaker) return;
+            var area=new Rect(safe.center.x-1.6f*unit,Screen.height-safe.yMax+2.3f*unit,3.2f*unit,.84f*unit);
+            if(!HudButton(area,Catalog.People[closest.Identity],style)) return;
+            string line=closest.Identity switch
+            {
+                "rahim"=>Say("آزاد سفر کے لیے شٹل مفت ہے۔","The shuttle is free. Choose a place on your map."),
+                "mehr"=>Say("رسید پر نقش اور نقطے ملاؤ۔","Look for both the symbol and the dots on a receipt."),
+                "bilal"=>Say("پہیے کو دیکھو۔ کہاں جلدی رکے گا؟","Watch the wheel. Where will it stop sooner?"),
+                "hina"=>Say("ہر نمونے کی ایک خاصیت پہچانو۔","Find one useful property in each sample."),
+                "sameer"=>Say("پتنگ کا نشان یاد رکھنا۔","Remember the kite sign."),
+                _=>Say("ڈائری میں مدد ملے گی۔","The journal has clues for us.")
+            };
+            Speak(closest,walker.GetComponent<ActorRig>(),line,closest.Identity switch
+            {
+                "rahim"=>ActorRig.Gesture.Point, "sameer"=>ActorRig.Gesture.Wave,
+                _=>ActorRig.Gesture.Explain
+            });
+        }
         void Populate()
         {
             System.Array.Clear(locals,0,locals.Length);
@@ -26,8 +83,18 @@ namespace Skycraft
         {
             if(!initial && Time.time<residentsAt) return;
             residentsAt=Time.time+.12f;
+            if(speaker && (Time.unscaledTime>speechEnds || ride ||
+                (speaker.transform.position-walker.transform.position).sqrMagnitude>16)) EndSpeech();
+            closest=null;
+            float nearest=8;
+            void Consider(ActorRig other)
+            {
+                float d=(walker.transform.position-other.transform.position).sqrMagnitude;
+                if(d<nearest) { nearest=d; closest=other; }
+            }
             if(friend)
             {
+                if(!ride) Consider(friend);
                 friend.gameObject.SetActive(!ride);
                 Vector3 target=walker.transform.position-walker.transform.forward*1.6f;
                 var body=friend.transform;
@@ -46,6 +113,8 @@ namespace Skycraft
                 bool near=(walker.transform.position-target).sqrMagnitude<144;
                 actor.gameObject.SetActive(near);
                 if(!near) continue;
+                Consider(actor);
+                if(actor==speaker) continue;
                 var t=actor.transform;
                 if(initial || (t.position-target).sqrMagnitude>9) t.position=target;
                 bool greeting=(t.position-walker.transform.position).sqrMagnitude<8;

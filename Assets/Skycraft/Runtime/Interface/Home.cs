@@ -52,6 +52,7 @@ namespace Skycraft
                 DrawBearing(safe,u);
                 Climate();
                 Activities(safe,u,style);
+                Talk(safe,u,style);
                 RideButtons(safe,u);
                 WalkPad();
                 CameraPad();

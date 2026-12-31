@@ -4,6 +4,7 @@ namespace Skycraft
     public sealed partial class SkySession
     {
         bool framing;
+        public bool PhotoPaused => framing;
         int frameIndex=-1;
         Vector3 savedSubject;
         Quaternion savedPose;
