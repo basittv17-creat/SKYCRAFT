@@ -120,6 +120,7 @@ namespace Skycraft
             Festival();
             AdvanceRoute();
             Residents();
+            if(ByRail) { RailwayStep(dt); return; }
             if(Flying) { ClubStep(dt); AtBoundary(); return; }
             var direction=TravelDirection();
             if(direction.sqrMagnitude>.001f)

@@ -92,6 +92,11 @@ namespace Skycraft
         {
             if(!walker || showTasks) return;
             var r=new Rect(safe.xMax-2.5f*u,Screen.height-safe.yMax+u,2.4f*u,.7f*u);
+            if(ByRail)
+            {
+                if(HudButton(r,Say("اسٹیشن","Station"))) LeaveTrain();
+                return;
+            }
             if(Flying)
             {
                 if(course && HudButton(new Rect(safe.x+8,Screen.height-safe.yMax+u*1.2f,2*u,u),"→ "+Number(State.nextGate+1)+"/3"))
@@ -124,6 +129,7 @@ namespace Skycraft
                 r.y+=u*.75f;
                 if(HudButton(r,"Ferry")) Sail("ferry");
             }
+            if(currentPlace=="W3" && HudButton(r,Say("ریل","Train"))) BoardTrain();
             if(currentPlace=="W4" && HudButton(r,"Buggy")) Mount("buggy");
         }
         void AnimateRide(float dt)

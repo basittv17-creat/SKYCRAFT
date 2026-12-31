@@ -88,6 +88,12 @@ namespace Skycraft
             EnsureCamera();
             SwipeCamera();
             float dt=Mathf.Min(.05f,Time.deltaTime);
+            if(ByRail)
+            {
+                var eye=walker.transform.position+Vector3.up*1.03f+Vector3.forward*.94f;
+                follow.transform.SetPositionAndRotation(eye,Quaternion.Euler(6,Mathf.Sin(railTime*.4f)*(Option("reduce")?0:19),0));
+                return;
+            }
             if(Flying)
             {
                 if(cockpit)

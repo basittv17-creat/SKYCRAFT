@@ -56,7 +56,8 @@ namespace Skycraft
 
         void BackToClub()
         {
-            if(Flying) LandClub();
+            if(ByRail) LeaveTrain();
+            else if(Flying) LandClub();
             else if(OnWater) Sail("");
             else if(ride) Mount("");
             edgeHandled=edgePrompt=localMap=framing=journal=false;
