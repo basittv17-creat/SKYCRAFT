@@ -66,6 +66,7 @@ namespace Skycraft
             switch(id)
             {
                 case "A01": { for(int j=-2;j<=2;j++) Ring(0,0,j*.55f,.6f,.5f); for(int i=-1;i<=1;i+=2) Beam(i*.6f,0,0,.04f,.05f,2.3f); break; }
+                case "A02": { Ring(0,0,0,1,.95f); Ring(0,0,0,.72f,.68f); Beam(0,-.33f,0,1.65f,.09f,.08f); break; }
                 default: Frame(0,0,1,1); break;
             }
         }
