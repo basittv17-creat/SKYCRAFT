@@ -13,7 +13,7 @@
 
 ## کوڈنگ کا حتمی طریقۂ کار • 2.2
 
-**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 37/144 یعنی 25.69% • آخری S037 • اگلا S038 • [رجسٹر](#ledger)
+**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 38/144 یعنی 26.39% • آخری S038 • اگلا S039 • [رجسٹر](#ledger)
 
 ### ہر نشست کا اصول
 
@@ -791,7 +791,7 @@ flowchart LR
 
 ## مرکزی رجسٹر • main
 
-**مکمل 37 | ادھورے 0 | باقی 107 | اگلا S038**
+**مکمل 38 | ادھورے 0 | باقی 106 | اگلا S039**
 
 ہر قطار کا درجہ باقی، ادھورا یا مکمل ہوگا۔ مکمل کام کے ثبوت کے لیے اصل سورس کا راستہ اور main کی منفرد کمیٹ کلید لازم ہیں۔
 
@@ -834,7 +834,7 @@ flowchart LR
 | S035 | W5–W6 | برفانی ساحل، روشنی کا مینار اور شفق | مکمل | Assets/Skycraft/Runtime/World/District6.cs, Assets/Skycraft/Runtime/World/Landscape.cs | SKY-S035-r01 | — |
 | S036 | W5–W6 | مینار کی تصویر اور برف کے عکس | مکمل | Assets/Skycraft/Runtime/World/Activities.cs | SKY-S036-r01 | — |
 | S037 | سفر | سائیکل اور بگی کی شکل و حرکت | مکمل | Assets/Skycraft/Runtime/World/Rides.cs, Assets/Skycraft/Runtime/World/Walking.cs, Assets/Skycraft/Runtime/Interface/Home.cs | SKY-S037-r01 | — |
-| S038 | سفر | کشتی، فیری اور پانی پر حرکت | باقی | — | — | مکمل قطار |
+| S038 | سفر | کشتی، فیری اور پانی پر حرکت | مکمل | Assets/Skycraft/Runtime/World/Rides.cs, Assets/Skycraft/Runtime/World/Walking.cs, Assets/Skycraft/Runtime/World/Landscape.cs | SKY-S038-r01 | — |
 | S039 | سفر | بس، ریل، وین، شٹل اور کرایے | باقی | — | — | مکمل قطار |
 | S040 | سفر | خرید، واپسی، گنجائش اور کارگو منتقلی | باقی | — | — | مکمل قطار |
 | S041 | آزاد کھیل | ایان یا زارا اور ساتھی کی تبدیلی | باقی | — | — | مکمل قطار |

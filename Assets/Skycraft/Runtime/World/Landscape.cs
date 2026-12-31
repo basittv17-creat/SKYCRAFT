@@ -51,7 +51,7 @@ namespace Skycraft
             Box("Bridge",0,.1f,13,5,.2f,5,Paint.Sand);
             for(int s=-1;s<=1;s+=2) Box("Rail",s*2.4f,.7f,13,.15f,.12f,5,Paint.Copper);
         }
-        void Water()=>Box("Sea",0,-.22f,0,106,.1f,106,Paint.Sea);
+        void Water()=>Box("Sea",0,-.32f,0,106,.1f,106,Paint.Sea);
         void Beacon(int i,float x,float z,Paint tint)
         {
             flags[i]=new Vector3(x,0,z);

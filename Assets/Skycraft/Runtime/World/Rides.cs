@@ -53,17 +53,57 @@ namespace Skycraft
                 Piece(axle,"Spoke",Vector3.zero,new Vector3(buggy?.42f:.16f,.45f,.04f),Paint.Cream);
             }
         }
+        bool OnWater => riding=="boat" || riding=="ferry";
+        void Sail(string id)
+        {
+            bool boarding=id!="";
+            if(ride) Destroy(ride);
+            walker.enabled=false;
+            walker.transform.position=boarding?new Vector3(0,-.1f,-24):new Vector3(0,.15f,-5);
+            walker.enabled=true;
+            walkingTo=false;
+            riding=id;
+            rideSpeed=3.5f;
+            if(!boarding) return;
+            bool ferry=id=="ferry";
+            rideSpeed=ferry?4:7;
+            ride=new GameObject(id);
+            var t=ride.transform;
+            t.SetParent(walker.transform,false);
+            Piece(t,"Hull",Vector3.zero,new Vector3(ferry?1.6f:.75f,.42f,ferry?3:1.7f),Paint.Copper,true);
+            Piece(t,"Deck",Vector3.up*.19f,new Vector3(ferry?2.7f:1.18f,.19f,ferry?5:2.8f),Paint.Cream);
+            if(ferry)
+            {
+                Piece(t,"Cabin",new Vector3(0,.88f,-1.45f),new Vector3(2.2f,1.2f,1.7f),Paint.Sea);
+                Piece(t,"Window",new Vector3(0,1,-.59f),new Vector3(1.8f,.56f,.03f),Paint.Sky);
+            }
+        }
+        void SailStep(Vector3 d,float dt)
+        {
+            Vector3 target=walker.transform.position+d*rideSpeed*dt;
+            target.x=Mathf.Clamp(target.x,-45,45);
+            target.z=Mathf.Clamp(target.z,-46,-23);
+            target.y=-.1f;
+            walker.Move(target-walker.transform.position);
+            if(ride && !Option("reduce")) ride.transform.localPosition=Vector3.up*.045f*Mathf.Sin(Time.time*2);
+        }
         void RideButtons(Rect safe,float u)
         {
             if(!walker || showTasks) return;
             var r=new Rect(safe.xMax-2.5f*u,Screen.height-safe.yMax+u,2.4f*u,.7f*u);
             if(riding!="")
             {
-                if(GUI.Button(r,"Walk")) Mount("");
+                if(GUI.Button(r,OnWater?"Dock":"Walk")) { if(OnWater) Sail(""); else Mount(""); }
                 return;
             }
             if(GUI.Button(r,"Cycle")) Mount("cycle");
             r.y+=u*.75f;
+            if(currentPlace=="W2" || currentPlace=="W5" || currentPlace=="W6")
+            {
+                if(GUI.Button(r,"Boat")) Sail("boat");
+                r.y+=u*.75f;
+                if(GUI.Button(r,"Ferry")) Sail("ferry");
+            }
             if(currentPlace=="W4" && GUI.Button(r,"Buggy")) Mount("buggy");
         }
         void AnimateRide(float dt)

@@ -107,6 +107,7 @@ namespace Skycraft
             if(direction.sqrMagnitude>.001f)
                 walker.transform.rotation=Quaternion.RotateTowards(walker.transform.rotation,
                     Quaternion.LookRotation(direction),540*dt);
+            if(OnWater) { SailStep(direction,dt); return; }
             vertical=walker.isGrounded?-2:Mathf.Max(vertical-18*dt,-25);
             walker.Move((direction*rideSpeed+Vector3.up*vertical)*dt);
             AnimateRide(dt);
