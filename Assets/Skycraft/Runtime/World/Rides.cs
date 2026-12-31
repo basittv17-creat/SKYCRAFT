@@ -93,37 +93,37 @@ namespace Skycraft
             var r=new Rect(safe.xMax-2.5f*u,Screen.height-safe.yMax+u,2.4f*u,.7f*u);
             if(Flying)
             {
-                if(course && GUI.Button(new Rect(safe.x+8,Screen.height-safe.yMax+u*1.2f,2*u,u),"→ "+Number(State.nextGate+1)+"/3"))
+                if(course && HudButton(new Rect(safe.x+8,Screen.height-safe.yMax+u*1.2f,2*u,u),"→ "+Number(State.nextGate+1)+"/3"))
                     Approach();
-                if(GUI.Button(r,"Return")) { LandClub(); return; }
+                if(HudButton(r,"Return")) { LandClub(); return; }
                 r.y+=u*.76f;
-                if(GUI.Button(r,cockpit?"Chase":"Cockpit")) cockpit=!cockpit;
+                if(HudButton(r,cockpit?"Chase":"Cockpit")) cockpit=!cockpit;
                 r.y+=u*.76f;
-                if(GUI.Button(r,levelAssist?"Manual":"Auto level")) levelAssist=!levelAssist;
+                if(HudButton(r,levelAssist?"Manual":"Auto level")) levelAssist=!levelAssist;
                 return;
             }
             if(riding=="")
             {
                 var launch=new Rect(safe.x+u*.15f,Screen.height-safe.yMax+u*1.2f,u*2,.75f*u);
-                if(GUI.Button(launch,"Fly")) { LaunchClub(); return; }
+                if(HudButton(launch,"Fly")) { LaunchClub(); return; }
                 launch.x+=launch.width;
-                if(GUI.Button(launch,"Paint "+Number(PlayerPrefs.GetInt(FinishKey)+1)))
+                if(HudButton(launch,"Paint "+Number(PlayerPrefs.GetInt(FinishKey)+1)))
                     PlayerPrefs.SetInt(FinishKey,(PlayerPrefs.GetInt(FinishKey)+1)%3);
             }
             if(riding!="")
             {
-                if(GUI.Button(r,OnWater?"Dock":"Walk")) { if(OnWater) Sail(""); else Mount(""); }
+                if(HudButton(r,OnWater?"Dock":"Walk")) { if(OnWater) Sail(""); else Mount(""); }
                 return;
             }
-            if(GUI.Button(r,"Cycle")) Mount("cycle");
+            if(HudButton(r,"Cycle")) Mount("cycle");
             r.y+=u*.75f;
             if(currentPlace=="W2" || currentPlace=="W5" || currentPlace=="W6")
             {
-                if(GUI.Button(r,"Boat")) Sail("boat");
+                if(HudButton(r,"Boat")) Sail("boat");
                 r.y+=u*.75f;
-                if(GUI.Button(r,"Ferry")) Sail("ferry");
+                if(HudButton(r,"Ferry")) Sail("ferry");
             }
-            if(currentPlace=="W4" && GUI.Button(r,"Buggy")) Mount("buggy");
+            if(currentPlace=="W4" && HudButton(r,"Buggy")) Mount("buggy");
         }
         void AnimateRide(float dt)
         {

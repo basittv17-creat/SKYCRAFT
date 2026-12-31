@@ -11,7 +11,7 @@ namespace Skycraft
             if(localMap || framing || riding!="") return false;
             if(!journal)
             {
-                if(!GUI.Button(new Rect(safe.x+12,Screen.height-safe.yMax+2.05f*u,2*u,.8f*u),Say("ڈائری","Journal"))) return false;
+                if(!HudButton(new Rect(safe.x+12,Screen.height-safe.yMax+2.05f*u,2*u,.8f*u),Say("ڈائری","Journal"))) return false;
                 journal=true;
                 movement=lookInput=Vector2.zero;
                 walkingTo=false;
@@ -20,21 +20,23 @@ namespace Skycraft
             Fill(pane,Art.Paint.Ink);
             GUILayout.BeginArea(pane,GUI.skin.box);
             GUILayout.BeginHorizontal();
-            if(GUILayout.Button("←",style,GUILayout.Width(u))) journal=false;
-            GUILayout.Label("SKYCRAFT   "+Number(State.received.Count)+"/48    "+Number(State.credits)+" SC",style);
+            void CloseBook() { if(ActionButton("←",style,GUILayout.Width(u))) journal=false; }
+            if(!Rtl) CloseBook();
+            Readout("SKYCRAFT   "+Number(State.received.Count)+"/48    "+Number(State.credits)+" SC",style);
+            if(Rtl) CloseBook();
             GUILayout.EndHorizontal();
             bookScroll=GUILayout.BeginScrollView(bookScroll);
             if(State.firstFlight)
             {
-                GUILayout.Label(Say("ہماری پہلی پرواز","Our first flight")+" · 48/48 · ★★★",style);
-                foreach(var person in Catalog.People) GUILayout.Label("✓ "+person.Value);
-                GUILayout.Label("SKYCRAFT · "+Say("قراقرم فلائٹ کلب","Karakoram Flight Club"),style);
-                if(!State.receipts.Contains("flight") && GUILayout.Button("+300 SC",style)) PayOnce("flight",300);
-                if(walker && GUILayout.Button(Say("دوبارہ پرواز","Replay flight"),style)) { journal=false; LaunchClub(true); }
+                Readout(Say("ہماری پہلی پرواز","Our first flight")+" · 48/48 · ★★★",style);
+                foreach(var person in Catalog.People) Readout("✓ "+person.Value);
+                Readout("SKYCRAFT · "+Say("قراقرم فلائٹ کلب","Karakoram Flight Club"),style);
+                if(!State.receipts.Contains("flight") && ActionButton("+300 SC",style)) PayOnce("flight",300);
+                if(walker && ActionButton(Say("دوبارہ پرواز","Replay flight"),style)) { journal=false; LaunchClub(true); }
             }
             if(!State.storyStarted)
             {
-                if(GUILayout.Button(TextFor("story"),style)) RecordChange(()=>State.storyStarted=true);
+                if(ActionButton(TextFor("story"),style)) RecordChange(()=>State.storyStarted=true);
             }
             else StoryPage(style);
             if(State.storyStarted && State.receipts.Contains("mehr")) Mystery(style);
@@ -57,10 +59,10 @@ namespace Skycraft
             {
                 string key="intro."+i;
                 if(State.lessons.Contains(key)) continue;
-                GUILayout.Label(Say("زارا: صفحہ غائب ہے۔ نیچے تین نشان ہیں۔","Zara: A page is missing. Three symbols remain."),s);
-                GUILayout.Label(clues[i],s);
+                Readout(Say("زارا: صفحہ غائب ہے۔ نیچے تین نشان ہیں۔","Zara: A page is missing. Three symbols remain."),s);
+                Readout(clues[i],s);
                 for(int j=0;j<3;j++)
-                    if(GUILayout.Button(symbols[j],s))
+                    if(ActionButton(symbols[j],s))
                     {
                         if(j==i) RecordChange(()=>State.lessons.Add(key));
                         else Caption(symbols[j]+" → "+clues[j],3);
@@ -70,15 +72,15 @@ namespace Skycraft
             }
             if(!State.receipts.Contains("grant"))
             {
-                if(GUILayout.Button(Say("رحیم کا لفافہ کھولیں","Open Rahim’s envelope")+" +600",s))
+                if(ActionButton(Say("رحیم کا لفافہ کھولیں","Open Rahim’s envelope")+" +600",s))
                     PayOnce("grant",600);
                 return;
             }
             if(!State.receipts.Contains("mehr"))
             {
-                GUILayout.Label(Say("مہر: نیلا پر اور تین نقطے ملاؤ۔","Mehr: Find the blue wing with three dots."),s);
+                Readout(Say("مہر: نیلا پر اور تین نقطے ملاؤ۔","Mehr: Find the blue wing with three dots."),s);
                 foreach(string card in new[]{"Blue wing ••","Blue wing •••","Blue bird •••"})
-                    if(GUILayout.Button(card,s))
+                    if(ActionButton(card,s))
                     {
                         if(card=="Blue wing •••") RecordChange(()=>State.receipts.Add("mehr"));
                         else Caption(Say("نقطے اور شکل دونوں دیکھو۔","Check both shape and count."),3);
@@ -86,7 +88,7 @@ namespace Skycraft
                     }
                 return;
             }
-            GUILayout.Label("A01 · "+JournalIndex["A01"]+(State.received.Contains("A01")?" ✓":" → W1"),s);
+            Readout("A01 · "+JournalIndex["A01"]+(State.received.Contains("A01")?" ✓":" → W1"),s);
         }
     }
 }

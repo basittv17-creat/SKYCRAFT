@@ -13,7 +13,7 @@
 
 ## کوڈنگ کا حتمی طریقۂ کار • 2.2
 
-**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 12/144 یعنی 8.33% • آخری S005 • اگلا S007 • [رجسٹر](#ledger)
+**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 13/144 یعنی 9.03% • آخری S007 • اگلا S008 • [رجسٹر](#ledger)
 
 ### ہر نشست کا اصول
 
@@ -791,7 +791,7 @@ flowchart LR
 
 ## مرکزی رجسٹر • main
 
-**مکمل 12 | ادھورے 71 | باقی 61 | کل نامکمل 132 | اگلا S007**
+**مکمل 13 | ادھورے 70 | باقی 61 | کل نامکمل 131 | اگلا S008**
 
 ہر قطار کا درجہ باقی، ادھورا یا مکمل ہوگا۔ مکمل کام کے ثبوت کے لیے اصل سورس کا راستہ اور main کی منفرد کمیٹ کلید لازم ہیں۔
 
@@ -803,7 +803,7 @@ flowchart LR
 | S004 | بنیاد | پروفائل، محفوظ نقل اور بحالی | مکمل | Assets/Skycraft/Runtime/Core/Profiles.cs | SKY-S004-r01 | — |
 | S005 | زبان | پہلی زبان کی اسکرین اور محفوظ ترجیح | مکمل | Assets/Skycraft/Runtime/Core/SkySession.cs, Assets/Skycraft/Runtime/Language/LanguagePicker.cs, Assets/Skycraft/Runtime/Language/NativeText.cs, Assets/Skycraft/Runtime/Interface/TravelMap.cs, Assets/Plugins/Android/SkyText.java | SKY-S005-r02 | — |
 | S006 | زبان | متن کی کلیدیں، متبادل زبان اور اعداد | مکمل | Assets/Skycraft/Runtime/Language/LanguagePicker.cs, Assets/Skycraft/Runtime/Language/Strings.cs | SKY-S006-r01 | — |
-| S007 | زبان | اردو، عربی، مخلوط سمت اور رسم الخط کی ترتیب | ادھورا | Assets/Skycraft/Runtime/Language/LanguagePicker.cs, Assets/Skycraft/Runtime/Language/NativeText.cs | SKY-S007-r01 | مینو اور مکالمے میں حروف کا جوڑ، مخلوط اعداد اور سمت |
+| S007 | زبان | اردو، عربی، مخلوط سمت اور رسم الخط کی ترتیب | مکمل | Assets/Skycraft/Runtime/Interface/Home.cs, Assets/Skycraft/Runtime/Interface/TravelMap.cs, Assets/Skycraft/Runtime/Language/Captions.cs, Assets/Skycraft/Runtime/Language/LanguagePicker.cs, Assets/Skycraft/Runtime/Language/Typesetting.cs, Assets/Skycraft/Runtime/Story/DisplayCase.cs, Assets/Skycraft/Runtime/Story/Exhibits.cs, Assets/Skycraft/Runtime/Story/Fit.cs, Assets/Skycraft/Runtime/Story/Journal.cs, Assets/Skycraft/Runtime/Story/LearningCards.cs, Assets/Skycraft/Runtime/Story/Mystery.cs, Assets/Skycraft/Runtime/Story/Offers.cs, Assets/Skycraft/Runtime/Story/Store.cs, Assets/Skycraft/Runtime/Story/Wallet.cs, Assets/Skycraft/Runtime/World/Access.cs, Assets/Skycraft/Runtime/World/Activities.cs, Assets/Skycraft/Runtime/World/Album.cs, Assets/Skycraft/Runtime/World/Climate.cs, Assets/Skycraft/Runtime/World/Rides.cs, Assets/Skycraft/Runtime/World/Routes.cs, Assets/Skycraft/Runtime/World/Tickets.cs | SKY-S007-r02 | — |
 | S008 | زبان | طویل متن، قابلِ توسیع بٹن اور سب ٹائٹل | ادھورا | Assets/Skycraft/Runtime/Language/LanguagePicker.cs, Assets/Skycraft/Runtime/Language/NativeText.cs, Assets/Skycraft/Runtime/Language/Captions.cs | SKY-S008-r01 | طویل متن، مکمل ٹچ اہداف اور اسکرول |
 | S009 | بصری بنیاد | ریاضی سے سطحیں، قوسیں اور جالی | مکمل | Assets/Skycraft/Runtime/Art/Surfaces.cs | SKY-S009-r01 | — |
 | S010 | بصری بنیاد | مشترکہ رنگ، سطحیں اور شیڈرز | مکمل | Assets/Skycraft/Runtime/Art/Paints.cs, Assets/Skycraft/Resources/SkySurface.shader | SKY-S010-r01 | — |

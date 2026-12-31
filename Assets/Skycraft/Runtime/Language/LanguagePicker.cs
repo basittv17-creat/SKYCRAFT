@@ -56,7 +56,7 @@ namespace Skycraft
             GUILayout.BeginArea(new Rect(safe.x,Screen.height-safe.yMax,safe.width,safe.height),GUI.skin.box);
             if (Slot < 0)
             {
-                GUILayout.Label(SaveError == null ? "SKYCRAFT" : TextFor(SaveError));
+                Readout(SaveError == null ? "SKYCRAFT" : TextFor(SaveError));
                 for (int i=0;i<3;i++)
                     if (GUILayout.Button(TextFor("profile")+" "+Number(i+1),button,GUILayout.Height(unit))) OpenProfile(i);
             }
@@ -83,7 +83,7 @@ namespace Skycraft
                     GUILayout.EndHorizontal();
                 }
                 GUILayout.EndScrollView();
-                if (SaveError != null) GUILayout.Label(TextFor(SaveError,Codes[choice]));
+                if (SaveError != null) Readout(TextFor(SaveError,Codes[choice]));
                 if (LanguageButton(TextFor("continue",Codes[choice]),Codes[choice],button,space,unit))
                 {
                     string previous = State.locale;

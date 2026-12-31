@@ -14,7 +14,7 @@ namespace Skycraft
             Rect r=new Rect(safe.center.x-1.5f*u,Screen.height-safe.yMax+u*1.4f,3*u,.7f*u);
             if(!framing)
             {
-                if(!GUI.Button(r,"◎ "+Number(State.album.Count)+"/12")) return false;
+                if(!HudButton(r,"◎ "+Number(State.album.Count)+"/12")) return false;
                 framing=true;
                 savedSubject=walker.transform.position;
                 savedPose=walker.transform.rotation;
@@ -28,7 +28,7 @@ namespace Skycraft
             r.width=safe.width/6;
             bool Key(string title)
             {
-                bool pressed=GUI.Button(r,title);
+                bool pressed=HudButton(r,title);
                 r.x+=r.width;
                 return pressed;
             }

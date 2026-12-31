@@ -18,18 +18,18 @@ namespace Skycraft
                 if(GroupCount(i,State.received)==6)
                 {
                     count++;
-                    GUILayout.Label(((char)('A'+i))+" · "+evidence[i],s);
+                    Readout(((char)('A'+i))+" · "+evidence[i],s);
                 }
             if(State.pageRecovered)
             {
-                GUILayout.Label(Say("سمیر نے بھیگا صفحہ بچایا تھا۔ پشت پر تین دائرے ہیں۔","Sameer rescued the wet page. Three rings are drawn on its back."),s);
+                Readout(Say("سمیر نے بھیگا صفحہ بچایا تھا۔ پشت پر تین دائرے ہیں۔","Sameer rescued the wet page. Three rings are drawn on its back."),s);
                 return;
             }
             if(count!=8) return;
-            if(State.region!="W2") { GUILayout.Label("→ W2",s); return; }
-            GUILayout.Label(Say("سمیر: رسید والا صندوق کھولو۔","Sameer: Match the chest to the receipt."),s);
+            if(State.region!="W2") { Readout("→ W2",s); return; }
+            Readout(Say("سمیر: رسید والا صندوق کھولو۔","Sameer: Match the chest to the receipt."),s);
             foreach(string chest in new[]{"Bird •••","Wing ••","Wing •••"})
-                if(GUILayout.Button(chest,s))
+                if(ActionButton(chest,s))
                 {
                     if(chest=="Wing •••") RecordChange(()=>State.pageRecovered=true);
                     else Caption("Mehr → Wing •••",3);

@@ -6,7 +6,7 @@ namespace Skycraft
         static readonly string[] Zones={"Fuselage","Wing","Tail and surfaces","Landing gear","Powerplant","Energy systems","Cockpit","Cabin"};
         void RackSummary(GUIStyle s)
         {
-            GUILayout.Label(Say("موصول","Received")+" "+Number(State.received.Count)+"/48   "+
+            Readout(Say("موصول","Received")+" "+Number(State.received.Count)+"/48   "+
                 Say("نصب","Fitted")+" "+Number(State.fitted.Count)+"/48",s);
             var r=GUILayoutUtility.GetRect(100,132,GUILayout.ExpandWidth(true));
             if(Event.current.type!=EventType.Repaint) return;
@@ -25,11 +25,11 @@ namespace Skycraft
             {
                 string stamp="review."+g;
                 if(GroupCount(g,State.fitted)<6 || State.lessons.Contains(stamp)) continue;
-                GUILayout.Label(Zones[g]+" · "+Functions[g*6],s);
+                Readout(Zones[g]+" · "+Functions[g*6],s);
                 for(int j=0;j<2;j++)
                 {
                     int option=(g+(g+j)%2)%8;
-                    if(GUILayout.Button(JournalIndex[((char)('A'+option))+"01"],s))
+                    if(ActionButton(JournalIndex[((char)('A'+option))+"01"],s))
                     {
                         if(option==g) RecordChange(()=>State.lessons.Add(stamp));
                         else Caption(Demonstrations[g],3);
@@ -39,18 +39,18 @@ namespace Skycraft
                 return;
             }
             if(!State.pageRecovered || State.fitted.Count!=48) return;
-            if(State.receipts.Contains("inspection")) { if(walker && GUILayout.Button("✓ 48/48 · "+Say("میرا جہاز","My plane"),s)) { journal=false; LaunchClub(true); }
+            if(State.receipts.Contains("inspection")) { if(walker && ActionButton("✓ 48/48 · "+Say("میرا جہاز","My plane"),s)) { journal=false; LaunchClub(true); }
                 return; }
-            GUILayout.Label(Say("لفٹ کس سے بنتی ہے؟","Which surface produces lift?"),s);
-            if(GUILayout.Button("Landing gear",s)) Caption("Ground support",3);
-            if(GUILayout.Button("Wing",s)) RecordChange(()=>State.receipts.Add("inspection"));
+            Readout(Say("لفٹ کس سے بنتی ہے؟","Which surface produces lift?"),s);
+            if(ActionButton("Landing gear",s)) Caption("Ground support",3);
+            if(ActionButton("Wing",s)) RecordChange(()=>State.receipts.Add("inspection"));
         }
         void FitPanel(string part,GUIStyle s)
         {
-            if(State.fitted.Contains(part)) { GUILayout.Label("✓ "+Zones[part[0]-'A'],s); return; }
-            GUILayout.Label(Say("پرزے کا حصہ منتخب کریں","Select an aircraft zone"),s);
+            if(State.fitted.Contains(part)) { Readout("✓ "+Zones[part[0]-'A'],s); return; }
+            Readout(Say("پرزے کا حصہ منتخب کریں","Select an aircraft zone"),s);
             for(int i=0;i<Zones.Length;i++)
-                if(GUILayout.Button(Zones[i],s))
+                if(ActionButton(Zones[i],s))
                 {
                     if(i!=part[0]-'A') Caption(Zones[i]+" → "+Demonstrations[i],4);
                     else if(RecordChange(()=>State.fitted.Add(part)))

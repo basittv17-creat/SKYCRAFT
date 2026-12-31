@@ -31,7 +31,7 @@ namespace Skycraft
             Rect safe=Screen.safeArea;
             float u=Mathf.Clamp(safe.height/8,38,118);
             var style=new GUIStyle(GUI.skin.button){fontSize=Mathf.RoundToInt(u*.37f*TextScale),wordWrap=true};
-            bool Button(string s) => GUILayout.Button(s,style,GUILayout.MinHeight(u));
+            bool Button(string s) => ActionButton(s,style,GUILayout.MinHeight(u));
             if(View==Page.Destinations && !listMode)
             {
                 WorldMap(safe,u,style);
@@ -42,7 +42,7 @@ namespace Skycraft
                 if(Book(safe,u,style)) return;
                 if(PhotoPanel(safe,u,style)) return;
                 if(localMap) { LocalMap(safe,u,style); return; }
-                if(GUI.Button(new Rect(safe.x+u+14,Screen.height-safe.yMax+8,2.3f*u,u),TextFor("map"),style))
+                if(HudButton(new Rect(safe.x+u+14,Screen.height-safe.yMax+8,2.3f*u,u),TextFor("map"),style))
                 {
                     localMap=true;
                     movement=lookInput=Vector2.zero;
@@ -56,7 +56,7 @@ namespace Skycraft
                 WalkPad();
                 CameraPad();
                 TapGround();
-                if(GUI.Button(new Rect(safe.x+8,Screen.height-safe.yMax+8,u,u),"☰",style)) Home();
+                if(HudButton(new Rect(safe.x+8,Screen.height-safe.yMax+8,u,u),"☰",style)) Home();
                 return;
             }
             float w=Mathf.Min(safe.width*.92f,u*9);
@@ -64,7 +64,7 @@ namespace Skycraft
             MapInk.Frame(panel);
             GUILayout.BeginArea(panel,GUI.skin.box);
             menuScroll=GUILayout.BeginScrollView(menuScroll);
-            GUILayout.Label("SKYCRAFT",new GUIStyle(style){fontSize=(int)(u*.54f)});
+            Readout("SKYCRAFT",new GUIStyle(style){fontSize=(int)(u*.54f)});
             switch(View)
             {
                 case Page.Home:

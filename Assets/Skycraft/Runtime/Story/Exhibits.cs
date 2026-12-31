@@ -120,31 +120,31 @@ namespace Skycraft
             if(Cards.TryGetValue(part,out var card)) { PartLesson(part,card,s); return; }
             int g=part[0]-'A';
             if(g>=Sites.Length) return;
-            GUILayout.Label(Sites[g]+" · "+Samples[g],s);
-            GUILayout.Label(Demonstrations[g],s);
+            Readout(Sites[g]+" · "+Samples[g],s);
+            Readout(Demonstrations[g],s);
             int pos=g*6+part[2]-'1';
-            GUILayout.Label(Notes[pos],s);
+            Readout(Notes[pos],s);
             string stamp="sample."+part;
             if(!State.discoveries.Contains(stamp))
             {
-                GUILayout.Label("Which sample belongs to this gallery?",s);
+                Readout("Which sample belongs to this gallery?",s);
                 for(int i=0;i<3;i++)
                 {
                     int opt=(g+(i+pos)%3)%8;
-                    if(!GUILayout.Button(Samples[opt],s)) continue;
+                    if(!ActionButton(Samples[opt],s)) continue;
                     if(opt==g) RecordChange(()=>State.discoveries.Add(stamp));
                     else Caption(Demonstrations[g],3);
                     return;
                 }
                 return;
             }
-            GUILayout.Label("✓ "+Samples[g],s);
-            if(State.lessons.Contains(part)) { GUILayout.Label(Functions[pos],s); return; }
-            GUILayout.Label("What does "+JournalIndex[part]+" do?",s);
+            Readout("✓ "+Samples[g],s);
+            if(State.lessons.Contains(part)) { Readout(Functions[pos],s); return; }
+            Readout("What does "+JournalIndex[part]+" do?",s);
             for(int j=0;j<3;j++)
             {
                 int answer=(pos+(j+pos)%3*7)%48;
-                if(!GUILayout.Button(Functions[answer],s)) continue;
+                if(!ActionButton(Functions[answer],s)) continue;
                 if(answer==pos) RecordChange(()=>State.lessons.Add(part));
                 else Caption(Functions[pos],4);
                 return;

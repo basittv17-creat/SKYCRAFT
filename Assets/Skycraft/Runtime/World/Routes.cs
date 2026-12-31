@@ -20,7 +20,7 @@ namespace Skycraft
             float h=area.height*.095f;
             float w=area.width*.25f;
             Rect r=new Rect(area.x,area.yMax-h,w,h);
-            bool Key(string label) { bool b=GUI.Button(r,label); r.x+=w; return b; }
+            bool Key(string label) { bool b=HudButton(r,label); r.x+=w; return b; }
             if(Key("+ "+route.nodes.Count+"/6") && !racing && route.nodes.Count<6 && ReadPin(out var p))
             {
                 if(route.nodes.TrueForAll(x=>Vector3.Distance(x,p)>1.5f))
@@ -42,9 +42,9 @@ namespace Skycraft
             {
                 var q=Project(area,route.nodes[i]);
                 if(i>0) Art.MapInk.Route(Project(area,route.nodes[i-1]),q);
-                GUI.Label(new Rect(q.x-12,q.y-12,48,28),new[]{"★","▲","◆"}[route.symbol]+Number(i+1));
+                HudLabel(new Rect(q.x-12,q.y-12,48,28),new[]{"★","▲","◆"}[route.symbol]+Number(i+1));
             }
-            GUI.Label(new Rect(area.x+8,area.y+4,160,32),"Best "+route.best.ToString("0.0")+" s");
+            HudLabel(new Rect(area.x+8,area.y+4,160,32),"Best "+route.best.ToString("0.0")+" s");
         }
         void KeepRoute()=>PlayerPrefs.SetString(routeKey,JsonUtility.ToJson(route));
         void LoadRoute()

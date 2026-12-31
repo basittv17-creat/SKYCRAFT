@@ -17,24 +17,24 @@ namespace Skycraft
         bool ledger;
         void Wallet(GUIStyle s)
         {
-            if(GUILayout.Button(Say("رسیدیں","Receipts")+" · "+Number(State.credits),s)) ledger=!ledger;
+            if(ActionButton(Say("رسیدیں","Receipts")+" · "+Number(State.credits),s)) ledger=!ledger;
             int stars=0;
             foreach(var region in RegionOrder)
             {
                 bool first=State.discoveries.Contains(region+".1"), second=State.discoveries.Contains(region+".2");
                 if(first || second) stars++;
-                if(ledger) GUILayout.Label(region+"  "+(first?"★":"☆")+" "+(second?"★":"☆"),s);
+                if(ledger) Readout(region+"  "+(first?"★":"☆")+" "+(second?"★":"☆"),s);
             }
-            GUILayout.Label("★ "+Number(stars)+"/6"+(stars>=3?" · Blue plane":"")+(stars==6?" · Scarf":""),s);
+            Readout("★ "+Number(stars)+"/6"+(stars>=3?" · Blue plane":"")+(stars==6?" · Scarf":""),s);
             for(int g=0;g<8;g++)
                 if(GroupCount(g,State.received)==6 && !State.receipts.Contains("group."+g)
-                    && GUILayout.Button("★ "+((char)('A'+g))+" +200 SC",s)) PayOnce("group."+g,200);
-            if(State.region!="W1" && GUILayout.Button("Shuttle → W1 · 0 SC",s))
+                    && ActionButton("★ "+((char)('A'+g))+" +200 SC",s)) PayOnce("group."+g,200);
+            if(State.region!="W1" && ActionButton("Shuttle → W1 · 0 SC",s))
             {
                 if(RecordChange(()=>{ Unload(); State.region="W1"; State.vehicle="shuttle"; })) journal=false;
                 return;
             }
-            if(ledger) foreach(string id in State.receipts) GUILayout.Label(id,s);
+            if(ledger) foreach(string id in State.receipts) Readout(id,s);
         }
     }
 }

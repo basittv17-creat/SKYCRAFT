@@ -62,11 +62,11 @@ namespace Skycraft
             int g=id[0]-'A';
             int correct=card.Second?1:0;
             string key=(voucher?"voucher.":"match.")+id;
-            GUILayout.Label((voucher?"Voucher · ":"")+Properties[g,correct],s);
+            Readout((voucher?"Voucher · ":"")+Properties[g,correct],s);
             for(int j=0;j<2;j++)
             {
                 int index=(j+IndexOfPart(id)+(voucher?1:0))%2;
-                if(!GUILayout.Button(Materials[g,index],s)) continue;
+                if(!ActionButton(Materials[g,index],s)) continue;
                 if(index!=correct) Mistake(key,Properties[g,index]+" "+Properties[g,correct]);
                 else RecordChange(()=>{
                     if(voucher) State.receipts.Add(key);
@@ -80,10 +80,10 @@ namespace Skycraft
         void PartLesson(string id,LessonCard card,GUIStyle s)
         {
             int g=id[0]-'A';
-            GUILayout.Label(card.Site+" · "+Functions[IndexOfPart(id)],s);
+            Readout(card.Site+" · "+Functions[IndexOfPart(id)],s);
             if(State.lessons.Contains(id))
             {
-                GUILayout.Label("✓ "+card.Reason+" "+card.Example,s);
+                Readout("✓ "+card.Reason+" "+card.Example,s);
                 return;
             }
             bool both=true;
@@ -91,11 +91,11 @@ namespace Skycraft
             {
                 string sample="tray."+g+"."+i;
                 bool taken=State.discoveries.Contains(sample);
-                if(taken) GUILayout.Label("✓ "+Materials[g,i]+" · "+Properties[g,i],s);
+                if(taken) Readout("✓ "+Materials[g,i]+" · "+Properties[g,i],s);
                 else
                 {
                     both=false;
-                    if(GUILayout.Button((i==0?"◇ ":"△ ")+Materials[g,i]+" · 0 SC",s))
+                    if(ActionButton((i==0?"◇ ":"△ ")+Materials[g,i]+" · 0 SC",s))
                     {
                         RecordChange(()=>State.discoveries.Add(sample));
                         return;
@@ -104,10 +104,10 @@ namespace Skycraft
             }
             if(!both) return;
             if(!State.discoveries.Contains("match."+id)) { PickSample(id,card,s,false); return; }
-            GUILayout.Label(Demonstrations[g],s);
+            Readout(Demonstrations[g],s);
             if(!State.discoveries.Contains("seen."+id))
             {
-                if(GUILayout.Button("→ "+TextFor("continue"),s))
+                if(ActionButton("→ "+TextFor("continue"),s))
                     RecordChange(()=>State.discoveries.Add("seen."+id));
                 return;
             }
@@ -116,15 +116,15 @@ namespace Skycraft
 
         void CardQuiz(string id,LessonCard card,GUIStyle s,string stamp)
         {
-            GUILayout.Label(card.Prompt,s);
+            Readout(card.Prompt,s);
             int attempts=retryFor==stamp?wrongAnswers:0;
-            if(attempts>0) GUILayout.Label("Zara · "+card.Reason,s);
-            if(GUILayout.Button(Say("اشارہ","Hint"),s)) Caption(card.Example,4);
+            if(attempts>0) Readout("Zara · "+card.Reason,s);
+            if(ActionButton(Say("اشارہ","Hint"),s)) Caption(card.Example,4);
             for(int j=0;j<2;j++)
             {
                 bool correct=(IndexOfPart(id)+j)%2==0;
                 if(!correct && attempts>=2) continue;
-                if(!GUILayout.Button(correct?card.Correct:card.Contrast,s)) continue;
+                if(!ActionButton(correct?card.Correct:card.Contrast,s)) continue;
                 if(!correct) Mistake(stamp,card.Reason);
                 else if(RecordChange(()=>State.lessons.Add(stamp)))
                 {

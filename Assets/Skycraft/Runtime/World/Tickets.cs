@@ -30,18 +30,18 @@ namespace Skycraft
         }
         void TicketPanel(GUIStyle style,float u)
         {
-            if(GUILayout.Button("←",style)) { View=Page.Destinations; return; }
-            GUILayout.Label(Destinations[destination]+" · "+Number(State.credits)+" SC",style);
+            if(ActionButton("←",style)) { View=Page.Destinations; return; }
+            Readout(Destinations[destination]+" · "+Number(State.credits)+" SC",style);
             int boxes=State.cargo.Count;
-            GUILayout.Label("Cargo "+Number(boxes)+" / 6");
-            if(GUILayout.Button(State.ownsVan?"Trade in  +240 SC":"Buy van  −480 SC",style))
+            Readout("Cargo "+Number(boxes)+" / 6");
+            if(ActionButton(State.ownsVan?"Trade in  +240 SC":"Buy van  −480 SC",style))
             {
                 if(State.ownsVan || State.credits>=480)
                     RecordChange(()=>{ State.credits+=State.ownsVan?240:-480; State.ownsVan=!State.ownsVan; });
                 else Caption("480 SC",2);
                 return;
             }
-            if(boxes>0 && GUILayout.Button("Freight → W1  −"+Number(15*boxes)+" SC",style))
+            if(boxes>0 && ActionButton("Freight → W1  −"+Number(15*boxes)+" SC",style))
             {
                 if(State.credits>=15*boxes) RecordChange(()=>{State.credits-=15*boxes; Unload();});
                 else Caption("Free shuttle → W1",3);
@@ -55,7 +55,7 @@ namespace Skycraft
                 string info=(i==0 && boxes>1?Number(boxes)+" trips · ":"")+Catalog.Vehicles[services[i]]+" · "+Number(capacities[i])+" boxes · "
                     + Number(fare)+" SC → "+Number(State.credits-fare);
                 GUI.enabled=State.credits>=fare;
-                bool hit=GUILayout.Button(info,style,GUILayout.MinHeight(u));
+                bool hit=ActionButton(info,style,GUILayout.MinHeight(u));
                 GUI.enabled=true;
                 if(!hit) continue;
                 if(RecordChange(()=>{

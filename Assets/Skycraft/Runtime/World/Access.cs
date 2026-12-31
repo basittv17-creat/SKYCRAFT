@@ -11,7 +11,7 @@ namespace Skycraft
             void Toggle(string key,string title)
             {
                 bool initial=Option(key);
-                if(GUILayout.Button((initial?"✓  ":"○  ")+title,style,GUILayout.MinHeight(height)))
+                if(ActionButton((initial?"✓  ":"○  ")+title,style,GUILayout.MinHeight(height)))
                     PlayerPrefs.SetInt("sky."+Slot+"."+key,initial?0:1);
             }
             Toggle("swap","⇄  "+TextFor("mirror"));

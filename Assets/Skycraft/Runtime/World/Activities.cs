@@ -12,7 +12,7 @@ namespace Skycraft
         {
             if(!walker || !follow || currentPlace!=State.region || owner!=Slot) return;
             var button=new Rect(safe.xMax-2.5f*u,Screen.height-safe.yMax+5,2.45f*u,u*.8f);
-            if(GUI.Button(button,showTasks?"×":(State.locale=="ur-PK"?"سرگرمیاں":"Tasks"),style))
+            if(HudButton(button,showTasks?"×":(State.locale=="ur-PK"?"سرگرمیاں":"Tasks"),style))
                 showTasks=!showTasks;
             if(!showTasks) return;
             float w=Mathf.Min(4.6f*u,safe.width*.42f);
@@ -20,12 +20,12 @@ namespace Skycraft
             if(taskIndex==0)
             {
                 for(int i=1;i<=2;i++)
-                    if(GUILayout.Button(currentPlace+" · "+Number(i)+(State.discoveries.Contains(TaskId(i))?" ✓":" +50"),style,GUILayout.Height(u)))
+                    if(ActionButton(currentPlace+" · "+Number(i)+(State.discoveries.Contains(TaskId(i))?" ✓":" +50"),style,GUILayout.Height(u)))
                     { taskIndex=i; stage=visited=0; }
             }
             else
             {
-                if(GUILayout.Button("←")) { taskIndex=stage=visited=0; }
+                if(ActionButton("←")) { taskIndex=stage=visited=0; }
                 else RunTask();
             }
             GUILayout.EndArea();
@@ -52,10 +52,10 @@ namespace Skycraft
                     if(a) Trail("Take either track to all three flags",3);
                     else
                     {
-                        GUILayout.Label("Rotate the constellation to face north");
-                        GUILayout.Label(new[]{"★ → ★","★ ↓ ★","★ ← ★","★ ↑ ★"}[stage]);
-                        if(GUILayout.Button("Rotate 90°")) stage=(stage+1)%4;
-                        if(GUILayout.Button("Confirm")) { if(stage==3) Award(); else Caption("↑",2); }
+                        Readout("Rotate the constellation to face north");
+                        Readout(new[]{"★ → ★","★ ↓ ★","★ ← ★","★ ↑ ★"}[stage]);
+                        if(ActionButton("Rotate 90°")) stage=(stage+1)%4;
+                        if(ActionButton("Confirm")) { if(stage==3) Award(); else Caption("↑",2); }
                     }
                     break;
                 case "W5":
@@ -89,15 +89,15 @@ namespace Skycraft
         }
         void PhotoTask(string title,bool night)
         {
-            GUILayout.Label(title);
+            Readout(title);
             int count=0;
             foreach(var p in photoPoints)
             {
                 var v=follow.WorldToViewportPoint(p);
                 if(v.z>0 && v.x>.01f && v.x<.99f && v.y>.01f && v.y<.99f) count++;
             }
-            GUILayout.Label(Number(count)+" / 3");
-            if(GUILayout.Button("◎",GUILayout.MinHeight(38)))
+            Readout(Number(count)+" / 3");
+            if(ActionButton("◎",GUILayout.MinHeight(38)))
             {
                 if(count==3 && (!night || DayPeriod==3))
                 {
@@ -112,13 +112,13 @@ namespace Skycraft
 
         void Match(string prompt,params string[] items)
         {
-            GUILayout.Label(prompt);
-            GUILayout.Label(Number(stage)+" / "+Number(items.Length));
+            Readout(prompt);
+            Readout(Number(stage)+" / "+Number(items.Length));
             GUILayout.BeginHorizontal();
             for(int j=0;j<items.Length;j++)
             {
                 int i=(j+1)%items.Length;
-                if(!GUILayout.Button(items[i],GUILayout.MinHeight(38))) continue;
+                if(!ActionButton(items[i],GUILayout.MinHeight(38))) continue;
                 if(i==stage)
                 {
                     if(stage+1==items.Length) Award();
@@ -132,14 +132,14 @@ namespace Skycraft
 
         void Trail(string title,int total,bool any=false)
         {
-            GUILayout.Label(title);
+            Readout(title);
             GUILayout.BeginHorizontal();
             for(int i=0;i<total;i++)
             {
                 if((visited&(1<<i))!=0) continue;
                 var p=flags[i];
                 float distance=Vector3.Distance(walker.transform.position,p);
-                if(!GUILayout.Button(Number(i+1)+" · "+Number(Mathf.RoundToInt(distance))+"m",GUILayout.MinHeight(42))) continue;
+                if(!ActionButton(Number(i+1)+" · "+Number(Mathf.RoundToInt(distance))+"m",GUILayout.MinHeight(42))) continue;
                 if(distance>2.6f)
                 {
                     PlayerPrefs.SetInt(PinKey,Mathf.RoundToInt(200+p.z*10)*401+Mathf.RoundToInt(200+p.x*10));

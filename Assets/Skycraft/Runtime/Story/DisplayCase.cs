@@ -171,10 +171,10 @@ namespace Skycraft
                 MapInk.Frame(r);
             }
             GUILayout.BeginHorizontal();
-            if(GUILayout.Button("↶",style)) modelTurn-=30;
-            if(GUILayout.Button("◎",style)) { modelTurn=0; elevation=0; }
-            if(GUILayout.Button("↷",style)) modelTurn+=30;
-            if(fitted && GUILayout.Button(installedView?"− "+id:"+ "+id,style))
+            if(ActionButton("↶",style)) modelTurn-=30;
+            if(ActionButton("◎",style)) { modelTurn=0; elevation=0; }
+            if(ActionButton("↷",style)) modelTurn+=30;
+            if(fitted && ActionButton(installedView?"− "+id:"+ "+id,style))
                 installedView=!installedView;
             GUILayout.EndHorizontal();
         }

@@ -32,10 +32,10 @@ namespace Skycraft
             int t=Mathf.Clamp(DayPeriod,0,3);
             bool wet=PlayerPrefs.GetInt(WeatherKey)==1;
             bool ur=State.locale=="ur-PK";
-            if(GUI.Button(r,ur?hoursUr[t]:hours[t],style))
+            if(HudButton(r,ur?hoursUr[t]:hours[t],style))
                 PlayerPrefs.SetInt("sky.clock."+Slot,(t+1)%4);
             r.y+=r.height+4;
-            if(GUI.Button(r,wet?(ur?"بارش":"Rain"):(ur?"صاف":"Clear"),style))
+            if(HudButton(r,wet?(ur?"بارش":"Rain"):(ur?"صاف":"Clear"),style))
                 PlayerPrefs.SetInt(WeatherKey,wet?0:1);
         }
     }

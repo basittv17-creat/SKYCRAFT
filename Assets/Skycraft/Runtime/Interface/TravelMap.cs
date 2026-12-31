@@ -26,8 +26,8 @@ namespace Skycraft
             var bounds=new Rect(safe.x+6,Screen.height-safe.yMax+6,safe.width-12,safe.height-12);
             Fill(bounds,Paint.Ink);
             MapInk.Frame(bounds);
-            if(GUI.Button(new Rect(bounds.x,bounds.y,u,u),"←",style)) { Home(); return; }
-            if(GUI.Button(new Rect(bounds.xMax-3*u,bounds.y,3*u,u),TextFor("list"),style))
+            if(HudButton(new Rect(Rtl?bounds.xMax-u:bounds.x,bounds.y,u,u),"←",style)) { Home(); return; }
+            if(HudButton(new Rect(Rtl?bounds.x:bounds.xMax-3*u,bounds.y,3*u,u),TextFor("list"),style))
                 listMode=true;
             var field=new Rect(bounds.x,bounds.y+u,bounds.width,bounds.height-u);
             for(int i=1;i<Circuit.Length;i++)
@@ -43,7 +43,7 @@ namespace Skycraft
                 if(id==State.region) MapInk.Plane(p+Vector2.right*size*2,size,Paint.Gold);
                 string title=State.locale=="ur-PK"?UrduPlaces[i]:Destinations[id];
                 var box=new Rect(p.x-width/2,p.y+4,width,field.height*.23f);
-                if(GUI.Button(box,id+" · "+title,label)) { ChooseTravel(id); return; }
+                if(HudButton(box,id+" · "+title,label)) { ChooseTravel(id); return; }
             }
         }
 
@@ -95,11 +95,11 @@ namespace Skycraft
             MapInk.Plane(here,u*.21f,Paint.Snow);
             float right=area.xMax+8, width=safe.xMax-right-6;
             WeatherPanel(new Rect(right,top+5.5f*u+26,width,.85f*u),style);
-            if(GUI.Button(new Rect(right,top+8,width-u,u),"←  "+State.region,style)) localMap=false;
-            GUI.Label(new Rect(right,top+u+12,width,2*u),TextFor("placePin"),style);
-            if(GUI.Button(new Rect(right,top+3*u+18,width,1.2f*u),TextFor("clearPin"),style))
+            if(HudButton(new Rect(right,top+8,width-u,u),"←  "+State.region,style)) localMap=false;
+            HudLabel(new Rect(right,top+u+12,width,2*u),TextFor("placePin"),style);
+            if(HudButton(new Rect(right,top+3*u+18,width,1.2f*u),TextFor("clearPin"),style))
                 PlayerPrefs.DeleteKey(PinKey);
-            if(GUI.Button(new Rect(right,top+4.2f*u+24,width,1.2f*u),TextFor("roam"),style))
+            if(HudButton(new Rect(right,top+4.2f*u+24,width,1.2f*u),TextFor("roam"),style))
             {
                 localMap=false;
                 listMode=false;
@@ -118,7 +118,7 @@ namespace Skycraft
             var origin=new Vector2(safe.center.x,Screen.height-safe.yMax+u*.7f);
             if(flat.magnitude>.6f)
                 MapInk.Line(origin,origin+flat.normalized*u*.45f,4,Paint.Gold);
-            GUI.Label(new Rect(origin.x+u*.5f,origin.y-12,110,32),Number(Mathf.RoundToInt(flat.magnitude))+" m");
+            HudLabel(new Rect(origin.x+u*.5f,origin.y-12,110,32),Number(Mathf.RoundToInt(flat.magnitude))+" m");
         }
     }
 }
