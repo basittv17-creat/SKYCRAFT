@@ -71,6 +71,7 @@ namespace Skycraft
                 case "A04": { for(int i=-1;i<=1;i++) Beam(0,i*.45f,-.18f*i*i,2.1f,.43f,.08f); break; }
                 case "A05": { Beam(0,0,0,1.5f,.08f,2.2f); for(int i=-1;i<=1;i++) Beam(0,-.1f,i*.88f,1.45f,.1f,.12f); break; }
                 case "A06": { Frame(-.53f,0,.8f,1.75f);Frame(.59f,.33f,.82f,.74f); break; }
+                case "B01": { Wing(-1);Beam(.85f,0,0,.15f,.48f,1); break; }
                 default: Frame(0,0,1,1); break;
             }
         }
