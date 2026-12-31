@@ -5,7 +5,7 @@ namespace Skycraft
 {
     public sealed partial class SkySession
     {
-        public enum Page { Home, Destinations, Story, Explore, Profiles, Transit }
+        public enum Page { Home, Destinations, Story, Explore, Profiles, Transit, Settings, DifficultyChoice }
         public Page View { get; private set; }
         public bool InWorld => !PickingLanguage && (View==Page.Explore || View==Page.Story);
         Vector2 menuScroll;
@@ -17,9 +17,12 @@ namespace Skycraft
             bool started=State.storyStarted;
             State.region=region;
             if(page==Page.Story) State.storyStarted=true;
+            bool firstVisit=!State.discoveries.Contains("exploring");
+            if(firstVisit) State.discoveries.Add("exploring");
             if(Save()) { View=page; journal=page==Page.Story; }
             else
             {
+                if(firstVisit) State.discoveries.Remove("exploring");
                 State.region=prior;
                 State.storyStarted=started;
                 Caption(TextFor(SaveError),4);
@@ -60,8 +63,12 @@ namespace Skycraft
                 if(HudButton(new Rect(safe.x+8,Screen.height-safe.yMax+8,u,u),"☰",style)) Home();
                 return;
             }
-            float w=Mathf.Min(safe.width*.92f,u*9);
+            if(Title(safe,style)) return;
+            bool front=View==Page.Home || View==Page.DifficultyChoice;
+            float w=Mathf.Min(safe.width*(front?.49f:.87f),u*9);
             var panel=new Rect(safe.center.x-w*.5f,Screen.height-safe.yMax+8,w,safe.height-16);
+            if(front) panel.x=Rtl?safe.xMax-w-10:safe.x+10;
+            Fill(panel,Paint.Ink);
             MapInk.Frame(panel);
             GUILayout.BeginArea(panel,GUI.skin.box);
             menuScroll=GUILayout.BeginScrollView(menuScroll);
@@ -70,16 +77,29 @@ namespace Skycraft
             {
                 case Page.Home:
                     if(Button(TextFor("roam"))) { listMode=false; View=Page.Destinations; }
-                    if(Button(TextFor("story"))) Enter(State.storyStarted?State.region:Catalog.Home,Page.Story);
-                    if(State.revision>1 && Button(TextFor("continue"))) Enter(State.region,Page.Explore);
+                    if(Button(TextFor("story"))) { preferredHelp=Difficulty; View=Page.DifficultyChoice; menuScroll=Vector2.zero; }
+                    if((State.storyStarted || State.arrivals.Count>0 || State.receipts.Count>0 || State.discoveries.Contains("exploring"))
+                        && Button(TextFor("continue"))) Enter(State.region,Page.Explore);
+                    if(Button(Say("ترتیبات","Settings"))) { View=Page.Settings; menuScroll=Vector2.zero; }
                     if(Button(TextFor("profile")+" "+Number(Slot+1))) View=Page.Profiles;
+                    break;
+                case Page.DifficultyChoice:
+                    if(Button("←")) Home();
+                    ChooseHelp(style);
+                    break;
+                case Page.Settings:
+                    if(Button("←")) Home();
                     if(Button(Names[choice>=0 && Codes[choice]==State.locale ? choice :
                         System.Array.IndexOf(Codes,State.locale)])) ShowLanguages();
                     if(Button("↔ "+Catalog.People[State.actor]) &&
                         RecordChange(()=>State.actor=State.actor=="zara"?"ayaan":"zara")) ClearYard();
                     if(Button((State.companion?"✓ ":"○ ")+"Companion") &&
                         RecordChange(()=>State.companion=!State.companion)) ClearYard();
+                    if(Button(Say("والدین • اختیاری اپ ڈیٹ","Parents · Optional updates")))
+                        Caption(Say("تمام کھیل آف لائن ہے۔ مفت اپ ڈیٹ کے لیے والدین پلے اسٹور دیکھ سکتے ہیں۔",
+                            "All play is offline. A parent can check the Play Store for optional free updates."),5);
                     ControlsPanel(style,u);
+                    Readout(Say("تحریر کا سائز","Text size"),style);
                     TextScale=GUILayout.HorizontalSlider(TextScale,.85f,1.6f,GUILayout.Height(u*.5f));
                     break;
                 case Page.Destinations:

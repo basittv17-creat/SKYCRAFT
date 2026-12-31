@@ -35,6 +35,7 @@ namespace Skycraft
 
         void OnDestroy()
         {
+            ClosePorch();
             ClearText();
             ReleaseCase();
             ClearYard();

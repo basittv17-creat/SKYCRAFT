@@ -120,11 +120,17 @@ namespace Skycraft
             int attempts=retryFor==stamp?wrongAnswers:0;
             if(attempts>0) Readout("Zara · "+card.Reason,s);
             if(ActionButton(Say("اشارہ","Hint"),s)) Caption(card.Example,4);
-            for(int j=0;j<2;j++)
+            if(Difficulty==0) Readout(card.Example,s);
+            int choices=Difficulty+2;
+            int pos=IndexOfPart(id);
+            if(Difficulty==2) Readout("◇ "+Properties[pos/6,card.Second?1:0],s);
+            for(int j=0;j<choices;j++)
             {
-                bool correct=(IndexOfPart(id)+j)%2==0;
-                if(!correct && attempts>=2) continue;
-                if(!ActionButton(correct?card.Correct:card.Contrast,s)) continue;
+                int option=(pos+j)%choices;
+                bool correct=option==0;
+                string answer=correct?card.Correct:option==1?card.Contrast:Functions[(pos+option*7)%48];
+                if((option==1 && attempts>=2) || (!correct && attempts>=3)) continue;
+                if(!ActionButton(answer,s)) continue;
                 if(!correct) Mistake(stamp,card.Reason);
                 else if(RecordChange(()=>State.lessons.Add(stamp)))
                 {

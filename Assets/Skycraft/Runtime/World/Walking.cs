@@ -96,6 +96,7 @@ namespace Skycraft
 
         void Update()
         {
+            UpdatePorch();
             UpdateCase();
             if(!InWorld) { if(yard) yard.SetActive(false); walkingTo=false; movement=lookInput=Vector2.zero; return; }
             if(yard && (owner!=Slot || currentPlace!=State.region))
