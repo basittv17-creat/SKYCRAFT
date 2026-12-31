@@ -13,7 +13,7 @@
 
 ## کوڈنگ کا حتمی طریقۂ کار • 2.2
 
-**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 80/144 یعنی 55.56% • آخری P-C04 • اگلا P-C05 • [رجسٹر](#ledger)
+**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 81/144 یعنی 56.25% • آخری P-C05 • اگلا P-C06 • [رجسٹر](#ledger)
 
 ### ہر نشست کا اصول
 
@@ -791,7 +791,7 @@ flowchart LR
 
 ## مرکزی رجسٹر • main
 
-**مکمل 80 | ادھورے 0 | باقی 64 | اگلا P-C05**
+**مکمل 81 | ادھورے 0 | باقی 63 | اگلا P-C06**
 
 ہر قطار کا درجہ باقی، ادھورا یا مکمل ہوگا۔ مکمل کام کے ثبوت کے لیے اصل سورس کا راستہ اور main کی منفرد کمیٹ کلید لازم ہیں۔
 
@@ -893,7 +893,7 @@ flowchart LR
 | P-C02 | پرزہ | Elevator • C02 | مکمل | Assets/Skycraft/Runtime/Story/ModelView.cs | SKY-P-C02-r01 | — |
 | P-C03 | پرزہ | Vertical stabilizer • C03 | مکمل | Assets/Skycraft/Runtime/Story/ModelView.cs | SKY-P-C03-r01 | — |
 | P-C04 | پرزہ | Rudder • C04 | مکمل | Assets/Skycraft/Runtime/Story/ModelView.cs | SKY-P-C04-r01 | — |
-| P-C05 | پرزہ | Aileron set • C05 | باقی | — | — | مکمل قطار |
+| P-C05 | پرزہ | Aileron set • C05 | مکمل | Assets/Skycraft/Runtime/Story/ModelView.cs | SKY-P-C05-r01 | — |
 | P-C06 | پرزہ | Flap set • C06 | باقی | — | — | مکمل قطار |
 | P-D01 | پرزہ | Main landing gear leg set • D01 | باقی | — | — | مکمل قطار |
 | P-D02 | پرزہ | Nose gear unit • D02 | باقی | — | — | مکمل قطار |
