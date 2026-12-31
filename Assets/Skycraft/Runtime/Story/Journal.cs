@@ -31,6 +31,7 @@ namespace Skycraft
             else StoryPage(style);
             if(State.storyStarted && State.receipts.Contains("mehr")) Mystery(style);
             WorkshopStore(style);
+            Inspection(style);
             Wallet(style);
             JobBoard(style);
             GUILayout.EndScrollView();

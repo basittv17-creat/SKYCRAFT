@@ -19,6 +19,31 @@ namespace Skycraft
                 for(int j=0;j<6;j++) Fill(new Rect(pos.x+(j-3)*4,pos.y,3,5),j<fitted?Art.Paint.Gold:Art.Paint.Ink);
             }
         }
+        void Inspection(GUIStyle s)
+        {
+            for(int g=0;g<8;g++)
+            {
+                string stamp="review."+g;
+                if(GroupCount(g,State.fitted)<6 || State.lessons.Contains(stamp)) continue;
+                GUILayout.Label(Zones[g]+" · "+Functions[g*6],s);
+                for(int j=0;j<2;j++)
+                {
+                    int option=(g+(g+j)%2)%8;
+                    if(GUILayout.Button(JournalIndex[((char)('A'+option))+"01"],s))
+                    {
+                        if(option==g) RecordChange(()=>State.lessons.Add(stamp));
+                        else Caption(Demonstrations[g],3);
+                        return;
+                    }
+                }
+                return;
+            }
+            if(!State.pageRecovered || State.fitted.Count!=48) return;
+            if(State.receipts.Contains("inspection")) { GUILayout.Label("✓ 48/48",s); return; }
+            GUILayout.Label(Say("لفٹ کس سے بنتی ہے؟","Which surface produces lift?"),s);
+            if(GUILayout.Button("Landing gear",s)) Caption("Ground support",3);
+            if(GUILayout.Button("Wing",s)) RecordChange(()=>State.receipts.Add("inspection"));
+        }
         void FitPanel(string part,GUIStyle s)
         {
             if(State.fitted.Contains(part)) { GUILayout.Label("✓ "+Zones[part[0]-'A'],s); return; }
