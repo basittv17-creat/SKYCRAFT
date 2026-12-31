@@ -47,6 +47,7 @@ namespace Skycraft
         void ClearYard()
         {
             if(yard) { yard.SetActive(false); Destroy(yard); }
+            riding=""; ride=null; rideSpeed=3.5f;
             walker=null;
             follow=null;
             yard=null;
@@ -107,7 +108,8 @@ namespace Skycraft
                 walker.transform.rotation=Quaternion.RotateTowards(walker.transform.rotation,
                     Quaternion.LookRotation(direction),540*dt);
             vertical=walker.isGrounded?-2:Mathf.Max(vertical-18*dt,-25);
-            walker.Move((direction*3.5f+Vector3.up*vertical)*dt);
+            walker.Move((direction*rideSpeed+Vector3.up*vertical)*dt);
+            AnimateRide(dt);
             if(walker.transform.position.y < -4)
             {
                 walker.enabled=false;
