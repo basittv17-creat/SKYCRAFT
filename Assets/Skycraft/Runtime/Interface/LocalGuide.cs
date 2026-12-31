@@ -20,7 +20,8 @@ namespace Skycraft
         // map share coordinates; switching script never mirrors geography.
         static readonly Stop[][] Highlights={
             new[]{new Stop("Workshop",11,9),new Stop("Cedar bridge",0,12),new Stop("Mehr",6,-4),
-                new Stop("Village",-9,-9),new Stop("Airfield",-13,9),new Stop("Science fair",8,1)},
+                new Stop("Village",-9,-9),new Stop("Airfield",-13,9),new Stop("Science fair",8,1),
+                new Stop("Desk",11,13),new Stop("Bench",13,12),new Stop("Rack",8.8f,12)},
             new[]{new Stop("Pier",10,9),new Stop("Warehouse",-12,7),new Stop("Market",0,-8),
                 new Stop("Ferry",14,7)},
             new[]{new Stop("Farm",-8,1),new Stop("Station",10,5),new Stop("Train",2,-10),
