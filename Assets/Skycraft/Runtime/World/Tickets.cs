@@ -26,7 +26,12 @@ namespace Skycraft
         }
         void Unload()
         {
-            foreach(var id in State.cargo) if(!State.received.Contains(id)) State.received.Add(id);
+            foreach(var id in State.cargo)
+            {
+                if(State.received.Contains(id)) continue;
+                State.received.Add(id);
+                State.receipts.Add("rack."+id);
+            }
             State.cargo.Clear();
         }
         void TicketPanel(GUIStyle style,float u)
@@ -36,18 +41,56 @@ namespace Skycraft
             Readout(PlaceName(destination)+" · "+Number(State.credits)+" SC",style);
             int boxes=State.cargo.Count;
             Readout("Cargo "+Number(boxes)+" / 6");
-            if(ActionButton(State.ownsVan?"Trade in  +240 SC":"Buy van  −480 SC",style))
+            foreach(string id in State.cargo) Readout("▣ "+id+" · "+JournalIndex[id],style);
+            bool sale=State.ownsVan;
+            int change=sale?240:-480;
+            if(ActionButton(sale?"Trade in  +240 SC":"Buy van  −480 SC",style))
+                offerIndex=offerIndex==-2?-1:-2;
+            if(offerIndex==-2)
             {
-                if(State.ownsVan || State.credits>=480)
-                    RecordChange(()=>{ State.credits+=State.ownsVan?240:-480; State.ownsVan=!State.ownsVan; });
-                else Caption("480 SC",2);
-                return;
+                Readout(Number(State.credits)+" → "+Number((long)State.credits+change)+" SC · 6 "+
+                    Say("صندوق","boxes"),style);
+                if(sale && boxes>0)
+                    Readout(Number(boxes)+" → "+Say("فروخت سے پہلے ریک پر","Rack before sale")+" · 0 SC",style);
+                if(ActionButton(Say("تصدیق","Confirm"),style))
+                {
+                    if((!sale && State.credits<480) || (sale && State.credits>int.MaxValue-240))
+                    {
+                        Caption("480 SC · "+Say("مفت شٹل","Free shuttle"),3);
+                        return;
+                    }
+                    if(RecordChange(()=>
+                    {
+                        if(sale)
+                        {
+                            Unload();
+                            if(State.vehicle=="van") State.vehicle="";
+                        }
+                        State.credits+=change;
+                        State.ownsVan=!sale;
+                        State.receipts.Add((sale?"sale.":"van.")+State.revision+"."+change+"."+boxes);
+                    })) offerIndex=-1;
+                    return;
+                }
             }
-            if(boxes>0 && ActionButton("Freight → W1  −"+Number(15*boxes)+" SC",style))
+            int freightRate=15*boxes;
+            if(boxes>0 && ActionButton("Freight → W1  −"+Number(freightRate)+" SC",style))
+                offerIndex=offerIndex==-3?-1:-3;
+            if(boxes>0 && offerIndex==-3)
             {
-                if(State.credits>=15*boxes) RecordChange(()=>{State.credits-=15*boxes; Unload();});
-                else Caption("Free shuttle → W1",3);
-                return;
+                Readout(Number(boxes)+" × 15 SC · "+Number(State.credits)+" → "+
+                    Number(State.credits-freightRate)+" SC",style);
+                if(ActionButton(Say("سامان بھیجیں","Dispatch cargo"),style))
+                {
+                    if(State.credits<freightRate) Caption("Free shuttle → W1",3);
+                    else if(RecordChange(()=>
+                    {
+                        State.credits-=freightRate;
+                        State.receipts.Add("freight."+State.revision+"."+freightRate+"."+string.Join(",",State.cargo));
+                        Unload();
+                    })) offerIndex=-1;
+                    return;
+                }
             }
             for(int i=0;i<services.Length;i++)
             {
