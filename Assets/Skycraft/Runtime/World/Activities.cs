@@ -40,6 +40,10 @@ namespace Skycraft
                     if(a) PhotoTask("Bridge + roof + peak",false);
                     else Match("Kite tails: triangle, square, circle","▲","■","●");
                     break;
+                case "W2":
+                    if(a) Match("Dock labels: star then wave","★","≈");
+                    else Trail("Gold bell → blue roof → clock",3);
+                    break;
             }
         }
         void Award()
