@@ -62,7 +62,7 @@ namespace Skycraft
                     break;
                 case "W6":
                     if(a) PhotoTask("Lamp + northern lights at night",true);
-                    else Match("Ice reflection: widest → narrowest","■■■","■■","■");
+                    else IcePairs();
                     break;
             }
         }
@@ -142,6 +142,12 @@ namespace Skycraft
                 var v=follow.WorldToViewportPoint(p);
                 if(v.z>0 && v.x>.025f && v.x<.965f && v.y>.09f && v.y<.91f) count++;
             }
+            if(night && DayPeriod!=3 && ActionButton(Say("رات چنیں","Choose night")))
+            {
+                PlayerPrefs.SetInt("sky.clock."+Slot,3);
+                NorthernLights(3);
+                return;
+            }
             Readout(Number(count)+" / 3");
             if(ActionButton(aligned?Say("آزاد زاویہ","Free angle"):Say("خودکار سیدھ","Auto frame")))
             {
@@ -161,21 +167,35 @@ namespace Skycraft
         }
         [System.Serializable] sealed class Shot { public Vector3 position; public Quaternion rotation; public int period; }
 
-        void Match(string prompt,params string[] items)
+        void IcePairs()
         {
-            Readout(prompt);
-            Readout(Number(stage)+" / "+Number(items.Length));
-            GUILayout.BeginHorizontal();
-            for(int j=0;j<items.Length;j++)
+            Readout(Say("برف کا درست عکس چنیں۔","Match the ice to its reflection.")+" "+Number(stage+1)+"/3");
+            float h=TouchHeight*2.35f;
+            Rect r=GUILayoutUtility.GetRect(120,h,GUILayout.ExpandWidth(true));
+            Fill(new Rect(r.x,r.center.y,r.width,h*.5f),Art.Paint.Sea);
+            void Silhouette(int shape,float x,float direction)
             {
-                int i=(j+1)%items.Length;
-                if(!ActionButton(items[i],GUILayout.MinHeight(38))) continue;
-                if(i==stage)
+                float step=Mathf.Min(r.width*.077f,h*.16f);
+                for(int k=0;k<=shape;k++)
                 {
-                    if(stage+1==items.Length) Award();
-                    else stage++;
+                    float cx=x+(k-shape*.5f)*step;
+                    float top=r.center.y+direction*(1.28f+k*.45f)*step;
+                    Vector2 tip=new Vector2(cx-step*.14f,top);
+                    Art.MapInk.Line(new Vector2(cx-step*.52f,r.center.y),tip,4,Art.Paint.Snow);
+                    Art.MapInk.Line(tip,new Vector2(cx+step*.52f,r.center.y),4,Art.Paint.Sky);
                 }
-                else Caption("→ "+items[stage],2);
+            }
+            Silhouette(stage,r.center.x,-1);
+            for(int i=0;i<3;i++)
+                Silhouette((i+stage*2+1)%3,r.x+r.width*(i+.5f)/3,1);
+            GUILayout.BeginHorizontal();
+            for(int i=0;i<3;i++)
+            {
+                if(!ActionButton(Number(i+1))) continue;
+                if((i+stage*2+1)%3!=stage)
+                    Caption(Say("چوٹیوں کی تعداد اور لمبائی دیکھیں۔","Count the peaks and compare their heights."),3);
+                else if(stage==2) Award();
+                else stage++;
                 break;
             }
             GUILayout.EndHorizontal();
