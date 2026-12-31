@@ -32,7 +32,12 @@ namespace Skycraft.Actors
             for(int i=0;i<2;i++)
             {
                 float sign=i*2-1;
-                legs[i].localRotation=Quaternion.Euler(29*sign*sway,0,0);
+                float crank=Cycling && !ReduceMotion ? sign*Mathf.Sin(CrankAngle):0;
+                float hip=29*sign*sway-grip*(Cycling?44+23*crank:76);
+                float bend=grip*(Cycling?56+37*crank:68);
+                legs[i].localRotation=Quaternion.Euler(hip,0,sign*12*grip);
+                knees[i].localRotation=Quaternion.Euler(bend,0,0);
+                feet[i].localRotation=Quaternion.Euler(-bend-hip*grip,0,0);
                 float gesture=Speaking && !ReduceMotion && i==1 ? 21+9*Mathf.Sin(life*5):0;
                 arms[i].localRotation=Quaternion.Euler(Mathf.Lerp(-23*sign*sway-gesture,-62,grip),0,sign*10);
                 Hold(i,grip);

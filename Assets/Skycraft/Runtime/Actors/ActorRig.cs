@@ -10,6 +10,9 @@ namespace Skycraft.Actors
         readonly Transform[] arms=new Transform[2], legs=new Transform[2], eyes=new Transform[2];
         readonly Transform[] elbows=new Transform[2],hands=new Transform[2],thumbs=new Transform[2];
         readonly Transform[,] fingers=new Transform[2,4],tips=new Transform[2,4];
+        readonly Transform[] knees=new Transform[2],feet=new Transform[2];
+        public bool Cycling { get; set; }
+        public float CrankAngle { get; set; }
         public bool HoldingBar { get; set; }
         float grip;
 
@@ -77,8 +80,10 @@ namespace Skycraft.Actors
                 thumbs[i]=Joint(palm,"Thumb base",-s*.038f,.01f,.02f);
                 Shape(thumbs[i],"Thumb",Paint.Sand,new Vector3(0,-.02f,.006f),new Vector3(.018f,.039f,.018f));
                 legs[i]=Joint(chest,"Hip",s*.095f,0,0);
-                Shape(legs[i],"Trousers",Paint.Slate,new Vector3(0,-.23f,0),new Vector3(.093f,.31f,.102f));
-                Shape(legs[i],"Boot",Paint.Ink,new Vector3(0,-.54f,.036f),new Vector3(.095f,.082f,.148f));
+                Shape(legs[i],"Thigh",Paint.Slate,new Vector3(0,-.126f,0),new Vector3(.093f,.172f,.102f));
+                knees[i]=Joint(legs[i],"Knee",0,-.27f,0);
+                Shape(knees[i],"Shin",Paint.Slate,new Vector3(0,-.123f,0),new Vector3(.084f,.162f,.094f));
+                feet[i]=Shape(knees[i],"Boot",Paint.Ink,new Vector3(0,-.27f,.036f),new Vector3(.095f,.082f,.148f));
             }
         }
         void OnDestroy() { paints.Dispose(); if(sphere) Destroy(sphere); }

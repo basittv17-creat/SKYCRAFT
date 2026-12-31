@@ -13,7 +13,7 @@
 
 ## کوڈنگ کا حتمی طریقۂ کار • 2.2
 
-**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 38/144 یعنی 26.39% • آخری S036 • اگلا S037 • [رجسٹر](#ledger)
+**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 39/144 یعنی 27.08% • آخری S037 • اگلا S038 • [رجسٹر](#ledger)
 
 ### ہر نشست کا اصول
 
@@ -793,7 +793,7 @@ flowchart LR
 
 ## مرکزی رجسٹر • main
 
-**مکمل 38 | ادھورے 45 | باقی 61 | کل نامکمل 106 | اگلا S037**
+**مکمل 39 | ادھورے 44 | باقی 61 | کل نامکمل 105 | اگلا S038**
 
 ہر قطار کا درجہ باقی، ادھورا یا مکمل ہوگا۔ مکمل کام کے ثبوت کے لیے اصل سورس کا راستہ اور main کی منفرد کمیٹ کلید لازم ہیں۔
 
@@ -835,7 +835,7 @@ flowchart LR
 | S034 | W5–W6 | قوس کی تصویر اور بوئیاں | مکمل | Assets/Skycraft/Runtime/World/Activities.cs, Assets/Skycraft/Runtime/World/Festivals.cs, Assets/Skycraft/Runtime/Interface/TravelMap.cs | SKY-S034-r02 | — |
 | S035 | W5–W6 | برفانی ساحل، روشنی کا مینار اور شفق | مکمل | Assets/Skycraft/Runtime/World/Walking.cs, Assets/Skycraft/Runtime/World/District6.cs, Assets/Skycraft/Runtime/Interface/LocalGuide.cs | SKY-S035-r02 | — |
 | S036 | W5–W6 | مینار کی تصویر اور برف کے عکس | مکمل | Assets/Skycraft/Runtime/World/Activities.cs | SKY-S036-r02 | — |
-| S037 | سفر | سائیکل اور بگی کی شکل و حرکت | ادھورا | Assets/Skycraft/Runtime/World/Rides.cs, Assets/Skycraft/Runtime/World/Walking.cs, Assets/Skycraft/Runtime/Interface/Home.cs | SKY-S037-r01 | بگی کی حد اور سوار کی گرفت |
+| S037 | سفر | سائیکل اور بگی کی شکل و حرکت | مکمل | Assets/Skycraft/Runtime/World/Rides.cs, Assets/Skycraft/Runtime/Actors/ActorRig.cs, Assets/Skycraft/Runtime/Actors/Acting.cs | SKY-S037-r02 | — |
 | S038 | سفر | کشتی، فیری اور پانی پر حرکت | ادھورا | Assets/Skycraft/Runtime/World/Rides.cs, Assets/Skycraft/Runtime/World/Walking.cs, Assets/Skycraft/Runtime/World/Landscape.cs | SKY-S038-r01 | فیری کی چھت، شفاف کشتی اور محفوظ واپسی |
 | S039 | سفر | بس، ریل، وین، شٹل اور کرایے | ادھورا | Assets/Skycraft/Runtime/Interface/Home.cs, Assets/Skycraft/Runtime/Interface/TravelMap.cs, Assets/Skycraft/Runtime/World/Tickets.cs | SKY-S039-r01 | بالغ ڈرائیور کا سفری منظر، کرایہ اور رسید |
 | S040 | سفر | خرید، واپسی، گنجائش اور کارگو منتقلی | ادھورا | Assets/Skycraft/Runtime/Core/Progress.cs, Assets/Skycraft/Runtime/World/Tickets.cs | SKY-S040-r01 | سامان سمیت وین کی فروخت اور تصدیق |
@@ -961,3 +961,4 @@ flowchart LR
 - S034 · `SKY-S034-r02` · قوس کی تصویر اور بوئیاں · 36/144 (25.00%) · نامکمل 108 · اگلا S035 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
 - S035 · `SKY-S035-r02` · برفانی ساحل، روشنی کا مینار اور شفق · 37/144 (25.69%) · نامکمل 107 · اگلا S036 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
 - S036 · `SKY-S036-r02` · مینار کی تصویر اور برف کے عکس · 38/144 (26.39%) · نامکمل 106 · اگلا S037 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
+- S037 · `SKY-S037-r02` · سائیکل اور بگی کی شکل و حرکت · 39/144 (27.08%) · نامکمل 105 · اگلا S038 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔

@@ -9,6 +9,7 @@ namespace Skycraft
         string riding="";
         readonly Transform[] wheels=new Transform[4];
         float rideSpeed=3.5f;
+        Transform crank;
 
         Transform Piece(Transform root,string name,Vector3 pos,Vector3 size,Paint color,bool curved=false)
         {
@@ -26,6 +27,8 @@ namespace Skycraft
         {
             if(ride) Destroy(ride);
             if(Driving) flagRun=false;
+            crank=null;
+            walker.GetComponent<Actors.ActorRig>().Cycling=id=="cycle";
             riding=id;
             walker.GetComponent<Actors.ActorRig>().HoldingBar=id=="cycle" || id=="buggy";
             rideSpeed=3.5f;
@@ -42,7 +45,26 @@ namespace Skycraft
             if(buggy)
             {
                 Piece(root,"Bonnet",new Vector3(0,.75f,.62f),new Vector3(1.22f,.28f,.65f),Paint.Copper);
+                for(int side=-1;side<=1;side+=2)
+                {
+                    Piece(root,"Roll bar",new Vector3(side*.52f,1.06f,-.32f),new Vector3(.085f,1.39f,.085f),Paint.Ink);
+                    Piece(root,"Headlamp",new Vector3(side*.39f,.79f,.96f),Vector3.one*.125f,Paint.Cream,true);
+                }
+                Piece(root,"Cross bar",new Vector3(0,1.75f,-.32f),new Vector3(1.13f,.09f,.09f),Paint.Ink);
                 Piece(root,"Backrest",new Vector3(0,.8f,-.42f),new Vector3(1,.6f,.2f),Paint.Ink);
+            }
+            else
+            {
+                Piece(root,"Saddle",new Vector3(0,.55f,-.09f),new Vector3(.16f,.055f,.21f),Paint.Slate,true);
+                crank=new GameObject("Crank").transform;
+                crank.SetParent(root,false);
+                crank.localPosition=new Vector3(0,.19f,.094f);
+                for(int side=-1;side<=1;side+=2)
+                {
+                    Piece(root,"Fork",new Vector3(side*.082f,.47f,.52f),new Vector3(.042f,.052f,.59f),
+                        Paint.Sea).localRotation=Quaternion.Euler(34,0,0);
+                    Piece(crank,"Pedal",new Vector3(.164f*side,.092f*side,0),new Vector3(.135f,.04f,.11f),Paint.Ink);
+                }
             }
             for(int i=0;i<(buggy?4:2);i++)
             {
@@ -138,6 +160,11 @@ namespace Skycraft
             if(!ride) return;
             float turn=walker.velocity.magnitude*dt*176;
             foreach(var wheel in wheels) if(wheel) wheel.Rotate(turn,0,0);
+            if(crank && !Option("reduce"))
+            {
+                crank.Rotate(turn*.38f,0,0);
+                walker.GetComponent<Actors.ActorRig>().CrankAngle=crank.localEulerAngles.x*Mathf.Deg2Rad;
+            }
         }
     }
 }
