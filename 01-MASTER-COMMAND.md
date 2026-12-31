@@ -1,0 +1,168 @@
+# 01 — SKYCRAFT Master Command
+## Master Technical Direction, Android Compatibility & Adaptive Performance Charter
+
+**Project:** SKYCRAFT — Level 01: The First Flight  
+**Phase:** DESIGN & RESEARCH ONLY — GAME CODING NOT AUTHORIZED YET  
+**Repository:** basittv17-creat/SKYCRAFT  
+**Document version:** 1.0 · Research reviewed 2026-12-31  
+**Companion:** [PLAN.md](PLAN.md)
+
+> یہ گیم کے لیے پہلا ماسٹر کمانڈ اور تکنیکی منصوبہ ہے۔ موجودہ مرحلے میں صرف تحقیق، تصویری خاکے، سین ڈیزائن اور دستاویزات کی اجازت ہے۔ Unity پروجیکٹ، گیم کوڈ، APK، AAB، سکرپٹس، خودکار builds یا deployment ابھی شروع نہیں کرنے۔ ہر نیا تکنیکی فیصلہ گیم کی اصل ضروریات، حقیقی ڈیوائس ٹیسٹ اور صارف کی منظوری کے مطابق دستاویزی شکل میں درج ہوگا۔
+
+## 1. Mission and non-negotiable product vision
+
+- SKYCRAFT is an original, family-friendly, educational third-person 3D open-world adventure. The player investigates clues, travels between regions, talks to mentors and suppliers, solves fair logical challenges, gathers materials, completes fictional factory missions, assembles a virtual civilian aircraft and completes the first flight.
+- تمام کردار مکمل طور پر منفرد، humanized 3D کارٹون، دلکش اور اعلیٰ معیار کے ہوں گے۔ فوٹو ریئلسٹک حقیقی افراد اور پہلے سے موجود مشہور کرداروں کی نقل استعمال نہیں ہوگی۔
+- Premium stylized art, natural anatomy and expressive animation, beautiful environments, readable amber/charcoal interface, strong narrative, meaningful exploration, and intelligent challenges must remain recognizable on every supported graphics tier.
+- Preserve all core missions, educational explanations, inventory, interactive conversations, puzzle accessibility, save progress and flight gameplay across profiles. Only the visual detail, render workload, nonessential background activity and asset residency may scale. No player must lose mission progress because of a graphics change.
+- Aircraft components are represented through simplified virtual educational models, names, purposes and fictional game assembly interactions. This is entertainment, not a certified aircraft manufacturing or flight-training guide.
+- One maintainable Android-first product and one gameplay/save-data model. Avoid maintaining separate gameplay implementations or forks for low-end and high-end phones.
+
+## 2. Android compatibility objective and actual limits
+
+**Primary ambition:** support compatible Android devices with physical RAM starting from 1 GB; scale upward through 2, 3, 4, 6, 8, 12, 16 GB and future devices without arbitrarily excluding higher capacities.
+
+**Important:** RAM alone does not prove compatibility. The minimum for running an engine is not a promise that a large 3D game runs smoothly. Available process memory, GPU and driver support, CPU architecture, OS version, storage throughput, thermal headroom, screen resolution and battery state all matter. Android shares physical memory between processes and GPU resources. The game must never advertise universal support or guaranteed frame rates before physical-device testing.
+
+### Engine-version decision (before implementation)
+
+| Candidate | Documented Android player baseline | Decision |
+|---|---|---|
+| Unity 6.3 LTS (6000.3) | Android 7.1/API 25+, ARMv7 NEON or ARM64, GLES 3.0+ or Vulkan, 1 GB+ RAM | Preferred compatibility candidate to benchmark if wider legacy coverage remains necessary. |
+| Unity 6.7 LTS (6000.7) | Android 8/API 26+, ARMv7 NEON or ARM64, GLES 3.1+ or Vulkan, 1 GB+ RAM | Preferred newer candidate if it meets the required coverage and real-device performance. |
+| Future supported Unity LTS | Re-evaluate official OS, graphics and ABI requirements | Upgrade only after comparing compatibility, tooling, regressions, release compliance, and actual player results. |
+
+The expanded 1 GB requirement changes the earlier provisional preference for Unity 6.7. The selected Unity version must be supported and use its latest tested patch at implementation time. Unity 6.7 cannot support GLES 3.0-only devices lacking Vulkan. Do not silently drop such devices or promise to support them without evidence. Compare compatible versions using the same lightweight prototype and representative assets after design approval. Record results and lock the supported OS/API/GPU/ABI matrix before production; never ship an unsupported or insecure obsolete toolchain merely to widen device coverage.
+
+Minimum SDK and target SDK are distinct. Current Play submission target is API 36 or newer as of 2026-12-31; re-verify at release. This requirement does not imply that the minimum supported OS is Android 16.
+
+## 3. Languages, engines and technology stack
+
+| Area | Planned technology | Scope |
+|---|---|---|
+| Core game | C# in a supported Unity 6 LTS | Gameplay, interactions, quests, inventory, world management, save system, input and quality controller. |
+| Runtime rendering | Universal Render Pipeline (URP) plus ShaderLab/HLSL where necessary | One scalable mobile 3D renderer. Use simple validated shader variants; no HDRP dependency. |
+| Android compatibility | ARM64 IL2CPP; ARMv7 IL2CPP where supported by selected toolchain/device coverage | 64-bit Play support is mandatory; consider 32-bit for compatible legacy devices only after testing. |
+| Android native bridge | Kotlin or Java only where a required platform function is not covered by Unity | Narrow, optional and version-guarded interfaces. No second gameplay framework. |
+| Native performance | C/C++ only for a verified, necessary native plugin or profiled bottleneck | Prefer Unity's managed architecture and measured optimization. IL2CPP generates native code as part of the build. |
+| Art pipeline | Blender, glTF/FBX as appropriate, compressed textures and rigged models | Original stylized 3D characters, modular environments, vehicles and civilian aircraft; offline authoring only. |
+| Data | ScriptableObjects and versioned JSON or other validated data formats | Data-driven content, localization, quests, inventory and save migrations. |
+| Interface | Unity UI Toolkit or uGUI, chosen after touch, localization and performance tests | Landscape-first, scalable, high-contrast UI; support safe areas and readable Urdu/English text. |
+| Mobile input | Unity Input System | Touch controls and optional accessible alternatives. |
+| Audio | Unity Audio with streamed long clips, compressed short effects and bounded voices | Original or authorized audio; quality and voices scale without interrupting gameplay. |
+| Build and release | Unity Hub Android tooling, Android SDK/NDK/JDK, Gradle, APK test builds and signed AAB | Pin compatible versions when implementation is authorized. |
+| Profiling | Unity Profiler, Memory Profiler, Android Studio/Perfetto, Android Vitals | Compare release-like builds on actual devices. |
+
+Flutter/Dart is not part of the 3D runtime. Do not introduce additional frameworks solely because they are modern. Apply Jobs/Burst, GPU instancing and other advanced packages only if supported and profiling verifies a useful performance gain; preserve fallback paths.
+
+## 4. Automatic device capability and adaptive rendering system
+
+Design a device capability and quality controller as a first-class system. It must not classify using only the phone brand, CPU name, core count or RAM number.
+
+1. **First launch:** read supported graphics APIs/features, approximate total RAM and low-memory classification, ABI, Android version, display size/refresh rate, available storage and GPU capabilities. Use a conservative default; keep the initial UI/boot scene lightweight. Perform a brief benchmark only when useful and avoid intrusive delays.
+2. **Choose a tier:** use the weakest critical resource and validated device behavior. A phone with 8 GB RAM but a weak GPU can select a lower tier. Use a tested Vulkan path on modern devices and GLES fallback when supported by that engine and device. Validate manifests and distribution filters; do not assume a renderer fallback can bypass an unsupported API.
+3. **Runtime feedback:** monitor rolling CPU and GPU frame times, frame pacing, memory pressure, GC/allocation spikes, temperature/thermal state where supported, and asset loading. Use Unity Adaptive Performance/Android ADPF when a compatible provider/API is available; otherwise use measured frame-time and memory-based fallbacks. The deprecated Android Memory Advice beta must not be a dependency.
+4. **Automatic scaling:** reduce settings in a controlled order based on whether the bottleneck is GPU, CPU or memory. Gradual adjustments, hysteresis, settling time and a cooldown prevent rapid quality oscillation and repeated asset loading.
+5. **GPU-bound:** reduce internal render resolution, visual effects, shadow distance/quality, reflections, anti-aliasing and decorative mesh/vegetation density. Keep text, touch controls and puzzle elements at readable UI resolution.
+6. **CPU-bound:** reduce nonessential crowd activity, distant AI/animation frequency, decorative simulation and culling overhead. Preserve input response, collision, core mission logic and flight/gameplay behavior. Do not arbitrarily change gameplay physics or puzzle difficulty with FPS.
+7. **Memory-bound:** evict optional assets, LODs, textures, unused audio and caches; limit asynchronous loading concurrency. On Unity low-memory notifications, use a safe recovery path, save progress, downgrade residency and avoid reloading evicted content immediately. Never inflate heap or force resources beyond safe platform capabilities.
+8. **Thermal or battery stress:** lower workload and sustainable target frame rate, honor OS power/game-mode signals where available, and provide a battery-saver option. Never overclock the device or require root access or modified operating systems.
+9. **Recovery:** raise quality slowly after sustained headroom. Avoid expensive profile switches and shader compilation during critical gameplay; defer asset swaps to safe opportunities.
+10. **Player control:** Auto (default), Battery Saver, Ultra Low/Lite, Low, Balanced, High and Ultra (when validated). Players can cap their preferred quality and FPS. Safety downgrades for overheating or severe memory pressure may override a manual preference, with clear nonintrusive status feedback. Remember preferences locally and allow reset/recalibration.
+11. **Privacy:** classify devices locally without collecting persistent device fingerprints; no mandatory analytics, unnecessary permissions or network access for basic gameplay.
+
+## 5. Graphics profiles and initial engineering budgets
+
+RAM bands below are approximate eligibility hints only; measured capability selects final quality. These figures are **provisional design budgets, not benchmark results or device guarantees**. Revise after actual profiling; no release claim based solely on these numbers. Internal resolution scale is relative to the configured render surface; UI remains legible at the device's native UI scale.
+
+| Profile | Nominal device | FPS target | Initial internal scale | Art and rendering policy |
+|---|---|---|---|---|
+| Ultra Low / Lite | 1 GB RAM, compatible weak CPU/GPU | 30, validate first; emergency lower cap only as a temporary recovery | 0.50–0.65 | Minimal forward URP, very small streamed sectors, baked lighting, compressed low-resolution textures, few background NPCs, no costly post-effects, simple contact/blob shadows if affordable. |
+| Low | 2–3 GB | 30 | 0.65–0.75 | Lightweight textures and mesh LODs, short shadow distance or baked shadows, modest vegetation and particles. |
+| Balanced | 4–5 GB | 30; 45 only on suitable tested refresh rate | 0.75–0.90 | Medium LODs, controlled real-time shadows and effects, moderate background density. |
+| High | 6–8 GB | 30/60 selectable where sustained | 0.90–1.00 | Richer textures, improved lighting, detailed landscapes, more background life and shadows. |
+| Ultra | 12 GB+ and proven fast GPU/CPU, or other validated high-capability hardware | 60 target; higher refresh optional only if validated | Up to 1.00 | Highest validated art assets and effects, greater view distance, quality shadows and weather; never assume RAM alone qualifies. |
+
+Initial profiling experiment for Lite: target a small base installation and a representative active gameplay memory footprint of approximately 200–250 MiB PSS steady-state, with a provisional short peak ceiling of 300 MiB; use actual OS memory-pressure/termination observations to establish the device-safe limit. These are aggressive planning goals, not guaranteed Unity usage. Track native/GPU memory and platform metrics alongside PSS because one metric alone does not represent all memory pressure. For higher profiles, establish measured budgets for each asset category and peak using real device telemetry rather than multiplying by total RAM. If the Lite target cannot be reached, optimize content and streaming first; if it still fails, report the confirmed minimum honestly and get a decision on narrowing supported hardware versus further design simplification before shipping. A 1 GB target must never be marked complete without a physical-device pass.
+
+For asset delivery, use small boot/base content and optional region/high-definition packs. Initial planning goal: keep base compressed download around 100–150 MB if feasible; measure actual AAB/device downloads and storage footprint before committing to any size promise. Lite users must never automatically download unused high-resolution packs.
+
+Frame-time budgets: 30 FPS ≈ 33.3 ms; 45 FPS ≈ 22.2 ms; 60 FPS ≈ 16.7 ms. Target consistent presentation using Android optimized frame pacing and refresh-rate-compatible caps. Report measured sustained rates and slow frames instead of assuming peak FPS is representative.
+
+## 6. World streaming and asset architecture
+
+- Partition the world into connected regions and smaller content sectors to preserve the feeling of a vast open world without loading countries, factories or terrain simultaneously. Use lightweight map representation for long-distance travel. Design streaming boundaries, safe transitions, prefetch zones and recovery if a load fails.
+- Use Unity Addressables/additive asynchronous loading where appropriate; independently load/unload terrain cells, NPC groups, workshop interiors, aircraft models, localization and audio. Limit concurrent operations according to profile; avoid synchronous loading and loading spikes.
+- Use model LOD groups, collision proxies, occlusion/frustum/distance culling, terrain LODs, instancing/batching, atlases and modular reuse. Profile SRP Batcher, GPU instancing and other optimizations; choose compatible strategies, don't assume every combination improves performance.
+- Original art assets must be designed with mobile triangle, material, draw-call, animation, texture and memory budgets. Create explicit Lite/Low/High variants; keep recognizable silhouette and color. Use mipmaps and GPU-native compression; ETC2 fallback on compatible GLES devices and ASTC where supported, with Play texture-compression targeting as validated. Avoid runtime decompression of unsupported formats.
+- Prefer baked lighting and inexpensive stylized material design as the baseline. Higher tiers may enable additional lighting/shadows/weather/particles only if supported. Avoid expensive real-time global illumination, ray tracing, excessive render passes, large HDR render targets and unnecessary depth/opaque texture copies on baseline hardware.
+- Stream or prefetch longer audio where appropriate, cap nonessential simultaneous voices and recycle short sound effects. Pool recurring effects and NPC objects; avoid creating and destroying excessive objects during play.
+- Keep core world state separate from rendering and persistent across unload/reload. Only nearby entities need detailed animation/AI; distant entities maintain simple simulation states. Puzzle clues and important interactables must stay readable and accessible on all profiles.
+
+## 7. Software architecture and content rules (for future implementation)
+
+Design modular systems with clear boundaries: game bootstrap; capability/quality controller; world streaming; character and camera/input; NPC dialogue; quest and puzzle engine; resource/inventory/economy; fictional factory challenges; virtual assembly/inspection; flight simulation; art/audio presentation; save/load; localization; and Android build integration.
+
+- Use data-driven mission definitions with unique IDs, prerequisites, success/failure states, hints, accessible feedback, rewards and recovery. No soft locks; player can retry or use an alternate solution when the story allows.
+- Do not tie simulation correctness to render frame rate. Maintain stable game time and carefully profiled fixed-step physics. Keep input responsive even while quality or assets change.
+- Offline-first local play once required content is installed. Save at meaningful events, use versioned transactional saves with safe recovery, handle app pause/resume, interruptions, rotation constraints, low storage and process restarts. Preserve progress when the OS kills a background process.
+- No code unrelated to the approved milestone, no broken placeholders presented as features, no secret API keys or signing material in this public repository. Use original or appropriately licensed assets and record provenance. Pin dependencies, prefer supported packages, avoid unreviewed SDKs and collect only necessary data with consent if such features are approved later.
+- Family-friendly content and accessibility: non-punitive hint system, readable contrast, comfortable touch targets, adjustable text/volume and camera sensitivity; localize Urdu/English layout and test right-to-left text. Preserve clear challenge feedback and rewarding progress.
+- High quality means a coherent world, reliable gameplay, visual consistency and measured stable performance. Do not prioritize decorative graphics at the expense of usability, memory safety or core gameplay.
+
+## 8. Mandatory real-device validation and acceptance gates
+
+Before coding begins, agree on a device test matrix and a representative performance vertical slice. After implementation is authorized, do not claim support until tests pass.
+
+| Required category | Representative validation |
+|---|---|
+| 1 GB compatible device / Android Go when available | Physical low-memory device, weak CPU/GPU, relevant OS/API and ABI; install, startup, tutorial, travel, workshop, NPC/puzzle, save/reload. |
+| 2–3 GB | Old-to-mid architecture, storage and GPU; full representative gameplay cycle, memory pressure and quality fallback. |
+| 4–6 GB | Mainstream phones, at least two different supported GPU families where practical; measure Balanced/High. |
+| 8–12 GB+ | Modern Vulkan-capable phone, varied refresh rates and resolution; verify 60 FPS target only when sustainable. |
+| Android compatibility | Oldest supported OS, current Android, both validated ABIs, supported graphics backends and 16 KB native memory page-size devices/builds. |
+
+Measure using release-like Android builds, actual hardware and consistent test conditions; editor/emulators alone are insufficient for physical performance claims. Test cold start, warm resume, repeated region changes, crowds, factory interaction, assembly/flight, 30-minute sustained sessions, battery saver/thermal pressure, process death, low storage, memory warnings and offline mode. Record device, OS, ABI, graphics API, selected tier, scene, elapsed time, median/p95 frame time, slow frames, FPS, memory (PSS/native/GPU/platform metrics as available), maximum observed footprint, loading and errors. Report loading time separately.
+
+Proposed target for a claimed 30 FPS profile: sustained target in representative active gameplay, with frame-time distributions near 33.3 ms and no recurring freezes; inspect and address p95/slow-frame outliers. A transient lower-FPS emergency fallback is not evidence of a passing 30 FPS profile. For High/Ultra, apply the same test at selected validated frame rate. No reproducible crash, ANR, OS low-memory termination in the agreed normal test suite, progress loss, blocked puzzle or severe quality oscillation. Profile repeatedly and fix bottlenecks at the source; do not hide failures by disabling essential game features. Document exceptions and any revised target for owner approval.
+
+For every device tier claimed, retain a test report. Track Android Vitals crash, ANR, slow-session and memory indicators during any approved closed tests and after release. The 1 GB ambition is a mandatory research/validation item, not a marketing guarantee.
+
+## 9. Android distribution readiness (future, not now)
+
+- Android App Bundle for Google Play; APK only for appropriate device testing. Sign using owner-controlled release materials kept out of Git. ARM64 support and verified 16 KB page-size compatibility across the engine and native dependencies; include ARMv7 only if validated.
+- Target API 36+ per the current Play requirement, and check updated policy, SDK/NDK/JDK and dependency compatibility again at release. Set minimum SDK from actual chosen engine and tested device matrix. Validate manifests/hardware feature filters and Google Play device catalog rather than forcing unsupported installs.
+- Use Play Asset Delivery/texture-compression targeting where appropriate; validate base install, downloads, storage, interruption recovery and offline play after necessary content is available. High-resolution packs optional for capable devices.
+- Play Console quality, Data Safety, privacy policy, content rating, target-audience settings and any applicable personal-account closed-test requirements must be reviewed at release. Do not publish, configure ads, create cloud services or introduce analytics without separate owner direction. Public GitHub does not mean the game has been released.
+
+## 10. Repository operating order — design phase only
+
+This document is the first technical master command; the existing PLAN.md remains the 18-part design roadmap. For each subsequent approved design, prepare a numbered design specification, screenshot/poster concept reference, game-flow/UX detail, asset list, performance implications for each profile and open decisions. Do not begin implementation until the owner explicitly changes the project's phase.
+
+- Preserve original plans and approved design references; number and version changes, and record justification when evidence requires altering earlier choices.
+- During design, use Markdown and visual concept assets only. Do not add scaffolding, engine project files, source code, build workflows or build outputs. Do not create issues, releases or other repository changes unrelated to the current authorized design task.
+- For future implementation, work in small reviewed milestones, document tests, provide reproducible verification, and use Git history/branches to avoid overwriting approved work. Do not claim completion without a real result.
+- At each step, report what was added, what was verified, what remains and any untested assumption. If a technical constraint conflicts with the 1 GB objective, explain the evidence and give viable options to the owner before changing the confirmed support target.
+
+## 11. Research references (official sources)
+
+The following references support platform facts and recommended approaches. The graphics settings, budgets, milestones and gameplay design above are project-specific proposals, not measured performance or official requirements unless marked as such.
+
+1. [Unity 6.3 LTS player requirements](https://docs.unity.com/en-us/engine/6000.3/manual/get-started/install-and-upgrade/getting-started-installing-unity/system-requirements) — Android/API/ABI, RAM and graphics requirements.
+2. [Unity 6.3 Android compatibility](https://docs.unity.com/en-us/engine/6000.3/manual/platform-specific/android/introducing/requirements-and-compatibility) — GLES 3.0 support and API 36 targeting.
+3. [Unity 6.7 LTS player requirements](https://docs.unity.com/en-us/engine/6000.7/manual/get-started/install-and-upgrade/getting-started-installing-unity/system-requirements) — Android/API/ABI, RAM and graphics requirements.
+4. [Unity 6.7 Android compatibility](https://docs.unity.com/en-us/engine/6000.7/manual/platform-specific/android/introducing/requirements-and-compatibility) — GLES 3.1 minimum, Vulkan and URP.
+5. [Unity Adaptive Performance](https://docs.unity.com/en-us/engine/6000.7/manual/analysis/runtime-performance-scaling/adaptive-performance/introduction) — workload adaptation and bottleneck/thermal signals.
+6. [Android Dynamic Performance Framework](https://developer.android.com/games/optimize/adpf) — Android thermal/CPU optimization.
+7. [Android game memory management](https://developer.android.com/games/optimize/memory-overview) — process memory management and measurement.
+8. [Unity rendering optimization on mobile](https://docs.unity.com/en-us/engine/6000.7/manual/analysis/mobile-performance-optimization/mobile-optimize-rendering) — mobile rendering and bandwidth.
+9. [Unity mobile memory reduction](https://docs.unity.com/en-us/engine/6000.7/manual/analysis/mobile-performance-optimization/mobile-reduce-memory) — memory risks and asset management.
+10. [Unity Addressables asynchronous scenes](https://docs.unity.com/en-us/com.unity.addressables/4.1.2/manual/loading-scenes) — asynchronous loading; select package version compatible with chosen engine.
+11. [Android frame pacing and slow-session guidance](https://developer.android.com/games/optimize/vitals/slow-session) — frame pacing and sustained performance.
+12. [Play texture compression targeting](https://developer.android.com/guide/playcore/asset-delivery/texture-compression) — device-specific texture delivery.
+13. [Android 16 KB page size compatibility](https://developer.android.com/guide/practices/page-sizes) — native library and build compatibility.
+14. [Google Play target API requirements](https://support.google.com/googleplay/android-developer/answer/11926878) — current API target levels; verify again before release.
+15. [Play Console technical quality requirements](https://support.google.com/googleplay/android-developer/answer/17492799) — 64-bit and 16 KB compatibility.
+16. [Unity mobile settings reference](https://docs.unity.com/en-us/engine/6000.7/manual/analysis/mobile-performance-optimization/mobile-settings-reference) — mobile build and rendering considerations.
+
+**Master command status:** Design specification only. No game source code, Unity project, build or implementation has been created by this document.
