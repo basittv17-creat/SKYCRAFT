@@ -13,7 +13,7 @@
 
 ## کوڈنگ کا حتمی طریقۂ کار • 2.2
 
-**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 54/144 یعنی 37.50% • آخری S053 • اگلا S054 • [رجسٹر](#ledger)
+**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 55/144 یعنی 38.19% • آخری S054 • اگلا S055 • [رجسٹر](#ledger)
 
 ### ہر نشست کا اصول
 
@@ -793,7 +793,7 @@ flowchart LR
 
 ## مرکزی رجسٹر • main
 
-**مکمل 54 | ادھورے 29 | باقی 61 | کل نامکمل 90 | اگلا S054**
+**مکمل 55 | ادھورے 28 | باقی 61 | کل نامکمل 89 | اگلا S055**
 
 ہر قطار کا درجہ باقی، ادھورا یا مکمل ہوگا۔ مکمل کام کے ثبوت کے لیے اصل سورس کا راستہ اور main کی منفرد کمیٹ کلید لازم ہیں۔
 
@@ -852,7 +852,7 @@ flowchart LR
 | S051 | معیشت | مطالعہ، ترسیل، سائنس میلہ اور والٹ | مکمل | Assets/Skycraft/Runtime/Story/Offers.cs, Assets/Skycraft/Runtime/Story/Journal.cs | SKY-S051-r02 | — |
 | S052 | معیشت | اعتماد، انعام، اسٹیکر اور مفت متبادل | مکمل | Assets/Skycraft/Runtime/Story/Wallet.cs, Assets/Skycraft/Runtime/Story/Store.cs, Assets/Skycraft/Runtime/Core/Profiles.cs, Assets/Skycraft/Runtime/Actors/Children.cs, Assets/Skycraft/Runtime/World/Activities.cs, Assets/Skycraft/Runtime/World/ClubMembers.cs, Assets/Skycraft/Runtime/World/Club.cs, Assets/Skycraft/Runtime/World/Livery.cs, Assets/Skycraft/Runtime/World/Tickets.cs | SKY-S052-r02 | — |
 | S053 | صنعت | دھات، ہوا اور پہیوں کے مراکز | مکمل | Assets/Skycraft/Runtime/Story/VisitorGallery.cs, Assets/Skycraft/Runtime/Story/Store.cs, Assets/Skycraft/Runtime/Story/Exhibits.cs, Assets/Skycraft/Runtime/Story/LearningCards.cs, Assets/Skycraft/Runtime/World/Residents.cs, Assets/Skycraft/Runtime/World/ClubMembers.cs | SKY-S053-r02 | — |
-| S054 | صنعت | توانائی، سرکٹ اور آلات کی نمائش | ادھورا | Assets/Skycraft/Runtime/Story/Exhibits.cs | SKY-S054-r01 | متحرک مقامی نمائش اور متعلقہ کارخانہ |
+| S054 | صنعت | توانائی، سرکٹ اور آلات کی نمائش | مکمل | Assets/Skycraft/Runtime/Story/VisitorGallery.cs, Assets/Skycraft/Runtime/Story/SystemsExhibit.cs, Assets/Skycraft/Runtime/Story/Exhibits.cs, Assets/Skycraft/Runtime/Story/Store.cs | SKY-S054-r02 | — |
 | S055 | صنعت | کیبن، شفاف مادے اور سپلائی کاؤنٹر | ادھورا | Assets/Skycraft/Runtime/Story/Exhibits.cs | SKY-S055-r01 | متحرک مقامی نمائش اور متعلقہ کارخانہ |
 | S056 | صنعت | نمونے، موازنہ، مہر اور آرڈر | ادھورا | Assets/Skycraft/Runtime/Story/Exhibits.cs | SKY-S056-r01 | دو نمونے، درست انتخاب، مہر اور واؤچر |
 | S057 | ورکشاپ | ایک وقت میں ایک قابلِ گردش ماڈل | ادھورا | Assets/Skycraft/Runtime/Story/Store.cs, Assets/Skycraft/Runtime/Story/ModelView.cs | SKY-S057-r01 | انگلی اور تیروں سے گردش، مکمل ماڈل کا ربط |
@@ -977,3 +977,4 @@ flowchart LR
 - S051 · `SKY-S051-r02` · مطالعے کے تین مرحلے، دو رسیدوں کی ترسیل، عکس اور ترتیب کے مقابلے، محفوظ پیش رفت، ایک بار ادائیگی اور مشکل اختیاری مشق · 52/144 (36.11%) · نامکمل 92 · اگلا S052 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
 - S052 · `SKY-S052-r02` · بارہ علاقائی اسٹیکر، اعتماد کے ستارے، نیلا جہاز، یادگاری اسکارف اور ریک پر ہر مکمل گروپ کے لیے ایک بار خودکار انعام · 53/144 (36.81%) · نامکمل 91 · اگلا S053 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
 - S053 · `SKY-S053-r02` · دھات، ہوا، بالکونی اور پہیوں کی مقامی متحرک نمائش، دستی مناظر، معائنہ اور B06 کا دھات گھر سے ربط · 54/144 (37.50%) · نامکمل 90 · اگلا S054 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
+- S054 · `SKY-S054-r02` · توانائی اور حرارت کا بند ماڈل، ٹوکن اور روشنی کا سینسر، سمت کا پیغام، معائنہ اور H04 کا سرکٹ مرکز سے ربط · 55/144 (38.19%) · نامکمل 89 · اگلا S055 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔

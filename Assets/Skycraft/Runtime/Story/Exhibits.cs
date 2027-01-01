@@ -3,16 +3,16 @@ namespace Skycraft
 {
     public sealed partial class SkySession
     {
-        static readonly string[] Sites={"North Metal Works","Aero Factory","Wind balcony","Gear & Wheel Works","Engine museum","Circuit centre","Avionics gallery","Cabin and supplies"};
+        static readonly string[] Sites={"North Metal Works","Aero Factory","Wind balcony","Gear & Wheel Works","Powerplant Museum","Circuit Center","Avionics Lab","Cabin and supplies"};
         static readonly string[] Samples={"Light metal","Airflow","Moving surface","Rubber","Energy conversion","Energy storage","Instrument signals","Glazing and fabric"};
         static readonly string[] Demonstrations={
             "A folded sheet resists bending better than a flat strip.",
             "Observe the air above and below a wing.",
             "Moving a surface changes how air pushes the model.",
             "A flexible tread changes shape where it touches the ground.",
-            "A rotating shaft carries mechanical energy.",
-            "Stored energy can supply a lamp until the supply is replenished.",
-            "A sensor observes a change and a display presents a reading.",
+            "The sealed model shows energy becoming motion and heat leaving the case.",
+            "Energy tokens power a lamp. A sensor reports the change in light.",
+            "A direction message travels from a dial to a display.",
             "Clear glazing lets light through. Woven fabric bends around a seat."
         };
         static readonly string[] Notes={

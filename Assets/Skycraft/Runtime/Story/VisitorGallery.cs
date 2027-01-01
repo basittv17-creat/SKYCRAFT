@@ -11,12 +11,15 @@ namespace Skycraft
         bool tourPaused;
         float tourPosition;
 
-        static int WorkshopSite(string id)=>id=="B06"?0:id[0]-'A';
+        static int WorkshopSite(string id)=>id=="B06"?0:id=="H04"?5:id[0]-'A';
 
         string VisitorTitle(int site)=>site switch {
             0=>Say("حنا • شمالی دھات گھر","Hina · North Metal Works"),
             1=>Say("زارا • ہوا گھر","Zara · Aero Factory"),
             2=>Say("رحیم • ہوا گھر کی بالکونی","Rahim · Wind balcony"),
+            4=>Say("رحیم • توانائی میوزیم","Rahim · Powerplant Museum"),
+            5=>Say("حنا • سرکٹ مرکز","Hina · Circuit Center"),
+            6=>Say("زارا • آلات کی لیب","Zara · Avionics Lab"),
             _=>Say("بلال • پہیہ گھر","Bilal · Gear & Wheel Works")
         };
 
@@ -33,7 +36,7 @@ namespace Skycraft
 
         void VisitorDirectory(GUIStyle s)
         {
-            for(int i=0;i<4;i++)
+            for(int i=0;i<7;i++)
             {
                 string group=((char)('A'+i)).ToString();
                 string id=group+"01";
@@ -44,6 +47,7 @@ namespace Skycraft
                     id=candidate;
                     break;
                 }
+                if(i==5 && State.lessons.Contains(id) && !State.lessons.Contains("H04")) id="H04";
                 if(ActionButton(VisitorTitle(i)+" · "+id+" · 0 SC",s)) StartTour(id);
             }
         }
@@ -51,7 +55,7 @@ namespace Skycraft
         void VisitorPanel(string part,GUIStyle s)
         {
             int site=WorkshopSite(part);
-            if(site<0 || site>3) return;
+            if(site<0 || site>6) return;
             string stamp="visit."+part;
             bool inspected=State.discoveries.Contains(stamp);
             if(visitingPart!=part || visitorSlot!=Slot)
@@ -70,6 +74,13 @@ namespace Skycraft
             if(!tourPaused) tourPosition=Mathf.Clamp01((Time.unscaledTime-tourStart)/6f);
             if(Option("reduce") || tourPosition>=1) tourPaused=true;
             DrawWorkshop(site,tourPosition);
+            if(site==5)
+            {
+                int remaining=tourPosition<.25f?5:tourPosition<.5f?4:tourPosition<.9f?3:4;
+                Readout(Say("ذخیرہ","Reserve")+" · "+Number(remaining)+"/5",s);
+            }
+            if(site==6) Readout(tourPosition<.45f?Say("سمت بدل رہی ہے","Direction changing"):
+                tourPosition<.85f?Say("پیغام روانہ","Message in transit"):Say("پیغام موصول","Message received"),s);
             float position=GUILayout.HorizontalSlider(tourPosition,0f,1f);
             if(!Mathf.Approximately(position,tourPosition))
             {
@@ -92,6 +103,12 @@ namespace Skycraft
                 0=>Say("شیٹ کا کنارہ مڑتا ہے۔ سنہری لکیر سے اس کی شکل ملاؤ۔","A sheet takes a fold. Compare its outline with the gold guide."),
                 1=>Say("ہلکی تہہ سانچے پر بیٹھتی ہے۔ سنہری نشان خلا دکھاتا ہے۔","A light skin settles on the form. The gold marker checks for gaps."),
                 2=>Say("نمونے کا رخ بدلنے پر کپڑے کی پٹی اور ہوا کے تیر دیکھو۔","Follow the ribbon and airflow arrows as the model turns."),
+                4=>Say("بند ماڈل میں توانائی سے پہیہ گھومتا ہے۔ تانبے کے رنگ کے تیر حرارت کو باہر جاتے دکھاتے ہیں۔",
+                    "Energy turns the wheel inside the sealed model. Copper arrows show heat moving out."),
+                5=>Say("پانچ میں سے دو ٹوکن روشنی کے لیے استعمال ہوئے۔ سینسر نے تبدیلی دکھائی۔ ایک ٹوکن واپس آیا۔",
+                    "Two of five tokens power the lamp. The sensor shows the change. One token returns."),
+                6=>Say("شمال اوپر ہے۔ سمت کا پیغام دائرے سے سکرین تک پہنچے تو دونوں تیر ملاؤ۔",
+                    "North is up. Follow the direction message from the dial to the screen, then compare the arrows."),
                 _=>Say("سانچہ ہٹنے پر کھلونا پہیہ گھومتا ہے۔ ربڑ نیچے دبتا ہے، دھاتی مرکز گول رہتا ہے۔",
                     "The mould opens and the toy wheel rolls. The rubber flattens at contact while the metal hub stays round.")
             },s);
@@ -100,15 +117,20 @@ namespace Skycraft
                 0=>Say("کون سی شکل سنہری لکیر سے ملتی ہے؟","Which outline matches the gold guide?"),
                 1=>Say("کون سی تہہ سانچے سے ملتی ہے؟","Which skin follows the form?"),
                 2=>Say("پٹی کے بعد ہوا کا رخ کون دکھاتا ہے؟","What shows the flow beyond the ribbon?"),
+                4=>Say("باہر کی طرف تیر کیا دکھاتے ہیں؟","What do the outward arrows represent?"),
+                5=>Say("آخر میں کتنے ٹوکن باقی ہیں؟","How many tokens remain at the end?"),
+                6=>Say("آخری پیغام میں تیر کس طرف ہے؟","Which direction does the final message show?"),
                 _=>Say("زمین کو چھونے پر کون سا حصہ دبتا ہے؟","Which part compresses against the ground?")
             };
             Readout(question,s);
             string correct=site switch {
                 0=>Say("مڑی ہوئی شیٹ","Folded sheet"),1=>Say("ہموار خم","Smooth curve"),
+                4=>Say("حرارت","Heat"),5=>Number(4),6=>Say("مشرق","East"),
                 2=>Say("تیر","Arrows"),_=>Say("ربڑ کا کنارہ","Rubber tread")
             };
             string other=site switch {
                 0=>Say("سیدھی شیٹ","Flat sheet"),1=>Say("خلا والی تہہ","Skin with a gap"),
+                4=>Say("پہیے کی گردش","Wheel rotation"),5=>Number(3),6=>Say("شمال","North"),
                 2=>Say("نمونے کا محور","Model pivot"),_=>Say("دھاتی مرکز","Metal hub")
             };
             for(int i=0;i<2;i++)
@@ -136,6 +158,11 @@ namespace Skycraft
             Vector2 P(float x,float y)=>r.center+new Vector2(x,y)*scale;
             void Line(float x,float y,float u,float v,Paint ink,float width=.18f)=>
                 MapInk.Line(P(x,y),P(u,v),Mathf.Max(1,width*scale),ink);
+            if(site>=4)
+            {
+                DrawSystemsExhibit(site,t,r.center,scale);
+                return;
+            }
             float f=Mathf.SmoothStep(0,1,Mathf.Clamp01(t*1.6f));
             if(site==0)
             {
