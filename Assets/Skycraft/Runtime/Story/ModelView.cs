@@ -7,31 +7,32 @@ namespace Skycraft
         float modelTurn=24;
         void InspectModel(string id,GUIStyle style)
         {
-            if (Cards.ContainsKey(id)) { ShowPart(id,style); return; }
-            var rect=GUILayoutUtility.GetRect(120,Mathf.Clamp(Screen.height*.28f,112,300),GUILayout.ExpandWidth(true));
-            modelTurn=GUILayout.HorizontalSlider(modelTurn,-180,180);
-            if(Event.current.type!=EventType.Repaint) return;
-            MapInk.Frame(rect);
-            Quaternion rotation=Quaternion.Euler(18,modelTurn,0);
-            Vector2 ProjectPoint(Vector3 v)
+            ShowPart(id,style);
+            Readout(id+" · "+Functions[IndexOfPart(id)],style);
+        }
+
+        void WorkshopShape(string id,Transform root)
+        {
+            void Draw(Vector3 a,Vector3 b,Paint paint)
             {
-                var q=rotation*v;
-                return rect.center+new Vector2(q.x,-q.y)*Mathf.Min(rect.width,rect.height)*.29f;
+                Vector3 span=b-a;
+                var stroke=Solid(root,displayBlock,paint,(a+b)*.5f,new Vector3(.055f,.055f,span.magnitude));
+                stroke.localRotation=Quaternion.FromToRotation(Vector3.forward,span);
             }
-            void Draw(Vector3 a,Vector3 b,Paint paint)=>MapInk.Line(ProjectPoint(a),ProjectPoint(b),2,paint);
-            void Cuboid(Vector3 c,Vector3 size,Paint paint)
-            {
-                for(int i=0;i<8;i++)
-                {
-                    var a=c+Vector3.Scale(size,new Vector3((i&1)-.5f,((i>>1)&1)-.5f,((i>>2)&1)-.5f));
-                    if((i&1)==0) Draw(a,a+Vector3.right*size.x,paint);
-                    if((i&2)==0) Draw(a,a+Vector3.up*size.y,paint);
-                    if((i&4)==0) Draw(a,a+Vector3.forward*size.z,paint);
-                }
-            }
-            int segments=SystemInfo.systemMemorySize<=2048?10:22;
+            int segments=lightCase?10:18;
             void Beam(float x,float y,float z,float a,float b,float c) =>
-                Cuboid(new Vector3(x,y,z),new Vector3(a,b,c),Paint.Sky);
+                Bar(root,Paint.Sky,x,y,z,a,b,c);
+            void Hub(float x,float y,float radius)
+            {
+                Disc(root,Paint.Slate,x,y,0,radius,.36f);
+                Disc(root,Paint.Gold,x,y,-.19f,radius*.46f,.06f);
+                Disc(root,Paint.Gold,x,y,.19f,radius*.46f,.06f);
+            }
+            void Dial(float x,float y,float radius)
+            {
+                Disc(root,Paint.Ink,x,y,-.18f,radius,.08f);
+                Line3(x,y,-.23f,x+radius*.55f,y+radius*.53f,-.23f);
+            }
             void Line3(float x,float y,float z,float a,float b,float c) =>
                 Draw(new Vector3(x,y,z),new Vector3(a,b,c),Paint.Gold);
             void Frame(float x,float y,float a,float b)
@@ -52,12 +53,6 @@ namespace Skycraft
                     Draw(last,v,Paint.Gold);
                     last=v;
                 }
-            }
-            void Wheel(float x,float y,float a)
-            {
-                Ring(x,y,0,a,a); Ring(x,y,0,a*.48f,a*.48f);
-                Ring(x,y,.25f,a,a);
-                Line3(x-a,y,0,x+a,y,0); Line3(x,y-a,0,x,y+a,0);
             }
             void Wing(int sign)
             {
@@ -84,7 +79,124 @@ namespace Skycraft
                 case "C04": { Beam(.12f,0,0,.55f,1.9f,.1f);for(int j=-1;j<=1;j++) Beam(-.25f,j*.73f,0,.2f,.08f,.1f); break; }
                 case "C05": { for(int i=-1;i<=1;i+=2) Beam(i*.76f,i*.17f,0,1,.16f,.42f); break; }
                 case "C06": { for(int j=-1;j<=1;j+=2) {Beam(j*.61f,0,0,1.05f,.09f,.66f);Beam(j*.61f,-.21f,.46f,1.05f,.07f,.26f);} break; }
-                default: Frame(0,0,1,1); break;
+                case "D02":
+                    Beam(0,.46f,0,.22f,1.15f,.24f);
+                    for(int i=-1;i<=1;i+=2) Beam(0,-.2f,i*.26f,.15f,.9f,.09f);
+                    Hub(0,-.65f,.44f); break;
+                case "D03":
+                    Beam(0,0,0,1.55f,.15f,.14f);
+                    Hub(-.76f,0,.57f); Hub(.76f,0,.57f); break;
+                case "D04": Hub(0,0,.81f); Ring(0,0,-.22f,.6f,.6f); break;
+                case "D05":
+                    Disc(root,Paint.Snow,0,0,0,.82f,.15f);
+                    Disc(root,Paint.Slate,0,0,0,.31f,.21f);
+                    Bar(root,Paint.Copper,.7f,0,0,.41f,.85f,.39f); break;
+                case "D06":
+                    for(int i=-1;i<=1;i+=2)
+                    {
+                        Ring(i*.64f,0,-.12f,.53f,.53f); Ring(i*.64f,0,.12f,.53f,.53f);
+                        for(int j=0;j<12;j++)
+                        {
+                            float t=j*Mathf.PI/6;
+                            Bar(root,Paint.Slate,i*.64f+.53f*Mathf.Cos(t),.53f*Mathf.Sin(t),0,.22f,.29f,.27f,j*30);
+                        }
+                    }
+                    break;
+                case "E01":
+                    Beam(0,0,0,1.42f,1.05f,1);
+                    for(int i=-1;i<=1;i+=2) Bar(root,Paint.Slate,i*.88f,0,0,.39f,.8f,.84f);
+                    Disc(root,Paint.Gold,0,0,-.56f,.31f,.2f); break;
+                case "E02":
+                    for(int i=-1;i<=1;i+=2) Ellipsoid(root,Paint.Sky,i*.68f,0,0,.71f,.15f,.08f);
+                    Hub(0,0,.24f); break;
+                case "E03":
+                    Frame(0,0,1.85f,1.42f);
+                    for(int i=-1;i<=1;i+=2) Line3(i*.92f,.7f,0,0,0,-.8f);
+                    Ring(0,0,-.8f,.33f,.33f); break;
+                case "E04":
+                    Ellipsoid(root,Paint.Sea,0,0,0,1,.84f,.82f);
+                    Disc(root,Paint.Ink,0,0,-.73f,.52f,.16f); break;
+                case "E05":
+                    Frame(0,0,2,1.5f);
+                    for(int i=-4;i<=4;i++) Beam(i*.21f,0,0,.1f,1.35f,.43f);
+                    break;
+                case "E06":
+                    for(int i=-1;i<=1;i+=2)
+                    {
+                        Disc(root,i<0?Paint.Sea:Paint.Copper,i*.59f,0,0,.47f,1.28f);
+                        Disc(root,Paint.Ink,i*.59f,0,-.65f,.33f,.05f);
+                        Line3(i*.59f,0,0,i*.59f,0,i*1.13f);
+                    }
+                    break;
+                case "F01":
+                    for(int i=-1;i<=1;i+=2) Ellipsoid(root,Paint.Sea,i*.59f,0,0,.52f,.45f,1);
+                    break;
+                case "F02":
+                    Beam(0,0,0,1.9f,.26f,.33f); Hub(0,0,.55f);
+                    Line3(-1,0,0,-1,.63f,0); Line3(1,0,0,1,-.63f,0); break;
+                case "F03": case "F04": case "F05":
+                    Beam(0,0,0,1.74f,1.24f,.78f);
+                    if(id=="F03")
+                    {
+                        Line3(.3f,.52f,-.43f,-.24f,0,-.43f);
+                        Line3(-.24f,0,-.43f,.24f,0,-.43f);
+                        Line3(.24f,0,-.43f,-.3f,-.52f,-.43f);
+                    }
+                    else if(id=="F04")
+                    {
+                        for(int i=-1;i<=1;i+=2) Bar(root,Paint.Slate,i*.51f,.69f,0,.26f,.17f,.26f);
+                        Line3(-.7f,0,-.42f,-.3f,0,-.42f);
+                        Line3(.3f,0,-.42f,.7f,0,-.42f); Line3(.5f,-.2f,-.42f,.5f,.2f,-.42f);
+                    }
+                    else for(int i=-1;i<=1;i++) Bar(root,Paint.Gold,i*.44f,i*.12f,-.42f,.26f,.67f+i*.24f,.08f);
+                    break;
+                case "F06":
+                    Hub(-.76f,0,.34f);
+                    for(int i=-1;i<=1;i++) { Line3(-.76f,0,0,.78f,i*.69f,0); Hub(.78f,i*.69f,.18f); }
+                    break;
+                case "G01":
+                    Beam(0,-.22f,0,.17f,1.46f,.19f); Beam(0,.45f,0,1.52f,.15f,.19f);
+                    for(int i=-1;i<=1;i+=2) Bar(root,Paint.Slate,i*.76f,.64f,0,.21f,.62f,.26f);
+                    break;
+                case "G02":
+                    for(int i=-1;i<=1;i+=2) { Beam(i*.53f,0,0,.72f,1.29f,.17f); Beam(i*.53f,-.6f,-.18f,.75f,.1f,.4f); }
+                    break;
+                case "G03":
+                    for(int i=-1;i<=1;i+=2) { Hub(i,.42f,.18f); Line3(i,.42f,0,0,-.42f,0); }
+                    Hub(0,-.42f,.23f); break;
+                case "G04":
+                    Beam(0,-.51f,0,1.65f,.57f,.95f);
+                    for(int i=-1;i<=1;i++) { Beam(i*.5f,.06f,0,.1f,.68f,.1f); Hub(i*.5f,.49f,.19f); }
+                    break;
+                case "G05":
+                    Beam(0,0,0,2.45f,1.52f,.29f);
+                    for(int i=-1;i<=1;i++) { Dial(i*.74f,.35f,.3f); Dial(i*.74f,-.35f,.27f); }
+                    break;
+                case "G06":
+                    Beam(0,0,0,2.2f,.94f,.62f); Bar(root,Paint.Ink,0,0,-.33f,1.25f,.58f,.08f);
+                    for(int i=-1;i<=1;i+=2) Disc(root,Paint.Gold,i*.86f,0,-.4f,.16f,.2f);
+                    Line3(-.39f,0,-.39f,.39f,0,-.39f); break;
+                case "H01":
+                    for(int i=-1;i<=1;i+=2) { Frame(i*.58f,0,1.09f,1.37f); Line3(i*.38f,-.36f,0,i*.72f,.36f,0); }
+                    break;
+                case "H02":
+                    Beam(0,-.38f,0,1.34f,.28f,1.25f); Beam(0,.36f,.52f,1.34f,1.46f,.25f);
+                    for(int i=-1;i<=1;i+=2) Beam(i*.48f,-.76f,0,.16f,.57f,.74f);
+                    break;
+                case "H03":
+                    for(int i=-1;i<=1;i+=2) { Bar(root,Paint.Sea,i*.38f,.27f,0,.19f,1.54f,.1f,-i*33); Beam(i*.6f,-.4f,0,1.11f,.18f,.12f); }
+                    Hub(0,-.4f,.24f); break;
+                case "H04":
+                    for(int i=-1;i<=1;i++) { Disc(root,Paint.Slate,i*.82f,0,0,.38f,.53f); Ellipsoid(root,i<0?Paint.Copper:i==0?Paint.Snow:Paint.Gold,i*.82f,0,-.27f,.33f,.33f,.24f); }
+                    break;
+                case "H05":
+                    Disc(root,Paint.Slate,0,0,0,.93f,.41f);
+                    for(int i=-3;i<=3;i++) Beam(0,i*.22f,-.27f,1.68f-i*i*.06f,.09f,.16f);
+                    break;
+                case "H06":
+                    Beam(0,-.6f,0,2.16f,.25f,1.06f);
+                    for(int i=-1;i<=1;i++) { Beam(i*.68f,-.17f,0,.16f,.72f,.16f); Hub(i*.68f,.24f,.26f); }
+                    break;
             }
         }
     }

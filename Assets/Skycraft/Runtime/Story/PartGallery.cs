@@ -25,6 +25,9 @@ namespace Skycraft
                             Bar(root,Paint.Slate,.93f*sign,-1.08f,0,.68f,.09f,.66f);
                     }
                     break;
+                default:
+                    WorkshopShape(id,root);
+                    break;
             }
         }
 
@@ -47,6 +50,20 @@ namespace Skycraft
                 case "D01":
                     exhibit.localPosition=new Vector3(0,-.44f,.04f);
                     exhibit.localScale=Vector3.one*.37f;
+                    break;
+                default:
+                    // Broad teaching zones on the toy trainer, shared by each family.
+                    exhibit.localScale=Vector3.one*.29f;
+                    exhibit.localPosition=id[0] switch {
+                        'A'=>new Vector3(.29f,0,.12f),
+                        'B'=>new Vector3(id=="B01"?-.77f:.77f,.45f,-.15f),
+                        'C'=>new Vector3(0,.41f,.95f),
+                        'D'=>new Vector3(0,-.49f,-.18f),
+                        'E'=>new Vector3(0,0,-1.23f),
+                        'F'=>new Vector3(-.42f,.12f,-.46f),
+                        'G'=>new Vector3(0,.54f,-.39f),
+                        _=>new Vector3(.36f,.17f,.27f)
+                    };
                     break;
             }
         }

@@ -16,7 +16,12 @@ namespace Skycraft
         Paints displayPaint;
         string displayId;
         bool installedView, wasFitted, lightCase;
-        int lastDisplayFrame;
+        int lastDisplayFrame, caseChangedFrame, caseHandle;
+        void EndCaseDrag()
+        {
+            if(caseHandle!=0 && Event.current!=null && GUIUtility.hotControl==caseHandle) GUIUtility.hotControl=0;
+            caseHandle=0;
+        }
         float elevation = 12;
         Vector3 restingPoint;
         Quaternion restingRotation;
@@ -24,6 +29,7 @@ namespace Skycraft
 
         void ReleaseCase()
         {
+            EndCaseDrag();
             if (displayCamera) displayCamera.targetTexture = null;
             if (display) { display.SetActive(false); Destroy(display); }
             if (displayTarget) { displayTarget.Release(); Destroy(displayTarget); }
@@ -103,7 +109,7 @@ namespace Skycraft
         void UpdateCase()
         {
             if (!display) return;
-            if (Time.frameCount-lastDisplayFrame>2 || !InWorld || !journal)
+            if (Time.frameCount-lastDisplayFrame>2 || !InWorld || !journal || !storeOpen)
             {
                 ReleaseCase();
                 return;
@@ -131,6 +137,8 @@ namespace Skycraft
             {
                 if (exhibit) { exhibit.parent.gameObject.SetActive(false); Destroy(exhibit.parent.gameObject); }
                 if (displayId!=id) { installedView=false; modelTurn=24; elevation=12; }
+                EndCaseDrag();
+                caseChangedFrame=Time.frameCount;
                 displayId=id;
                 wasFitted=installedView && fitted;
                 var set=DisplayNode(turntable,"Study",Vector3.zero);
@@ -149,12 +157,14 @@ namespace Skycraft
             Rect r=GUILayoutUtility.GetRect(side,side,GUILayout.ExpandWidth(true));
             var e=Event.current;
             int handle=GUIUtility.GetControlID(FocusType.Passive,r);
-            if(e.type==EventType.MouseDown && r.Contains(e.mousePosition))
+            if(caseHandle!=0 && caseHandle!=handle) EndCaseDrag();
+            if(e.type==EventType.MouseDown && e.button==0 && GUIUtility.hotControl==0 && r.Contains(e.mousePosition))
             {
+                caseHandle=handle;
                 GUIUtility.hotControl=handle;
                 e.Use();
             }
-            if(GUIUtility.hotControl==handle)
+            if(caseHandle==handle && GUIUtility.hotControl==handle)
             {
                 if(e.type==EventType.MouseDrag)
                 {
@@ -162,21 +172,22 @@ namespace Skycraft
                     elevation=Mathf.Clamp(elevation+e.delta.y*140/side,-65,65);
                     e.Use();
                 }
-                if(e.type==EventType.MouseUp) { GUIUtility.hotControl=0; e.Use(); }
+                if(e.rawType==EventType.MouseUp) { EndCaseDrag(); e.Use(); }
+                else if(e.type==EventType.Ignore) EndCaseDrag();
             }
             if(e.type==EventType.Repaint)
             {
                 Fill(r,Paint.Ink);
-                GUI.DrawTexture(r,displayTarget,ScaleMode.ScaleToFit,false);
+                if(Time.frameCount!=caseChangedFrame) GUI.DrawTexture(r,displayTarget,ScaleMode.ScaleToFit,false);
                 MapInk.Frame(r);
             }
             GUILayout.BeginHorizontal();
             if(ActionButton("↶",style)) modelTurn-=30;
             if(ActionButton("◎",style)) { modelTurn=0; elevation=0; }
             if(ActionButton("↷",style)) modelTurn+=30;
-            if(fitted && ActionButton(installedView?"− "+id:"+ "+id,style))
-                installedView=!installedView;
             GUILayout.EndHorizontal();
+            if(fitted && ActionButton(installedView?Say("صرف پرزہ","Part only"):Say("جہاز پر دیکھیں","View on aircraft"),style))
+                installedView=!installedView;
         }
 
         void Trainer(Transform t)
