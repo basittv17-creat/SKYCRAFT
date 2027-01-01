@@ -186,7 +186,7 @@ namespace Skycraft
             }
             ShowPart(id,s);
             Readout((site==7?CabinSite(id):Sites[site])+" · "+
-                (site==7?CabinObservation(id):Demonstrations[site]),s);
+                (id=="A02"?BulkheadObservation():site==7?CabinObservation(id):Demonstrations[site]),s);
             if(Option("reduce")) studyPaused=true;
             if(!studyPaused) studyTime=Mathf.Repeat(Time.unscaledTime-studyStart,6f);
             DrawWorkshop(id,site,studyTime/6f);

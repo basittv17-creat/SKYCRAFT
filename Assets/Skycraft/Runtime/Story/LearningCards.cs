@@ -29,6 +29,11 @@ namespace Skycraft
                 "The connected hoops and rails","The decorative stripe",
                 "The rails spread the load across the hoops. The coloured stripe only changes the appearance.",
                 "Umbrella ribs hold the canopy open even if you remove its decorative edging."),
+            ["A02"]=new LessonCard("Hina · North Metal Works",true,
+                "Which bulkhead follows the gold outline all the way around?",
+                "Round section","Square section",
+                "A round edge meets the circular outline everywhere. The partition separates bays and helps the body keep its shape.",
+                "A round lid follows the edge of a round tin."),
             ["D01"]=new LessonCard("Gear Works",true,
                 "Bilal lowers the model onto two pads. Which symbol carries its weight?",
                 "↓  ╱ ╲  ━   Ground support","→  ≋   Air thrust",
@@ -138,7 +143,12 @@ namespace Skycraft
                 Readout("✓ "+card.Reason+" "+card.Example,s);
                 return;
             }
-            Readout(Demonstrations[g],s);
+            if(id=="A02")
+            {
+                Readout(Properties[g,StoreSample(id)],s);
+                DrawBulkheadOutline(0,Art.Paint.Gold,80);
+            }
+            else Readout(Demonstrations[g],s);
             CardQuiz(id,card,s,id);
         }
 
@@ -159,7 +169,18 @@ namespace Skycraft
                 string answer=correct?card.Correct:option==1?card.Contrast:Functions[(pos+option*7)%48];
                 if((option==1 && attempts>=2) || (!correct && attempts>=3)) continue;
                 if(attempts>=3 && correct) answer=Say("زارا کے ساتھ حل کریں","Solve with Zara")+" · "+answer;
-                if(!ActionButton(answer,s)) continue;
+                bool chosen;
+                if(id=="A02")
+                {
+                    if(option==2) answer=Say("بیضوی حصہ","Oval section");
+                    if(option==3) answer=Say("مثلث حصہ","Triangular section");
+                    GUILayout.BeginHorizontal();
+                    DrawBulkheadOutline(option,Art.Paint.Sky,54);
+                    chosen=ActionButton(answer,s);
+                    GUILayout.EndHorizontal();
+                }
+                else chosen=ActionButton(answer,s);
+                if(!chosen) continue;
                 if(!correct) Mistake(stamp,card.Reason);
                 else if(RecordChange(()=>
                 {

@@ -83,7 +83,26 @@ namespace Skycraft
                     }
                     break;
                 }
-                case "A02": { Ring(0,0,0,1,.95f); Ring(0,0,0,.72f,.68f); Beam(0,-.33f,0,1.65f,.09f,.08f); break; }
+                case "A02":
+                {
+                    // Crosswise partitions with a raised rim and a horizontal stiffener.
+                    for(int section=-1;section<=1;section++)
+                    {
+                        var panel=DisplayNode(root,"Bulkhead",new Vector3(0,0,section*.58f));
+                        Disc(panel,Paint.Gold,0,0,0,.82f,.09f);
+                        for(int face=-1;face<=1;face+=2)
+                        {
+                            Disc(panel,Paint.Sea,0,0,face*.05f,.73f,.025f);
+                            Bar(panel,Paint.Snow,0,-.22f,face*.075f,1.38f,.075f,.035f);
+                            if(!lightCase)
+                                for(int side=-1;side<=1;side+=2)
+                                    Disc(panel,Paint.Ink,side*.32f,.2f,face*.067f,.15f,.014f);
+                        }
+                        if(section==-1 && !wasFitted) movingPart=panel;
+                    }
+                    if(!wasFitted) Ellipsoid(root,Paint.Slate,0,-.88f,0,.66f,.016f,.96f);
+                    break;
+                }
                 case "A03": { for(int i=-1;i<=1;i++) Beam(0,i*.36f,0,2.6f,.08f,.11f); break; }
                 case "A04": { for(int i=-1;i<=1;i++) Beam(0,i*.45f,-.18f*i*i,2.1f,.43f,.08f); break; }
                 case "A05": { Beam(0,0,0,1.5f,.08f,2.2f); for(int i=-1;i<=1;i++) Beam(0,-.1f,i*.88f,1.45f,.1f,.12f); break; }

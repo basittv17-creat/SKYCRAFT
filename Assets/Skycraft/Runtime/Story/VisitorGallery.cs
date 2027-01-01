@@ -59,6 +59,9 @@ namespace Skycraft
             Cabinet("H06");
         }
 
+        string BulkheadObservation()=>Say("نیلے حصے کا کنارہ سنہری دائرے کے ساتھ ملائیں۔",
+            "Watch the blue partition slide into the gold circular guide.");
+
         void VisitorPanel(string part,GUIStyle s)
         {
             int site=WorkshopSite(part);
@@ -110,7 +113,7 @@ namespace Skycraft
                 tourPaused=!tourPaused;
                 tourStart=Time.unscaledTime-6f*tourPosition;
             }
-            Readout(part=="A01" ? Say("سفید وزن کو دیکھیں۔ نیلی پٹی ہٹنے پر بھی سنہری ڈھانچہ اسے سہارا دیتا ہے۔",
+            Readout(part=="A02" ? BulkheadObservation() : part=="A01" ? Say("سفید وزن کو دیکھیں۔ نیلی پٹی ہٹنے پر بھی سنہری ڈھانچہ اسے سہارا دیتا ہے۔",
                 "Watch the white weight. The gold frame supports it even when the blue trim slides away.") : site switch {
                 7=>CabinObservation(part),
                 0=>Say("شیٹ کا کنارہ مڑتا ہے۔ سنہری لکیر سے اس کی شکل ملاؤ۔","A sheet takes a fold. Compare its outline with the gold guide."),
@@ -126,7 +129,7 @@ namespace Skycraft
                     "The mould opens and the toy wheel rolls. The rubber flattens at contact while the metal hub stays round.")
             },s);
             if(inspected) { Readout("✓ "+Say("معائنہ مکمل","Inspection recorded"),s); return; }
-            string question=part=="A01" ? Say("آخر میں کیا ہٹا؟","What moved away at the end?") : site switch {
+            string question=part=="A02" ? Say("نیلا حصہ کہاں رکا؟","Where did the blue section stop?") : part=="A01" ? Say("آخر میں کیا ہٹا؟","What moved away at the end?") : site switch {
                 7=>CabinQuestion(part),
                 0=>Say("کون سی شکل سنہری لکیر سے ملتی ہے؟","Which outline matches the gold guide?"),
                 1=>Say("کون سی تہہ سانچے سے ملتی ہے؟","Which skin follows the form?"),
@@ -137,13 +140,13 @@ namespace Skycraft
                 _=>Say("زمین کو چھونے پر کون سا حصہ دبتا ہے؟","Which part compresses against the ground?")
             };
             Readout(question,s);
-            string correct=part=="A01" ? Say("نیلی آرائشی پٹی","Blue decorative strip") : site switch {
+            string correct=part=="A02" ? Say("دائرے کے اندر","Inside the guide") : part=="A01" ? Say("نیلی آرائشی پٹی","Blue decorative strip") : site switch {
                 7=>CabinChoice(part,true),
                 0=>Say("مڑی ہوئی شیٹ","Folded sheet"),1=>Say("ہموار خم","Smooth curve"),
                 4=>Say("حرارت","Heat"),5=>Number(4),6=>Say("مشرق","East"),
                 2=>Say("تیر","Arrows"),_=>Say("ربڑ کا کنارہ","Rubber tread")
             };
-            string other=part=="A01" ? Say("سنہری ڈھانچہ","Gold frame") : site switch {
+            string other=part=="A02" ? Say("دائرے سے باہر","Outside the guide") : part=="A01" ? Say("سنہری ڈھانچہ","Gold frame") : site switch {
                 7=>CabinChoice(part,false),
                 0=>Say("سیدھی شیٹ","Flat sheet"),1=>Say("خلا والی تہہ","Skin with a gap"),
                 4=>Say("پہیے کی گردش","Wheel rotation"),5=>Number(3),6=>Say("شمال","North"),
@@ -164,6 +167,25 @@ namespace Skycraft
             }
         }
 
+        static void TraceBulkhead(Vector2 center,float radius,int shape,Paint ink,float width)
+        {
+            int sides=shape==1?4:shape==3?3:32;
+            Vector2 Point(int i)
+            {
+                float angle=i*2*Mathf.PI/sides+(shape==1?Mathf.PI*.25f:-Mathf.PI*.5f);
+                return center+new Vector2(Mathf.Cos(angle),Mathf.Sin(angle)*(shape==2 ? .62f : 1))*radius;
+            }
+            for(int i=0;i<sides;i++) MapInk.Line(Point(i),Point(i+1),width,ink);
+        }
+
+        void DrawBulkheadOutline(int shape,Paint ink,float size)
+        {
+            Rect tile=GUILayoutUtility.GetRect(size,size,GUILayout.ExpandWidth(false));
+            if(Event.current.type!=EventType.Repaint) return;
+            Fill(tile,Paint.Ink);
+            TraceBulkhead(tile.center,size*.41f,shape,ink,3);
+        }
+
         void DrawWorkshop(string part,int site,float t)
         {
             var r=GUILayoutUtility.GetRect(100,Mathf.Clamp(Screen.height*.32f,112,310),GUILayout.ExpandWidth(true));
@@ -174,6 +196,14 @@ namespace Skycraft
             Vector2 P(float x,float y)=>r.center+new Vector2(x,y)*scale;
             void Line(float x,float y,float u,float v,Paint ink,float width=.18f)=>
                 MapInk.Line(P(x,y),P(u,v),Mathf.Max(1,width*scale),ink);
+            if(part=="A02")
+            {
+                float x=Mathf.SmoothStep(-5,5,Mathf.Clamp01(t*1.4f));
+                TraceBulkhead(P(5,0),3.4f*scale,0,Paint.Gold,.54f*scale);
+                TraceBulkhead(P(x,0),3.21f*scale,0,Paint.Sky,.32f*scale);
+                Line(x-3.06f,.86f,x+3.06f,.86f,Paint.Snow,.27f);
+                return;
+            }
             if(part=="A01")
             {
                 float down=Mathf.SmoothStep(0,1,t*2);

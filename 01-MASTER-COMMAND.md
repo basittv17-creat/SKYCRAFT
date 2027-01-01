@@ -13,7 +13,7 @@
 
 ## کوڈنگ کا حتمی طریقۂ کار • 2.2
 
-**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 70/144 یعنی 48.61% • آخری P-A01 • اگلا P-A02 • [رجسٹر](#ledger)
+**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 71/144 یعنی 49.31% • آخری P-A02 • اگلا P-A03 • [رجسٹر](#ledger)
 
 ### ہر نشست کا اصول
 
@@ -793,7 +793,7 @@ flowchart LR
 
 ## مرکزی رجسٹر • main
 
-**مکمل 70 | ادھورے 17 | باقی 57 | کل نامکمل 74 | اگلا P-A02**
+**مکمل 71 | ادھورے 16 | باقی 57 | کل نامکمل 73 | اگلا P-A03**
 
 ہر قطار کا درجہ باقی، ادھورا یا مکمل ہوگا۔ مکمل کام کے ثبوت کے لیے اصل سورس کا راستہ اور main کی منفرد کمیٹ کلید لازم ہیں۔
 
@@ -880,7 +880,7 @@ flowchart LR
 | S079 | مکمل ربط | آزاد سفر اور کہانی کے درمیان مشترک پیش رفت | باقی | — | — | مکمل قطار |
 | S080 | مکمل ربط | اختتام کے بعد مستقل دنیا، آف لائن مدد اور تمام مینو کا ربط | باقی | — | — | مکمل قطار |
 | P-A01 | پرزہ | Body frame • A01 | مکمل | Assets/Skycraft/Runtime/Story/ModelView.cs, Assets/Skycraft/Runtime/Story/PartGallery.cs, Assets/Skycraft/Runtime/Story/LearningCards.cs, Assets/Skycraft/Runtime/Story/VisitorGallery.cs | SKY-P-A01-r02 | — |
-| P-A02 | پرزہ | Bulkhead set • A02 | ادھورا | Assets/Skycraft/Runtime/Story/ModelView.cs | SKY-P-A02-r01 | مخصوص پہیلی، وضاحت، حرکتی مثال اور نصب شکل |
+| P-A02 | پرزہ | Bulkhead set • A02 | مکمل | Assets/Skycraft/Runtime/Story/ModelView.cs, Assets/Skycraft/Runtime/Story/PartGallery.cs, Assets/Skycraft/Runtime/Story/LearningCards.cs, Assets/Skycraft/Runtime/Story/VisitorGallery.cs, Assets/Skycraft/Runtime/Story/KnowledgeJournal.cs | SKY-P-A02-r02 | — |
 | P-A03 | پرزہ | Stringer/longitudinal member set • A03 | ادھورا | Assets/Skycraft/Runtime/Story/ModelView.cs | SKY-P-A03-r01 | مخصوص پہیلی، وضاحت، حرکتی مثال اور نصب شکل |
 | P-A04 | پرزہ | Fuselage exterior panels • A04 | ادھورا | Assets/Skycraft/Runtime/Story/ModelView.cs | SKY-P-A04-r01 | مخصوص پہیلی، وضاحت، حرکتی مثال اور نصب شکل |
 | P-A05 | پرزہ | Cabin floor structure • A05 | ادھورا | Assets/Skycraft/Runtime/Story/ModelView.cs | SKY-P-A05-r01 | مخصوص پہیلی، وضاحت، حرکتی مثال اور نصب شکل |
@@ -993,3 +993,4 @@ flowchart LR
 - S067 · `SKY-S067-r01` · نئی مثال، پیش گوئی اور وجہ کی مشق، مدد اور ذاتی یاد دہانی · 68/144 (47.22%) · نامکمل 76 · اگلا S068 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
 - S068 · `SKY-S068-r01` · ڈائری اور البم میں آٹھ موضوعات کا خلاصہ، مطالعے اور مشق کے الگ درجے، باقی سبق، آزاد مطالعہ اور نمائش پر واپسی · 69/144 (47.92%) · نامکمل 75 · اگلا P-A01 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
 - P-A01 · `SKY-P-A01-r02` · دھات گھر میں ڈھانچے اور آرائش کی پہیلی، وزن کی حرکت، ہلکا ماڈل اور جہاز پر نصب حلقے · 70/144 (48.61%) · نامکمل 74 · اگلا P-A02 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
+- P-A02 · `SKY-P-A02-r02` · گول خاکے سے درست سیکشن کا ملاپ، دھات گھر اور ڈائری میں حرکتی مثال، وضاحت اور جہاز پر تین عرضی حصے · 71/144 (49.31%) · نامکمل 73 · اگلا P-A03 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔

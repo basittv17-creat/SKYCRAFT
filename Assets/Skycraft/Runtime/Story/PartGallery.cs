@@ -35,6 +35,9 @@ namespace Skycraft
         {
             switch(id)
             {
+                case "A02":
+                    movingPart.localPosition=Vector3.back*(.58f+.22f*(1-Mathf.Cos(phase)));
+                    break;
                 case "A01":
                     // At phase zero the load rests on the upper rail, including reduced motion.
                     movingPart.localPosition=Vector3.up*(.16f*(1-Mathf.Cos(phase)));
@@ -51,6 +54,11 @@ namespace Skycraft
         {
             switch(id)
             {
+                case "A02":
+                    // Three transverse rims remain visible around the trainer skin.
+                    exhibit.localPosition=Vector3.zero;
+                    exhibit.localScale=new Vector3(.39f,.39f,.85f);
+                    break;
                 case "A01":
                     // Wrap the frame around the trainer body so both side rails remain visible.
                     exhibit.localPosition=Vector3.zero;
