@@ -49,6 +49,11 @@ namespace Skycraft
                 "3 = 2 + 1","3 + 1 ≠ 2",
                 "The floor supports the cabin load. Six units split evenly into three per bay.",
                 "Put the largest crate on one side and combine the smaller crates on the other."),
+            ["A06"]=new LessonCard("North Metal Works",false,
+                "Which frame matches the doorway without turning it?",
+                "Tall rectangular frame","Wide rectangular frame",
+                "The tall frame lines up with the top, bottom and both sides. It supports the edges around the opening.",
+                "A picture frame should follow every edge of the picture."),
             ["D01"]=new LessonCard("Gear Works",true,
                 "Bilal lowers the model onto two pads. Which symbol carries its weight?",
                 "↓  ╱ ╲  ━   Ground support","→  ≋   Air thrust",
@@ -178,6 +183,12 @@ namespace Skycraft
                 Readout(PanelObservation(),s);
                 DrawWorkshop(id,g,1);
             }
+            else if(id=="A06")
+            {
+                Readout(Properties[g,StoreSample(id)],s);
+                Readout(Say("دروازے کا خاکہ","Doorway outline"),s);
+                OpeningTile(0,Art.Paint.Gold,96);
+            }
             else Readout(Demonstrations[g],s);
             CardQuiz(id,card,s,id);
         }
@@ -265,6 +276,15 @@ namespace Skycraft
                     if(option==2) answer=Say("دونوں کی کمیت برابر ہے","Both have equal mass");
                     if(option==3) answer=Say("ترازو سے فرق معلوم نہیں ہوتا","The balance shows no difference");
                     chosen=ActionButton(answer,s);
+                }
+                else if(id=="A06")
+                {
+                    if(option==2) answer=Say("گول فریم","Round frame");
+                    if(option==3) answer=Say("مربع فریم","Square frame");
+                    GUILayout.BeginHorizontal();
+                    OpeningTile(option,Art.Paint.Sky,60);
+                    chosen=ActionButton(answer,s);
+                    GUILayout.EndHorizontal();
                 }
                 else chosen=ActionButton(answer,s);
                 if(!chosen) continue;

@@ -29,6 +29,9 @@ namespace Skycraft
             _=>site==7?CabinSite(id):VisitorTitle(site)
         };
 
+        string OpeningObservation()=>Say("سنہری فریم کے چاروں کونے دروازے کے کناروں سے ملائیں۔ چھوٹی کھڑکی الگ ہے۔",
+            "Watch all four corners of the gold frame meet the doorway. The smaller window has its own frame.");
+
         string FloorObservation()=>Say("ہر خانہ ایک فرضی اکائی ہے۔ فرش کے دونوں حصوں پر اکائیاں گنیں۔",
             "Each square is one pretend weight unit. Count the units on each side of the cabin floor.");
 
@@ -130,6 +133,7 @@ namespace Skycraft
             }
             Readout(part=="A02" ? BulkheadObservation() : part=="A01" ? Say("سفید وزن کو دیکھیں۔ نیلی پٹی ہٹنے پر بھی سنہری ڈھانچہ اسے سہارا دیتا ہے۔",
                 "Watch the white weight. The gold frame supports it even when the blue trim slides away.") : site switch {
+                0 when part=="A06"=>OpeningObservation(),
                 0 when part=="A05"=>FloorObservation(),
                 0 when part=="A04"=>PanelObservation(),
                 0 when part=="A03"=>StringerObservation(),
@@ -151,6 +155,7 @@ namespace Skycraft
                 0 when part=="A03"=>Say("پٹیاں کس رخ پر ہیں؟","Which way do the rails run?"),
                 0 when part=="A04"=>Say("نیچے والے نمونے میں کیا نظر آتا ہے؟","What can you see in the sample below the balance?"),
                 0 when part=="A05"=>Say("آخر میں ہر طرف کتنی اکائیاں ہیں؟","How many units finish on each side?"),
+                0 when part=="A06"=>Say("سنہری فریم کس کے گرد لگا؟","Which opening did the gold frame surround?"),
                 7=>CabinQuestion(part),
                 0=>Say("کون سی شکل سنہری لکیر سے ملتی ہے؟","Which outline matches the gold guide?"),
                 1=>Say("کون سی تہہ سانچے سے ملتی ہے؟","Which skin follows the form?"),
@@ -165,6 +170,7 @@ namespace Skycraft
                 0 when part=="A03"=>Say("لمبائی کے رخ","Lengthwise"),
                 0 when part=="A04"=>Say("کئی تہیں","Several layers"),
                 0 when part=="A05"=>Number(3),
+                0 when part=="A06"=>Say("دروازہ","Door"),
                 7=>CabinChoice(part,true),
                 0=>Say("مڑی ہوئی شیٹ","Folded sheet"),1=>Say("ہموار خم","Smooth curve"),
                 4=>Say("حرارت","Heat"),5=>Number(4),6=>Say("مشرق","East"),
@@ -174,6 +180,7 @@ namespace Skycraft
                 0 when part=="A03"=>Say("چوڑائی کے رخ","Crosswise"),
                 0 when part=="A04"=>Say("ایک ٹھوس ٹکڑا","One solid block"),
                 0 when part=="A05"=>Number(6),
+                0 when part=="A06"=>Say("کھڑکی","Window"),
                 7=>CabinChoice(part,false),
                 0=>Say("سیدھی شیٹ","Flat sheet"),1=>Say("خلا والی تہہ","Skin with a gap"),
                 4=>Say("پہیے کی گردش","Wheel rotation"),5=>Number(3),6=>Say("شمال","North"),
@@ -192,6 +199,26 @@ namespace Skycraft
                 }
                 return;
             }
+        }
+
+        static void TraceOpening(Vector2 center,float halfWidth,float halfHeight,Paint ink,float stroke)
+        {
+            for(int side=-1;side<=1;side+=2)
+            {
+                MapInk.Line(center+new Vector2(side*halfWidth,-halfHeight),
+                    center+new Vector2(side*halfWidth,halfHeight),stroke,ink);
+                MapInk.Line(center+new Vector2(-halfWidth,side*halfHeight),
+                    center+new Vector2(halfWidth,side*halfHeight),stroke,ink);
+            }
+        }
+
+        void OpeningTile(int option,Paint ink,float size)
+        {
+            Rect tile=GUILayoutUtility.GetRect(size,size,GUILayout.ExpandWidth(false));
+            if(Event.current.type!=EventType.Repaint) return;
+            Fill(tile,Paint.Ink);
+            if(option==2) TraceBulkhead(tile.center,size*.4f,0,ink,3);
+            else TraceOpening(tile.center,size*(option==0 ? .2f : .4f),size*(option==1 ? .2f : .4f),ink,3);
         }
 
         static void TraceBulkhead(Vector2 center,float radius,int shape,Paint ink,float width)
@@ -223,6 +250,14 @@ namespace Skycraft
             Vector2 P(float x,float y)=>r.center+new Vector2(x,y)*scale;
             void Line(float x,float y,float u,float v,Paint ink,float width=.18f)=>
                 MapInk.Line(P(x,y),P(u,v),Mathf.Max(1,width*scale),ink);
+            if(part=="A06")
+            {
+                TraceOpening(P(0,0),1.8f*scale,3.6f*scale,Paint.Snow,.56f*scale);
+                TraceOpening(P(6,-1.5f),2.1f*scale,1.45f*scale,Paint.Sky,.34f*scale);
+                float shift=Mathf.SmoothStep(-7,0,t*1.4f);
+                TraceOpening(P(shift,0),1.8f*scale,3.6f*scale,Paint.Gold,.32f*scale);
+                return;
+            }
             if(part=="A05")
             {
                 Line(-9,3,9,3,Paint.Sky,.6f);

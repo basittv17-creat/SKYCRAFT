@@ -187,6 +187,7 @@ namespace Skycraft
             ShowPart(id,s);
             Readout((id=="A05" || id=="A04"?ExhibitTitle(id,site):site==7?CabinSite(id):Sites[site])+" · "+
                 (id switch {
+                    "A06"=>OpeningObservation(),
                     "A05"=>FloorObservation(),
                     "A04"=>PanelObservation(),
                     "A03"=>StringerObservation(),

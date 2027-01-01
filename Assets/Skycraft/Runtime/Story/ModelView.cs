@@ -172,7 +172,32 @@ namespace Skycraft
                     }
                     break;
                 }
-                case "A06": { Frame(-.53f,0,.8f,1.75f);Frame(.59f,.33f,.82f,.74f); break; }
+                case "A06":
+                {
+                    void Surround(Transform parent,float w,float h,Paint color)
+                    {
+                        for(int side=-1;side<=1;side+=2)
+                        {
+                            Bar(parent,color,side*w/2,0,0,.085f,h+.08f,.12f);
+                            Bar(parent,color,0,side*h/2,0,w,.085f,.12f);
+                            if(!lightCase)
+                                for(int corner=-1;corner<=1;corner+=2)
+                                    Bar(parent,Paint.Snow,side*w/2,corner*h/2,-.065f,.1f,.1f,.025f);
+                        }
+                    }
+                    var door=DisplayNode(root,"Door surround",new Vector3(-.54f,0,0));
+                    Surround(door,.88f,1.76f,Paint.Gold);
+                    var window=DisplayNode(root,"Window surround",new Vector3(.59f,.36f,0));
+                    Surround(window,.92f,.72f,Paint.Sky);
+                    if(!wasFitted)
+                    {
+                        movingPart=door;
+                        Ellipsoid(root,Paint.Slate,0,-.99f,0,1.08f,.02f,.28f);
+                        var guide=DisplayNode(root,"Opening",new Vector3(-.54f,0,.14f));
+                        Surround(guide,.88f,1.76f,Paint.Sea);
+                    }
+                    break;
+                }
                 case "B01": { Wing(-1);Beam(.85f,0,0,.15f,.48f,1); break; }
                 case "B02": { Wing(1);Beam(-.85f,0,0,.15f,.48f,1); break; }
                 case "B03": { Beam(0,0,0,2.6f,.35f,.07f);for(int i=-1;i<=1;i+=2) Beam(0,i*.18f,0,2.6f,.04f,.27f); break; }
