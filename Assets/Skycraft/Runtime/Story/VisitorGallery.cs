@@ -50,21 +50,29 @@ namespace Skycraft
                 if(i==5 && State.lessons.Contains(id) && !State.lessons.Contains("H04")) id="H04";
                 if(ActionButton(VisitorTitle(i)+" · "+id+" · 0 SC",s)) StartTour(id);
             }
+            void Cabinet(string id)
+            {
+                if(ActionButton(CabinSite(id)+" · "+id+" · 0 SC",s)) StartTour(id);
+            }
+            Cabinet("H01");
+            Cabinet(!State.lessons.Contains("H02")?"H02":!State.lessons.Contains("H03")?"H03":"H05");
+            Cabinet("H06");
         }
 
         void VisitorPanel(string part,GUIStyle s)
         {
             int site=WorkshopSite(part);
-            if(site<0 || site>6) return;
+            if(site<0 || site>7) return;
+            string title=site==7?CabinSite(part):VisitorTitle(site);
             string stamp="visit."+part;
             bool inspected=State.discoveries.Contains(stamp);
             if(visitingPart!=part || visitorSlot!=Slot)
             {
-                if(ActionButton((inspected?"✓ ":"")+VisitorTitle(site)+" · "+
+                if(ActionButton((inspected?"✓ ":"")+title+" · "+
                     Say("نمائش دیکھیں","Visit exhibit")+" · 0 SC",s)) StartTour(part);
                 return;
             }
-            Readout(VisitorTitle(site)+" · "+part,s);
+            Readout(title+" · "+part,s);
             Readout(Functions[IndexOfPart(part)],s);
             if(ActionButton(Say("نمائش چھوڑیں","Skip exhibit"),s))
             {
@@ -73,7 +81,7 @@ namespace Skycraft
             }
             if(!tourPaused) tourPosition=Mathf.Clamp01((Time.unscaledTime-tourStart)/6f);
             if(Option("reduce") || tourPosition>=1) tourPaused=true;
-            DrawWorkshop(site,tourPosition);
+            DrawWorkshop(part,site,tourPosition);
             if(site==5)
             {
                 int remaining=tourPosition<.25f?5:tourPosition<.5f?4:tourPosition<.9f?3:4;
@@ -100,6 +108,7 @@ namespace Skycraft
                 tourStart=Time.unscaledTime-6f*tourPosition;
             }
             Readout(site switch {
+                7=>CabinObservation(part),
                 0=>Say("شیٹ کا کنارہ مڑتا ہے۔ سنہری لکیر سے اس کی شکل ملاؤ۔","A sheet takes a fold. Compare its outline with the gold guide."),
                 1=>Say("ہلکی تہہ سانچے پر بیٹھتی ہے۔ سنہری نشان خلا دکھاتا ہے۔","A light skin settles on the form. The gold marker checks for gaps."),
                 2=>Say("نمونے کا رخ بدلنے پر کپڑے کی پٹی اور ہوا کے تیر دیکھو۔","Follow the ribbon and airflow arrows as the model turns."),
@@ -114,6 +123,7 @@ namespace Skycraft
             },s);
             if(inspected) { Readout("✓ "+Say("معائنہ مکمل","Inspection recorded"),s); return; }
             string question=site switch {
+                7=>CabinQuestion(part),
                 0=>Say("کون سی شکل سنہری لکیر سے ملتی ہے؟","Which outline matches the gold guide?"),
                 1=>Say("کون سی تہہ سانچے سے ملتی ہے؟","Which skin follows the form?"),
                 2=>Say("پٹی کے بعد ہوا کا رخ کون دکھاتا ہے؟","What shows the flow beyond the ribbon?"),
@@ -124,11 +134,13 @@ namespace Skycraft
             };
             Readout(question,s);
             string correct=site switch {
+                7=>CabinChoice(part,true),
                 0=>Say("مڑی ہوئی شیٹ","Folded sheet"),1=>Say("ہموار خم","Smooth curve"),
                 4=>Say("حرارت","Heat"),5=>Number(4),6=>Say("مشرق","East"),
                 2=>Say("تیر","Arrows"),_=>Say("ربڑ کا کنارہ","Rubber tread")
             };
             string other=site switch {
+                7=>CabinChoice(part,false),
                 0=>Say("سیدھی شیٹ","Flat sheet"),1=>Say("خلا والی تہہ","Skin with a gap"),
                 4=>Say("پہیے کی گردش","Wheel rotation"),5=>Number(3),6=>Say("شمال","North"),
                 2=>Say("نمونے کا محور","Model pivot"),_=>Say("دھاتی مرکز","Metal hub")
@@ -142,13 +154,13 @@ namespace Skycraft
                 {
                     retryFor=null;
                     visitingPart=null;
-                    Caption("✓ "+VisitorTitle(site),3);
+                    Caption("✓ "+title,3);
                 }
                 return;
             }
         }
 
-        void DrawWorkshop(int site,float t)
+        void DrawWorkshop(string part,int site,float t)
         {
             var r=GUILayoutUtility.GetRect(100,Mathf.Clamp(Screen.height*.32f,112,310),GUILayout.ExpandWidth(true));
             if(Event.current.type!=EventType.Repaint) return;
@@ -158,6 +170,11 @@ namespace Skycraft
             Vector2 P(float x,float y)=>r.center+new Vector2(x,y)*scale;
             void Line(float x,float y,float u,float v,Paint ink,float width=.18f)=>
                 MapInk.Line(P(x,y),P(u,v),Mathf.Max(1,width*scale),ink);
+            if(site==7)
+            {
+                DrawCabin(part,t,r.center,scale);
+                return;
+            }
             if(site>=4)
             {
                 DrawSystemsExhibit(site,t,r.center,scale);

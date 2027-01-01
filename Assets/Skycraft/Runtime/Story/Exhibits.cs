@@ -120,8 +120,9 @@ namespace Skycraft
             if(Cards.TryGetValue(part,out var card)) { PartLesson(part,card,s); return; }
             int g=WorkshopSite(part);
             if(g>=Sites.Length) return;
-            Readout(Sites[g]+" · "+Samples[g],s);
-            Readout(Demonstrations[g],s);
+            string overview=g==7?CabinObservation(part):Demonstrations[g];
+            Readout((g==7?CabinSite(part):Sites[g])+" · "+Samples[g],s);
+            Readout(overview,s);
             int pos=IndexOfPart(part);
             Readout(Notes[pos],s);
             string stamp="sample."+part;
@@ -133,7 +134,7 @@ namespace Skycraft
                     int opt=(g+(i+pos)%3)%8;
                     if(!ActionButton(Samples[opt],s)) continue;
                     if(opt==g) RecordChange(()=>State.discoveries.Add(stamp));
-                    else Caption(Demonstrations[g],3);
+                    else Caption(overview,3);
                     return;
                 }
                 return;
