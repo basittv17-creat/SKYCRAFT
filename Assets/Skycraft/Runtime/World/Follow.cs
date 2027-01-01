@@ -106,7 +106,7 @@ namespace Skycraft
             {
                 if(cockpit)
                 {
-                    follow.transform.SetPositionAndRotation(walker.transform.position+Heading*new Vector3(0,.91f,.55f),
+                    follow.transform.SetPositionAndRotation(walker.transform.TransformPoint(new Vector3(0,.69f,1.17f)),
                         Heading*Quaternion.Euler(5-movement.y*8,0,-movement.x*12));
                     return;
                 }

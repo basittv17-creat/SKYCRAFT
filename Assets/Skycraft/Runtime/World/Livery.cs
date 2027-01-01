@@ -86,8 +86,8 @@ namespace Skycraft
         {
             var accent=finish.colour==2?Paint.Sea:Paint.Gold;
             for(int j=0;j<=finish.stripe;j++)
-                Piece(root,"Wing band",new Vector3(sign*(2.39f+j*.24f),.105f,.24f),
-                    new Vector3(.14f,.03f,1.04f),j%2==0?Paint.Snow:accent);
+                Piece(root,"Wing band",new Vector3(sign*(2.39f+j*.24f),WingHeight+.07f,.24f),
+                    new Vector3(.14f,.047f,.66f),j%2==0?Paint.Snow:accent);
             var pos=new Vector3(.1f*sign,.72f,-2.06f);
             if(finish.mark==0) Piece(root,"Sun",pos,new Vector3(.022f,.15f,.15f),accent,true);
             else if(finish.mark==1)
@@ -97,7 +97,7 @@ namespace Skycraft
                     Piece(root,"Arrow",pos+Vector3.up*(side*.084f),new Vector3(.026f,.08f,.32f),accent)
                         .localRotation=Quaternion.Euler(32*side,0,0);
             if(finish.pattern==1)
-                Piece(root,"Tip fin",new Vector3(3.72f*sign,.23f,.19f),new Vector3(.09f,.42f,.48f),Paint.Cream,true);
+                Piece(root,"Tip fin",new Vector3(3.72f*sign,WingHeight+.16f,.19f),new Vector3(.09f,.42f,.48f),Paint.Cream,true);
             if(finish.pattern==2)
                 Piece(root,"Twin tail",new Vector3(.91f*sign,.37f,-2.06f),new Vector3(.07f,.48f,.27f),accent,true);
         }
