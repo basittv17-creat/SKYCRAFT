@@ -102,7 +102,7 @@ namespace Skycraft
                     }
                     int site=WorkshopSite(id);
                     if(ActionButton(Say("سبق اور نمائش","Lesson and exhibit")+" · "+
-                        (site==7?CabinSite(id):VisitorTitle(site))+" · 0 SC",s))
+                        ExhibitTitle(id,site)+" · 0 SC",s))
                     {
                         studyVisit=id;
                         StartTour(id);

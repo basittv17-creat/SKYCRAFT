@@ -151,7 +151,7 @@ namespace Skycraft
                 if(changed)
                 {
                     modelTurn=id switch { "A03"=>70, "A04"=>55, _=>24 };
-                    elevation=12;
+                    elevation=id=="A05"?35:12;
                     snapTime=-10;
                 }
                 displaySlot=Slot;
@@ -229,7 +229,15 @@ namespace Skycraft
 
         void Trainer(Transform t)
         {
-            Ellipsoid(t,Paint.Cream,0,0,0,.26f,.28f,1.2f);
+            if(displayId=="A05")
+            {
+                // Keep the cabin open in both previews so the deck is visible.
+                Ellipsoid(t,Paint.Cream,0,0,-.86f,.22f,.23f,.34f);
+                Ellipsoid(t,Paint.Cream,0,0,.86f,.2f,.2f,.34f);
+                for(int side=-1;side<=1;side+=2)
+                    Bar(t,Paint.Cream,side*.21f,-.16f,0,.04f,.05f,1.44f);
+            }
+            else Ellipsoid(t,Paint.Cream,0,0,0,.26f,.28f,1.2f);
             Ellipsoid(t,Paint.Sea,0,.16f,-.26f,.23f,.22f,.44f);
             Ellipsoid(t,Paint.Sky,0,.36f,-.15f,1.44f,.055f,.34f);
             Ellipsoid(t,Paint.Sky,0,.08f,.94f,.56f,.055f,.2f);

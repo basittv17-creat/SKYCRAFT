@@ -150,7 +150,28 @@ namespace Skycraft
                     if(!wasFitted) Ellipsoid(root,Paint.Slate,0,-.9f,0,.78f,.018f,.96f);
                     break;
                 }
-                case "A05": { Beam(0,0,0,1.5f,.08f,2.2f); for(int i=-1;i<=1;i++) Beam(0,-.1f,i*.88f,1.45f,.1f,.12f); break; }
+                case "A05":
+                {
+                    for(int side=-1;side<=1;side+=2)
+                    {
+                        Bar(root,Paint.Sea,side*.66f,-.15f,0,.1f,.16f,2.18f);
+                        Bar(root,Paint.Sky,side*.38f,0,0,.74f,.08f,2.16f);
+                        if(!lightCase)
+                            for(int end=-1;end<=1;end+=2)
+                                Bar(root,Paint.Snow,side*.66f,.045f,end*.95f,.07f,.015f,.07f);
+                    }
+                    for(int i=-1;i<=1;i++)
+                        Bar(root,Paint.Gold,0,-.064f,i*.88f,1.52f,.055f,.11f);
+                    if(!wasFitted)
+                    {
+                        Ellipsoid(root,Paint.Slate,0,-.26f,0,.82f,.018f,1.12f);
+                        movingPart=DisplayNode(root,"Training cargo",Vector3.zero);
+                        Bar(movingPart,Paint.Copper,-.38f,.24f,0,.46f,.4f,.66f);
+                        Bar(movingPart,Paint.Cream,.38f,.24f,-.22f,.46f,.4f,.44f);
+                        Bar(movingPart,Paint.Gold,.38f,.24f,.16f,.46f,.4f,.22f);
+                    }
+                    break;
+                }
                 case "A06": { Frame(-.53f,0,.8f,1.75f);Frame(.59f,.33f,.82f,.74f); break; }
                 case "B01": { Wing(-1);Beam(.85f,0,0,.15f,.48f,1); break; }
                 case "B02": { Wing(1);Beam(-.85f,0,0,.15f,.48f,1); break; }

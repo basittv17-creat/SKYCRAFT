@@ -23,6 +23,15 @@ namespace Skycraft
             _=>Say("بلال • پہیہ گھر","Bilal · Gear & Wheel Works")
         };
 
+        string ExhibitTitle(string id,int site)=>id switch {
+            "A05"=>Say("ورکشاپ کا گودام","Workshop supply depot"),
+            "A04"=>Say("مواد کی تجربہ گاہ","Materials Lab"),
+            _=>site==7?CabinSite(id):VisitorTitle(site)
+        };
+
+        string FloorObservation()=>Say("ہر خانہ ایک فرضی اکائی ہے۔ فرش کے دونوں حصوں پر اکائیاں گنیں۔",
+            "Each square is one pretend weight unit. Count the units on each side of the cabin floor.");
+
         void StartTour(string part)
         {
             SelectStock(part);
@@ -48,7 +57,7 @@ namespace Skycraft
                     break;
                 }
                 if(i==5 && State.lessons.Contains(id) && !State.lessons.Contains("H04")) id="H04";
-                if(ActionButton(VisitorTitle(i)+" · "+id+" · 0 SC",s)) StartTour(id);
+                if(ActionButton(ExhibitTitle(id,i)+" · "+id+" · 0 SC",s)) StartTour(id);
             }
             void Cabinet(string id)
             {
@@ -72,7 +81,7 @@ namespace Skycraft
         {
             int site=WorkshopSite(part);
             if(site<0 || site>7) return;
-            string title=part=="A04"?Say("مواد کی تجربہ گاہ","Materials Lab"):site==7?CabinSite(part):VisitorTitle(site);
+            string title=ExhibitTitle(part,site);
             string stamp="visit."+part;
             bool inspected=State.discoveries.Contains(stamp);
             if(visitingPart!=part || visitorSlot!=Slot)
@@ -121,6 +130,7 @@ namespace Skycraft
             }
             Readout(part=="A02" ? BulkheadObservation() : part=="A01" ? Say("سفید وزن کو دیکھیں۔ نیلی پٹی ہٹنے پر بھی سنہری ڈھانچہ اسے سہارا دیتا ہے۔",
                 "Watch the white weight. The gold frame supports it even when the blue trim slides away.") : site switch {
+                0 when part=="A05"=>FloorObservation(),
                 0 when part=="A04"=>PanelObservation(),
                 0 when part=="A03"=>StringerObservation(),
                 7=>CabinObservation(part),
@@ -140,6 +150,7 @@ namespace Skycraft
             string question=part=="A02" ? Say("نیلا حصہ کہاں رکا؟","Where did the blue section stop?") : part=="A01" ? Say("آخر میں کیا ہٹا؟","What moved away at the end?") : site switch {
                 0 when part=="A03"=>Say("پٹیاں کس رخ پر ہیں؟","Which way do the rails run?"),
                 0 when part=="A04"=>Say("نیچے والے نمونے میں کیا نظر آتا ہے؟","What can you see in the sample below the balance?"),
+                0 when part=="A05"=>Say("آخر میں ہر طرف کتنی اکائیاں ہیں؟","How many units finish on each side?"),
                 7=>CabinQuestion(part),
                 0=>Say("کون سی شکل سنہری لکیر سے ملتی ہے؟","Which outline matches the gold guide?"),
                 1=>Say("کون سی تہہ سانچے سے ملتی ہے؟","Which skin follows the form?"),
@@ -153,6 +164,7 @@ namespace Skycraft
             string correct=part=="A02" ? Say("دائرے کے اندر","Inside the guide") : part=="A01" ? Say("نیلی آرائشی پٹی","Blue decorative strip") : site switch {
                 0 when part=="A03"=>Say("لمبائی کے رخ","Lengthwise"),
                 0 when part=="A04"=>Say("کئی تہیں","Several layers"),
+                0 when part=="A05"=>Number(3),
                 7=>CabinChoice(part,true),
                 0=>Say("مڑی ہوئی شیٹ","Folded sheet"),1=>Say("ہموار خم","Smooth curve"),
                 4=>Say("حرارت","Heat"),5=>Number(4),6=>Say("مشرق","East"),
@@ -161,6 +173,7 @@ namespace Skycraft
             string other=part=="A02" ? Say("دائرے سے باہر","Outside the guide") : part=="A01" ? Say("سنہری ڈھانچہ","Gold frame") : site switch {
                 0 when part=="A03"=>Say("چوڑائی کے رخ","Crosswise"),
                 0 when part=="A04"=>Say("ایک ٹھوس ٹکڑا","One solid block"),
+                0 when part=="A05"=>Number(6),
                 7=>CabinChoice(part,false),
                 0=>Say("سیدھی شیٹ","Flat sheet"),1=>Say("خلا والی تہہ","Skin with a gap"),
                 4=>Say("پہیے کی گردش","Wheel rotation"),5=>Number(3),6=>Say("شمال","North"),
@@ -200,7 +213,7 @@ namespace Skycraft
             TraceBulkhead(tile.center,size*.41f,shape,ink,3);
         }
 
-        void DrawWorkshop(string part,int site,float t)
+        void DrawWorkshop(string part,int site,float t,int floorMask=-1)
         {
             var r=GUILayoutUtility.GetRect(100,Mathf.Clamp(Screen.height*.32f,112,310),GUILayout.ExpandWidth(true));
             if(Event.current.type!=EventType.Repaint) return;
@@ -210,6 +223,25 @@ namespace Skycraft
             Vector2 P(float x,float y)=>r.center+new Vector2(x,y)*scale;
             void Line(float x,float y,float u,float v,Paint ink,float width=.18f)=>
                 MapInk.Line(P(x,y),P(u,v),Mathf.Max(1,width*scale),ink);
+            if(part=="A05")
+            {
+                Line(-9,3,9,3,Paint.Sky,.6f);
+                Line(0,-4,0,3,Paint.Slate,.24f);
+                for(int i=-1;i<=1;i++) Line(i*7,3.3f,i*7,4.2f,Paint.Gold,.5f);
+                for(int weight=3;weight>=1;weight--)
+                {
+                    bool right=floorMask<0?weight<3:(floorMask&(1<<weight))!=0;
+                    float x=(right?4.5f:-4.5f)+(2-weight)*2.25f;
+                    float y=1.8f;
+                    if(floorMask<0) y-=2*(1-Mathf.SmoothStep(0,1,t*3-(3-weight)));
+                    for(int unit=0;unit<weight;unit++)
+                    {
+                        float h=y-unit*1.85f;
+                        Line(x-.8f,h,x+.8f,h,weight==3?Paint.Copper:weight==2?Paint.Cream:Paint.Gold,1.6f);
+                    }
+                }
+                return;
+            }
             if(part=="A04")
             {
                 float tilt=.24f*Mathf.SmoothStep(0,1,t*1.6f);

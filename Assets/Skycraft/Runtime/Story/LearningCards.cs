@@ -44,6 +44,11 @@ namespace Skycraft
                 "Aluminum","Steel",
                 "Aluminum is less dense than steel, so an equal volume weighs less. A composite panel can share loads across its layers.",
                 "On a balance with equal arms, the lighter sample rises."),
+            ["A05"]=new LessonCard("Workshop supply depot",false,
+                "Move the three toy crates until both floor bays carry the same number of units.",
+                "3 = 2 + 1","3 + 1 ≠ 2",
+                "The floor supports the cabin load. Six units split evenly into three per bay.",
+                "Put the largest crate on one side and combine the smaller crates on the other."),
             ["D01"]=new LessonCard("Gear Works",true,
                 "Bilal lowers the model onto two pads. Which symbol carries its weight?",
                 "↓  ╱ ╲  ━   Ground support","→  ≋   Air thrust",
@@ -111,7 +116,7 @@ namespace Skycraft
                 Readout("✓ "+Say("تعلیمی مہر","Lesson stamp")+" · "+id+" · "+Materials[g,choice],s);
                 return true;
             }
-            Readout((g==7?CabinSite(id):VisitorTitle(g))+" · "+Say("دونوں نمونے لیں اور موازنہ کریں","Collect and compare both samples"),s);
+            Readout(ExhibitTitle(id,g)+" · "+Say("دونوں نمونے لیں اور موازنہ کریں","Collect and compare both samples"),s);
             bool both=true;
             for(int i=0;i<2;i++)
             {
@@ -153,6 +158,11 @@ namespace Skycraft
                 Readout("✓ "+card.Reason+" "+card.Example,s);
                 return;
             }
+            if(id=="A05")
+            {
+                FloorPuzzle(card,s);
+                return;
+            }
             if(id=="A02")
             {
                 Readout(Properties[g,StoreSample(id)],s);
@@ -170,6 +180,51 @@ namespace Skycraft
             }
             else Readout(Demonstrations[g],s);
             CardQuiz(id,card,s,id);
+        }
+
+        int floorCrates,floorSlot=-1;
+
+        void FloorPuzzle(LessonCard card,GUIStyle s)
+        {
+            const string id="A05";
+            if(floorSlot!=Slot) { floorSlot=Slot; floorCrates=0; }
+            Readout(card.Prompt,s);
+            Readout(FloorObservation(),s);
+            DrawWorkshop(id,WorkshopSite(id),1,floorCrates);
+            int right=0;
+            for(int weight=3;weight>=1;weight--)
+            {
+                int bit=1<<weight;
+                bool onRight=(floorCrates&bit)!=0;
+                if(onRight) right+=weight;
+                if(ActionButton(Number(weight)+" · "+(onRight?Say("بائیں بھیجیں","Move left"):Say("دائیں بھیجیں","Move right")),s))
+                {
+                    floorCrates^=bit;
+                    return;
+                }
+            }
+            bool tried=retryFor==id && wrongAnswers>0;
+            if(Difficulty<2 || tried)
+                Readout(Say("بائیں","Left")+" "+Number(6-right)+" · "+Say("دائیں","Right")+" "+Number(right),s);
+            if(tried) Readout(card.Reason,s);
+            if(ActionButton(Say("اشارہ","Hint"),s)) { RememberHint(id); Caption(card.Example,4); }
+            if(tried && wrongAnswers>=3 && ActionButton(Say("زارا کے ساتھ حل کریں","Solve with Zara"),s))
+            {
+                floorCrates=(1<<2)|(1<<1);
+                return;
+            }
+            if(!ActionButton(Say("تقسیم چیک کریں","Check both bays"),s)) return;
+            if(right!=3) { Mistake(id,card.Reason); return; }
+            if(RecordChange(()=>
+            {
+                State.lessons.Add(id);
+                CompleteHint(id,id,tried);
+            }))
+            {
+                retryFor=null;
+                floorCrates=0;
+                Caption("✓ "+card.Correct+" · "+card.Reason,4);
+            }
         }
 
         void CardQuiz(string id,LessonCard card,GUIStyle s,string stamp)
