@@ -124,7 +124,7 @@ namespace Skycraft
             Residents();
             if(ByRail) { RailwayStep(dt); return; }
             if(Driving) { DriveStep(dt); return; }
-            if(Flying) { ClubStep(dt); AtBoundary(); return; }
+            if(Flying) { ClubStep(dt); if(Flying) AtBoundary(); return; }
             var direction=TravelDirection();
             if(direction.sqrMagnitude>.001f)
                 walker.transform.rotation=Quaternion.RotateTowards(walker.transform.rotation,

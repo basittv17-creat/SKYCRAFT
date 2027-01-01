@@ -60,7 +60,7 @@ namespace Skycraft
             if(departure<1) return;
             ClearFlightDeck();
             ShowGate();
-            Approach();
+            if(State.nextGate>0) RecoverGate(false);
         }
         string FinishKey=>"sky.finish."+Slot;
         void LaunchClub(bool personal=false)
@@ -169,6 +169,7 @@ namespace Skycraft
             movement=flightStick=Vector2.zero;
             course=false;
             if(ring) Destroy(ring);
+            ring=null;
             walker.enabled=false;
             walker.transform.position=runway;
             walker.transform.rotation=Heading;
@@ -192,7 +193,7 @@ namespace Skycraft
             var offset=Heading*Vector3.forward*(dt*speed);
             offset.y=Mathf.Clamp(point.y+flightStick.y*dt*5,17,32)-point.y;
             walker.Move(offset);
-            if(course) GateStep();
+            if(course) GateStep(point);
             if(!Flying) return;
             walker.transform.rotation=Heading*Quaternion.Euler(-flightStick.y*14,0,-flightStick.x*22);
             MoveFlightSurfaces(dt);

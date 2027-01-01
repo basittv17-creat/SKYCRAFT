@@ -171,10 +171,17 @@ namespace Skycraft
                 r.y+=u*.76f;
                 if(HudButton(r,levelAssist?Say("دستی","Manual"):Say("توازن","Auto level"))) levelAssist=!levelAssist;
                 r.y+=u*.76f;
-                if(course && HudButton(r,Say("رہنمائی","Guide")+" "+Number(State.nextGate+1)+"/3"))
+                if(course && ring)
                 {
-                    Approach();
-                    levelAssist=true;
+                    GateCompass(safe,u);
+                    if(HudButton(r,Say("رہنمائی","Guide")+" "+Number(State.nextGate+1)+"/3"))
+                    {
+                        var local=ring.transform.InverseTransformPoint(walker.transform.position);
+                        if(Mathf.Abs(local.z)<4 || Mathf.Abs(local.y)>3) RecoverGate(true);
+                        else { Approach(); levelAssist=true; }
+                    }
+                    r.y+=u*.76f;
+                    if(HudButton(r,Say("آخری مقام","Checkpoint"))) RecoverGate(false);
                 }
                 if(medalRun)
                 {
