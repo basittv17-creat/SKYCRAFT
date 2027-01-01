@@ -24,6 +24,11 @@ namespace Skycraft
 
         static readonly Dictionary<string,LessonCard> Cards=new Dictionary<string,LessonCard>
         {
+            ["A01"]=new LessonCard("Hina · North Metal Works",false,
+                "Hina removes the coloured trim from a toy plane. Which piece still supports the body?",
+                "The connected hoops and rails","The decorative stripe",
+                "The rails spread the load across the hoops. The coloured stripe only changes the appearance.",
+                "Umbrella ribs hold the canopy open even if you remove its decorative edging."),
             ["D01"]=new LessonCard("Gear Works",true,
                 "Bilal lowers the model onto two pads. Which symbol carries its weight?",
                 "↓  ╱ ╲  ━   Ground support","→  ≋   Air thrust",

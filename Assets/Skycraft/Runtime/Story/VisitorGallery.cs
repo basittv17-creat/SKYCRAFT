@@ -110,7 +110,8 @@ namespace Skycraft
                 tourPaused=!tourPaused;
                 tourStart=Time.unscaledTime-6f*tourPosition;
             }
-            Readout(site switch {
+            Readout(part=="A01" ? Say("سفید وزن کو دیکھیں۔ نیلی پٹی ہٹنے پر بھی سنہری ڈھانچہ اسے سہارا دیتا ہے۔",
+                "Watch the white weight. The gold frame supports it even when the blue trim slides away.") : site switch {
                 7=>CabinObservation(part),
                 0=>Say("شیٹ کا کنارہ مڑتا ہے۔ سنہری لکیر سے اس کی شکل ملاؤ۔","A sheet takes a fold. Compare its outline with the gold guide."),
                 1=>Say("ہلکی تہہ سانچے پر بیٹھتی ہے۔ سنہری نشان خلا دکھاتا ہے۔","A light skin settles on the form. The gold marker checks for gaps."),
@@ -125,7 +126,7 @@ namespace Skycraft
                     "The mould opens and the toy wheel rolls. The rubber flattens at contact while the metal hub stays round.")
             },s);
             if(inspected) { Readout("✓ "+Say("معائنہ مکمل","Inspection recorded"),s); return; }
-            string question=site switch {
+            string question=part=="A01" ? Say("آخر میں کیا ہٹا؟","What moved away at the end?") : site switch {
                 7=>CabinQuestion(part),
                 0=>Say("کون سی شکل سنہری لکیر سے ملتی ہے؟","Which outline matches the gold guide?"),
                 1=>Say("کون سی تہہ سانچے سے ملتی ہے؟","Which skin follows the form?"),
@@ -136,13 +137,13 @@ namespace Skycraft
                 _=>Say("زمین کو چھونے پر کون سا حصہ دبتا ہے؟","Which part compresses against the ground?")
             };
             Readout(question,s);
-            string correct=site switch {
+            string correct=part=="A01" ? Say("نیلی آرائشی پٹی","Blue decorative strip") : site switch {
                 7=>CabinChoice(part,true),
                 0=>Say("مڑی ہوئی شیٹ","Folded sheet"),1=>Say("ہموار خم","Smooth curve"),
                 4=>Say("حرارت","Heat"),5=>Number(4),6=>Say("مشرق","East"),
                 2=>Say("تیر","Arrows"),_=>Say("ربڑ کا کنارہ","Rubber tread")
             };
-            string other=site switch {
+            string other=part=="A01" ? Say("سنہری ڈھانچہ","Gold frame") : site switch {
                 7=>CabinChoice(part,false),
                 0=>Say("سیدھی شیٹ","Flat sheet"),1=>Say("خلا والی تہہ","Skin with a gap"),
                 4=>Say("پہیے کی گردش","Wheel rotation"),5=>Number(3),6=>Say("شمال","North"),
@@ -173,6 +174,19 @@ namespace Skycraft
             Vector2 P(float x,float y)=>r.center+new Vector2(x,y)*scale;
             void Line(float x,float y,float u,float v,Paint ink,float width=.18f)=>
                 MapInk.Line(P(x,y),P(u,v),Mathf.Max(1,width*scale),ink);
+            if(part=="A01")
+            {
+                float down=Mathf.SmoothStep(0,1,t*2);
+                float trim=Mathf.SmoothStep(0,1,(t-.5f)*2)*2.45f;
+                Line(-7,2.25f,7,2.25f,Paint.Slate,.5f);
+                for(int j=-2;j<=2;j++)
+                    Line(j*3,-1,j*3,2,Paint.Gold,.32f);
+                Line(-6,-1,6,-1,Paint.Gold,.32f);
+                Line(-6,2,6,2,Paint.Gold,.32f);
+                Line(-1.6f,-3.25f+1.55f*down,1.6f,-3.25f+1.55f*down,Paint.Snow,1.08f);
+                Line(-6,.7f+trim,6,.7f+trim,Paint.Sky,.44f);
+                return;
+            }
             if(site==7)
             {
                 DrawCabin(part,t,r.center,scale);

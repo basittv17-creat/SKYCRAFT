@@ -61,7 +61,28 @@ namespace Skycraft
             }
             switch(id)
             {
-                case "A01": { for(int j=-2;j<=2;j++) Ring(0,0,j*.55f,.6f,.5f); for(int i=-1;i<=1;i+=2) Beam(i*.6f,0,0,.04f,.05f,2.3f); break; }
+                case "A01":
+                {
+                    // Keep the end hoops and centre hoop in the lightweight view.
+                    for(int j=-2;j<=2;j+=lightCase?2:1)
+                        Ring(0,0,j*.55f,.6f,.5f);
+                    for(int side=-1;side<=1;side+=2)
+                    {
+                        Beam(side*.6f,0,0,.065f,.065f,2.26f);
+                        Beam(0,side*.5f,0,.08f,.065f,2.26f);
+                        if(!lightCase)
+                            for(int j=-2;j<=2;j++)
+                                Bar(root,Paint.Copper,side*.6f,0,j*.55f,.095f,.1f,.095f);
+                    }
+                    if(!wasFitted)
+                    {
+                        movingPart=DisplayNode(root,"Toy load",Vector3.zero);
+                        Bar(movingPart,Paint.Snow,0,.64f,0,.45f,.21f,.58f);
+                        Bar(movingPart,Paint.Copper,0,.75f,0,.46f,.04f,.14f);
+                        Ellipsoid(root,Paint.Slate,0,-.56f,0,.54f,.018f,1.13f);
+                    }
+                    break;
+                }
                 case "A02": { Ring(0,0,0,1,.95f); Ring(0,0,0,.72f,.68f); Beam(0,-.33f,0,1.65f,.09f,.08f); break; }
                 case "A03": { for(int i=-1;i<=1;i++) Beam(0,i*.36f,0,2.6f,.08f,.11f); break; }
                 case "A04": { for(int i=-1;i<=1;i++) Beam(0,i*.45f,-.18f*i*i,2.1f,.43f,.08f); break; }
