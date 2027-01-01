@@ -13,7 +13,7 @@
 
 ## کوڈنگ کا حتمی طریقۂ کار • 2.2
 
-**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 65/144 یعنی 45.14% • آخری S064 • اگلا S065 • [رجسٹر](#ledger)
+**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 66/144 یعنی 45.83% • آخری S065 • اگلا S066 • [رجسٹر](#ledger)
 
 ### ہر نشست کا اصول
 
@@ -793,7 +793,7 @@ flowchart LR
 
 ## مرکزی رجسٹر • main
 
-**مکمل 65 | ادھورے 18 | باقی 61 | کل نامکمل 79 | اگلا S065**
+**مکمل 66 | ادھورے 18 | باقی 60 | کل نامکمل 78 | اگلا S066**
 
 ہر قطار کا درجہ باقی، ادھورا یا مکمل ہوگا۔ مکمل کام کے ثبوت کے لیے اصل سورس کا راستہ اور main کی منفرد کمیٹ کلید لازم ہیں۔
 
@@ -863,7 +863,7 @@ flowchart LR
 | S062 | پرواز | آرکیڈ حرکت، خودکار توازن اور کیمرے | مکمل | Assets/Skycraft/Runtime/World/Club.cs, Assets/Skycraft/Runtime/World/Rides.cs, Assets/Skycraft/Runtime/World/Follow.cs, Assets/Skycraft/Runtime/World/Walking.cs, Assets/Skycraft/Runtime/World/Climate.cs, Assets/Skycraft/Runtime/World/Gates.cs, Assets/Skycraft/Runtime/Story/Journal.cs | SKY-S062-r02 | — |
 | S063 | پرواز | تین دائرے، مدد، بحالی اور واپسی | مکمل | Assets/Skycraft/Runtime/World/Club.cs, Assets/Skycraft/Runtime/World/Rides.cs, Assets/Skycraft/Runtime/World/Gates.cs, Assets/Skycraft/Runtime/World/Walking.cs | SKY-S063-r02 | — |
 | S064 | پرواز | ٹیم، اختتامی البم، کریڈٹس اور دوبارہ پرواز | مکمل | Assets/Skycraft/Runtime/Story/Journal.cs, Assets/Skycraft/Runtime/Story/Mystery.cs, Assets/Skycraft/Runtime/World/Club.cs, Assets/Skycraft/Runtime/World/Gates.cs, Assets/Skycraft/Runtime/Story/LearningCards.cs | SKY-S064-r02 | — |
-| S065 | تعلیم | ذاتی علم کی ڈائری اور اصطلاحات | باقی | — | — | مکمل قطار |
+| S065 | تعلیم | ذاتی علم کی ڈائری اور اصطلاحات | مکمل | Assets/Skycraft/Runtime/Story/Journal.cs, Assets/Skycraft/Runtime/Story/KnowledgeJournal.cs, Assets/Skycraft/Runtime/Story/DisplayCase.cs | SKY-S065-r01 | — |
 | S066 | تعلیم | تصویری موازنہ اور وجہ کی وضاحت | باقی | — | — | مکمل قطار |
 | S067 | تعلیم | نئی مثال، مشق اور یاد دہانی | باقی | — | — | مکمل قطار |
 | S068 | تعلیم | لیول کا خلاصہ، باقی سبق اور آزاد مطالعہ | باقی | — | — | مکمل قطار |
@@ -988,3 +988,4 @@ flowchart LR
 - S062 · `SKY-S062-r02` · صبح ہینگر سے خودکار روانگی، دو محوری پیڈ، بلندی کی مدد، اندرونی اور بیرونی کیمرے اور ماہر کے لیے اختیاری ۳۰ سیکنڈ کا تمغہ · 63/144 (43.75%) · نامکمل 81 · اگلا S063 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
 - S063 · `SKY-S063-r02` · پل، جھیل اور ورکشاپ کے دائروں سے ترتیب وار گزرنا، سمت کا نشان، دو غلطیوں پر رہنمائی، آخری مقام سے بحالی اور خودکار واپسی · 64/144 (44.44%) · نامکمل 80 · اگلا S064 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
 - S064 · `SKY-S064-r02` · وادی کی پرانی اور نئی تصویر، جزیرے کا خاکہ، ٹیم، محفوظ انعام، سفر اور اشارے کا نتیجہ، دوبارہ پرواز اور ذاتی جہاز میں آزاد سفر · 65/144 (45.14%) · نامکمل 79 · اگلا S065 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
+- S065 · `SKY-S065-r01` · مشن کے بغیر ۴۸ پرزوں کے مطالعے، متحرک نمائش، عام غلط فہمی، روزمرہ مثال، ۱۶ اصطلاحات اور الگ ذاتی نشان · 66/144 (45.83%) · نامکمل 78 · اگلا S066 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔

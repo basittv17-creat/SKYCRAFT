@@ -119,7 +119,7 @@ namespace Skycraft
         void UpdateCase()
         {
             if (!display) return;
-            if (Time.frameCount-lastDisplayFrame>2 || !InWorld || !journal || !storeOpen)
+            if (Time.frameCount-lastDisplayFrame>2 || !InWorld || !journal || (!storeOpen && inspectionPage!=InspectionPage.Study))
             {
                 ReleaseCase();
                 return;

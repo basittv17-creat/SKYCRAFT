@@ -4,7 +4,7 @@ namespace Skycraft
     public sealed partial class SkySession
     {
         bool journal;
-        enum InspectionPage { Journal, Checklist, Stock, Story, Ending }
+        enum InspectionPage { Journal, Checklist, Stock, Story, Ending, Study }
         InspectionPage inspectionPage;
 
         void FocusInspection(string id)
@@ -77,6 +77,21 @@ namespace Skycraft
             if(Rtl) CloseBook();
             GUILayout.EndHorizontal();
             bookScroll=GUILayout.BeginScrollView(bookScroll);
+            if(inspectionPage==InspectionPage.Study)
+            {
+                StudyBook(style);
+                GUILayout.EndScrollView();
+                GUILayout.EndArea();
+                return true;
+            }
+            if(inspectionPage==InspectionPage.Journal &&
+                ActionButton(Say("علم کی ڈائری اور اصطلاحات","Knowledge journal and glossary"),style))
+            {
+                OpenStudy();
+                GUILayout.EndScrollView();
+                GUILayout.EndArea();
+                return true;
+            }
             if(contractBoard || System.Array.IndexOf(offers,State.activeJob)>=0)
             {
                 JobBoard(style);
