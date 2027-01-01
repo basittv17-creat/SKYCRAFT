@@ -46,7 +46,7 @@ namespace Skycraft
             }
             for(int i=0;i<offers.Length;i++)
                 if(State.pausedJobs.Contains(offers[i]) &&
-                    ActionButton(Say("مفت واپسی","Resume free")+" · "+JobTitle(i)+" · 0 SC",style))
+                    ActionButton(Say("مفت واپسی","Resume free")+" · "+JobLabel(i)+" · 0 SC",style))
                     TakeJob(i);
             if(ActionButton(Say("پیشکشیں","Job board"),style)) OpenOffers();
             Membership(style);
