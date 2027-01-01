@@ -59,7 +59,7 @@ namespace Skycraft
 
         bool PickSample(string id,int correct,GUIStyle s,bool voucher)
         {
-            int g=id[0]-'A';
+            int g=WorkshopSite(id);
             string key=(voucher?"voucher.":"match.")+id;
             if(voucher)
                 Readout(Say("مفت واؤچر • اس خاصیت کا نمونہ چنیں۔","Free voucher · Which sample has this property?"),s);
@@ -84,7 +84,7 @@ namespace Skycraft
 
         void PartLesson(string id,LessonCard card,GUIStyle s)
         {
-            int g=id[0]-'A';
+            int g=WorkshopSite(id);
             Readout(card.Site+" · "+Functions[IndexOfPart(id)],s);
             if(State.lessons.Contains(id))
             {
@@ -128,7 +128,7 @@ namespace Skycraft
             if(Difficulty==0) Readout(card.Example,s);
             int choices=Difficulty+2;
             int pos=IndexOfPart(id);
-            if(Difficulty==2) Readout("◇ "+Properties[pos/6,card.Second?1:0],s);
+            if(Difficulty==2) Readout("◇ "+Properties[WorkshopSite(id),card.Second?1:0],s);
             for(int j=0;j<choices;j++)
             {
                 int option=(pos+j)%choices;

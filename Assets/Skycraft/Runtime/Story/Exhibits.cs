@@ -3,7 +3,7 @@ namespace Skycraft
 {
     public sealed partial class SkySession
     {
-        static readonly string[] Sites={"Metal Works","Wind gallery","Control lab","Wheel Works","Engine museum","Circuit centre","Avionics gallery","Cabin and supplies"};
+        static readonly string[] Sites={"North Metal Works","Aero Factory","Wind balcony","Gear & Wheel Works","Engine museum","Circuit centre","Avionics gallery","Cabin and supplies"};
         static readonly string[] Samples={"Light metal","Airflow","Moving surface","Rubber","Energy conversion","Energy storage","Instrument signals","Glazing and fabric"};
         static readonly string[] Demonstrations={
             "A folded sheet resists bending better than a flat strip.",
@@ -118,11 +118,11 @@ namespace Skycraft
         void Exhibit(string part,GUIStyle s)
         {
             if(Cards.TryGetValue(part,out var card)) { PartLesson(part,card,s); return; }
-            int g=part[0]-'A';
+            int g=WorkshopSite(part);
             if(g>=Sites.Length) return;
             Readout(Sites[g]+" · "+Samples[g],s);
             Readout(Demonstrations[g],s);
-            int pos=g*6+part[2]-'1';
+            int pos=IndexOfPart(part);
             Readout(Notes[pos],s);
             string stamp="sample."+part;
             if(!State.discoveries.Contains(stamp))

@@ -27,7 +27,7 @@ namespace Skycraft
                 string clue;
                 if(storeOpen)
                 {
-                    int g=selectedPart[0]-'A';
+                    int g=WorkshopSite(selectedPart);
                     clue=Cards.TryGetValue(selectedPart,out var lesson)?lesson.Example:Demonstrations[g];
                 }
                 else if(State.pageRecovered) clue=Say("ریک کے ہر حصے کو اس کی جگہ سے ملاؤ۔","Match each rack card to its zone.");

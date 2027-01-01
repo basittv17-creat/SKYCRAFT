@@ -20,12 +20,14 @@ namespace Skycraft
         static int StoreSample(string part)
         {
             if(Cards.TryGetValue(part,out var lesson)) return lesson.Second?1:0;
+            if(part=="B06") return 0;
             return VoucherSamples[part[0]-'A'][part[2]-'1']-'0';
         }
 
         void SelectStock(string id)
         {
             pendingPart=null;
+            visitingPart=null;
             selectedPart=id;
             shelf=id[0]-'A';
         }
@@ -35,6 +37,7 @@ namespace Skycraft
             if(ActionButton(Say("پرزوں کی دکان","Parts store")+" · "+Number(State.cargo.Count)+"/6",s))
             {
                 pendingPart=null;
+                visitingPart=null;
                 storeOpen=!storeOpen;
             }
             if(!storeOpen) return;
@@ -64,6 +67,7 @@ namespace Skycraft
             }
             string part=selectedPart;
             Readout(part+" · "+JournalIndex[part],s);
+            VisitorPanel(part,s);
             InspectModel(part,s);
             if(State.received.Contains(part))
             {

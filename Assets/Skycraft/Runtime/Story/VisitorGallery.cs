@@ -1,0 +1,201 @@
+using UnityEngine;
+using Skycraft.Art;
+
+namespace Skycraft
+{
+    public sealed partial class SkySession
+    {
+        string visitingPart;
+        int visitorSlot;
+        float tourStart;
+        bool tourPaused;
+        float tourPosition;
+
+        static int WorkshopSite(string id)=>id=="B06"?0:id[0]-'A';
+
+        string VisitorTitle(int site)=>site switch {
+            0=>Say("حنا • شمالی دھات گھر","Hina · North Metal Works"),
+            1=>Say("زارا • ہوا گھر","Zara · Aero Factory"),
+            2=>Say("رحیم • ہوا گھر کی بالکونی","Rahim · Wind balcony"),
+            _=>Say("بلال • پہیہ گھر","Bilal · Gear & Wheel Works")
+        };
+
+        void StartTour(string part)
+        {
+            SelectStock(part);
+            storeOpen=true;
+            visitingPart=part;
+            visitorSlot=Slot;
+            tourStart=Time.unscaledTime;
+            tourPosition=Option("reduce")?1f:0f;
+            tourPaused=Option("reduce");
+        }
+
+        void VisitorDirectory(GUIStyle s)
+        {
+            for(int i=0;i<4;i++)
+            {
+                string group=((char)('A'+i)).ToString();
+                string id=group+"01";
+                for(int j=1;j<=6;j++)
+                {
+                    string candidate=group+"0"+j;
+                    if(WorkshopSite(candidate)!=i || State.lessons.Contains(candidate)) continue;
+                    id=candidate;
+                    break;
+                }
+                if(ActionButton(VisitorTitle(i)+" · "+id+" · 0 SC",s)) StartTour(id);
+            }
+        }
+
+        void VisitorPanel(string part,GUIStyle s)
+        {
+            int site=WorkshopSite(part);
+            if(site<0 || site>3) return;
+            string stamp="visit."+part;
+            bool inspected=State.discoveries.Contains(stamp);
+            if(visitingPart!=part || visitorSlot!=Slot)
+            {
+                if(ActionButton((inspected?"✓ ":"")+VisitorTitle(site)+" · "+
+                    Say("نمائش دیکھیں","Visit exhibit")+" · 0 SC",s)) StartTour(part);
+                return;
+            }
+            Readout(VisitorTitle(site)+" · "+part,s);
+            Readout(Functions[IndexOfPart(part)],s);
+            if(ActionButton(Say("نمائش چھوڑیں","Skip exhibit"),s))
+            {
+                visitingPart=null;
+                return;
+            }
+            if(!tourPaused) tourPosition=Mathf.Clamp01((Time.unscaledTime-tourStart)/6f);
+            if(Option("reduce") || tourPosition>=1) tourPaused=true;
+            DrawWorkshop(site,tourPosition);
+            float position=GUILayout.HorizontalSlider(tourPosition,0f,1f);
+            if(!Mathf.Approximately(position,tourPosition))
+            {
+                tourPosition=position;
+                tourPaused=true;
+            }
+            if(Option("reduce"))
+            {
+                if(ActionButton(Say("اگلا منظر","Step through exhibit"),s))
+                    tourPosition=tourPosition>=1?0:Mathf.Min(1,tourPosition+.25f);
+            }
+            else if(ActionButton(!tourPaused?Say("روکیں","Pause"):
+                tourPosition>=1?Say("دوبارہ","Replay"):Say("جاری رکھیں","Resume"),s))
+            {
+                if(tourPosition>=1) tourPosition=0;
+                tourPaused=!tourPaused;
+                tourStart=Time.unscaledTime-6f*tourPosition;
+            }
+            Readout(site switch {
+                0=>Say("شیٹ کا کنارہ مڑتا ہے۔ سنہری لکیر سے اس کی شکل ملاؤ۔","A sheet takes a fold. Compare its outline with the gold guide."),
+                1=>Say("ہلکی تہہ سانچے پر بیٹھتی ہے۔ سنہری نشان خلا دکھاتا ہے۔","A light skin settles on the form. The gold marker checks for gaps."),
+                2=>Say("نمونے کا رخ بدلنے پر کپڑے کی پٹی اور ہوا کے تیر دیکھو۔","Follow the ribbon and airflow arrows as the model turns."),
+                _=>Say("سانچہ ہٹنے پر کھلونا پہیہ گھومتا ہے۔ ربڑ نیچے دبتا ہے، دھاتی مرکز گول رہتا ہے۔",
+                    "The mould opens and the toy wheel rolls. The rubber flattens at contact while the metal hub stays round.")
+            },s);
+            if(inspected) { Readout("✓ "+Say("معائنہ مکمل","Inspection recorded"),s); return; }
+            string question=site switch {
+                0=>Say("کون سی شکل سنہری لکیر سے ملتی ہے؟","Which outline matches the gold guide?"),
+                1=>Say("کون سی تہہ سانچے سے ملتی ہے؟","Which skin follows the form?"),
+                2=>Say("پٹی کے بعد ہوا کا رخ کون دکھاتا ہے؟","What shows the flow beyond the ribbon?"),
+                _=>Say("زمین کو چھونے پر کون سا حصہ دبتا ہے؟","Which part compresses against the ground?")
+            };
+            Readout(question,s);
+            string correct=site switch {
+                0=>Say("مڑی ہوئی شیٹ","Folded sheet"),1=>Say("ہموار خم","Smooth curve"),
+                2=>Say("تیر","Arrows"),_=>Say("ربڑ کا کنارہ","Rubber tread")
+            };
+            string other=site switch {
+                0=>Say("سیدھی شیٹ","Flat sheet"),1=>Say("خلا والی تہہ","Skin with a gap"),
+                2=>Say("نمونے کا محور","Model pivot"),_=>Say("دھاتی مرکز","Metal hub")
+            };
+            for(int i=0;i<2;i++)
+            {
+                bool match=i==IndexOfPart(part)%2;
+                if(!ActionButton(match?correct:other,s)) continue;
+                if(!match) Mistake(stamp,Say("آخری منظر دوبارہ دیکھو۔","Review the final frame.")+" · "+correct);
+                else if(RecordChange(()=>State.discoveries.Add(stamp)))
+                {
+                    retryFor=null;
+                    visitingPart=null;
+                    Caption("✓ "+VisitorTitle(site),3);
+                }
+                return;
+            }
+        }
+
+        void DrawWorkshop(int site,float t)
+        {
+            var r=GUILayoutUtility.GetRect(100,Mathf.Clamp(Screen.height*.32f,112,310),GUILayout.ExpandWidth(true));
+            if(Event.current.type!=EventType.Repaint) return;
+            Fill(r,Paint.Ink);
+            MapInk.Frame(r);
+            float scale=Mathf.Min(r.width/22f,r.height/10f);
+            Vector2 P(float x,float y)=>r.center+new Vector2(x,y)*scale;
+            void Line(float x,float y,float u,float v,Paint ink,float width=.18f)=>
+                MapInk.Line(P(x,y),P(u,v),Mathf.Max(1,width*scale),ink);
+            float f=Mathf.SmoothStep(0,1,Mathf.Clamp01(t*1.6f));
+            if(site==0)
+            {
+                for(int side=-1;side<=1;side+=2)
+                {
+                    Line(0,2,side*5,-2,Paint.Gold,.45f);
+                    Line(0,2,side*(6.4f-1.4f*f),2-4*f,Paint.Snow);
+                    Line(side*7,-3,side*7,-1+2*f,Paint.Copper,.45f);
+                }
+                Line(-7,3,7,3,Paint.Slate);
+            }
+            else if(site==1)
+            {
+                float Curve(float u)=>1.7f-3f*(1-u*u/64f);
+                for(int i=-8;i<8;i++)
+                {
+                    float a=Curve(i),b=Curve(i+1);
+                    Line(i,a,i+1,b,Paint.Sea,.6f);
+                    Line(i,Mathf.Lerp(-3,a-.4f,f),i+1,Mathf.Lerp(-3,b-.4f,f),Paint.Cream);
+                }
+                float x=-8+16*Mathf.Clamp01((t-.625f)/.375f);
+                Line(x,-4,x,Curve(x)-.6f,Paint.Gold,.3f);
+            }
+            else if(site==2)
+            {
+                float turn=Mathf.Sin(t*Mathf.PI*1.5f);
+                Line(-4,-turn,1,turn,Paint.Snow,.48f);
+                Line(-1.5f,0,-1.5f,3.5f,Paint.Slate,.34f);
+                float Ribbon(float u)=>turn*(1+u*.25f)+.26f*Mathf.Sin(u*2-20*t);
+                for(int i=0;i<16;i++)
+                    Line(1+i*.25f,Ribbon(i*.25f),1+(i+1)*.25f,Ribbon((i+1)*.25f),Paint.Copper,.28f);
+                for(int i=0;i<3;i++)
+                {
+                    float x=5.3f+i*1.4f+Mathf.Repeat(t*6,1);
+                    float y=2*turn+(x-5)*turn*.25f;
+                    Line(x-1,y-turn*.25f,x,y,Paint.Gold);
+                    Line(x,y,x-.43f,y-.36f,Paint.Gold);
+                    Line(x,y,x-.43f,y+.36f,Paint.Gold);
+                }
+            }
+            else
+            {
+                float roll=Mathf.Clamp01((t-.35f)/.65f);
+                float x=-4+9*roll, y=1.1f*Mathf.Clamp01(roll*5);
+                Line(-9,3.2f,9,3.2f,Paint.Sand,.3f);
+                for(int side=-1;side<=1;side+=2)
+                {
+                    float edge=-4+side*(2.9f+2*Mathf.Clamp01(t/.35f));
+                    if(t<.35f) Line(edge,-3,edge,2.6f,Paint.Sea,.6f);
+                }
+                for(int i=0;i<32;i++)
+                {
+                    float a=i*Mathf.PI/16,b=(i+1)*Mathf.PI/16;
+                    float X(float angle,float radius)=>x+radius*Mathf.Cos(angle);
+                    float Y(float angle,float radius)=>Mathf.Min(2.91f,y+radius*Mathf.Sin(angle));
+                    Line(X(a,2.2f),Y(a,2.2f),X(b,2.2f),Y(b,2.2f),Paint.Slate,.52f);
+                    Line(X(a,1),Y(a,1),X(b,1),Y(b,1),Paint.Cream);
+                    if(i%8==0) Line(x,y,X(a+roll*4,1),Y(a+roll*4,1),Paint.Gold);
+                }
+            }
+        }
+    }
+}

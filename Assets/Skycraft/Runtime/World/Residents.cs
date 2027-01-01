@@ -34,6 +34,7 @@ namespace Skycraft
                 storeOpen=true;
                 ledger=true;
             }
+            VisitorDirectory(style);
             if(ActionButton(TextFor("map"),style)) { journal=false; localMap=true; }
         }
         bool atCounter;
