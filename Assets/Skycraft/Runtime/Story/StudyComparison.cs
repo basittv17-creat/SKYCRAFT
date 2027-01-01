@@ -7,7 +7,7 @@ namespace Skycraft
     {
         int comparison=-1;
         float compareStart,compareFrame;
-        bool comparePaused,showCause;
+        bool comparePaused,showCause,causeRead;
 
         void OpenComparison(int topic)
         {
@@ -15,7 +15,7 @@ namespace Skycraft
             comparePaused=Option("reduce");
             compareStart=Time.unscaledTime;
             compareFrame=comparePaused?1:0;
-            showCause=false;
+            showCause=causeRead=false;
             bookScroll=Vector2.zero;
         }
 
@@ -107,7 +107,16 @@ namespace Skycraft
                 Readout(Say("بچت","Saving")+" · "+Number(fare)+" SC",s);
             }
             if(ActionButton(Say("ایسا کیوں ہوا؟","Why did this happen?"),s)) showCause=!showCause;
-            if(showCause) Readout(ComparisonReason(comparison),s);
+            if(showCause)
+            {
+                causeRead=true;
+                Readout(ComparisonReason(comparison),s);
+            }
+            if(ActionButton(Say("نئی مثال پر مشق","Practise with a new example"),s))
+            {
+                comparePaused=true;
+                OpenPractice(comparison,causeRead);
+            }
         }
 
         void DrawComparison(Rect r,bool second)

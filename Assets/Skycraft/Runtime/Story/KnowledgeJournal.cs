@@ -79,7 +79,7 @@ namespace Skycraft
             inspectionPage=InspectionPage.Study;
             bookScroll=Vector2.zero;
             studyGlossary=false;
-            comparison=-1;
+            comparison=practiceTopic=-1;
             studyPart=id;
             studyPrompt=0;
             studyStart=Time.unscaledTime;
@@ -91,6 +91,7 @@ namespace Skycraft
         void StudyBook(GUIStyle s)
         {
             if(studySlot!=Slot) OpenStudy();
+            if(practiceTopic>=0) { PracticePage(s); return; }
             if(comparison>=0) { CompareLesson(s); return; }
             if(studyPart!=null)
             {
@@ -112,6 +113,13 @@ namespace Skycraft
             }
             if(studyGlossary) { StudyTerms(s); return; }
             if(ActionButton(ComparisonTitle(8),s)) { OpenComparison(8); return; }
+            for(int topic=0;topic<=8;topic++)
+                if(State.discoveries.Contains("study.remind."+topic) &&
+                    ActionButton(Say("یاد دہانی","Reminder")+" · "+ComparisonTitle(topic),s))
+                {
+                    OpenPractice(topic);
+                    return;
+                }
             int seen=0;
             foreach(string id in StudyNotes.Keys)
                 if(State.discoveries.Contains("study.seen."+id)) seen++;
@@ -128,6 +136,11 @@ namespace Skycraft
                 if(ActionButton(Say("موازنہ","Compare")+" · "+ComparisonTitle(studyGroup),s))
                 {
                     OpenComparison(studyGroup);
+                    return;
+                }
+                if(ActionButton(Say("اختیاری مشق","Optional practice")+" · "+ComparisonTitle(studyGroup),s))
+                {
+                    OpenPractice(studyGroup);
                     return;
                 }
             }
