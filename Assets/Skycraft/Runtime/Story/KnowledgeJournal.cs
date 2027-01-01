@@ -79,6 +79,7 @@ namespace Skycraft
             inspectionPage=InspectionPage.Study;
             bookScroll=Vector2.zero;
             studyGlossary=false;
+            comparison=-1;
             studyPart=id;
             studyPrompt=0;
             studyStart=Time.unscaledTime;
@@ -90,6 +91,7 @@ namespace Skycraft
         void StudyBook(GUIStyle s)
         {
             if(studySlot!=Slot) OpenStudy();
+            if(comparison>=0) { CompareLesson(s); return; }
             if(studyPart!=null)
             {
                 if(ActionButton(Say("فہرست","Index"),s)) { OpenStudy(); return; }
@@ -109,6 +111,7 @@ namespace Skycraft
                 return;
             }
             if(studyGlossary) { StudyTerms(s); return; }
+            if(ActionButton(ComparisonTitle(8),s)) { OpenComparison(8); return; }
             int seen=0;
             foreach(string id in StudyNotes.Keys)
                 if(State.discoveries.Contains("study.seen."+id)) seen++;
@@ -122,6 +125,11 @@ namespace Skycraft
                 Readout(((char)('A'+studyGroup))+" · "+Zones[studyGroup],s);
                 if(ActionButton("▶",s)) studyGroup=(studyGroup+1)%8;
                 GUILayout.EndHorizontal();
+                if(ActionButton(Say("موازنہ","Compare")+" · "+ComparisonTitle(studyGroup),s))
+                {
+                    OpenComparison(studyGroup);
+                    return;
+                }
             }
             bool any=false;
             for(int n=0;n<48;n++)
@@ -149,6 +157,12 @@ namespace Skycraft
             if(ActionButton((saved?"★ ":"☆ ")+id+" · "+JournalIndex[id],s))
                 RecordChange(()=>{ if(saved) State.discoveries.Remove(star); else State.discoveries.Add(star); });
             Readout(Functions[pos],s);
+            if(ActionButton(Say("گروپ کا موازنہ","Group comparison")+" · "+ComparisonTitle(pos/6),s))
+            {
+                studyPaused=true;
+                OpenComparison(pos/6);
+                return;
+            }
             ShowPart(id,s);
             Readout((site==7?CabinSite(id):Sites[site])+" · "+
                 (site==7?CabinObservation(id):Demonstrations[site]),s);
