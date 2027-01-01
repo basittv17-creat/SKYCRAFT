@@ -29,8 +29,8 @@ namespace Skycraft
 
         void Airframe(Transform root,bool personal,Finish finish)
         {
-            Paint trim=Trims[Mathf.Clamp(finish.colour,0,Trims.Length-1)];
-            Piece(root,"Body",Vector3.zero,new Vector3(.54f,.6f,2.6f),Paint.Cream,true);
+            Paint trim=Trims[Mathf.Clamp(finish.colour,0,TrustedRegions()>=3?Trims.Length-1:2)];
+            Piece(root,"Body",Vector3.zero,new Vector3(.54f,.6f,2.6f),trim==Paint.Sky?Paint.Sky:Paint.Cream,true);
             Piece(root,"Canopy",new Vector3(0,.46f,.4f),new Vector3(.4f,.4f,.87f),Paint.Ink,true);
             Piece(root,"Wing",new Vector3(0,0,.24f),new Vector3(4,.12f,.73f),trim,true);
             Piece(root,"Tail",new Vector3(0,.12f,-2.12f),new Vector3(1.4f,.085f,.45f),trim,true);

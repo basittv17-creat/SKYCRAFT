@@ -13,7 +13,7 @@
 
 ## کوڈنگ کا حتمی طریقۂ کار • 2.2
 
-**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 52/144 یعنی 36.11% • آخری S051 • اگلا S052 • [رجسٹر](#ledger)
+**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 53/144 یعنی 36.81% • آخری S052 • اگلا S053 • [رجسٹر](#ledger)
 
 ### ہر نشست کا اصول
 
@@ -793,7 +793,7 @@ flowchart LR
 
 ## مرکزی رجسٹر • main
 
-**مکمل 52 | ادھورے 31 | باقی 61 | کل نامکمل 92 | اگلا S052**
+**مکمل 53 | ادھورے 30 | باقی 61 | کل نامکمل 91 | اگلا S053**
 
 ہر قطار کا درجہ باقی، ادھورا یا مکمل ہوگا۔ مکمل کام کے ثبوت کے لیے اصل سورس کا راستہ اور main کی منفرد کمیٹ کلید لازم ہیں۔
 
@@ -850,7 +850,7 @@ flowchart LR
 | S049 | معیشت | بٹوہ اور منفرد رسید | مکمل | Assets/Skycraft/Runtime/Core/Progress.cs, Assets/Skycraft/Runtime/Story/Wallet.cs, Assets/Skycraft/Runtime/Story/Store.cs, Assets/Skycraft/Runtime/World/Tickets.cs, Assets/Skycraft/Runtime/World/Journey.cs, Assets/Skycraft/Runtime/World/Activities.cs, Assets/Skycraft/Runtime/World/Gates.cs | SKY-S049-r02 | — |
 | S050 | معیشت | دکان، واؤچر، ذخیرہ اور ریک | مکمل | Assets/Skycraft/Runtime/Story/Store.cs, Assets/Skycraft/Runtime/Story/LearningCards.cs, Assets/Skycraft/Runtime/Story/Exhibits.cs, Assets/Skycraft/Runtime/Story/Journal.cs, Assets/Skycraft/Runtime/Story/Contract.cs | SKY-S050-r02 | — |
 | S051 | معیشت | مطالعہ، ترسیل، سائنس میلہ اور والٹ | مکمل | Assets/Skycraft/Runtime/Story/Offers.cs, Assets/Skycraft/Runtime/Story/Journal.cs | SKY-S051-r02 | — |
-| S052 | معیشت | اعتماد، انعام، اسٹیکر اور مفت متبادل | ادھورا | Assets/Skycraft/Runtime/Story/Wallet.cs | SKY-S052-r01 | اصل اسٹیکر، اسکارف اور رنگ، خودکار گروپ انعام |
+| S052 | معیشت | اعتماد، انعام، اسٹیکر اور مفت متبادل | مکمل | Assets/Skycraft/Runtime/Story/Wallet.cs, Assets/Skycraft/Runtime/Story/Store.cs, Assets/Skycraft/Runtime/Core/Profiles.cs, Assets/Skycraft/Runtime/Actors/Children.cs, Assets/Skycraft/Runtime/World/Activities.cs, Assets/Skycraft/Runtime/World/ClubMembers.cs, Assets/Skycraft/Runtime/World/Club.cs, Assets/Skycraft/Runtime/World/Livery.cs, Assets/Skycraft/Runtime/World/Tickets.cs | SKY-S052-r02 | — |
 | S053 | صنعت | دھات، ہوا اور پہیوں کے مراکز | ادھورا | Assets/Skycraft/Runtime/Story/Store.cs, Assets/Skycraft/Runtime/Story/Exhibits.cs | SKY-S053-r01 | متحرک مقامی نمائش اور متعلقہ کارخانہ |
 | S054 | صنعت | توانائی، سرکٹ اور آلات کی نمائش | ادھورا | Assets/Skycraft/Runtime/Story/Exhibits.cs | SKY-S054-r01 | متحرک مقامی نمائش اور متعلقہ کارخانہ |
 | S055 | صنعت | کیبن، شفاف مادے اور سپلائی کاؤنٹر | ادھورا | Assets/Skycraft/Runtime/Story/Exhibits.cs | SKY-S055-r01 | متحرک مقامی نمائش اور متعلقہ کارخانہ |
@@ -975,3 +975,4 @@ flowchart LR
 - S049 · `SKY-S049-r02` · منفرد رسید، پہلے اور بعد کی رقم، سرگرمیوں کا الگ حساب، پہلی پرواز کا فوری انعام اور پرانے بٹوے کی رقم برقرار · 50/144 (34.72%) · نامکمل 94 · اگلا S050 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
 - S050 · `SKY-S050-r02` · نمونہ پہچان کر مفت واؤچر، فیس اور گنجائش کا جائزہ، آرڈر کی تصدیق، سامان اور ریک کی رسید · 51/144 (35.42%) · نامکمل 93 · اگلا S051 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
 - S051 · `SKY-S051-r02` · مطالعے کے تین مرحلے، دو رسیدوں کی ترسیل، عکس اور ترتیب کے مقابلے، محفوظ پیش رفت، ایک بار ادائیگی اور مشکل اختیاری مشق · 52/144 (36.11%) · نامکمل 92 · اگلا S052 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
+- S052 · `SKY-S052-r02` · بارہ علاقائی اسٹیکر، اعتماد کے ستارے، نیلا جہاز، یادگاری اسکارف اور ریک پر ہر مکمل گروپ کے لیے ایک بار خودکار انعام · 53/144 (36.81%) · نامکمل 91 · اگلا S053 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔

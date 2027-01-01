@@ -120,7 +120,18 @@ namespace Skycraft
             if(!State.discoveries.Contains(id))
             {
                 if(!PayOnce("activity."+id,50,()=>State.discoveries.Add(id))) return;
-                Caption("+50 · "+id,3);
+                int stars=TrustedRegions();
+                string prize=StickerName(System.Array.IndexOf(RegionOrder,currentPlace)*2+taskIndex-1);
+                if(!State.discoveries.Contains(TaskId(3-taskIndex)))
+                {
+                    if(stars==3) prize+=Say(" · نیلا جہاز"," · Blue plane");
+                    if(stars==6)
+                    {
+                        prize+=Say(" · یادگاری اسکارف"," · Club scarf");
+                        if(walker) walker.GetComponent<Actors.ActorRig>().WearClubScarf();
+                    }
+                }
+                Caption("+50 SC · "+prize,4);
             }
             else Caption("✓ "+id,2);
             ResetActivities();

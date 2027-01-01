@@ -55,6 +55,13 @@ namespace Skycraft
             Recovered = broken;
             SaveError = null;
             PlayerPrefs.SetInt("sky.slot",slot);
+            // Earlier versions required a manual claim. Settle only unclaimed groups.
+            for(int g=0;g<8;g++)
+                if(GroupDue(g))
+                {
+                    RecordChange(PostGroupRewards);
+                    break;
+                }
             return true;
         }
 

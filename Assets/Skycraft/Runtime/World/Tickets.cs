@@ -18,8 +18,17 @@ namespace Skycraft
         bool RecordChange(System.Action change)
         {
             var snapshot=JsonUtility.ToJson(State);
+            int rackBefore=State.received.Count, balanceBefore=State.credits;
             change();
-            if(Save()) return true;
+            // All rack transfers settle with the triggering action, including bulk freight.
+            int prior=State.credits;
+            if(rackBefore!=State.received.Count || prior<balanceBefore) PostGroupRewards();
+            if(Save())
+            {
+                if(State.credits>prior)
+                    Caption(Say("گروپ مکمل","Group complete")+" +"+Number(State.credits-prior)+" SC",3);
+                return true;
+            }
             State=Progress.Read(snapshot);
             Caption(TextFor(SaveError),4);
             return false;

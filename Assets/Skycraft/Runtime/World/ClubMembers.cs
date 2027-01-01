@@ -68,6 +68,7 @@ namespace Skycraft
         void CreateWalker()
         {
             var actor=ActorRig.Child(DisplayActor,yard.transform);
+            if(TrustedRegions()==6) actor.WearClubScarf();
             actor.transform.position=Vector3.up*.04f;
             actor.gameObject.layer=2;
             walker=actor.gameObject.AddComponent<CharacterController>();

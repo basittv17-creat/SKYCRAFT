@@ -66,7 +66,7 @@ namespace Skycraft
                 return;
             }
             if(Key(0,Say("نمونہ","Shape"),design.pattern)) design.pattern=(design.pattern+1)%3;
-            else if(Key(1,Say("رنگ","Paint"),design.colour)) design.colour=(design.colour+1)%(TrustedRegions()>=3?4:3);
+            else if(Key(1,design.colour==3?Say("نیلا","Blue"):Say("رنگ","Paint"),design.colour)) design.colour=(design.colour+1)%(TrustedRegions()>=3?4:3);
             else if(Key(2,Say("پٹی","Stripe"),design.stripe)) design.stripe=(design.stripe+1)%3;
             else if(Key(3,Say("نشان","Emblem"),design.mark)) design.mark=(design.mark+1)%3;
             else if(Key(4,Say("کیمرہ","Camera"),design.camera)) design.camera=(design.camera+1)%3;

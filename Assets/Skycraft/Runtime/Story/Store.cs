@@ -114,6 +114,11 @@ namespace Skycraft
             }
             Readout(Number(State.credits)+" → "+Number(State.credits-fee)+" SC · "+
                 destination+" → "+Number(used+1)+"/"+Number(capacity),s);
+            int group=part[0]-'A';
+            bool completesGroup=home && GroupCount(group,State.received)==5 &&
+                !State.receipts.Contains("group."+group) && State.credits-fee<=int.MaxValue-200;
+            if(completesGroup)
+                Readout(Say("گروپ کا انعام","Group reward")+" +200 SC → "+Number(State.credits-fee+200)+" SC",s);
             if(pendingPart==null)
             {
                 if(ActionButton(Say("آرڈر دیکھیں","Review order")+" · "+part,s))
@@ -134,7 +139,7 @@ namespace Skycraft
                     if(!State.receipts.Contains("rack."+part)) State.receipts.Add("rack."+part);
                 }
                 else State.cargo.Add(part);
-            })) Caption("✓ "+part+" → "+destination,3);
+            }) && !completesGroup) Caption("✓ "+part+" → "+destination,3);
         }
     }
 }

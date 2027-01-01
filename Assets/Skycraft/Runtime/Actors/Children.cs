@@ -28,6 +28,19 @@ namespace Skycraft.Actors
             return detail;
         }
 
+        Transform souvenir;
+        public void WearClubScarf()
+        {
+            if(souvenir || !Catalog.Playable(Identity)) return;
+            souvenir=Shape(chest,"Club scarf",Paint.Sky,new Vector3(0,.375f,0),
+                new Vector3(.204f,.069f,.181f));
+            Shape(chest,"Scarf knot",Paint.Gold,new Vector3(-.098f,.342f,.154f),
+                new Vector3(.052f,.048f,.045f));
+            Trim("Scarf end",Paint.Sky,-.118f,.239f,.17f,.045f,.128f,-12);
+            Trim("Scarf stripe",Paint.Gold,-.134f,.16f,.187f,.042f,.012f,-12);
+            Trim("Short fold",Paint.Sea,-.054f,.277f,.164f,.033f,.087f,27);
+        }
+
         public static ActorRig Child(string id,Transform parent)
         {
             if(!Catalog.Playable(id)) throw new System.ArgumentException(nameof(id));
