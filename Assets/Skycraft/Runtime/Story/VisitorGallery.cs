@@ -59,6 +59,9 @@ namespace Skycraft
             Cabinet("H06");
         }
 
+        string StringerObservation()=>Say("پٹیاں جہاز کی لمبائی کے رخ ہیں۔ اوپر سے نیچے ان کی لمبائی کا نمونہ دیکھیں۔",
+            "The rails run along the body. Compare their lengths from top to bottom.");
+
         string BulkheadObservation()=>Say("نیلے حصے کا کنارہ سنہری دائرے کے ساتھ ملائیں۔",
             "Watch the blue partition slide into the gold circular guide.");
 
@@ -115,6 +118,7 @@ namespace Skycraft
             }
             Readout(part=="A02" ? BulkheadObservation() : part=="A01" ? Say("سفید وزن کو دیکھیں۔ نیلی پٹی ہٹنے پر بھی سنہری ڈھانچہ اسے سہارا دیتا ہے۔",
                 "Watch the white weight. The gold frame supports it even when the blue trim slides away.") : site switch {
+                0 when part=="A03"=>StringerObservation(),
                 7=>CabinObservation(part),
                 0=>Say("شیٹ کا کنارہ مڑتا ہے۔ سنہری لکیر سے اس کی شکل ملاؤ۔","A sheet takes a fold. Compare its outline with the gold guide."),
                 1=>Say("ہلکی تہہ سانچے پر بیٹھتی ہے۔ سنہری نشان خلا دکھاتا ہے۔","A light skin settles on the form. The gold marker checks for gaps."),
@@ -130,6 +134,7 @@ namespace Skycraft
             },s);
             if(inspected) { Readout("✓ "+Say("معائنہ مکمل","Inspection recorded"),s); return; }
             string question=part=="A02" ? Say("نیلا حصہ کہاں رکا؟","Where did the blue section stop?") : part=="A01" ? Say("آخر میں کیا ہٹا؟","What moved away at the end?") : site switch {
+                0 when part=="A03"=>Say("پٹیاں کس رخ پر ہیں؟","Which way do the rails run?"),
                 7=>CabinQuestion(part),
                 0=>Say("کون سی شکل سنہری لکیر سے ملتی ہے؟","Which outline matches the gold guide?"),
                 1=>Say("کون سی تہہ سانچے سے ملتی ہے؟","Which skin follows the form?"),
@@ -141,12 +146,14 @@ namespace Skycraft
             };
             Readout(question,s);
             string correct=part=="A02" ? Say("دائرے کے اندر","Inside the guide") : part=="A01" ? Say("نیلی آرائشی پٹی","Blue decorative strip") : site switch {
+                0 when part=="A03"=>Say("لمبائی کے رخ","Lengthwise"),
                 7=>CabinChoice(part,true),
                 0=>Say("مڑی ہوئی شیٹ","Folded sheet"),1=>Say("ہموار خم","Smooth curve"),
                 4=>Say("حرارت","Heat"),5=>Number(4),6=>Say("مشرق","East"),
                 2=>Say("تیر","Arrows"),_=>Say("ربڑ کا کنارہ","Rubber tread")
             };
             string other=part=="A02" ? Say("دائرے سے باہر","Outside the guide") : part=="A01" ? Say("سنہری ڈھانچہ","Gold frame") : site switch {
+                0 when part=="A03"=>Say("چوڑائی کے رخ","Crosswise"),
                 7=>CabinChoice(part,false),
                 0=>Say("سیدھی شیٹ","Flat sheet"),1=>Say("خلا والی تہہ","Skin with a gap"),
                 4=>Say("پہیے کی گردش","Wheel rotation"),5=>Number(3),6=>Say("شمال","North"),
@@ -196,6 +203,26 @@ namespace Skycraft
             Vector2 P(float x,float y)=>r.center+new Vector2(x,y)*scale;
             void Line(float x,float y,float u,float v,Paint ink,float width=.18f)=>
                 MapInk.Line(P(x,y),P(u,v),Mathf.Max(1,width*scale),ink);
+            if(part=="A03")
+            {
+                for(int post=-1;post<=1;post+=2)
+                    Line(post*3,-3.8f,post*3,3.8f,Paint.Slate,.44f);
+                for(int row=0;row<4;row++)
+                {
+                    float y=(row-1.5f)*2;
+                    float half=row%2==0?7:4;
+                    if(row==3 && t<=.2f)
+                    {
+                        for(int dash=-6;dash<=6;dash+=2)
+                            Line(dash-.45f,y,dash+.45f,y,Paint.Snow,.16f);
+                        continue;
+                    }
+                    float offset=row==3?Mathf.SmoothStep(5,0,(t-.2f)*2):0;
+                    Line(offset-half,y,offset+half,y,Paint.Gold,.55f);
+                    Line(offset-half,y+.28f,offset+half,y+.28f,Paint.Sky);
+                }
+                return;
+            }
             if(part=="A02")
             {
                 float x=Mathf.SmoothStep(-5,5,Mathf.Clamp01(t*1.4f));

@@ -103,7 +103,26 @@ namespace Skycraft
                     if(!wasFitted) Ellipsoid(root,Paint.Slate,0,-.88f,0,.66f,.016f,.96f);
                     break;
                 }
-                case "A03": { for(int i=-1;i<=1;i++) Beam(0,i*.36f,0,2.6f,.08f,.11f); break; }
+                case "A03":
+                {
+                    // Show one rack of folded rails up close and both sides on the trainer.
+                    for(int side=wasFitted?-1:1;side<=1;side+=2)
+                    for(int row=0;row<4;row++)
+                    {
+                        float y=(1.5f-row)*.36f;
+                        float x=wasFitted?side*(Mathf.Abs(y)>.4f ? .78f : 1f):0;
+                        float length=row%2==0?2.28f:1.3f;
+                        var rail=DisplayNode(root,"Stringer",new Vector3(x,y,0));
+                        Bar(rail,Paint.Gold,0,0,0,.07f,.16f,length);
+                        Bar(rail,Paint.Sky,side*.06f,-.07f,0,.18f,.04f,length);
+                        if(!lightCase)
+                            for(int end=-1;end<=1;end+=2)
+                                Bar(rail,Paint.Copper,side*.045f,0,end*(length*.5f-.09f),.03f,.07f,.08f);
+                        if(!wasFitted && row==3) movingPart=rail;
+                    }
+                    if(!wasFitted) Ellipsoid(root,Paint.Slate,0,-.8f,0,.28f,.018f,1.13f);
+                    break;
+                }
                 case "A04": { for(int i=-1;i<=1;i++) Beam(0,i*.45f,-.18f*i*i,2.1f,.43f,.08f); break; }
                 case "A05": { Beam(0,0,0,1.5f,.08f,2.2f); for(int i=-1;i<=1;i++) Beam(0,-.1f,i*.88f,1.45f,.1f,.12f); break; }
                 case "A06": { Frame(-.53f,0,.8f,1.75f);Frame(.59f,.33f,.82f,.74f); break; }

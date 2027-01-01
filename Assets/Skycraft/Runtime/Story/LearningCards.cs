@@ -34,6 +34,11 @@ namespace Skycraft
                 "Round section","Square section",
                 "A round edge meets the circular outline everywhere. The partition separates bays and helps the body keep its shape.",
                 "A round lid follows the edge of a round tin."),
+            ["A03"]=new LessonCard("Hina · North Metal Works",false,
+                "Read the toy rack from top to bottom. Long, short, long … which rail comes next?",
+                "Short rail","Long rail",
+                "The toy repeats a long and a short rail in pairs. Stringers run lengthwise to help the body resist bending.",
+                "Follow the two long side rails of a ladder from one end to the other."),
             ["D01"]=new LessonCard("Gear Works",true,
                 "Bilal lowers the model onto two pads. Which symbol carries its weight?",
                 "↓  ╱ ╲  ━   Ground support","→  ≋   Air thrust",
@@ -148,6 +153,11 @@ namespace Skycraft
                 Readout(Properties[g,StoreSample(id)],s);
                 DrawBulkheadOutline(0,Art.Paint.Gold,80);
             }
+            else if(id=="A03")
+            {
+                Readout(Properties[g,StoreSample(id)],s);
+                DrawWorkshop(id,g,0);
+            }
             else Readout(Demonstrations[g],s);
             CardQuiz(id,card,s,id);
         }
@@ -178,6 +188,12 @@ namespace Skycraft
                     DrawBulkheadOutline(option,Art.Paint.Sky,54);
                     chosen=ActionButton(answer,s);
                     GUILayout.EndHorizontal();
+                }
+                else if(id=="A03")
+                {
+                    if(option==2) answer=Say("درمیانی پٹی","Medium rail");
+                    if(option==3) answer=Say("دو لمبی پٹیاں","Two long rails");
+                    chosen=ActionButton(answer,s);
                 }
                 else chosen=ActionButton(answer,s);
                 if(!chosen) continue;

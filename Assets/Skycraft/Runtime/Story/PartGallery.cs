@@ -35,6 +35,9 @@ namespace Skycraft
         {
             switch(id)
             {
+                case "A03":
+                    movingPart.localPosition=new Vector3(0,-.54f,.27f*(1-Mathf.Cos(phase)));
+                    break;
                 case "A02":
                     movingPart.localPosition=Vector3.back*(.58f+.22f*(1-Mathf.Cos(phase)));
                     break;
@@ -54,6 +57,10 @@ namespace Skycraft
         {
             switch(id)
             {
+                case "A03":
+                    exhibit.localPosition=Vector3.zero;
+                    exhibit.localScale=new Vector3(.26f,.32f,.77f);
+                    break;
                 case "A02":
                     // Three transverse rims remain visible around the trainer skin.
                     exhibit.localPosition=Vector3.zero;

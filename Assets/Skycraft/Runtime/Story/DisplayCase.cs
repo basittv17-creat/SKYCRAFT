@@ -150,7 +150,7 @@ namespace Skycraft
                 compareBefore=false;
                 if(changed)
                 {
-                    modelTurn=24;
+                    modelTurn=id=="A03"?70:24;
                     elevation=12;
                     snapTime=-10;
                 }
