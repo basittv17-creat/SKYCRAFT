@@ -27,31 +27,98 @@ namespace Skycraft
                 }
             }
         }
+        LessonCard ReviewCard(int group)
+        {
+            string id=((char)('A'+group))+"01";
+            if(Cards.TryGetValue(id,out var card)) return card;
+            LessonCard Question(string prompt,string right,string wrong,string why,string example)=>
+                new LessonCard(Sites[WorkshopSite(id)],StoreSample(id)==1,prompt,right,wrong,why,example);
+            return group switch {
+                0=>Question("What does the body frame provide?","Support","Decoration",
+                    "The frame holds the body in shape. Paint changes its appearance.","Think about the ribs of an umbrella."),
+                1=>Question("Face forward in the pilot's seat. Where is B01?","On your left","On your right",
+                    "Left is measured from the pilot's view, even when the plane faces you.","Imagine looking out over the nose."),
+                2=>Question("Which tail surface helps steady nose-up and nose-down motion?","Horizontal tail","Vertical fin",
+                    "The horizontal surface helps steady pitch. The upright fin helps with direction.","Look for the level pair at the tail."),
+                4=>Question("What change does the sealed engine model show?","Energy becomes rotation","Rotation becomes a stored message",
+                    "The model turns energy into motion that spins the propeller.","Watch the turning hub."),
+                5=>Question("Which symbol describes a tank?","Stored reserve","Message display",
+                    "A tank holds a reserve for later use. A display reports information.","Picture a full water bottle."),
+                6=>Question("Which picture pairs the pilot's control with a bank?","Tilted stick and tilted wings","Tilted stick and brighter lights",
+                    "Banking tilts the wings. A light changes visibility.","Picture one wing rising as the other lowers."),
+                _=>Question("Which window sample keeps the view clear?","Transparent glazing","Opaque cloth",
+                    "Light passes through clear glazing so you can see outside.","Compare a window with its curtain.")
+            };
+        }
+
+        int reviewGroup=-1;
+        string FirstPending(int group,bool fitting)
+        {
+            for(int i=0;i<48;i++)
+            {
+                if(group>=0 && i/6!=group) continue;
+                string id=((char)('A'+i/6))+"0"+(i%6+1);
+                if(fitting ? !State.fitted.Contains(id) : !State.received.Contains(id)) return id;
+            }
+            return null;
+        }
+
         void Inspection(GUIStyle s)
         {
+            Readout(Say("رحیم کا ورچوئل معائنہ","Rahim’s virtual inspection"),s);
+            string missing=FirstPending(-1,false);
+            string unfitted=FirstPending(-1,true);
+            void Row(string label,string id)
+            {
+                if(id==null) Readout("✓ "+label,s);
+                else if(ActionButton(label+" → "+id+" · "+JournalIndex[id],s)) FocusInspection(id);
+            }
+            Row(Say("موصول","Received")+" "+Number(State.received.Count)+"/48",missing);
+            Row(Say("نصب","Fitted")+" "+Number(State.fitted.Count)+"/48",unfitted);
+            int reviews=0;
             for(int g=0;g<8;g++)
             {
                 string stamp="review."+g;
-                if(GroupCount(g,State.fitted)<6 || State.lessons.Contains(stamp)) continue;
-                Readout(Zones[g]+" · "+Functions[g*6],s);
-                for(int j=0;j<2;j++)
+                string id=((char)('A'+g))+"01";
+                string title=id+" · "+Say("دہرائی","Review")+" · "+Zones[g];
+                string pending=FirstPending(g,true);
+                if(pending!=null) { Row(title,pending); continue; }
+                if(State.lessons.Contains(stamp))
                 {
-                    int option=(g+(g+j)%2)%8;
-                    if(ActionButton(JournalIndex[((char)('A'+option))+"01"],s))
-                    {
-                        if(option==g) RecordChange(()=>State.lessons.Add(stamp));
-                        else Caption(Demonstrations[g],3);
-                        return;
-                    }
+                    reviews++;
+                    Readout("✓ "+title,s);
+                    continue;
+                }
+                if(ActionButton(title,s)) reviewGroup=g;
+                if(reviewGroup!=g) continue;
+                Readout(JournalIndex[id],s);
+                CardQuiz(id,ReviewCard(g),s,stamp);
+            }
+            Readout(Say("دہرائیاں","Reviews")+" · "+Number(reviews)+"/8",s);
+            string page=Say("ڈائری کا صفحہ","Recover the journal page");
+            if(!State.pageRecovered)
+            {
+                if(ActionButton(page+" →",s))
+                    FocusInspection(State.receipts.Contains("mehr")?missing:null);
+                return;
+            }
+            Readout("✓ "+page,s);
+            if(missing!=null || unfitted!=null || reviews!=8) return;
+            if(State.receipts.Contains("inspection"))
+            {
+                Readout("★ "+Say("رحیم کا ورچوئل بیج","Rahim’s virtual badge")+" · 48/48",s);
+                if(walker && ActionButton(Say("تربیتی میدان","Training field"),s))
+                {
+                    journal=false;
+                    LaunchClub(true);
                 }
                 return;
             }
-            if(!State.pageRecovered || State.fitted.Count!=48) return;
-            if(State.receipts.Contains("inspection")) { if(walker && ActionButton("✓ 48/48 · "+Say("میرا جہاز","My plane"),s)) { journal=false; LaunchClub(true); }
-                return; }
-            Readout(Say("لفٹ کس سے بنتی ہے؟","Which surface produces lift?"),s);
-            if(ActionButton("Landing gear",s)) Caption("Ground support",3);
-            if(ActionButton("Wing",s)) RecordChange(()=>State.receipts.Add("inspection"));
+            Readout(Say("غلط لیبل ’پہیے ہوا میں لفٹ بناتے ہیں‘ درست کریں۔",
+                "Correct the journal label ‘Wheels generate lift in flight.’ Which part should replace wheels?"),s);
+            if(ActionButton(Say("پہیے","Wheels"),s)) Caption(ZonePurpose(3),4);
+            if(ActionButton(Say("پر","Wings"),s) && RecordChange(()=>State.receipts.Add("inspection")))
+                Caption("★ "+Say("رحیم کا ورچوئل بیج","Rahim’s virtual badge"),4);
         }
         // Callouts identify broad learning groups, never physical attachment points.
         static readonly Vector2[] ZonePoints={
@@ -177,6 +244,7 @@ namespace Skycraft
             }))
             {
                 missedZone=-1;
+                if(GroupCount(target,State.fitted)==6) reviewGroup=target;
                 installedView=true;
                 snapTime=Time.unscaledTime;
                 Caption("✓ "+part+" · "+Zones[target]+" · "+Functions[IndexOfPart(part)],4);

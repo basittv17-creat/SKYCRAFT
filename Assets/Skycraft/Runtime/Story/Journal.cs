@@ -4,6 +4,43 @@ namespace Skycraft
     public sealed partial class SkySession
     {
         bool journal;
+        enum InspectionPage { Journal, Checklist, Stock, Story }
+        InspectionPage inspectionPage;
+
+        void FocusInspection(string id)
+        {
+            bookScroll=Vector2.zero;
+            if(id==null) { inspectionPage=InspectionPage.Story; return; }
+            SelectStock(id);
+            storeOpen=true;
+            inspectionPage=InspectionPage.Stock;
+        }
+
+        void InspectionDestination(GUIStyle s)
+        {
+            bool checklist=inspectionPage==InspectionPage.Checklist;
+            if(ActionButton(checklist?Say("ڈائری پر واپس","Back to journal"):
+                Say("معائنے پر واپس","Back to inspection"),s))
+            {
+                inspectionPage=checklist?InspectionPage.Journal:InspectionPage.Checklist;
+                bookScroll=Vector2.zero;
+                return;
+            }
+            if(checklist) Inspection(s);
+            else if(inspectionPage==InspectionPage.Stock) WorkshopStore(s);
+            else if(!State.storyStarted || OpeningDue) BeginJournalStory(s);
+            else if(!State.receipts.Contains("mehr")) StoryPage(s);
+            else Mystery(s);
+        }
+
+        void BeginJournalStory(GUIStyle s)
+        {
+            if(!ActionButton(TextFor("story"),s)) return;
+            preferredHelp=Difficulty;
+            journal=false;
+            View=Page.DifficultyChoice;
+            menuScroll=Vector2.zero;
+        }
         Vector2 bookScroll;
         string Say(string ur,string en)=>State.locale=="ur-PK"?ur:en;
         bool Book(Rect safe,float u,GUIStyle style)
@@ -15,6 +52,8 @@ namespace Skycraft
                 atCounter=false;
                 pendingPart=null;
                 journal=true;
+                inspectionPage=InspectionPage.Journal;
+                reviewGroup=-1;
                 previewJob=-1;
                 contractBoard=false;
                 bookScroll=Vector2.zero;
@@ -44,6 +83,18 @@ namespace Skycraft
                 GUILayout.EndArea();
                 return true;
             }
+            if(inspectionPage!=InspectionPage.Journal)
+            {
+                InspectionDestination(style);
+                GUILayout.EndScrollView();
+                GUILayout.EndArea();
+                return true;
+            }
+            if(ActionButton(Say("ورچوئل معائنہ","Virtual inspection")+" · "+Number(State.fitted.Count)+"/48",style))
+            {
+                inspectionPage=InspectionPage.Checklist;
+                bookScroll=Vector2.zero;
+            }
             for(int i=0;i<offers.Length;i++)
                 if(State.pausedJobs.Contains(offers[i]) &&
                     ActionButton(Say("مفت واپسی","Resume free")+" · "+JobLabel(i)+" · 0 SC",style))
@@ -59,20 +110,11 @@ namespace Skycraft
                 if(!State.receipts.Contains("flight") && ActionButton("+300 SC",style)) PayOnce("flight",300);
                 if(walker && ActionButton(Say("دوبارہ پرواز","Replay flight"),style)) { journal=false; LaunchClub(true); }
             }
-            if(!State.storyStarted || OpeningDue)
-            {
-                if(ActionButton(TextFor("story"),style))
-                {
-                    preferredHelp=Difficulty;
-                    journal=false;
-                    View=Page.DifficultyChoice;
-                    menuScroll=Vector2.zero;
-                }
-            }
+            if(!State.storyStarted || OpeningDue) BeginJournalStory(style);
             else StoryPage(style);
             if(State.storyStarted && State.receipts.Contains("mehr")) Mystery(style);
             WorkshopStore(style);
-            Inspection(style);
+            if(storeOpen) Inspection(style);
             Wallet(style);
             GUILayout.EndScrollView();
             GUILayout.EndArea();

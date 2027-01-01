@@ -149,10 +149,11 @@ namespace Skycraft
             if(Difficulty==2) Readout("◇ "+Properties[WorkshopSite(id),card.Second?1:0],s);
             for(int j=0;j<choices;j++)
             {
-                int option=(pos+j)%choices;
+                int option=(pos+pos/6+j)%choices;
                 bool correct=option==0;
                 string answer=correct?card.Correct:option==1?card.Contrast:Functions[(pos+option*7)%48];
                 if((option==1 && attempts>=2) || (!correct && attempts>=3)) continue;
+                if(attempts>=3 && correct) answer=Say("زارا کے ساتھ حل کریں","Solve with Zara")+" · "+answer;
                 if(!ActionButton(answer,s)) continue;
                 if(!correct) Mistake(stamp,card.Reason);
                 else if(RecordChange(()=>State.lessons.Add(stamp)))

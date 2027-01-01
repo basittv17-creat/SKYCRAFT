@@ -13,7 +13,7 @@
 
 ## کوڈنگ کا حتمی طریقۂ کار • 2.2
 
-**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 60/144 یعنی 41.67% • آخری S059 • اگلا S060 • [رجسٹر](#ledger)
+**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 61/144 یعنی 42.36% • آخری S060 • اگلا S061 • [رجسٹر](#ledger)
 
 ### ہر نشست کا اصول
 
@@ -793,7 +793,7 @@ flowchart LR
 
 ## مرکزی رجسٹر • main
 
-**مکمل 60 | ادھورے 23 | باقی 61 | کل نامکمل 84 | اگلا S060**
+**مکمل 61 | ادھورے 22 | باقی 61 | کل نامکمل 83 | اگلا S061**
 
 ہر قطار کا درجہ باقی، ادھورا یا مکمل ہوگا۔ مکمل کام کے ثبوت کے لیے اصل سورس کا راستہ اور main کی منفرد کمیٹ کلید لازم ہیں۔
 
@@ -858,7 +858,7 @@ flowchart LR
 | S057 | ورکشاپ | ایک وقت میں ایک قابلِ گردش ماڈل | مکمل | Assets/Skycraft/Runtime/Story/ModelView.cs, Assets/Skycraft/Runtime/Story/DisplayCase.cs, Assets/Skycraft/Runtime/Story/PartGallery.cs, Assets/Skycraft/Runtime/Story/Store.cs | SKY-S057-r02 | — |
 | S058 | ورکشاپ | مقام کا خاکہ، غلطی اور درست ملاپ | مکمل | Assets/Skycraft/Runtime/Story/Store.cs, Assets/Skycraft/Runtime/Story/Fit.cs | SKY-S058-r02 | — |
 | S059 | ورکشاپ | نصب شکل، محفوظ حالت اور دونوں گنتیاں | مکمل | Assets/Skycraft/Runtime/Story/DisplayCase.cs, Assets/Skycraft/Runtime/Story/Fit.cs, Assets/Skycraft/Runtime/Story/Store.cs, Assets/Skycraft/Runtime/Story/Journal.cs | SKY-S059-r02 | — |
-| S060 | ورکشاپ | آٹھ دہرائیاں، ورچوئل معائنہ اور بیج | ادھورا | Assets/Skycraft/Runtime/Story/Journal.cs, Assets/Skycraft/Runtime/Story/Fit.cs | SKY-S060-r01 | ہر گروپ کا پہلا سوال اور نامکمل قطار سے راستہ |
+| S060 | ورکشاپ | آٹھ دہرائیاں، ورچوئل معائنہ اور بیج | مکمل | Assets/Skycraft/Runtime/Story/Fit.cs, Assets/Skycraft/Runtime/Story/Journal.cs, Assets/Skycraft/Runtime/Story/LearningCards.cs | SKY-S060-r02 | — |
 | S061 | پرواز | جہاز کا جسم، پر، دم، پہیے اور متحرک پروپیلر | ادھورا | Assets/Skycraft/Runtime/World/Club.cs, Assets/Skycraft/Runtime/Story/Fit.cs | SKY-S061-r01 | بلند پر، پہیے، متحرک کنٹرول اور تیار جہاز |
 | S062 | پرواز | آرکیڈ حرکت، خودکار توازن اور کیمرے | ادھورا | Assets/Skycraft/Runtime/World/Follow.cs, Assets/Skycraft/Runtime/World/Club.cs, Assets/Skycraft/Runtime/World/Rides.cs | SKY-S062-r01 | روانگی، کیمرہ، کنٹرول اور مدد |
 | S063 | پرواز | تین دائرے، مدد، بحالی اور واپسی | ادھورا | Assets/Skycraft/Runtime/World/Club.cs, Assets/Skycraft/Runtime/World/Rides.cs, Assets/Skycraft/Runtime/World/Gates.cs, Assets/Skycraft/Runtime/World/Walking.cs | SKY-S063-r01 | راستہ چھوٹنے پر مدد اور پچھلے دائرے سے بحالی |
@@ -983,3 +983,4 @@ flowchart LR
 - S057 · `SKY-S057-r02` · تمام 48 پرزوں کے لیے ایک مشترکہ سہ جہتی نمائش، انگلی اور تیروں سے گردش اور نصب پرزے کا جہاز پر علامتی منظر · 58/144 (40.28%) · نامکمل 86 · اگلا S058 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
 - S058 · `SKY-S058-r02` · جہاز کے خاکے پر آٹھ قابل انتخاب نشان، غلطی پر زارا کی وضاحت، دوبارہ کوشش اور درست ملاپ پر نصب منظر · 59/144 (40.97%) · نامکمل 85 · اگلا S059 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
 - S059 · `SKY-S059-r02` · محفوظ شناخت سے نصب شکل کی بحالی، اسی جہاز پر پہلے اور بعد کا موازنہ، ریک پر درست خانہ اور موصول و نصب کی الگ گنتیاں · 60/144 (41.67%) · نامکمل 84 · اگلا S060 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
+- S060 · `SKY-S060-r02` · آٹھ گروپوں کے پہلے کارڈ کی دہرائی، نامکمل قطار سے متعلقہ کام کا راستہ، لفٹ کے غلط لیبل کی اصلاح اور رحیم کا ورچوئل بیج · 61/144 (42.36%) · نامکمل 83 · اگلا S061 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
