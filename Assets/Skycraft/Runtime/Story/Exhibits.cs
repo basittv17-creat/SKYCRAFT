@@ -117,6 +117,7 @@ namespace Skycraft
         };
         void Exhibit(string part,GUIStyle s)
         {
+            if(!SampleStage(part,s)) return;
             if(Cards.TryGetValue(part,out var card)) { PartLesson(part,card,s); return; }
             int g=WorkshopSite(part);
             if(g>=Sites.Length) return;
@@ -125,23 +126,6 @@ namespace Skycraft
             Readout(overview,s);
             int pos=IndexOfPart(part);
             Readout(Notes[pos],s);
-            string stamp="sample."+part;
-            if(!State.discoveries.Contains(stamp))
-            {
-                Readout("Which sample belongs to this gallery?",s);
-                for(int i=0;i<3;i++)
-                {
-                    int opt=(g+(i+pos)%3)%8;
-                    if(!ActionButton(Samples[opt],s)) continue;
-                    if(opt==g) RecordChange(()=>State.discoveries.Add(stamp));
-                    else Caption(overview,3);
-                    return;
-                }
-                return;
-            }
-            Readout("✓ "+Samples[g],s);
-            int sample=StoreSample(part);
-            Readout(Materials[g,sample]+" · "+Properties[g,sample],s);
             if(State.lessons.Contains(part)) { Readout(Functions[pos],s); return; }
             Readout("What does "+JournalIndex[part]+" do?",s);
             for(int j=0;j<3;j++)

@@ -82,15 +82,16 @@ namespace Skycraft
             return false;
         }
 
-        void PartLesson(string id,LessonCard card,GUIStyle s)
+        bool SampleStage(string id,GUIStyle s)
         {
             int g=WorkshopSite(id);
-            Readout(card.Site+" · "+Functions[IndexOfPart(id)],s);
+            int choice=StoreSample(id);
             if(State.lessons.Contains(id))
             {
-                Readout("✓ "+card.Reason+" "+card.Example,s);
-                return;
+                Readout("✓ "+Say("تعلیمی مہر","Lesson stamp")+" · "+id+" · "+Materials[g,choice],s);
+                return true;
             }
+            Readout((g==7?CabinSite(id):VisitorTitle(g))+" · "+Say("دونوں نمونے لیں اور موازنہ کریں","Collect and compare both samples"),s);
             bool both=true;
             for(int i=0;i<2;i++)
             {
@@ -103,19 +104,36 @@ namespace Skycraft
                     if(ActionButton((i==0?"◇ ":"△ ")+Materials[g,i]+" · 0 SC",s))
                     {
                         RecordChange(()=>State.discoveries.Add(sample));
-                        return;
+                        return false;
                     }
                 }
             }
-            if(!both) return;
-            if(!State.discoveries.Contains("match."+id)) { PickSample(id,card.Second?1:0,s,false); return; }
-            Readout(Demonstrations[g],s);
-            if(!State.discoveries.Contains("seen."+id))
+            if(!both) return false;
+            if(!State.discoveries.Contains("match."+id))
             {
-                if(ActionButton("→ "+TextFor("continue"),s))
-                    RecordChange(()=>State.discoveries.Add("seen."+id));
+                Readout(id+" · "+Say("کارڈ پر درست نمونہ رکھیں","Place the matching sample on the card"),s);
+                PickSample(id,choice,s,false);
+                return false;
+            }
+            Readout("✓ "+id+" · "+Materials[g,choice],s);
+            if(State.discoveries.Contains("seen."+id) || State.discoveries.Contains("visit."+id)) return true;
+            if(visitingPart==id && visitorSlot==Slot) return false;
+            if(ActionButton(Say("نمائش دیکھیں","Watch exhibit"),s)) StartTour(id);
+            if(ActionButton(Say("نمائش چھوڑ کر پہیلی حل کریں","Skip to puzzle"),s))
+                RecordChange(()=>State.discoveries.Add("seen."+id));
+            return false;
+        }
+
+        void PartLesson(string id,LessonCard card,GUIStyle s)
+        {
+            int g=WorkshopSite(id);
+            Readout(card.Site+" · "+Functions[IndexOfPart(id)],s);
+            if(State.lessons.Contains(id))
+            {
+                Readout("✓ "+card.Reason+" "+card.Example,s);
                 return;
             }
+            Readout(Demonstrations[g],s);
             CardQuiz(id,card,s,id);
         }
 

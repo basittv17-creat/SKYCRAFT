@@ -76,6 +76,9 @@ namespace Skycraft
             Readout(Functions[IndexOfPart(part)],s);
             if(ActionButton(Say("نمائش چھوڑیں","Skip exhibit"),s))
             {
+                string seen="seen."+part;
+                if(State.discoveries.Contains("match."+part) && !inspected &&
+                    !State.discoveries.Contains(seen) && !RecordChange(()=>State.discoveries.Add(seen))) return;
                 visitingPart=null;
                 return;
             }

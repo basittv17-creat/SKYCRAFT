@@ -13,7 +13,7 @@
 
 ## کوڈنگ کا حتمی طریقۂ کار • 2.2
 
-**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 56/144 یعنی 38.89% • آخری S055 • اگلا S056 • [رجسٹر](#ledger)
+**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 57/144 یعنی 39.58% • آخری S056 • اگلا S057 • [رجسٹر](#ledger)
 
 ### ہر نشست کا اصول
 
@@ -793,7 +793,7 @@ flowchart LR
 
 ## مرکزی رجسٹر • main
 
-**مکمل 56 | ادھورے 27 | باقی 61 | کل نامکمل 88 | اگلا S056**
+**مکمل 57 | ادھورے 26 | باقی 61 | کل نامکمل 87 | اگلا S057**
 
 ہر قطار کا درجہ باقی، ادھورا یا مکمل ہوگا۔ مکمل کام کے ثبوت کے لیے اصل سورس کا راستہ اور main کی منفرد کمیٹ کلید لازم ہیں۔
 
@@ -854,7 +854,7 @@ flowchart LR
 | S053 | صنعت | دھات، ہوا اور پہیوں کے مراکز | مکمل | Assets/Skycraft/Runtime/Story/VisitorGallery.cs, Assets/Skycraft/Runtime/Story/Store.cs, Assets/Skycraft/Runtime/Story/Exhibits.cs, Assets/Skycraft/Runtime/Story/LearningCards.cs, Assets/Skycraft/Runtime/World/Residents.cs, Assets/Skycraft/Runtime/World/ClubMembers.cs | SKY-S053-r02 | — |
 | S054 | صنعت | توانائی، سرکٹ اور آلات کی نمائش | مکمل | Assets/Skycraft/Runtime/Story/VisitorGallery.cs, Assets/Skycraft/Runtime/Story/SystemsExhibit.cs, Assets/Skycraft/Runtime/Story/Exhibits.cs, Assets/Skycraft/Runtime/Story/Store.cs | SKY-S054-r02 | — |
 | S055 | صنعت | کیبن، شفاف مادے اور سپلائی کاؤنٹر | مکمل | Assets/Skycraft/Runtime/Story/VisitorGallery.cs, Assets/Skycraft/Runtime/Story/CabinExhibit.cs, Assets/Skycraft/Runtime/Story/Exhibits.cs | SKY-S055-r02 | — |
-| S056 | صنعت | نمونے، موازنہ، مہر اور آرڈر | ادھورا | Assets/Skycraft/Runtime/Story/Exhibits.cs | SKY-S056-r01 | دو نمونے، درست انتخاب، مہر اور واؤچر |
+| S056 | صنعت | نمونے، موازنہ، مہر اور آرڈر | مکمل | Assets/Skycraft/Runtime/Story/LearningCards.cs, Assets/Skycraft/Runtime/Story/Exhibits.cs, Assets/Skycraft/Runtime/Story/VisitorGallery.cs, Assets/Skycraft/Runtime/Story/Store.cs | SKY-S056-r02 | — |
 | S057 | ورکشاپ | ایک وقت میں ایک قابلِ گردش ماڈل | ادھورا | Assets/Skycraft/Runtime/Story/Store.cs, Assets/Skycraft/Runtime/Story/ModelView.cs | SKY-S057-r01 | انگلی اور تیروں سے گردش، مکمل ماڈل کا ربط |
 | S058 | ورکشاپ | مقام کا خاکہ، غلطی اور درست ملاپ | ادھورا | Assets/Skycraft/Runtime/Story/Store.cs, Assets/Skycraft/Runtime/Story/Fit.cs | SKY-S058-r01 | علامتی خاکہ اور ملاپ کی وضاحت |
 | S059 | ورکشاپ | نصب شکل، محفوظ حالت اور دونوں گنتیاں | ادھورا | Assets/Skycraft/Runtime/Story/Store.cs, Assets/Skycraft/Runtime/Story/Fit.cs | SKY-S059-r01 | پہلے اور بعد میں اصل نصب شکل اور گنتیاں |
@@ -979,3 +979,4 @@ flowchart LR
 - S053 · `SKY-S053-r02` · دھات، ہوا، بالکونی اور پہیوں کی مقامی متحرک نمائش، دستی مناظر، معائنہ اور B06 کا دھات گھر سے ربط · 54/144 (37.50%) · نامکمل 90 · اگلا S054 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
 - S054 · `SKY-S054-r02` · توانائی اور حرارت کا بند ماڈل، ٹوکن اور روشنی کا سینسر، سمت کا پیغام، معائنہ اور H04 کا سرکٹ مرکز سے ربط · 55/144 (38.19%) · نامکمل 89 · اگلا S055 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
 - S055 · `SKY-S055-r02` · شفاف کھڑکی، نشست، حفاظتی پٹے، ہوا کی جالی اور سپلائی کاؤنٹر کی متحرک نمائش اور انفرادی معائنہ · 56/144 (38.89%) · نامکمل 88 · اگلا S056 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
+- S056 · `SKY-S056-r02` · دو مفت نمونوں کا موازنہ، کارڈ پر درست انتخاب، اختیاری نمائش، مہر اور اسی نمونے سے آرڈر کا واؤچر · 57/144 (39.58%) · نامکمل 87 · اگلا S057 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
