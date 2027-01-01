@@ -9,6 +9,59 @@ namespace Skycraft
         Transform propeller,tailRudder,tailElevator;
         readonly Transform[] rollTabs=new Transform[2];
         Vector3 runway;
+        GameObject flightDeck;
+        Transform leftDoor,rightDoor;
+        Vector2 flightStick;
+        float departure,courseSeconds;
+        bool awaitingLaunch,medalRun;
+        bool Departing=>Flying && (awaitingLaunch || departure<1);
+
+        void OpenFlightDeck()
+        {
+            flightDeck=new GameObject("Morning hangar");
+            var deck=flightDeck.transform;
+            deck.SetParent(yard.transform,false);
+            deck.position=new Vector3(0,14,-12);
+            Piece(deck,"Apron",new Vector3(0,-1.3f,5),new Vector3(13,.2f,20),Paint.Slate);
+            for(int i=0;i<6;i++)
+                Piece(deck,"Dash",new Vector3(0,-1.18f,i*2),new Vector3(.14f,.03f,1),Paint.Snow);
+            for(int side=-1;side<=1;side+=2)
+            {
+                Piece(deck,"Wall",new Vector3(side*6,1,-1),new Vector3(.2f,5,10),Paint.Sea);
+                var door=Piece(deck,"Sliding door",new Vector3(side*3,1,4),new Vector3(6,5,.18f),Paint.Sky);
+                Piece(door,"Stripe",Vector3.zero,new Vector3(.98f,.06f,1.15f),Paint.Gold);
+                if(side<0) leftDoor=door; else rightDoor=door;
+            }
+            // Open central skylight keeps the chase camera clear on departure.
+            for(int side=-1;side<=1;side+=2)
+                Piece(deck,"Roof",new Vector3(side*5,3.55f,-1),new Vector3(2.2f,.2f,10),Paint.Cream);
+        }
+
+        void ClearFlightDeck()
+        {
+            if(flightDeck) Destroy(flightDeck);
+            flightDeck=null;
+            awaitingLaunch=false;
+            departure=1;
+        }
+
+        void DepartureStep(float dt)
+        {
+            movement=Vector2.zero;
+            if(awaitingLaunch) return;
+            departure=Option("reduce")?1:Mathf.Min(1,departure+dt/3);
+            float opening=Mathf.SmoothStep(0,1,departure*3);
+            leftDoor.localPosition=new Vector3(-3-6*opening,1,4);
+            rightDoor.localPosition=new Vector3(3+6*opening,1,4);
+            float climb=Mathf.SmoothStep(0,1,Mathf.InverseLerp(.51f,1,departure));
+            walker.Move(new Vector3(0,14+6*climb,-12+12*departure*departure)-walker.transform.position);
+            walker.transform.rotation=Quaternion.Euler(-15*Mathf.Sin(climb*Mathf.PI),0,0);
+            MoveFlightSurfaces(dt);
+            if(departure<1) return;
+            ClearFlightDeck();
+            ShowGate();
+            Approach();
+        }
         string FinishKey=>"sky.finish."+Slot;
         void LaunchClub(bool personal=false)
         {
@@ -17,12 +70,18 @@ namespace Skycraft
             runway=walker.transform.position;
             riding="club";
             walkingTo=false;
-            if(course) { bearing=0; levelAssist=true; ShowGate(); }
+            movement=lookInput=flightStick=Vector2.zero;
+            levelAssist=Difficulty!=2;
+            awaitingLaunch=course;
+            departure=course?0:1;
+            courseSeconds=0;
+            medalRun=false;
+            if(course) { bearing=0; OpenFlightDeck(); }
             ride=new GameObject(personal?"First Flight":"Skycraft trainer");
             var root=ride.transform;
             root.SetParent(walker.transform,false);
             walker.enabled=false;
-            walker.transform.position=new Vector3(0,19,0);
+            walker.transform.SetPositionAndRotation(course?flightDeck.transform.position:new Vector3(0,20,0),Heading);
             walker.enabled=true;
             walker.GetComponent<Actors.ActorRig>().enabled=false;
             foreach(var renderer in walker.GetComponentsInChildren<MeshRenderer>()) renderer.enabled=false;
@@ -92,8 +151,8 @@ namespace Skycraft
         {
             bool reduced=Option("reduce");
             float blend=1-Mathf.Exp(-9*dt);
-            float bank=Mathf.Clamp(movement.x,-1,1);
-            float pitch=levelAssist?0:Mathf.Clamp(movement.y,-1,1);
+            float bank=Mathf.Clamp(flightStick.x,-1,1);
+            float pitch=Mathf.Clamp(flightStick.y,-1,1);
             void Deflect(Transform joint,Quaternion target)
             {
                 joint.localRotation=Quaternion.Slerp(joint.localRotation,reduced?Quaternion.identity:target,blend);
@@ -106,6 +165,8 @@ namespace Skycraft
         }
         void LandClub()
         {
+            ClearFlightDeck();
+            movement=flightStick=Vector2.zero;
             course=false;
             if(ring) Destroy(ring);
             walker.enabled=false;
@@ -119,16 +180,21 @@ namespace Skycraft
         }
         void ClubStep(float dt)
         {
-            bearing+=movement.x*62*dt;
+            if(Departing) { DepartureStep(dt); return; }
+            if(medalRun) courseSeconds+=dt;
             Vector3 point=walker.transform.position;
+            float climb=levelAssist?Mathf.Clamp((20-point.y)*.8f,-1,1):movement.y;
+            flightStick=Vector2.MoveTowards(flightStick,new Vector2(movement.x,climb),dt*4);
+            bearing=Mathf.Repeat(bearing+flightStick.x*65*dt,360);
             if(point.x*point.x+point.z*point.z>36*36)
                 bearing=Mathf.MoveTowardsAngle(bearing,Mathf.Atan2(-point.x,-point.z)*Mathf.Rad2Deg,dt*160);
-            var offset=Heading*Vector3.forward*(dt*8);
-            offset.y=Mathf.Clamp(levelAssist?Mathf.MoveTowards(point.y,20,dt*4):point.y+movement.y*dt*5,17,32)-point.y;
+            float speed=8-1.3f*Mathf.Abs(flightStick.x);
+            var offset=Heading*Vector3.forward*(dt*speed);
+            offset.y=Mathf.Clamp(point.y+flightStick.y*dt*5,17,32)-point.y;
             walker.Move(offset);
             if(course) GateStep();
             if(!Flying) return;
-            walker.transform.rotation=Heading*Quaternion.Euler(levelAssist?0:-movement.y*14,0,-movement.x*22);
+            walker.transform.rotation=Heading*Quaternion.Euler(-flightStick.y*14,0,-flightStick.x*22);
             MoveFlightSurfaces(dt);
         }
     }

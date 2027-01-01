@@ -105,6 +105,7 @@ namespace Skycraft
             if(State.firstFlight)
             {
                 Readout(Say("ہماری پہلی پرواز","Our first flight")+" · 48/48 · ★★★",style);
+                if(State.receipts.Contains("flight.medal")) Readout("★ "+Say("وقت کا تمغہ","30s flight medal"),style);
                 foreach(var person in Catalog.People) Readout("✓ "+person.Value);
                 Readout("SKYCRAFT · "+Say("قراقرم فلائٹ کلب","Karakoram Flight Club"),style);
                 if(!State.receipts.Contains("flight") && ActionButton("+300 SC",style)) PayOnce("flight",300);

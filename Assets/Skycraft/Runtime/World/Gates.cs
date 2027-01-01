@@ -26,14 +26,20 @@ namespace Skycraft
         {
             Vector3 delta=ring.transform.position-walker.transform.position;
             bearing=Mathf.Atan2(delta.x,delta.z)*Mathf.Rad2Deg;
-            levelAssist=true;
+            flightStick=Vector2.zero;
         }
         void GateStep()
         {
             if(!ring || (walker.transform.position-ring.transform.position).sqrMagnitude>16) return;
             if(State.nextGate>=2)
             {
-                void FinishCourse() { State.firstFlight=true; State.nextGate=0; }
+                void FinishCourse()
+                {
+                    State.firstFlight=true;
+                    State.nextGate=0;
+                    if(medalRun && courseSeconds<=30 && !State.receipts.Contains("flight.medal"))
+                        State.receipts.Add("flight.medal");
+                }
                 bool saved=State.receipts.Contains("flight")
                     ?RecordChange(FinishCourse)
                     :PayOnce("flight",300,FinishCourse);

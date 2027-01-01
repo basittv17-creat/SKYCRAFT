@@ -104,14 +104,18 @@ namespace Skycraft
             }
             if(Flying)
             {
-                if(cockpit)
+                bool still=Option("reduce");
+                if(cockpit && !Departing)
                 {
-                    follow.transform.SetPositionAndRotation(walker.transform.TransformPoint(new Vector3(0,.69f,1.17f)),
-                        Heading*Quaternion.Euler(5-movement.y*8,0,-movement.x*12));
+                    var eye=walker.transform.TransformPoint(new Vector3(0,.69f,1.17f));
+                    follow.transform.SetPositionAndRotation(eye,Heading*(still?Quaternion.identity:
+                        Quaternion.Euler(-flightStick.y*9,0,-flightStick.x*11)));
                     return;
                 }
-                follow.transform.SetPositionAndRotation(walker.transform.position+Heading*new Vector3(0,4,-10),
-                    Heading*Quaternion.Euler(18,0,0));
+                float blend=Departing?Mathf.SmoothStep(0,1,Mathf.InverseLerp(.64f,1,departure)):1;
+                var chase=Vector3.Lerp(new Vector3(0,2,-7),new Vector3(0,4,-10),blend);
+                follow.transform.SetPositionAndRotation(walker.transform.position+Heading*chase,
+                    Heading*Quaternion.Euler(Mathf.Lerp(12,18,blend),0,0));
                 return;
             }
             bearing=Mathf.Repeat(bearing+lookInput.x*Sensitivity*(Option("reduce")?44:92)*dt,360);
@@ -128,6 +132,7 @@ namespace Skycraft
 
         void CameraPad()
         {
+            if(Flying) return;
             MouseOrbit();
             float w=Mathf.Clamp(Screen.height*.1f,38,112);
             float x=Option("swap")?Screen.safeArea.x+.2f*w:Screen.safeArea.xMax-2.2f*w,y=Screen.height-Screen.safeArea.yMin-2.2f*w;

@@ -152,13 +152,35 @@ namespace Skycraft
             }
             if(Flying)
             {
-                if(course && HudButton(new Rect(safe.x+8,Screen.height-safe.yMax+u*1.2f,2*u,u),"→ "+Number(State.nextGate+1)+"/3"))
+                if(Option("swap")) r.x=safe.x+.1f*u;
+                if(HudButton(r,Say("واپسی","Return"))) { LandClub(); return; }
+                r.y+=u*.76f;
+                if(Departing)
+                {
+                    if(awaitingLaunch)
+                    {
+                        if(HudButton(r,Say("آغاز","Start"))) awaitingLaunch=false;
+                        r.y+=u*.76f;
+                        if(Difficulty==2 && State.nextGate==0 &&
+                            HudButton(r,(medalRun?"✓ ":"")+Say("۳۰ سیکنڈ کا تمغہ","30s medal")))
+                            medalRun=!medalRun;
+                    }
+                    return;
+                }
+                if(HudButton(r,cockpit?Say("پیچھے","Chase"):Say("اندر","Cockpit"))) cockpit=!cockpit;
+                r.y+=u*.76f;
+                if(HudButton(r,levelAssist?Say("دستی","Manual"):Say("توازن","Auto level"))) levelAssist=!levelAssist;
+                r.y+=u*.76f;
+                if(course && HudButton(r,Say("رہنمائی","Guide")+" "+Number(State.nextGate+1)+"/3"))
+                {
                     Approach();
-                if(HudButton(r,"Return")) { LandClub(); return; }
-                r.y+=u*.76f;
-                if(HudButton(r,cockpit?"Chase":"Cockpit")) cockpit=!cockpit;
-                r.y+=u*.76f;
-                if(HudButton(r,levelAssist?"Manual":"Auto level")) levelAssist=!levelAssist;
+                    levelAssist=true;
+                }
+                if(medalRun)
+                {
+                    var clock=new Rect(safe.center.x-u,Screen.height-safe.yMax+u,2*u,.75f*u);
+                    if(HudButton(clock,"◷ "+Number(Mathf.CeilToInt(courseSeconds))+" / 30")) medalRun=false;
+                }
                 return;
             }
             if(riding=="")
