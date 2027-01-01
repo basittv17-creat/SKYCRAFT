@@ -187,6 +187,7 @@ namespace Skycraft
             if(State.receipts.Contains("flight")) Readout("✓ +300 SC · "+Say("پہلی پرواز","First flight"),s);
             else if(ActionButton("+300 SC",s)) PayOnce("flight",300);
             if(State.receipts.Contains("flight.medal")) Readout("★ "+Say("وقت کا تمغہ","30s flight medal"),s);
+            if(ActionButton(SummaryTitle(),s)) { OpenStudySummary(true); return; }
             FlightMemories(s);
             if(walker && ActionButton(Say("دوبارہ پرواز","Replay course"),s)) { journal=false; LaunchClub(true); return; }
             if(walker && ActionButton(Say("اپنے جہاز میں آزاد پرواز","Free flight in my plane"),s))

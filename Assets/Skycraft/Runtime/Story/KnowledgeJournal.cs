@@ -78,7 +78,8 @@ namespace Skycraft
             }
             inspectionPage=InspectionPage.Study;
             bookScroll=Vector2.zero;
-            studyGlossary=false;
+            studyGlossary=studySummary=false;
+            studyVisit=null;
             comparison=practiceTopic=-1;
             studyPart=id;
             studyPrompt=0;
@@ -95,10 +96,16 @@ namespace Skycraft
             if(comparison>=0) { CompareLesson(s); return; }
             if(studyPart!=null)
             {
-                if(ActionButton(Say("فہرست","Index"),s)) { OpenStudy(); return; }
+                if(ActionButton(studySummary?Say("خلاصے پر واپس","Back to summary"):Say("فہرست","Index"),s))
+                {
+                    if(studySummary) { studyPart=null; bookScroll=Vector2.zero; }
+                    else OpenStudy();
+                    return;
+                }
                 StudyEntry(studyPart,s);
                 return;
             }
+            if(studySummary) { StudySummary(s); return; }
             if(ActionButton(Say("ڈائری پر واپس","Back to journal"),s))
             {
                 inspectionPage=InspectionPage.Journal;
@@ -112,6 +119,7 @@ namespace Skycraft
                 return;
             }
             if(studyGlossary) { StudyTerms(s); return; }
+            if(ActionButton(SummaryTitle(),s)) { OpenStudySummary(false); return; }
             if(ActionButton(ComparisonTitle(8),s)) { OpenComparison(8); return; }
             for(int topic=0;topic<=8;topic++)
                 if(State.discoveries.Contains("study.remind."+topic) &&
