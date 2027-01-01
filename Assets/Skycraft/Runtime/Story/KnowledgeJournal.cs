@@ -185,8 +185,9 @@ namespace Skycraft
                 return;
             }
             ShowPart(id,s);
-            Readout((site==7?CabinSite(id):Sites[site])+" · "+
+            Readout((id=="A04"?Cards[id].Site:site==7?CabinSite(id):Sites[site])+" · "+
                 (id switch {
+                    "A04"=>PanelObservation(),
                     "A03"=>StringerObservation(),
                     "A02"=>BulkheadObservation(),
                     _=>site==7?CabinObservation(id):Demonstrations[site]

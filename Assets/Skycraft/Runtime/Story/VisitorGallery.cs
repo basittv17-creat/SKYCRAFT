@@ -59,6 +59,9 @@ namespace Skycraft
             Cabinet("H06");
         }
 
+        string PanelObservation()=>Say("بائیں ایلومینیم اور دائیں فولاد کا حجم برابر ہے۔ نیچے الگ نمونے میں ریشوں کی تہیں بوجھ بانٹتی ہیں۔",
+            "Equal volumes of aluminum (left) and steel (right) sit on the balance. Below, the separate composite sample has layers that share loads.");
+
         string StringerObservation()=>Say("پٹیاں جہاز کی لمبائی کے رخ ہیں۔ اوپر سے نیچے ان کی لمبائی کا نمونہ دیکھیں۔",
             "The rails run along the body. Compare their lengths from top to bottom.");
 
@@ -69,7 +72,7 @@ namespace Skycraft
         {
             int site=WorkshopSite(part);
             if(site<0 || site>7) return;
-            string title=site==7?CabinSite(part):VisitorTitle(site);
+            string title=part=="A04"?Say("مواد کی تجربہ گاہ","Materials Lab"):site==7?CabinSite(part):VisitorTitle(site);
             string stamp="visit."+part;
             bool inspected=State.discoveries.Contains(stamp);
             if(visitingPart!=part || visitorSlot!=Slot)
@@ -118,6 +121,7 @@ namespace Skycraft
             }
             Readout(part=="A02" ? BulkheadObservation() : part=="A01" ? Say("سفید وزن کو دیکھیں۔ نیلی پٹی ہٹنے پر بھی سنہری ڈھانچہ اسے سہارا دیتا ہے۔",
                 "Watch the white weight. The gold frame supports it even when the blue trim slides away.") : site switch {
+                0 when part=="A04"=>PanelObservation(),
                 0 when part=="A03"=>StringerObservation(),
                 7=>CabinObservation(part),
                 0=>Say("شیٹ کا کنارہ مڑتا ہے۔ سنہری لکیر سے اس کی شکل ملاؤ۔","A sheet takes a fold. Compare its outline with the gold guide."),
@@ -135,6 +139,7 @@ namespace Skycraft
             if(inspected) { Readout("✓ "+Say("معائنہ مکمل","Inspection recorded"),s); return; }
             string question=part=="A02" ? Say("نیلا حصہ کہاں رکا؟","Where did the blue section stop?") : part=="A01" ? Say("آخر میں کیا ہٹا؟","What moved away at the end?") : site switch {
                 0 when part=="A03"=>Say("پٹیاں کس رخ پر ہیں؟","Which way do the rails run?"),
+                0 when part=="A04"=>Say("نیچے والے نمونے میں کیا نظر آتا ہے؟","What can you see in the sample below the balance?"),
                 7=>CabinQuestion(part),
                 0=>Say("کون سی شکل سنہری لکیر سے ملتی ہے؟","Which outline matches the gold guide?"),
                 1=>Say("کون سی تہہ سانچے سے ملتی ہے؟","Which skin follows the form?"),
@@ -147,6 +152,7 @@ namespace Skycraft
             Readout(question,s);
             string correct=part=="A02" ? Say("دائرے کے اندر","Inside the guide") : part=="A01" ? Say("نیلی آرائشی پٹی","Blue decorative strip") : site switch {
                 0 when part=="A03"=>Say("لمبائی کے رخ","Lengthwise"),
+                0 when part=="A04"=>Say("کئی تہیں","Several layers"),
                 7=>CabinChoice(part,true),
                 0=>Say("مڑی ہوئی شیٹ","Folded sheet"),1=>Say("ہموار خم","Smooth curve"),
                 4=>Say("حرارت","Heat"),5=>Number(4),6=>Say("مشرق","East"),
@@ -154,6 +160,7 @@ namespace Skycraft
             };
             string other=part=="A02" ? Say("دائرے سے باہر","Outside the guide") : part=="A01" ? Say("سنہری ڈھانچہ","Gold frame") : site switch {
                 0 when part=="A03"=>Say("چوڑائی کے رخ","Crosswise"),
+                0 when part=="A04"=>Say("ایک ٹھوس ٹکڑا","One solid block"),
                 7=>CabinChoice(part,false),
                 0=>Say("سیدھی شیٹ","Flat sheet"),1=>Say("خلا والی تہہ","Skin with a gap"),
                 4=>Say("پہیے کی گردش","Wheel rotation"),5=>Number(3),6=>Say("شمال","North"),
@@ -203,6 +210,26 @@ namespace Skycraft
             Vector2 P(float x,float y)=>r.center+new Vector2(x,y)*scale;
             void Line(float x,float y,float u,float v,Paint ink,float width=.18f)=>
                 MapInk.Line(P(x,y),P(u,v),Mathf.Max(1,width*scale),ink);
+            if(part=="A04")
+            {
+                float tilt=.24f*Mathf.SmoothStep(0,1,t*1.6f);
+                float reach=6*Mathf.Cos(tilt),drop=6*Mathf.Sin(tilt);
+                Line(-1.3f,2,0,0,Paint.Slate,.44f);
+                Line(0,0,1.3f,2,Paint.Slate,.44f);
+                Line(-reach,-drop,reach,drop,Paint.Gold,.32f);
+                for(int side=-1;side<=1;side+=2)
+                {
+                    float px=side*reach,py=side*drop;
+                    Line(px-1.8f,py,px+1.8f,py,Paint.Snow,.24f);
+                    Line(px-1.2f,py-1.2f,px+1.2f,py-1.2f,side<0?Paint.Sky:Paint.Copper,2.16f);
+                }
+                for(int layer=0;layer<3;layer++)
+                {
+                    float level=3.1f+layer*.52f;
+                    Line(-3,level,3,level,layer==1?Paint.Cream:Paint.Sea,.36f);
+                }
+                return;
+            }
             if(part=="A03")
             {
                 for(int post=-1;post<=1;post+=2)

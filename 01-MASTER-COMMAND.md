@@ -13,7 +13,7 @@
 
 ## کوڈنگ کا حتمی طریقۂ کار • 2.2
 
-**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 72/144 یعنی 50.00% • آخری P-A03 • اگلا P-A04 • [رجسٹر](#ledger)
+**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 73/144 یعنی 50.69% • آخری P-A04 • اگلا P-A05 • [رجسٹر](#ledger)
 
 ### ہر نشست کا اصول
 
@@ -793,7 +793,7 @@ flowchart LR
 
 ## مرکزی رجسٹر • main
 
-**مکمل 72 | ادھورے 15 | باقی 57 | کل نامکمل 72 | اگلا P-A04**
+**مکمل 73 | ادھورے 14 | باقی 57 | کل نامکمل 71 | اگلا P-A05**
 
 ہر قطار کا درجہ باقی، ادھورا یا مکمل ہوگا۔ مکمل کام کے ثبوت کے لیے اصل سورس کا راستہ اور main کی منفرد کمیٹ کلید لازم ہیں۔
 
@@ -882,7 +882,7 @@ flowchart LR
 | P-A01 | پرزہ | Body frame • A01 | مکمل | Assets/Skycraft/Runtime/Story/ModelView.cs, Assets/Skycraft/Runtime/Story/PartGallery.cs, Assets/Skycraft/Runtime/Story/LearningCards.cs, Assets/Skycraft/Runtime/Story/VisitorGallery.cs | SKY-P-A01-r02 | — |
 | P-A02 | پرزہ | Bulkhead set • A02 | مکمل | Assets/Skycraft/Runtime/Story/ModelView.cs, Assets/Skycraft/Runtime/Story/PartGallery.cs, Assets/Skycraft/Runtime/Story/LearningCards.cs, Assets/Skycraft/Runtime/Story/VisitorGallery.cs, Assets/Skycraft/Runtime/Story/KnowledgeJournal.cs | SKY-P-A02-r02 | — |
 | P-A03 | پرزہ | Stringer/longitudinal member set • A03 | مکمل | Assets/Skycraft/Runtime/Story/ModelView.cs, Assets/Skycraft/Runtime/Story/PartGallery.cs, Assets/Skycraft/Runtime/Story/LearningCards.cs, Assets/Skycraft/Runtime/Story/VisitorGallery.cs, Assets/Skycraft/Runtime/Story/KnowledgeJournal.cs, Assets/Skycraft/Runtime/Story/DisplayCase.cs | SKY-P-A03-r02 | — |
-| P-A04 | پرزہ | Fuselage exterior panels • A04 | ادھورا | Assets/Skycraft/Runtime/Story/ModelView.cs | SKY-P-A04-r01 | مخصوص پہیلی، وضاحت، حرکتی مثال اور نصب شکل |
+| P-A04 | پرزہ | Fuselage exterior panels • A04 | مکمل | Assets/Skycraft/Runtime/Story/ModelView.cs, Assets/Skycraft/Runtime/Story/PartGallery.cs, Assets/Skycraft/Runtime/Story/LearningCards.cs, Assets/Skycraft/Runtime/Story/VisitorGallery.cs, Assets/Skycraft/Runtime/Story/KnowledgeJournal.cs, Assets/Skycraft/Runtime/Story/DisplayCase.cs | SKY-P-A04-r02 | — |
 | P-A05 | پرزہ | Cabin floor structure • A05 | ادھورا | Assets/Skycraft/Runtime/Story/ModelView.cs | SKY-P-A05-r01 | مخصوص پہیلی، وضاحت، حرکتی مثال اور نصب شکل |
 | P-A06 | پرزہ | Door/window frame set • A06 | ادھورا | Assets/Skycraft/Runtime/Story/ModelView.cs | SKY-P-A06-r01 | مخصوص پہیلی، وضاحت، حرکتی مثال اور نصب شکل |
 | P-B01 | پرزہ | Left wing structural carrier • B01 | ادھورا | Assets/Skycraft/Runtime/Story/ModelView.cs | SKY-P-B01-r01 | مخصوص پہیلی، وضاحت، حرکتی مثال اور نصب شکل |
@@ -995,3 +995,4 @@ flowchart LR
 - P-A01 · `SKY-P-A01-r02` · دھات گھر میں ڈھانچے اور آرائش کی پہیلی، وزن کی حرکت، ہلکا ماڈل اور جہاز پر نصب حلقے · 70/144 (48.61%) · نامکمل 74 · اگلا P-A02 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
 - P-A02 · `SKY-P-A02-r02` · گول خاکے سے درست سیکشن کا ملاپ، دھات گھر اور ڈائری میں حرکتی مثال، وضاحت اور جہاز پر تین عرضی حصے · 71/144 (49.31%) · نامکمل 73 · اگلا P-A03 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
 - P-A03 · `SKY-P-A03-r02` · لمبی اور چھوٹی پٹیوں کی ترتیب کی پہیلی، دھات گھر اور ڈائری میں حرکتی مثال، وضاحت اور جہاز کے دونوں طرف نصب پٹیاں · 72/144 (50.00%) · نامکمل 72 · اگلا P-A04 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
+- P-A04 · `SKY-P-A04-r02` · مواد کی تجربہ گاہ میں برابر حجم کے ایلومینیم اور فولاد کا متحرک ترازو، تہہ دار نمونہ، پہیلی اور جہاز پر نصب خم دار بیرونی پینل · 73/144 (50.69%) · نامکمل 71 · اگلا P-A05 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔

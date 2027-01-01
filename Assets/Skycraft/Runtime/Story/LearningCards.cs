@@ -39,6 +39,11 @@ namespace Skycraft
                 "Short rail","Long rail",
                 "The toy repeats a long and a short rail in pairs. Stringers run lengthwise to help the body resist bending.",
                 "Follow the two long side rails of a ladder from one end to the other."),
+            ["A04"]=new LessonCard("Materials Lab",true,
+                "The two metal samples have equal volume. Which has less mass?",
+                "Aluminum","Steel",
+                "Aluminum is less dense than steel, so an equal volume weighs less. A composite panel can share loads across its layers.",
+                "On a balance with equal arms, the lighter sample rises."),
             ["D01"]=new LessonCard("Gear Works",true,
                 "Bilal lowers the model onto two pads. Which symbol carries its weight?",
                 "↓  ╱ ╲  ━   Ground support","→  ≋   Air thrust",
@@ -158,6 +163,11 @@ namespace Skycraft
                 Readout(Properties[g,StoreSample(id)],s);
                 DrawWorkshop(id,g,0);
             }
+            else if(id=="A04")
+            {
+                Readout(PanelObservation(),s);
+                DrawWorkshop(id,g,1);
+            }
             else Readout(Demonstrations[g],s);
             CardQuiz(id,card,s,id);
         }
@@ -193,6 +203,12 @@ namespace Skycraft
                 {
                     if(option==2) answer=Say("درمیانی پٹی","Medium rail");
                     if(option==3) answer=Say("دو لمبی پٹیاں","Two long rails");
+                    chosen=ActionButton(answer,s);
+                }
+                else if(id=="A04")
+                {
+                    if(option==2) answer=Say("دونوں کی کمیت برابر ہے","Both have equal mass");
+                    if(option==3) answer=Say("ترازو سے فرق معلوم نہیں ہوتا","The balance shows no difference");
                     chosen=ActionButton(answer,s);
                 }
                 else chosen=ActionButton(answer,s);
