@@ -4,19 +4,27 @@ namespace Skycraft
     public sealed partial class SkySession
     {
         static readonly string[] Zones={"Fuselage","Wing","Tail and surfaces","Landing gear","Powerplant","Energy systems","Cockpit","Cabin"};
+        string RackCounts() => Say("موصول","Received")+" "+Number(State.received.Count)+"/48   "+
+            Say("نصب","Fitted")+" "+Number(State.fitted.Count)+"/48";
+
         void RackSummary(GUIStyle s)
         {
-            Readout(Say("موصول","Received")+" "+Number(State.received.Count)+"/48   "+
-                Say("نصب","Fitted")+" "+Number(State.fitted.Count)+"/48",s);
+            Readout(RackCounts(),s);
             var r=GUILayoutUtility.GetRect(100,132,GUILayout.ExpandWidth(true));
             if(Event.current.type!=EventType.Repaint) return;
             var c=r.center;
             Art.MapInk.Plane(c,55,Art.Paint.Slate);
             for(int g=0;g<8;g++)
             {
-                int fitted=GroupCount(g,State.fitted);
+                string group=((char)('A'+g)).ToString();
                 var pos=c+new Vector2(new[]{0,36,0,-22,0,20,0,-9}[g],new[]{0,12,42,22,-45,6,-18,10}[g]);
-                for(int j=0;j<6;j++) Fill(new Rect(pos.x+(j-3)*4,pos.y,3,5),j<fitted?Art.Paint.Gold:Art.Paint.Ink);
+                for(int j=0;j<6;j++)
+                {
+                    string id=group+"0"+(j+1);
+                    var color=State.fitted.Contains(id)?Art.Paint.Gold:
+                        State.received.Contains(id)?Art.Paint.Sky:Art.Paint.Ink;
+                    Fill(new Rect(pos.x+(j-3)*4,pos.y,3,5),color);
+                }
             }
         }
         void Inspection(GUIStyle s)
@@ -145,6 +153,7 @@ namespace Skycraft
             if(fitted)
             {
                 Readout("✓ "+Zones[target]+" · "+ZonePurpose(target),s);
+                Readout(RackCounts(),s);
                 return;
             }
             if(missedZone>=0)

@@ -16,6 +16,16 @@ namespace Skycraft
         Paints displayPaint;
         string displayId;
         bool installedView, wasFitted, lightCase;
+        bool compareBefore, displayFitted;
+        int displaySlot;
+
+        // Preview switches never change the saved rack or fitted IDs.
+        void SetFitPreview(bool before)
+        {
+            compareBefore=before;
+            exhibit.gameObject.SetActive(!before);
+            snapTime=before ? -10 : Time.unscaledTime;
+        }
         int lastDisplayFrame, caseChangedFrame, caseHandle;
         void EndCaseDrag()
         {
@@ -116,14 +126,14 @@ namespace Skycraft
             }
             turntable.localRotation = Quaternion.Euler(elevation,modelTurn,0);
             bool still = Option("reduce");
-            if (installedView)
+            if (wasFitted && !compareBefore)
             {
                 float t = still ? 1 : Mathf.SmoothStep(0,1,(Time.unscaledTime-snapTime)*2);
                 exhibit.localPosition = restingPoint + Vector3.down*(1-t)*.45f;
             }
             if (movingPart)
             {
-                float phase = still || installedView ? 0 : Time.unscaledTime*2.4f;
+                float phase = still || wasFitted ? 0 : Time.unscaledTime*2.4f;
                 AnimateSample(displayId,phase);
             }
         }
@@ -133,10 +143,23 @@ namespace Skycraft
             bool fitted = State.fitted.Contains(id);
             if (!display) CreateCase();
             lastDisplayFrame = Time.frameCount;
-            if (displayId!=id || wasFitted!=(installedView && fitted))
+            bool changed=displayId!=id || displaySlot!=Slot;
+            if(changed || displayFitted!=fitted)
+            {
+                installedView=fitted;
+                compareBefore=false;
+                if(changed)
+                {
+                    modelTurn=24;
+                    elevation=12;
+                    snapTime=-10;
+                }
+                displaySlot=Slot;
+                displayFitted=fitted;
+            }
+            if (changed || wasFitted!=(installedView && fitted))
             {
                 if (exhibit) { exhibit.parent.gameObject.SetActive(false); Destroy(exhibit.parent.gameObject); }
-                if (displayId!=id) { installedView=false; modelTurn=24; elevation=12; }
                 EndCaseDrag();
                 caseChangedFrame=Time.frameCount;
                 displayId=id;
@@ -152,6 +175,7 @@ namespace Skycraft
                     PlacePart(id);
                 }
                 restingPoint=exhibit.localPosition;
+                compareBefore=false;
             }
             float side=Mathf.Clamp(Screen.safeArea.height*.44f,128,440);
             Rect r=GUILayoutUtility.GetRect(side,side,GUILayout.ExpandWidth(true));
@@ -186,8 +210,21 @@ namespace Skycraft
             if(ActionButton("◎",style)) { modelTurn=0; elevation=0; }
             if(ActionButton("↷",style)) modelTurn+=30;
             GUILayout.EndHorizontal();
-            if(fitted && ActionButton(installedView?Say("صرف پرزہ","Part only"):Say("جہاز پر دیکھیں","View on aircraft"),style))
-                installedView=!installedView;
+            if(!fitted) return;
+            if(wasFitted)
+            {
+                Readout(id+" · "+(compareBefore?Say("نصب کرنے سے پہلے","Before fitting"):
+                    Say("نصب کرنے کے بعد","After fitting")),style);
+                GUILayout.BeginHorizontal();
+                if(ActionButton(Say("پہلے","Before"),style)) SetFitPreview(true);
+                if(ActionButton(Say("بعد میں","After"),style)) SetFitPreview(false);
+                GUILayout.EndHorizontal();
+            }
+            if(ActionButton(wasFitted?Say("صرف پرزہ","Part only"):Say("جہاز پر دیکھیں","View on aircraft"),style))
+            {
+                installedView=!wasFitted;
+                snapTime=-10;
+            }
         }
 
         void Trainer(Transform t)

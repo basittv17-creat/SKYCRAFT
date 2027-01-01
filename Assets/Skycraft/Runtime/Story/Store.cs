@@ -55,7 +55,8 @@ namespace Skycraft
             }
             GUILayout.BeginHorizontal();
             if(ActionButton("◀",s)) SelectStock(((char)('A'+(shelf+7)%8))+"01");
-            Readout(((char)('A'+shelf))+" · "+Number(GroupCount(shelf,State.received))+"/6",s);
+            Readout(((char)('A'+shelf))+" · "+Say("موصول","Received")+" "+Number(GroupCount(shelf,State.received))+"/6 · "+
+                Say("نصب","Fitted")+" "+Number(GroupCount(shelf,State.fitted))+"/6",s);
             if(ActionButton("▶",s)) SelectStock(((char)('A'+(shelf+1)%8))+"01");
             GUILayout.EndHorizontal();
             for(int i=1;i<=6;i++)

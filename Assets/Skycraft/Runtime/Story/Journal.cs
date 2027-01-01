@@ -33,7 +33,7 @@ namespace Skycraft
                 previewJob=-1;
             } }
             if(!Rtl) CloseBook();
-            Readout("SKYCRAFT   "+Number(State.received.Count)+"/48    "+Number(State.credits)+" SC",style);
+            Readout(RackCounts()+"   "+Number(State.credits)+" SC",style);
             if(Rtl) CloseBook();
             GUILayout.EndHorizontal();
             bookScroll=GUILayout.BeginScrollView(bookScroll);
