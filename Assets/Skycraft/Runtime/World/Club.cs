@@ -63,9 +63,9 @@ namespace Skycraft
             if(State.nextGate>0) RecoverGate(false);
         }
         string FinishKey=>"sky.finish."+Slot;
-        void LaunchClub(bool personal=false)
+        void LaunchClub(bool personal=false,bool freeFlight=false)
         {
-            course=personal;
+            course=personal && !freeFlight;
             cockpit=false;
             runway=walker.transform.position;
             riding="club";

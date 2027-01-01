@@ -142,7 +142,7 @@ namespace Skycraft
             Readout(card.Prompt,s);
             int attempts=retryFor==stamp?wrongAnswers:0;
             if(attempts>0) Readout("Zara · "+card.Reason,s);
-            if(ActionButton(Say("اشارہ","Hint"),s)) Caption(card.Example,4);
+            if(ActionButton(Say("اشارہ","Hint"),s)) { RememberHint(stamp); Caption(card.Example,4); }
             if(Difficulty==0) Readout(card.Example,s);
             int choices=Difficulty+2;
             int pos=IndexOfPart(id);
@@ -156,7 +156,11 @@ namespace Skycraft
                 if(attempts>=3 && correct) answer=Say("زارا کے ساتھ حل کریں","Solve with Zara")+" · "+answer;
                 if(!ActionButton(answer,s)) continue;
                 if(!correct) Mistake(stamp,card.Reason);
-                else if(RecordChange(()=>State.lessons.Add(stamp)))
+                else if(RecordChange(()=>
+                {
+                    State.lessons.Add(stamp);
+                    CompleteHint(stamp,id,attempts>0);
+                }))
                 {
                     retryFor=null;
                     Caption("✓ "+card.Reason,4);

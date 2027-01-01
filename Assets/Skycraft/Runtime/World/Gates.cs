@@ -154,9 +154,7 @@ namespace Skycraft
                     :PayOnce("flight",300,FinishCourse);
                 if(!saved) { RecoverGate(false); return; }
                 LandClub();
-                inspectionPage=InspectionPage.Journal;
-                bookScroll=Vector2.zero;
-                journal=true;
+                OpenFlightAlbum();
                 Caption(Say("ٹیم • واپسی مبارک، ایان!","Team · Welcome back, Ayan!"),4);
                 return;
             }

@@ -172,12 +172,31 @@ namespace Skycraft
             Readout(Say("رحیم • کاغذ پلٹ کر دیکھو۔","Rahim · Turn the paper over."),s);
         }
 
-        void ValleyPage(GUIStyle s)
+        void ValleyPage(GUIStyle s,bool compare=false)
         {
             Readout(Say("ہماری پہلی پرواز • پرانی وادی","Our first flight · The old valley"),s);
             var r=GUILayoutUtility.GetRect(100,TouchHeight*2,GUILayout.ExpandWidth(true));
             if(Event.current.type!=EventType.Repaint) return;
-            Fill(r,Paint.Sky);
+            DrawValley(r,false);
+            if(!compare || valleySplit<=0) return;
+            float width=r.width*valleySplit;
+            GUI.BeginGroup(new Rect(r.x,r.y,width,r.height));
+            DrawValley(new Rect(0,0,r.width,r.height),true);
+            GUI.EndGroup();
+            MapInk.Line(new Vector2(r.x+width,r.y),new Vector2(r.x+width,r.yMax),3,Paint.Gold);
+        }
+
+        void DrawValley(Rect r,bool today)
+        {
+            Fill(r,today?Paint.Sky:Paint.Sand);
+            if(today)
+            {
+                MapInk.Route(new Vector2(r.x+r.width*.26f,r.center.y-r.height*.15f),r.center);
+                MapInk.Route(r.center,new Vector2(r.x+r.width*.74f,r.center.y-r.height*.15f));
+                MapInk.Plane(r.center,Mathf.Min(r.height*.15f,r.width*.07f),Paint.Ink);
+                Fill(new Rect(r.x+r.width*.68f,r.y+r.height*.66f,r.width*.14f,r.height*.22f),Paint.Cream);
+                Fill(new Rect(r.x+r.width*.67f,r.y+r.height*.62f,r.width*.16f,r.height*.06f),Paint.Copper);
+            }
             MapInk.Line(new Vector2(r.x,r.y),new Vector2(r.center.x,r.yMax-5),8,Paint.Pine);
             MapInk.Line(new Vector2(r.xMax,r.y),new Vector2(r.center.x,r.yMax-5),8,Paint.Pine);
             for(int i=-1;i<=1;i++)
