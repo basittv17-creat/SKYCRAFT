@@ -10,6 +10,7 @@ namespace Skycraft
                 PortugueseWords160();
                 PortugueseWords240();
                 PortugueseWords320();
+                PortugueseWords400();
                 PortugueseWords80();
                 PortugueseLessonsA(); PortugueseLessonsB(); PortugueseLessonsC(); PortugueseLessonsD();
                 PortugueseLessonsE(); PortugueseLessonsF(); PortugueseLessonsG(); PortugueseLessonsH();
@@ -317,6 +318,91 @@ namespace Skycraft
                 words["Check both shape and count."]="Confira tanto o formato quanto a quantidade.";
                 words["Next clue · North Metal Works"]="Próxima pista · Metalúrgica do Norte";
                 words["Ayaan · Which route could carry two boxes together?"]="Ayaan · Qual rota poderia transportar duas caixas juntas?";
+            }
+
+
+            void PortugueseWords400()
+            {
+                words["Compare four offers"]="Compare quatro ofertas";
+                words["Mentor shuttle · Metal Works"]="Transporte do mentor · Metalúrgica";
+                words["Zara · The blue chest appears inside the frame too."]="Zara · O baú azul também aparece dentro da moldura.";
+                words["Deliver to rack"]="Entregar na prateleira";
+                words["Match the body zone"]="Associe à área da fuselagem";
+                words["Hina · Frame or decoration?"]="Hina · Estrutura ou decoração?";
+                words["Whole aircraft"]="Aeronave completa";
+                words["Close view"]="Visualização aproximada";
+                words["Before fitting"]="Antes da instalação";
+                words["After fitting"]="Depois da instalação";
+                words["Before"]="Antes";
+                words["After"]="Depois";
+                words["Part only"]="Somente a peça";
+                words["View on aircraft"]="Ver na aeronave";
+                words["Received"]="Recebido";
+                words["Fitted"]="Instalado";
+                words["Missing, received, fitted"]="Pendente, recebido, instalado";
+                words["Rahim’s virtual inspection"]="Inspeção virtual de Rahim";
+                words["Review"]="Revisão";
+                words["Reviews"]="Revisões";
+                words["Recover the journal page"]="Recuperar a página do diário";
+                words["Rahim’s virtual badge"]="Distintivo virtual de Rahim";
+                words["Training field"]="Campo de treinamento";
+                words["Correct the journal label ‘Wheels generate lift in flight.’ Which part should replace wheels?"]="Corrija a frase do diário: ‘As rodas geram sustentação durante o voo.’ Qual peça deve substituir as rodas?";
+                words["Wheels"]="Rodas";
+                words["Wings"]="Asas";
+                words["The body gives the aircraft its shape."]="A fuselagem dá forma à aeronave.";
+                words["Wings create lift as air moves past."]="As asas geram sustentação quando o ar passa por elas.";
+                words["The tail and moving surfaces help balance and steer."]="A cauda e as superfícies móveis ajudam a equilibrar e direcionar a aeronave.";
+                words["Landing gear supports the plane on the ground."]="O trem de pouso sustenta o avião no solo.";
+                words["The engine and propeller move the plane forward."]="O motor e a hélice impulsionam o avião para a frente.";
+                words["Energy systems store and supply energy."]="Os sistemas de energia armazenam e fornecem energia.";
+                words["Pilots read instruments and use controls here."]="Os pilotos leem os instrumentos e usam os comandos aqui.";
+                words["The cabin group includes seats, windows and accessories."]="O conjunto da cabine inclui assentos, janelas e acessórios.";
+                words["Match the gold symbol above the plane or choose a zone by name."]="Associe o símbolo dourado acima do avião ou escolha uma área pelo nome.";
+                words["Back to journal"]="Voltar ao diário";
+                words["Back to inspection"]="Voltar à inspeção";
+                words["Journal"]="Diário";
+                words["Knowledge journal and glossary"]="Diário de conhecimentos e glossário";
+                words["Virtual inspection"]="Inspeção virtual";
+                words["Resume free"]="Retomar exploração livre";
+                words["Job board"]="Quadro de tarefas";
+                words["First flight album"]="Álbum do primeiro voo";
+                words["First flight badge"]="Distintivo do primeiro voo";
+                words["Skip to results"]="Ir diretamente aos resultados";
+                words["Team · Welcome back, Ayaan!"]="Equipe · Bem-vindo de volta, Ayaan!";
+                words["Slide to compare the old photograph with today's valley."]="Deslize para comparar a fotografia antiga com o vale de hoje.";
+                words["Ayaan · There’s still room on this page!"]="Ayaan · Ainda há espaço nesta página!";
+                words["Turn the page"]="Virar a página";
+                words["Zara · Shall we fly to this island next?"]="Zara · Que tal voarmos para esta ilha em seguida?";
+                words["Results"]="Resultados";
+                words["Karakoram Flight Club · Team"]="Clube de Voo do Karakoram · Equipe";
+                words["Pilot"]="Piloto";
+                words["Maps"]="Mapas";
+                words["Mentoring"]="Orientação";
+                words["Science"]="Ciência";
+                words["Journal rescue"]="Resgate do diário";
+                words["Lessons"]="Lições";
+                words["First flight"]="Primeiro voo";
+                words["30s flight medal"]="Medalha de voo de 30 s";
+                words["Replay course"]="Repetir o percurso";
+                words["Free flight in my plane"]="Voo livre no meu avião";
+                words["Free world"]="Mundo livre";
+                words["Credits"]="Créditos";
+                words["Replay album"]="Rever o álbum";
+                words["Journey"]="Jornada";
+                words["No hint recorded."]="Nenhuma dica registrada.";
+                words["Last lesson with a hint"]="Última lição com dica";
+                words["The missing page"]="A página desaparecida";
+                words["Inspect the journal on the desk."]="Examine o diário sobre a mesa.";
+                words["Propeller"]="Hélice";
+                words["Which helps create lift?"]="O que ajuda a gerar sustentação?";
+                words["Which pushes air backwards?"]="O que empurra o ar para trás?";
+                words["Which supports weight on the ground?"]="O que sustenta o peso no solo?";
+                words["Zara: A page is missing. Three symbols remain."]="Zara: Falta uma página. Restam três símbolos.";
+                words["Hint"]="Dica";
+                words["Back to summary"]="Voltar ao resumo";
+                words["Index"]="Índice";
+                words["Parts"]="Peças";
+                words["Glossary"]="Glossário";
             }
 
             void PortugueseLessonsA()
