@@ -94,6 +94,91 @@ namespace Skycraft
 
 
 
+
+            void FrenchWords560()
+            {
+                words["Rahim · Turn the paper over."]="Rahim · Retournez le papier.";
+                words["Our first flight · The old valley"]="Notre premier vol · L'ancienne vallée";
+                words["Soft rain and thunder at the harbour"]="Pluie fine et tonnerre au port";
+                words[" · Extra challenge"]=" · Défi supplémentaire";
+                words["Rahim · Match three functions in sequence."]="Rahim · Associez trois fonctions dans l'ordre.";
+                words["Mehr · Compare two shipping plans for the same receipts."]="Mehr · Comparez deux plans d'expédition pour les mêmes reçus.";
+                words["Zara · Reflect three symbols including an arrow."]="Zara · Reflétez trois symboles, dont une flèche.";
+                words["Ayaan · Find the next two symbols in the fair puzzle."]="Ayaan · Trouvez les deux symboles suivants dans l'énigme de la foire.";
+                words["Rahim · Match the wing, wheel and propeller to their jobs."]="Rahim · Associez l'aile, la roue et l'hélice à leurs fonctions.";
+                words["Mehr · Send one box plus two more in a single trip."]="Mehr · Envoyez une caisse et deux autres en un seul trajet.";
+                words["Zara · Find two identical reflections in the vertical mirror."]="Zara · Trouvez deux reflets identiques dans le miroir vertical.";
+                words["Ayaan · The fair host invites you to the pretend vault. Complete the pattern."]="Ayaan · L'hôte de la foire vous invite dans le coffre fictif. Complétez le motif.";
+                words["Mehr · Look around before deciding."]="Mehr · Regardez autour de vous avant de décider.";
+                words["Preview"]="Aperçu";
+                words["About one minute · 0 SC · Choose another offer or explore freely."]="Environ une minute · 0 SC · Choisissez une autre offre ou explorez librement.";
+                words["Accepting pauses your current job."]="Accepter met votre tâche actuelle en pause.";
+                words["Accept"]="Accepter";
+                words["Not now"]="Pas maintenant";
+                words["Got it · Show challenge"]="Compris · Afficher le défi";
+                words["Compare other offers"]="Comparer les autres offres";
+                words["Explore freely"]="Explorer librement";
+                words["Cancel and reset steps"]="Annuler et réinitialiser les étapes";
+                words[" · Star only, 0 SC"]=" · Étoile uniquement, 0 SC";
+                words["Ask Zara"]="Demander à Zara";
+                words["Wheel"]="Roue";
+                words["Seat"]="Siège";
+                words["Match in order: rolling on the ground, pushing air back, generating lift."]="Associez dans l'ordre : rouler au sol, pousser l'air vers l'arrière, produire de la portance.";
+                words["Start with wheels and end with wings."]="Commencez par les roues et terminez par les ailes.";
+                words["Which surface produces lift?"]="Quelle surface produit la portance ?";
+                words["Follow the airflow around the wing."]="Suivez le flux d'air autour de l'aile.";
+                words["Which part rolls along the runway?"]="Quelle pièce roule sur la piste ?";
+                words["The round wheel touches the ground."]="La roue ronde touche le sol.";
+                words["Which part spins to push air backward?"]="Quelle pièce tourne pour pousser l'air vers l'arrière ?";
+                words["The propeller blades spin."]="Les pales de l'hélice tournent.";
+                words["Slip A · 1 crate     Slip B · 2 crates"]="Bon A · 1 caisse     Bon B · 2 caisses";
+                words["Estimate only · Train 40 SC per trip plus 15 per crate. Combined cost and saving over two trips?"]="Estimation uniquement · Train : 40 SC par trajet plus 15 par caisse. Quel est le coût combiné et l'économie par rapport à deux trajets ?";
+                words["Both plans pay for three crates. Combining saves one fare."]="Les deux plans transportent trois caisses. Les regrouper permet d'économiser un trajet.";
+                words["How many crates are on both slips together?"]="Combien de caisses figurent au total sur les deux bons ?";
+                words["Add one and two."]="Additionnez un et deux.";
+                words["Mehr covers the fare. Dispatch all three in the smallest service that fits."]="Mehr prend le trajet en charge. Expédiez les trois caisses avec le plus petit service adapté.";
+                words["The bus takes two and the train takes four."]="Le bus en transporte deux et le train quatre.";
+                words["Choose the pair of identical mirror images."]="Choisissez la paire d'images miroir identiques.";
+                words["Reverse both the order and the arrow direction."]="Inversez à la fois l'ordre et la direction de la flèche.";
+                words["Repeat the four-symbol group."]="Répétez le groupe de quatre symboles.";
+                words["One circle, two triangles."]="Un cercle, deux triangles.";
+                words["Every invention starts with a question. You two can finish this story."]="Toute invention commence par une question. Vous deux pouvez terminer cette histoire.";
+                words["But where do we start?"]="Mais par où commencer ?";
+                words["Whose old journal is this?"]="À qui appartient cet ancien journal ?";
+                words["My teacher's. It tells us about the parts of a plane."]="C'est celui de mon professeur. Il nous parle des pièces d'un avion.";
+                words["Wait, a page is missing!"]="Attendez, il manque une page !";
+                words["Maybe the other pages hold a clue."]="Les autres pages contiennent peut-être un indice.";
+                words["Look at these three symbols first. Think together."]="Regardez d'abord ces trois symboles. Réfléchissez ensemble.";
+                words["Walk to the desk and inspect the journal."]="Allez jusqu'au bureau et examinez le journal.";
+                words["Skip"]="Passer";
+                words["Air flowing around a wing helps generate lift."]="L'air qui circule autour d'une aile aide à produire la portance.";
+                words["The propeller moves air backward for forward thrust."]="L'hélice propulse l'air vers l'arrière pour produire une poussée vers l'avant.";
+                words["The wheels support the plane on the ground."]="Les roues soutiennent l'avion au sol.";
+                words["Spaces"]="Emplacements";
+                words["Circle moving toward the box"]="Cercle se déplaçant vers la boîte";
+                words["Square moving away from the box"]="Carré s'éloignant de la boîte";
+                words["Available cards"]="Fiches disponibles";
+                words["Select a space, then a card. Tap a filled space to lift its card."]="Sélectionnez un emplacement, puis une fiche. Touchez un emplacement rempli pour retirer sa fiche.";
+                words["Reset cards"]="Réinitialiser les fiches";
+                words["Check matches"]="Vérifier les associations";
+                words["Parts store"]="Magasin de pièces";
+                words["Cargo"]="Cargaison";
+                words["On the rack"]="Sur l'étagère";
+                words["In cargo. Deliver to the rack to fit it."]="Dans la cargaison. Livrez-la à l'étagère pour l'installer.";
+                words["Complete the learning card first."]="Terminez d'abord la fiche pédagogique.";
+                words["Voucher for this part only"]="Bon valable uniquement pour cette pièce";
+                words["Deliver cargo to the rack first."]="Livrez d'abord la cargaison à l'étagère.";
+                words["Use the free voucher question above."]="Utilisez la question du bon gratuit ci-dessus.";
+                words["Group reward"]="Récompense de groupe";
+                words["Review order"]="Vérifier la commande";
+                words["Cancel order"]="Annuler la commande";
+                words["Confirm"]="Confirmer";
+                words["Support and bending"]="Support et flexion";
+                words["Wingspan"]="Envergure";
+                words["Roll and yaw"]="Roulis et lacet";
+                words["Wheels and friction"]="Roues et frottement";
+            }
+
             void FrenchWords480()
             {
                 words["Reminder"]="Rappel";
