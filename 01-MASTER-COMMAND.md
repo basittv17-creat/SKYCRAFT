@@ -13,7 +13,7 @@
 
 ## کوڈنگ کا حتمی طریقۂ کار • 2.2
 
-**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 137/144 یعنی 95.14% • آخری L13 • اگلا L14 • [رجسٹر](#ledger)
+**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 138/144 یعنی 95.83% • آخری L14 • اگلا L15 • [رجسٹر](#ledger)
 
 ### ہر نشست کا اصول
 
@@ -793,7 +793,7 @@ flowchart LR
 
 ## مرکزی رجسٹر • main
 
-**مکمل 137 | ادھورے 0 | باقی 7 | کل نامکمل 7 | اگلا L14**
+**مکمل 138 | ادھورے 0 | باقی 6 | کل نامکمل 6 | اگلا L15**
 
 ہر قطار کا درجہ باقی، ادھورا یا مکمل ہوگا۔ مکمل کام کے ثبوت کے لیے اصل سورس کا راستہ اور main کی منفرد کمیٹ کلید لازم ہیں۔
 
@@ -940,7 +940,7 @@ flowchart LR
 | L11 | زبان | ru Русский | مکمل | Assets/Skycraft/Runtime/Language/Packs/Russian.cs, Assets/Skycraft/Runtime/Language/Translation.cs, Assets/Skycraft/Runtime/Language/NativeText.cs, Assets/Skycraft/Runtime/Language/LanguagePicker.cs, Assets/Skycraft/Runtime/Language/Strings.cs | SKY-L11-r01 | 971 منفرد مشترکہ لغوی کلیدیں؛ 48/48 lessons؛ Russian pack/runtime mapping، Cyrillic/Ё Android glyph، language picker، UI/save fallback اور WorldLabels audit مکمل؛ کوئی duplicate/empty translation یا missing shared key نہیں |
 | L12 | زبان | ja 日本語 | مکمل | Assets/Skycraft/Runtime/Language/Translation.cs, Assets/Skycraft/Runtime/Language/NativeText.cs, Assets/Skycraft/Runtime/Language/Packs/Japanese.cs | SKY-L12-r01 | — |
 | L13 | زبان | ko 한국어 | مکمل | Assets/Skycraft/Runtime/Language/Translation.cs, Assets/Skycraft/Runtime/Language/NativeText.cs, Assets/Skycraft/Runtime/Language/Packs/Korean.cs | SKY-L13-r01 | — |
-| L14 | زبان | id Bahasa Indonesia | باقی | — | — | مکمل قطار |
+| L14 | زبان | id Bahasa Indonesia | مکمل | Assets/Skycraft/Runtime/Language/Translation.cs, Assets/Skycraft/Runtime/Language/NativeText.cs, Assets/Skycraft/Runtime/Language/Packs/Indonesian.cs | SKY-L14-r01 | — |
 | L15 | زبان | tr Türkçe | باقی | — | — | مکمل قطار |
 | L16 | زبان | fa فارسی | باقی | — | — | مکمل قطار |
 
@@ -1070,3 +1070,4 @@ flowchart LR
 - L09 · `SKY-L09-p10` · fr Français: مطالعہ خلاصہ، نمائش کی ہدایات، معائنہ سوالات اور تعلیمی جوابات شامل؛ 800/969 حوالہ کلیدیں اور دو fallback لیبل، باقی 169 حوالہ کلیدیں، 48 اسباق اور locale integration باقی · 132/144 (91.67%) · نامکمل 12 · اگلا L09 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
 - L12 · `SKY-L12-r01` · جاپانی مینو، مکالمے، نقشے، سرگرمیاں، کنٹرول، پیغامات، ڈائری اور 48 پرزوں کے اسباق · 136/144 (94.44%) · نامکمل 8 · اگلا L13 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
 - L13 · `SKY-L13-r01` · کوریائی مینو، مکالمے، نقشے، سرگرمیاں، کنٹرول، پیغامات، ڈائری اور 48 پرزوں کے اسباق · 137/144 (95.14%) · نامکمل 7 · اگلا L14 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
+- L14 · `SKY-L14-r01` · انڈونیشیائی مینو، مکالمے، نقشے، سرگرمیاں، کنٹرول، پیغامات، ڈائری اور 48 پرزوں کے اسباق · 138/144 (95.83%) · نامکمل 6 · اگلا L15 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
