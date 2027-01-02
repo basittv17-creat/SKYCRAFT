@@ -21,6 +21,7 @@ namespace Skycraft
             string sample=Names[index]+TextFor("continue",code)+(code switch
             {
                 "ur-PK"=>"پچڈڑژگںھہےٹکی۰۱۲۳۴۵۶۷۸۹",
+                "hi"=>"अआइईउऊऋएऐओऔकखगघचछजझटठडढणतथदधनपफबभमयरलवशषसह",
                 "ar"=>"أإآؤئيةى٠١٢٣٤٥٦٧٨٩",
                 "fa"=>"پچژگکی۰۱۲۳۴۵۶۷۸۹",
                 _=>""

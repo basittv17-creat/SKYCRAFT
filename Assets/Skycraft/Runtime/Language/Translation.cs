@@ -15,7 +15,8 @@ namespace Skycraft
             if(code==translationCode) return activeTranslation;
             activeTranslation=code switch
             {
-                "ar"=>new Translation(code),
+                "ar"=>new Translation(pack=>pack.Arabic()),
+                "hi"=>new Translation(pack=>pack.Hindi()),
                 _=>null
             };
             translationCode=code;
@@ -34,12 +35,9 @@ namespace Skycraft
             public readonly Dictionary<string,LessonCard> Cards=new Dictionary<string,LessonCard>(EnglishCards);
             public readonly Dictionary<string,StudyNote> Notes=new Dictionary<string,StudyNote>(StudyNotes);
 
-            public Translation(string code)
+            public Translation(System.Action<Translation> populate)
             {
-                switch(code)
-                {
-                    case "ar": Arabic(); break;
-                }
+                populate(this);
                 var names=new Dictionary<string,string>(Catalog.Parts.Count);
                 foreach(var part in Catalog.Parts) names.Add(part.Key,Word(part.Value));
                 Names=new ReadOnlyDictionary<string,string>(names);

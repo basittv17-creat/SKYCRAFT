@@ -4,7 +4,7 @@ namespace Skycraft
     {
         sealed partial class Translation
         {
-            void Arabic()
+            internal void Arabic()
             {
                 ArabicParts();
                 ArabicWords0();
