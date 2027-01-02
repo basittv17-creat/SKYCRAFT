@@ -156,6 +156,12 @@ namespace Skycraft
                 "The rough mat resists rolling more in this example. A brake also uses friction to slow a moving wheel, transferring some of its motion energy into heat.",
                 "Use the slider. Find the moment when one gold spoke stops while the other still turns.",
                 "They stop together","Both roll forever",board=>board.Resistance()),
+            ["D06"]=new LessonCard("Polymer Works",false,
+                "The gold sample bends around the bumps and stays in place. Which card matches its flexibility and grip?",
+                "Rubber tread · flexible and gripping","Polished metal · stiff and sliding",
+                "The rubber sample changes shape to follow the small bumps. That contact helps the tread grip. The metal sample keeps its shape.",
+                "Compare a rubber shoe sole pressing on a bumpy floor with a smooth metal plate.",
+                "Loose ribbon · flexible and sliding","Rigid toothed block · stiff and gripping",board=>board.Grip(),true),
         };
 
         static readonly string[,] Materials={

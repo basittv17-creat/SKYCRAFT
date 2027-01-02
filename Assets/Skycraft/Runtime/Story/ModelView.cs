@@ -486,16 +486,35 @@ namespace Skycraft
                     break;
                 }
                 case "D06":
-                    for(int i=-1;i<=1;i+=2)
+                {
+                    movingPart=DisplayNode(root,"Flexible tread",Vector3.zero);
+                    int blocks=lightCase?12:24;
+                    for(int n=0;n<3;n++)
                     {
-                        Ring(i*.64f,0,-.12f,.53f,.53f); Ring(i*.64f,0,.12f,.53f,.53f);
-                        for(int j=0;j<12;j++)
+                        bool front=n==2;
+                        var tire=DisplayNode(movingPart,"Tread ring",front
+                            ?new Vector3(0,.13f,-2.26f):new Vector3((2*n-1)*.94f,0,0));
+                        tire.localRotation=Quaternion.Euler(0,90,0);
+                        tire.localScale=Vector3.one*(front?.85f:1);
+                        for(int i=0;i<blocks;i++)
                         {
-                            float t=j*Mathf.PI/6;
-                            Bar(root,Paint.Slate,i*.64f+.53f*Mathf.Cos(t),.53f*Mathf.Sin(t),0,.22f,.29f,.27f,j*30);
+                            float a=i*2*Mathf.PI/blocks;
+                            Bar(tire,i==0?Paint.Gold:Paint.Slate,.34f*Mathf.Cos(a),.34f*Mathf.Sin(a),0,
+                                .182f,2.72f/blocks,.27f,i*360f/blocks);
+                            if(!lightCase && i%2==0)
+                                Bar(tire,Paint.Ink,.42f*Mathf.Cos(a),.42f*Mathf.Sin(a),0,.045f,.071f,.295f,i*360f/blocks);
                         }
+                        if(!wasFitted)
+                            Ellipsoid(root,Paint.Slate,tire.localPosition.x,tire.localPosition.y-(front?.398f:.47f),
+                                tire.localPosition.z,.22f,.017f,.39f);
+                    }
+                    if(!wasFitted)
+                    {
+                        movingPart.localPosition=Vector3.forward*.85f;
+                        for(int i=1;i<root.childCount;i++) root.GetChild(i).localPosition+=Vector3.forward*.85f;
                     }
                     break;
+                }
                 case "E01":
                     Beam(0,0,0,1.42f,1.05f,1);
                     for(int i=-1;i<=1;i+=2) Bar(root,Paint.Slate,i*.88f,0,0,.39f,.8f,.84f);

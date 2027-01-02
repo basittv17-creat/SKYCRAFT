@@ -13,7 +13,7 @@
 
 ## کوڈنگ کا حتمی طریقۂ کار • 2.2
 
-**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 91/144 یعنی 63.19% • آخری P-D05 • اگلا P-D06 • [رجسٹر](#ledger)
+**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 92/144 یعنی 63.89% • آخری P-D06 • اگلا P-E01 • [رجسٹر](#ledger)
 
 ### ہر نشست کا اصول
 
@@ -793,7 +793,7 @@ flowchart LR
 
 ## مرکزی رجسٹر • main
 
-**مکمل 91 | ادھورے 0 | باقی 53 | کل نامکمل 53 | اگلا P-D06**
+**مکمل 92 | ادھورے 0 | باقی 52 | کل نامکمل 52 | اگلا P-E01**
 
 ہر قطار کا درجہ باقی، ادھورا یا مکمل ہوگا۔ مکمل کام کے ثبوت کے لیے اصل سورس کا راستہ اور main کی منفرد کمیٹ کلید لازم ہیں۔
 
@@ -902,7 +902,7 @@ flowchart LR
 | P-D03 | پرزہ | Main wheel assemblies • D03 | مکمل | Assets/Skycraft/Runtime/Story/LearningCards.cs, Assets/Skycraft/Runtime/Story/ModelView.cs, Assets/Skycraft/Runtime/Story/PartGallery.cs, Assets/Skycraft/Runtime/Story/DisplayCase.cs, Assets/Skycraft/Runtime/Story/WheelsLessons.cs | SKY-P-D03-r01 | — |
 | P-D04 | پرزہ | Nose wheel assembly • D04 | مکمل | Assets/Skycraft/Runtime/Story/LearningCards.cs, Assets/Skycraft/Runtime/Story/ModelView.cs, Assets/Skycraft/Runtime/Story/PartGallery.cs, Assets/Skycraft/Runtime/Story/DisplayCase.cs, Assets/Skycraft/Runtime/Story/WheelsLessons.cs | SKY-P-D04-r01 | — |
 | P-D05 | پرزہ | Brake module • D05 | مکمل | Assets/Skycraft/Runtime/Story/LearningCards.cs, Assets/Skycraft/Runtime/Story/ModelView.cs, Assets/Skycraft/Runtime/Story/PartGallery.cs, Assets/Skycraft/Runtime/Story/DisplayCase.cs, Assets/Skycraft/Runtime/Story/WheelsLessons.cs | SKY-P-D05-r01 | — |
-| P-D06 | پرزہ | Tire set • D06 | باقی | — | — | مکمل قطار |
+| P-D06 | پرزہ | Tire set • D06 | مکمل | Assets/Skycraft/Runtime/Story/LearningCards.cs, Assets/Skycraft/Runtime/Story/ModelView.cs, Assets/Skycraft/Runtime/Story/PartGallery.cs, Assets/Skycraft/Runtime/Story/DisplayCase.cs, Assets/Skycraft/Runtime/Story/WheelsLessons.cs | SKY-P-D06-r01 | — |
 | P-E01 | پرزہ | Sealed piston engine unit • E01 | باقی | — | — | مکمل قطار |
 | P-E02 | پرزہ | Propeller unit • E02 | باقی | — | — | مکمل قطار |
 | P-E03 | پرزہ | Engine mount module • E03 | باقی | — | — | مکمل قطار |
@@ -1014,3 +1014,4 @@ flowchart LR
 - P-D03 · `SKY-P-D03-r01` · Main wheel assemblies • D03 · 89/144 (61.81%) · نامکمل 55 · اگلا P-D04 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
 - P-D04 · `SKY-P-D04-r01` · Nose wheel assembly • D04 · 90/144 (62.50%) · نامکمل 54 · اگلا P-D05 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
 - P-D05 · `SKY-P-D05-r01` · Brake module • D05 · 91/144 (63.19%) · نامکمل 53 · اگلا P-D06 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
+- P-D06 · `SKY-P-D06-r01` · Tire set • D06 · 92/144 (63.89%) · نامکمل 52 · اگلا P-E01 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔

@@ -89,6 +89,26 @@ namespace Skycraft
                     if(t>=stop) Stroke(x+1.87f,y-2.8f,x+1.87f,y-.2f,Paint.Sky,.42f);
                 }
             }
+
+            public void Grip()
+            {
+                float press=choice<0?Mathf.SmoothStep(0,1,t*1.6f):1;
+                bool flexible=choice<=0 || choice==2;
+                bool slips=choice==1 || choice==2;
+                Stroke(-9,2.25f,9,2.25f,Paint.Cream,.26f);
+                for(int i=-8;i<=8;i+=2) Stroke(i,2.2f,i,1.63f,Paint.Slate,.69f);
+                float y=-1.15f+2.12f*press;
+                float shift=slips?2:0;
+                for(int i=-5;i<5;i++)
+                {
+                    float notch=flexible?press*.65f:0;
+                    Stroke(i+shift,y+(i%2!=0?notch:0),i+1+shift,y+(i%2==0?notch:0),
+                        choice<0?Paint.Gold:Paint.Sky,.59f);
+                }
+                if(choice==3) for(int i=-5;i<=5;i+=2) Stroke(i,y,i,y+.9f,Paint.Sky,.46f);
+                if(slips) Arrow(-3,-2,4,-2);
+                else Arrow(0,-4,0,y-.97f);
+            }
         }
     }
 }

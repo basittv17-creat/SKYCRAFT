@@ -178,6 +178,7 @@ namespace Skycraft
                 if(id=="D03") { modelTurn=wasFitted?42:59; elevation=5; }
                 if(id=="D04") { modelTurn=wasFitted?66:22; elevation=wasFitted?0:12; }
                 if(id=="D05") { modelTurn=wasFitted?-67:28; elevation=wasFitted?-3:13; }
+                if(id=="D06") { modelTurn=wasFitted?47:34; elevation=wasFitted?9:32; }
                 if(id=="A06") modelTurn=wasFitted?70:24;
                 var set=DisplayNode(turntable,"Study",Vector3.zero);
                 exhibit=DisplayNode(set,id,Vector3.zero);
@@ -257,7 +258,7 @@ namespace Skycraft
             Ellipsoid(t,Paint.Sky,0,.36f,-.15f,1.44f,.055f,.34f);
             if(displayId!="C01") Ellipsoid(t,Paint.Sky,0,.08f,.94f,.56f,.055f,.2f);
             if(displayId!="C03") Ellipsoid(t,Paint.Cream,0,.25f,1,.045f,.35f,.24f);
-            if(displayId=="D04")
+            if(displayId=="D04" || displayId=="D06")
             {
                 Bar(t,Paint.Sea,0,-.313f,-.82f,.08f,.34f,.08f);
                 for(int side=-1;side<=1;side+=2)
@@ -270,7 +271,16 @@ namespace Skycraft
                 Disc(hub,Paint.Slate,0,0,0,.166f,.096f);
                 Disc(hub,Paint.Sky,0,0,0,.05f,.15f);
             }
-            if(displayId=="D03" || displayId=="D05")
+            if(displayId=="D06")
+                for(int i=-1;i<=1;i++)
+                {
+                    var rim=DisplayNode(t,"Exposed rim",i==0?new Vector3(0,-.66f,-.82f):
+                        new Vector3(.357f*i,-.71f,.04f));
+                    rim.localRotation=Quaternion.Euler(0,90,0);
+                    Disc(rim,Paint.Cream,0,0,0,i==0?.084f:.102f,.086f);
+                    Disc(rim,Paint.Sea,0,0,0,.045f,.12f);
+                }
+            if(displayId=="D03" || displayId=="D05" || displayId=="D06")
                 for(int side=-1;side<=1;side+=2)
                     Bar(t,Paint.Sea,side*.247f,-.46f,.04f,.065f,.56f,.07f,side*24);
             // B06 supplies both braces so the before view must leave them out.
