@@ -84,7 +84,7 @@ namespace Skycraft
 
         void LateUpdate()
         {
-            if(paused || !InWorld || !walker || Opening || framing || aligned || journal || localMap) return;
+            if(backgrounded || paused || !InWorld || !walker || Opening || framing || aligned || journal || localMap) return;
             EnsureCamera();
             if(salon) { StudioEye(); return; }
             SwipeCamera();

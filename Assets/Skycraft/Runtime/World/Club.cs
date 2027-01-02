@@ -66,6 +66,7 @@ namespace Skycraft
         string FinishKey=>"sky.finish."+Slot;
         void LaunchClub(bool personal=false,bool freeFlight=false)
         {
+            personalFlight=personal;
             course=personal && !freeFlight;
             cockpit=false;
             runway=walker.transform.position;

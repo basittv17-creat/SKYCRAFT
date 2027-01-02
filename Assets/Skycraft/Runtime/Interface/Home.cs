@@ -87,6 +87,7 @@ namespace Skycraft
             switch(View)
             {
                 case Page.Home:
+                    SaveStatus(style);
                     if(Button(TextFor("roam"))) { listMode=false; View=Page.Destinations; }
                     if(Button(TextFor("story"))) { preferredHelp=Difficulty; View=Page.DifficultyChoice; menuScroll=Vector2.zero; }
                     if((State.storyStarted || State.arrivals.Count>0 || State.receipts.Count>0 || State.discoveries.Contains("exploring"))

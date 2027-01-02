@@ -98,10 +98,12 @@ namespace Skycraft
             landmark=null;
             Festival();
             ProjectFrame();
+            ResumeAfterLoad();
         }
 
         void Update()
         {
+            if(backgrounded) return;
             SampleFrames();
             GraphicsStep();
             PollBack();

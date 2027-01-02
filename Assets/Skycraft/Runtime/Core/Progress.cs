@@ -35,6 +35,8 @@ namespace Skycraft
         public List<string> cargo=new List<string>();
         public string region, actor, locale, vehicle, checkpoint, activeJob;
         public bool storyStarted, pageRecovered, firstFlight;
+        public string resumeRegion,resumeCard,resumeRide;
+        public bool resumeJournal,resumeCourse;
         public List<string> received, fitted, receipts, lessons, pausedJobs, discoveries;
         public List<string> jobBriefings=new List<string>();
         [Serializable]
@@ -121,6 +123,9 @@ namespace Skycraft
             if (credits < 0 || revision < 0) throw new InvalidDataException("Invalid ledger");
             album ??= new List<Frame>();
             arrivals ??= new List<Arrival>();
+            if(resumeRegion!=region) resumeJournal=resumeCourse=false;
+            if(!Catalog.Parts.ContainsKey(resumeCard??"")) resumeCard="";
+            if(!Catalog.Vehicles.ContainsKey(resumeRide??"")) resumeRide="";
             received = Unique(received, true);
             cargo = Unique(cargo,true);
             fitted = Unique(fitted, true);

@@ -11,6 +11,8 @@ namespace Skycraft
         public string SaveError { get; private set; }
         public bool Recovered { get; private set; }
         int latest = -1;
+        string migrationSource;
+        [Serializable] sealed class SaveHeader { public int version=0; }
         string PathFor(int slot, int copy) =>
             Path.Combine(Application.persistentDataPath, $"sky-{slot}-{copy}.sav");
 
@@ -26,6 +28,7 @@ namespace Skycraft
             if (Slot >= 0 && !Save()) return false;
             Progress best = null;
             int selected = -1;
+            string legacy=null;
             bool broken = false;
             for (int i = 0; i < 2; i++)
             {
@@ -41,6 +44,8 @@ namespace Skycraft
                     {
                         best = candidate;
                         selected = i;
+                        legacy=JsonUtility.FromJson<SaveHeader>(data.Substring(0,data.Length-4)).version<Progress.Schema
+                            ?file:null;
                     }
                 }
                 catch (NotSupportedException) { SaveError = "save.newer"; return false; }
@@ -63,6 +68,10 @@ namespace Skycraft
             State = best ?? Progress.Fresh();
             Slot = slot;
             latest = selected;
+            migrationSource=legacy;
+            savePending=false;
+            pendingRide=null;
+            restoreCourse=false;
             Recovered = broken;
             SaveError = null;
             PlayerPrefs.SetInt("sky.slot",slot);
@@ -83,11 +92,29 @@ namespace Skycraft
             string file = PathFor(Slot,target);
             string temporary = file + ".tmp";
             RememberArrival();
+            CaptureResume();
             long prior = State.revision;
             try
             {
                 State.revision = checked(prior + 1);
                 var data = Encoding.UTF8.GetBytes(JsonUtility.ToJson(State) + "\nEND");
+                long backupBytes=migrationSource==null?0:new FileInfo(migrationSource).Length;
+                if(!RoomFor(data.LongLength+backupBytes))
+                {
+                    State.revision=prior;
+                    SaveError="save.space";
+                    return false;
+                }
+                if(migrationSource!=null)
+                {
+                    string archive=PathFor(Slot,0)+".legacy";
+                    if(!File.Exists(archive))
+                    {
+                        File.Copy(migrationSource,archive+".tmp",true);
+                        File.Move(archive+".tmp",archive);
+                    }
+                    migrationSource=null;
+                }
                 using (var stream = new FileStream(temporary,FileMode.Create,FileAccess.Write,FileShare.None))
                 {
                     stream.Write(data,0,data.Length);
@@ -95,7 +122,9 @@ namespace Skycraft
                 }
                 if (File.Exists(file)) File.Delete(file);
                 File.Move(temporary,file);
+                // Only the older slot is replaced. A failed move leaves the latest copy intact.
                 latest = target;
+                savePending=false;
                 SaveError = null;
                 return true;
             }
@@ -103,12 +132,14 @@ namespace Skycraft
                 || ex is OverflowException)
             {
                 State.revision = prior;
-                SaveError = "save.write";
+                ReadSpace();
+                SaveError=StorageTight?"save.space":"save.write";
+                try { if(File.Exists(temporary)) File.Delete(temporary); }
+                catch(Exception cleanup) when(cleanup is IOException || cleanup is UnauthorizedAccessException)
+                { /* A later save reuses this private temporary file. */ }
                 return false;
             }
         }
 
-        void OnApplicationPause(bool paused) { if (paused && Current == this) Save(); }
-        void OnApplicationQuit() { if (Current == this) Save(); }
     }
 }

@@ -22,6 +22,8 @@ namespace Skycraft
                 "Perfil","Profil","Profil","Профиль","プロフィール","프로필","Profil","Profil","نمایه" },
             ["save.newer"] = new [] { "یہ سیو نئے ورژن کی ہے۔", "This save needs a newer version." },
             ["save.unreadable"] = new [] { "محفوظ ریکارڈ نہیں پڑھ سکے۔", "Unable to read this profile." },
+            ["save.space"] = new [] { "جگہ کم ہے۔ تبدیلی محفوظ نہیں ہوئی۔ جگہ خالی کرکے دوبارہ کوشش کریں۔",
+                "Not enough storage. The change was not saved. Free some space and retry." },
             ["save.write"] = new [] { "محفوظ نہیں ہوا۔ جگہ خالی کرکے دوبارہ کوشش کریں۔",
                 "Could not save. Free some space and retry." },
             ["roam"] = new [] { "آزاد سفر","Free roam","تجول حر","मुक्त यात्रा","মুক্ত ভ্রমণ","自由探索",

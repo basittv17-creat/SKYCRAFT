@@ -88,7 +88,7 @@ namespace Skycraft
                 }
                 if(ActionButton(Say("محفوظ کریں اور مینو کھولیں","Save and return to menu"),style))
                     ParkView();
-                if(SaveError!=null) Readout(TextFor(SaveError),style);
+                SaveStatus(style);
             }
             GUILayout.EndScrollView();
             GUILayout.EndArea();
@@ -131,8 +131,24 @@ namespace Skycraft
                 return;
             }
             bool job=!string.IsNullOrEmpty(State.activeJob);
+            bool same=State.resumeRegion==State.region;
+            bool book=same && State.resumeJournal;
+            bool flight=same && State.resumeCourse;
+            string part=State.resumeCard,vehicle=State.resumeRide;
             Enter(State.region,OpeningDue?Page.Story:Page.Explore);
-            if(InWorld && job) { journal=true; inspectionPage=InspectionPage.Journal; }
+            if(!InWorld || OpeningDue) return;
+            if(job || book)
+            {
+                journal=true;
+                inspectionPage=InspectionPage.Journal;
+                if(!job && Catalog.Parts.ContainsKey(part??"")) FocusInspection(part);
+            }
+            else if(same && (flight || !string.IsNullOrEmpty(vehicle)))
+            {
+                restoreCourse=flight;
+                pendingRide=vehicle;
+                if(!DistrictBusy) ResumeAfterLoad();
+            }
         }
 
         void CloseJournal()

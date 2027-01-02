@@ -13,7 +13,7 @@
 
 ## کوڈنگ کا حتمی طریقۂ کار • 2.2
 
-**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 123/144 یعنی 85.42% • آخری S075 • اگلا S076 • [رجسٹر](#ledger)
+**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 124/144 یعنی 86.11% • آخری S076 • اگلا L01 • [رجسٹر](#ledger)
 
 ### ہر نشست کا اصول
 
@@ -793,7 +793,7 @@ flowchart LR
 
 ## مرکزی رجسٹر • main
 
-**مکمل 123 | ادھورے 0 | باقی 21 | کل نامکمل 21 | اگلا S076**
+**مکمل 124 | ادھورے 0 | باقی 20 | کل نامکمل 20 | اگلا L01**
 
 ہر قطار کا درجہ باقی، ادھورا یا مکمل ہوگا۔ مکمل کام کے ثبوت کے لیے اصل سورس کا راستہ اور main کی منفرد کمیٹ کلید لازم ہیں۔
 
@@ -874,7 +874,7 @@ flowchart LR
 | S073 | موبائل | مقامی صلاحیت اور خودکار گرافکس | مکمل | Assets/Skycraft/Runtime/Core/DeviceProfile.cs, Assets/Skycraft/Runtime/Core/SkySession.cs, Assets/Skycraft/Runtime/Actors/ActorRig.cs, Assets/Skycraft/Runtime/Interface/FrontPorch.cs, Assets/Skycraft/Runtime/Interface/Home.cs, Assets/Skycraft/Runtime/Interface/Pause.cs, Assets/Skycraft/Runtime/Story/DisplayCase.cs, Assets/Skycraft/Runtime/Story/Opening.cs, Assets/Skycraft/Runtime/World/Climate.cs, Assets/Skycraft/Runtime/World/Landscape.cs, Assets/Skycraft/Runtime/World/Residents.cs, Assets/Skycraft/Runtime/World/Walking.cs, Assets/Plugins/Android/SkyDevice.java | SKY-S073-r01 | — |
 | S074 | موبائل | کم میموری، محدود ذخیرہ اور اشیا کا دوبارہ استعمال | مکمل | Assets/Skycraft/Runtime/Core/Memory.cs, Assets/Skycraft/Runtime/Core/DeviceProfile.cs, Assets/Skycraft/Runtime/Core/SkySession.cs, Assets/Skycraft/Runtime/Actors/ActorRig.cs, Assets/Skycraft/Runtime/Actors/RigResources.cs, Assets/Skycraft/Runtime/Art/ScenicForm.cs, Assets/Skycraft/Runtime/Interface/FrontPorch.cs, Assets/Skycraft/Runtime/Language/NativeText.cs, Assets/Skycraft/Runtime/Story/DisplayCase.cs, Assets/Skycraft/Runtime/World/Gates.cs, Assets/Skycraft/Runtime/World/Landscape.cs | SKY-S074-r01 | — |
 | S075 | موبائل | حرارت اور فریم وقت کے مطابق منظر کی تبدیلی | مکمل | Assets/Skycraft/Runtime/Core/Pacing.cs, Assets/Skycraft/Runtime/Core/DeviceProfile.cs, Assets/Skycraft/Runtime/Core/Memory.cs, Assets/Skycraft/Runtime/Actors/Acting.cs, Assets/Skycraft/Runtime/Art/ScenicForm.cs, Assets/Skycraft/Runtime/Sound/Soundscape.cs, Assets/Skycraft/Runtime/World/Residents.cs, Assets/Skycraft/Runtime/World/Walking.cs, Assets/Skycraft/Runtime/Interface/Pause.cs, Assets/Plugins/Android/SkyDevice.java | SKY-S075-r01 | — |
-| S076 | موبائل | ایپ پس منظر، کم جگہ اور محفوظ واپسی | باقی | — | — | مکمل قطار |
+| S076 | موبائل | ایپ پس منظر، کم جگہ اور محفوظ واپسی | مکمل | Assets/Skycraft/Runtime/Core/Lifecycle.cs, Assets/Skycraft/Runtime/Core/Profiles.cs, Assets/Skycraft/Runtime/Core/Progress.cs, Assets/Skycraft/Runtime/Interface/Home.cs, Assets/Skycraft/Runtime/Interface/Pause.cs, Assets/Skycraft/Runtime/Language/Strings.cs, Assets/Skycraft/Runtime/World/Walking.cs, Assets/Skycraft/Runtime/World/Follow.cs, Assets/Skycraft/Runtime/World/Tickets.cs, Assets/Skycraft/Runtime/World/Club.cs, Assets/Skycraft/Runtime/World/Gates.cs | SKY-S076-r01 | — |
 | S077 | مکمل ربط | آغاز سے ہر علاقے تک براہ راست ربط | باقی | — | — | مکمل قطار |
 | S078 | مکمل ربط | کسی بھی ترتیب میں پہلے حاصل شدہ پرزوں کی مطابقت | باقی | — | — | مکمل قطار |
 | S079 | مکمل ربط | آزاد سفر اور کہانی کے درمیان مشترک پیش رفت | باقی | — | — | مکمل قطار |
@@ -1046,3 +1046,4 @@ flowchart LR
 - S073 · `SKY-S073-r01` · مقامی صلاحیت اور خودکار گرافکس · 121/144 (84.03%) · نامکمل 23 · اگلا S074 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
 - S074 · `SKY-S074-r01` · کم میموری، محدود ذخیرہ اور اشیا کا دوبارہ استعمال · 122/144 (84.72%) · نامکمل 22 · اگلا S075 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
 - S075 · `SKY-S075-r01` · حرارت اور فریم وقت کے مطابق منظر کی تبدیلی · 123/144 (85.42%) · نامکمل 21 · اگلا S076 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
+- S076 · `SKY-S076-r01` · ایپ پس منظر، کم جگہ اور محفوظ واپسی · 124/144 (86.11%) · نامکمل 20 · اگلا L01 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔

@@ -163,9 +163,11 @@ namespace Skycraft
                     if(medalRun && courseSeconds<=30 && !State.receipts.Contains("flight.medal"))
                         State.receipts.Add("flight.medal");
                 }
+                finishingCourse=true;
                 bool saved=State.receipts.Contains("flight")
                     ?RecordChange(FinishCourse)
                     :PayOnce("flight",300,FinishCourse);
+                finishingCourse=false;
                 if(!saved) { RecoverGate(false); return; }
                 LandClub();
                 OpenFlightAlbum();

@@ -33,7 +33,7 @@ namespace Skycraft
                 return true;
             }
             State=Progress.Read(snapshot);
-            Caption(TextFor(SaveError),4);
+            Caption(TextFor(SaveError)+" "+Say("دوبارہ یہی عمل کریں۔","Repeat the action to try again."),5);
             return false;
         }
         void Unload()
