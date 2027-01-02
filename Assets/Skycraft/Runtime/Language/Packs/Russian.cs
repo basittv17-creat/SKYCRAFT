@@ -10,6 +10,7 @@ namespace Skycraft
                 RussianWords80();
                 RussianWords160();
                 RussianWords240();
+                RussianWords320();
             }
 
             void RussianWords0()
@@ -348,6 +349,91 @@ namespace Skycraft
                 words["Low"]="Низкий";
                 words["Balanced"]="Сбалансированный";
                 words["High"]="Высокий";
+            }
+
+
+            void RussianWords320()
+            {
+                words["Ultra"]="Ультра";
+                words["Active graphics"]="Активная графика";
+                words["FPS target"]="Целевой FPS";
+                words["Quality cap"]="Ограничение качества";
+                words["FPS cap"]="Ограничение FPS";
+                words["Recalibrate automatic graphics"]="Перенастроить автоматические параметры графики";
+                words["Retry saving current progress"]="Повторить сохранение текущего прогресса";
+                words["Current progress saved."]="Текущий прогресс сохранён.";
+                words["Storage is low. Free up space on this device. Your existing progress is kept."]="Недостаточно места. Освободи место на устройстве. Текущий прогресс сохранён.";
+                words["Recovered progress from the last intact copy."]="Прогресс восстановлен из последней неповреждённой копии.";
+                words["Progress saved. Using Lite graphics while memory is low."]="Прогресс сохранён. При нехватке памяти используются облегчённые настройки графики.";
+                words["Memory protection"]="Защита памяти";
+                words["Cooling down"]="Охлаждение";
+                words["Power saving"]="Энергосбережение";
+                words["Adjusted for frame pacing"]="Настроено для плавного вывода кадров";
+                words["Recent play"]="Недавняя игра";
+                words["FPS"]="FPS";
+                words["slow frames"]="Задержанные кадры";
+                words["Explorer"]="Исследователь";
+                words["Engineer"]="Инженер";
+                words["Expert"]="Эксперт";
+                words["Examples and two choices"]="Примеры и два варианта";
+                words["Three choices with a clue"]="Три варианта с подсказкой";
+                words["Two conditions and four choices"]="Два условия и четыре варианта";
+                words["Begin journey"]="Начать путешествие";
+                words["Settings"]="Настройки";
+                words["Parents · Optional updates"]="Родители · Дополнительные обновления";
+                words["All play is offline. A parent can check the Play Store for optional free updates."]="Игра полностью работает офлайн. Родитель может проверить наличие дополнительных бесплатных обновлений в Play Store.";
+                words["Lost? Return to the club"]="Заблудился? Вернись в клуб";
+                words["Club"]="Клуб";
+                words["Walk to pin"]="Идти к метке";
+                words["Learning counters"]="Счётчики обучения";
+                words["Leave your ride first."]="Сначала выйди из транспорта.";
+                words["Pause"]="Пауза";
+                words["Paused"]="Приостановлено";
+                words["Journal and paused jobs"]="Дневник и приостановленные задания";
+                words["Save and return to menu"]="Сохранить и вернуться в меню";
+                words["High contrast"]="Высокая контрастность";
+                words["Text size"]="Размер текста";
+                words["Scene brightness"]="Яркость сцены";
+                words["Restore reading defaults"]="Восстановить настройки чтения по умолчанию";
+                words["m"]="м";
+                words["Music"]="Музыка";
+                words["Ambience and movement"]="Окружение и движение";
+                words["Cues and buttons"]="Подсказки и кнопки";
+                words["Offline speech"]="Офлайн-озвучивание";
+                words["Checking installed voices"]="Проверка установленных голосов";
+                words["Offline voice unavailable. All cues are also shown on screen."]="Офлайн-голос недоступен. Все подсказки также отображаются на экране.";
+                words["Read aloud"]="Читать вслух";
+                words["Both windows face the mountain. Only the clear sample reveals its peak."]="Оба окна выходят на гору. Только прозрачный образец позволяет увидеть вершину.";
+                words["The fabric bends over the seat. Compare its edge with the gold mould."]="Ткань огибает сиденье. Сравни её край с золотой формой.";
+                words["Follow the bands on the toy seat. Both lead to the safety badge."]="Следуй по ремням на игрушечном сиденье. Оба ведут к знаку безопасности.";
+                words["The fresh air arrows travel through the grille into the cabin."]="Стрелки свежего воздуха проходят через решётку в кабину.";
+                words["Follow the small label from the blue chest to the bin with the matching shape."]="Следуй за маленькой этикеткой от синего ящика к контейнеру подходящей формы.";
+                words["Which sample reveals the peak?"]="Какой образец позволяет увидеть вершину?";
+                words["Which sample bends around the seat?"]="Какой образец огибает сиденье?";
+                words["What symbol appears between the bands?"]="Какой символ находится между ремнями?";
+                words["Where do the airflow arrows lead?"]="Куда ведут стрелки воздушного потока?";
+                words["Which bin matches the small label?"]="Какой контейнер соответствует маленькой этикетке?";
+                words["Clear window"]="Прозрачное окно";
+                words["Covered window"]="Закрытое окно";
+                words["Fabric"]="Ткань";
+                words["Glass"]="Стекло";
+                words["Check mark"]="Галочка";
+                words["Star"]="Звезда";
+                words["Into the cabin"]="В кабину";
+                words["Out of the cabin"]="Из кабины";
+                words["Diamond · small supplies"]="Ромб · мелкие принадлежности";
+                words["Triangle · large items"]="Треугольник · крупные детали";
+                words["Zara · A wing, three dots and a blue chest. The envelope has the same stamp!"]="Зара · Крыло, три точки и синий ящик. На конверте такая же печать!";
+                words["Rahim · How much will you have left after the fare?"]="Рахим · Сколько у тебя останется после оплаты проезда?";
+                words["Open Rahim’s envelope"]="Открыть конверт Рахима";
+                words["Zara · Walk across the square to Mehr or open her counter here."]="Зара · Пройди через площадь к Мехр или открой её стойку здесь.";
+                words["Counter"]="Стойка";
+                words["Mehr · Two receipts for one blue chest. Check more than the colour."]="Мехр · Две квитанции на один синий ящик. Проверь не только цвет.";
+                words["Blue wing"]="Синее крыло";
+                words["Blue bird"]="Синяя птица";
+                words["Check both shape and count."]="Проверь и форму, и количество.";
+                words["Next clue · North Metal Works"]="Следующая подсказка · Металлообрабатывающий завод «Север»";
+                words["Ayaan · Which route could carry two boxes together?"]="Аян · По какому маршруту можно перевезти две коробки вместе?";
             }
 
         }
