@@ -605,13 +605,24 @@ namespace Skycraft
                     break;
                 }
                 case "E06":
-                    for(int i=-1;i<=1;i+=2)
+                {
+                    Bar(root,Paint.Slate,0,0,.11f,2.26f,1.07f,.46f);
+                    for(int side=-1;side<=1;side+=2)
                     {
-                        Disc(root,i<0?Paint.Sea:Paint.Copper,i*.59f,0,0,.47f,1.28f);
-                        Disc(root,Paint.Ink,i*.59f,0,-.65f,.33f,.05f);
-                        Line3(i*.59f,0,0,i*.59f,0,i*1.13f);
+                        var ink=side<0?Paint.Sky:Paint.Copper;
+                        Disc(root,ink,side*.57f,0,-.18f,.45f,.22f);
+                        Disc(root,Paint.Ink,side*.57f,0,-.31f,.318f,.064f);
+                        if(!lightCase) Bar(root,ink,side*.57f,-.536f,.11f,.71f,.061f,.44f);
+                    }
+                    if(!wasFitted)
+                    {
+                        movingPart=DisplayNode(root,"Flow tokens",Vector3.zero);
+                        Disc(movingPart,Paint.Sky,-.57f,0,0,.131f,.11f);
+                        Bar(movingPart,Paint.Copper,.57f,0,0,.27f,.27f,.13f);
+                        Ellipsoid(root,Paint.Slate,0,-.67f,-.13f,1.1f,.021f,.44f);
                     }
                     break;
+                }
                 case "F01":
                     for(int i=-1;i<=1;i+=2) Ellipsoid(root,Paint.Sea,i*.59f,0,0,.52f,.45f,1);
                     break;

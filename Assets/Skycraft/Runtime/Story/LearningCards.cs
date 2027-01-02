@@ -11,9 +11,10 @@ namespace Skycraft
             public readonly string Site, Prompt, Correct, Contrast, Reason, Example;
             public readonly bool Second, IllustrateAnswers;
             public readonly string Third, Fourth;
+            public readonly SortingSet Sorting;
             public readonly System.Action<LessonBoard> Draw;
             public LessonCard(string site,bool second,string prompt,string correct,string contrast,string reason,string example,
-                string third=null,string fourth=null,System.Action<LessonBoard> draw=null,bool illustrateAnswers=false)
+                string third=null,string fourth=null,System.Action<LessonBoard> draw=null,bool illustrateAnswers=false,SortingSet sorting=null)
             {
                 Site=site;
                 Second=second;
@@ -26,6 +27,7 @@ namespace Skycraft
                 Fourth=fourth;
                 Draw=draw;
                 IllustrateAnswers=illustrateAnswers;
+                Sorting=sorting;
             }
         }
 
@@ -192,6 +194,14 @@ namespace Skycraft
                 "Both warm objects transfer heat to cooler surroundings. The heat leaves the objects at different rates. It does not disappear.",
                 "Imagine two warm cups cooling on a table. Start at each copper centre and follow the arrowheads.",
                 "Out only on the left","Out only on the right",board=>board.Cooling(),true),
+            ["E06"]=new LessonCard("Powerplant Museum · Flow cards",true,
+                "Place the two labels beside the matching arrows on the sealed exhibit. The circles are air and the squares are used gases.",
+                "Air in, gases out","Gases in, air out",
+                "The circles travel toward the exhibit, representing incoming air. The squares travel away, representing outgoing gases. They have separate labels.",
+                "Watch whether each symbol gets closer to the closed box or farther from it.",
+                "Both move in","Both move out",board=>board.Exchange(),
+                sorting:new SortingSet(new[]{"○  →  ▣","▣  →  □"},
+                    new[]{"Air enters","Gases leave","Air leaves","Gases enter"})),
         };
 
         static readonly string[,] Materials={
@@ -402,6 +412,7 @@ namespace Skycraft
             if(attempts>0) Readout("Zara · "+card.Reason,s);
             if(ActionButton(Say("اشارہ","Hint"),s)) { RememberHint(stamp); Caption(card.Example,4); }
             if(Difficulty==0) Readout(card.Example,s);
+            if(card.Sorting!=null) { SortTiles(id,stamp,card,s,attempts); return; }
             int choices=Difficulty+2;
             int pos=IndexOfPart(id);
             if(Difficulty==2) Readout("◇ "+Properties[WorkshopSite(id),card.Second?1:0],s);

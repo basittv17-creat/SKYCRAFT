@@ -98,6 +98,18 @@ namespace Skycraft
                     }
                 }
             }
+
+            public void Exchange()
+            {
+                Box(0,0,4,6,Paint.Cream,.51f);
+                Arrow(-9,-1,-3,-1,Paint.Sky);
+                Arrow(3,-1,9,-1,Paint.Copper);
+                for(int i=0;i<2;i++)
+                {
+                    Circle(-9+i*1.74f+4*t,1.15f,.56f,Paint.Sky);
+                    Box(3.15f+i*1.74f+4*t,1.15f,1,1,Paint.Copper);
+                }
+            }
         }
     }
 }
