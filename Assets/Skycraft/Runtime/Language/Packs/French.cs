@@ -95,6 +95,91 @@ namespace Skycraft
 
 
 
+
+            void FrenchWords640()
+            {
+                words["Fan and airflow"]="Ventilateur et flux d'air";
+                words["Heading indicator"]="Indicateur de cap";
+                words["Light and glazing"]="Lumière et vitrage";
+                words["Delivery budget"]="Budget de livraison";
+                words["The middle support shares the same load and shortens the unsupported span. The board bends less."]="Le support central partage la charge et réduit la portée sans appui. La planche se plie moins.";
+                words["Each tile has the same area. Adding tiles extends the span and increases the area of this rectangular wing."]="Chaque élément a la même surface. Ajouter des éléments augmente l'envergure et la surface de cette aile rectangulaire.";
+                words["Roll tilts the wings about the nose-to-tail axis. Yaw swings the nose sideways about the vertical axis."]="Le roulis incline les ailes autour de l'axe allant du nez à la queue. Le lacet fait pivoter le nez latéralement autour de l'axe vertical.";
+                words["Both runs start at the same speed. The carpet deforms under the wheels. Greater rolling resistance dissipates the toy’s energy sooner. This differs from the grip that prevents slipping."]="Les deux parcours commencent à la même vitesse. Le tapis se déforme sous les roues. Une résistance au roulement plus élevée dissipe plus tôt l'énergie du jouet. Cela diffère de l'adhérence qui empêche le glissement.";
+                words["The spinning blades push air. The moving air bends the loose ribbons."]="Les pales en rotation poussent l'air. L'air en mouvement fait plier les rubans libres.";
+                words["Both start with five tokens. One lamp uses two tokens in this interval. Two identical lamps use four, leaving one."]="Les deux commencent avec cinq jetons. Une lampe utilise deux jetons pendant cet intervalle. Deux lampes identiques en utilisent quatre, il en reste donc un.";
+                words["North stays at the top of this dial. Turning east moves the pointer right. The instrument reports the turn."]="Le nord reste en haut de ce cadran. Tourner vers l'est déplace l'aiguille vers la droite. L'instrument indique le changement de cap.";
+                words["Light from the scene passes through clear glass. An opaque curtain blocks that light and hides the view."]="La lumière du paysage traverse le verre transparent. Un rideau opaque bloque cette lumière et masque la vue.";
+                words["Both plans carry the same three crates. A shared trip removes one fixed fare while the per-crate cost stays the same."]="Les deux plans transportent les mêmes trois caisses. Un trajet partagé supprime un tarif fixe, tandis que le coût par caisse reste identique.";
+                words["Back"]="Retour";
+                words["Two supports   |   Three supports"]="Deux supports   |   Trois supports";
+                words["Four tiles   |   Six tiles"]="Quatre éléments   |   Six éléments";
+                words["Roll from front   |   Yaw from above"]="Roulis vu de face   |   Lacet vu de dessus";
+                words["Smooth floor   |   Soft carpet"]="Sol lisse   |   Tapis souple";
+                words["Fan off   |   Fan on"]="Ventilateur arrêté   |   Ventilateur en marche";
+                words["One lamp   |   Two lamps"]="Une lampe   |   Deux lampes";
+                words["North   |   Turning east"]="Nord   |   Virage vers l'est";
+                words["Glass   |   Curtain"]="Verre   |   Rideau";
+                words["Two trips   |   Shared trip"]="Deux trajets   |   Trajet partagé";
+                words["Step"]="Étape";
+                words["Estimate only · 15 SC per crate. No credits spent."]="Estimation uniquement · 15 SC par caisse. Aucun crédit n'est dépensé.";
+                words["Saving"]="Économie";
+                words["Why did this happen?"]="Pourquoi cela s'est-il produit ?";
+                words["Practise with a new example"]="Entraînez-vous avec un nouvel exemple";
+                words["Remove the middle support of a loaded shelf. What changes?"]="Retirez le support central d'une étagère chargée. Qu'est-ce qui change ?";
+                words["More bending"]="Plus de flexion";
+                words["Less bending"]="Moins de flexion";
+                words["The unsupported span grew"]="La portée sans appui a augmenté";
+                words["The books became heavier"]="Les livres sont devenus plus lourds";
+                words["Trim one tile from each tip of an eight-tile wing. How many remain?"]="Retirez un élément de chaque extrémité d'une aile composée de huit éléments. Combien en reste-t-il ?";
+                words["Six"]="Six";
+                words["Seven"]="Sept";
+                words["The two tips lost two tiles in total"]="Les deux extrémités ont perdu deux éléments au total";
+                words["Only one tip counts"]="Une seule extrémité compte";
+                words["The wings stay level as the nose swings left. Which motion is this?"]="Les ailes restent horizontales tandis que le nez tourne vers la gauche. De quel mouvement s'agit-il ?";
+                words["The model turned about its vertical axis"]="Le modèle a tourné autour de son axe vertical";
+                words["One wing rose"]="Une aile s'est élevée";
+                words["Start the same toy at the same speed on sand with greater rolling resistance than carpet. Where will it stop?"]="Lancez le même jouet à la même vitesse sur du sable, qui offre plus de résistance au roulement qu'un tapis. Où s'arrêtera-t-il ?";
+                words["Shorter distance than on carpet"]="À une distance plus courte que sur le tapis";
+                words["Farther than on carpet"]="Plus loin que sur le tapis";
+                words["More energy is lost per metre"]="Davantage d'énergie est dissipée par mètre";
+                words["The wheels generate energy"]="Les roues produisent de l'énergie";
+                words["Aim the fan away from a paper strip in still air. What happens after it settles?"]="Dirigez le ventilateur à l'opposé d'une bande de papier dans un air immobile. Que se passe-t-il lorsqu'elle se stabilise ?";
+                words["It hangs straight down"]="Elle pend verticalement";
+                words["It bends farther"]="Elle se courbe davantage";
+                words["The air stream misses the strip"]="Le flux d'air ne touche pas la bande";
+                words["The fan blows equally in every direction"]="Le ventilateur souffle de manière égale dans toutes les directions";
+                words["Three lights use two units each from a store of ten. How many remain?"]="Trois lampes utilisent chacune deux unités sur un stock de dix. Combien en reste-t-il ?";
+                words["Four"]="Quatre";
+                words["Eight"]="Huit";
+                words["Three lights use six units together"]="Les trois lampes utilisent six unités au total";
+                words["Only the first light uses energy"]="Seule la première lampe utilise de l'énergie";
+                words["North is up. Turn a quarter turn right from east. Where will the pointer point?"]="Le nord est en haut. Depuis l'est, tournez d'un quart de tour vers la droite. Où pointera l'aiguille ?";
+                words["Down"]="Vers le bas";
+                words["Up"]="Vers le haut";
+                words["The new heading is south"]="Le nouveau cap est le sud";
+                words["The new heading is north"]="Le nouveau cap est le nord";
+                words["Frosted glass scatters light passing through it. How will a distant tree appear?"]="Le verre dépoli diffuse la lumière qui le traverse. À quoi ressemblera un arbre éloigné ?";
+                words["Blurred"]="Flou";
+                words["Sharper"]="Plus net";
+                words["Light spreads in many directions"]="La lumière se disperse dans plusieurs directions";
+                words["All light is blocked"]="Toute la lumière est bloquée";
+                words["Each trip costs 20 SC plus 5 SC per crate. Send four crates in one trip instead of two. How much do you save?"]="Chaque trajet coûte 20 SC plus 5 SC par caisse. Envoyez quatre caisses en un seul trajet au lieu de deux. Combien économisez-vous ?";
+                words["20 SC"]="20 SC";
+                words["40 SC"]="40 SC";
+                words["Only one trip fee disappears"]="Un seul tarif de trajet est supprimé";
+                words["The crate charges disappear too"]="Les frais par caisse disparaissent aussi";
+                words["Remove reminder"]="Supprimer le rappel";
+                words["Remind me in the journal"]="Me le rappeler dans le journal";
+                words["Understood with help"]="Compris avec de l'aide";
+                words["Explained independently"]="Expliqué de manière autonome";
+                words["Unsaved · Retry save"]="Non enregistré · Réessayer l'enregistrement";
+                words["Practise again"]="S'entraîner à nouveau";
+                words["Read the hint and try again."]="Lisez l'indice et réessayez.";
+                words["Why?"]="Pourquoi ?";
+                words["Predict"]="Prédire";
+            }
+
             void FrenchWords560()
             {
                 words["Rahim · Turn the paper over."]="Rahim · Retournez le papier.";
