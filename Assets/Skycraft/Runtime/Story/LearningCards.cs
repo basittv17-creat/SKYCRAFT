@@ -162,6 +162,12 @@ namespace Skycraft
                 "The rubber sample changes shape to follow the small bumps. That contact helps the tread grip. The metal sample keeps its shape.",
                 "Compare a rubber shoe sole pressing on a bumpy floor with a smooth metal plate.",
                 "Loose ribbon · flexible and sliding","Rigid toothed block · stiff and gripping",board=>board.Grip(),true),
+            ["E01"]=new LessonCard("Rahim · Powerplant Museum",false,
+                "A gold energy token enters the sealed museum model. What useful change does the turning marker represent?",
+                "Stored energy becomes rotary motion","Rotation becomes a stored message",
+                "The engine converts some stored energy to mechanical motion that turns the propeller. Some energy also leaves as heat.",
+                "Find the short white mark on the hub. Follow it around the circle like the painted dot on a toy fan.",
+                "Heat becomes a direction signal","Stored energy becomes a new fuel supply",board=>board.Motor()),
         };
 
         static readonly string[,] Materials={

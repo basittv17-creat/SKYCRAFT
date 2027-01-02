@@ -179,6 +179,7 @@ namespace Skycraft
                 if(id=="D04") { modelTurn=wasFitted?66:22; elevation=wasFitted?0:12; }
                 if(id=="D05") { modelTurn=wasFitted?-67:28; elevation=wasFitted?-3:13; }
                 if(id=="D06") { modelTurn=wasFitted?47:34; elevation=wasFitted?9:32; }
+                if(id=="E01") { modelTurn=wasFitted?27:32; elevation=13; }
                 if(id=="A06") modelTurn=wasFitted?70:24;
                 var set=DisplayNode(turntable,"Study",Vector3.zero);
                 exhibit=DisplayNode(set,id,Vector3.zero);
