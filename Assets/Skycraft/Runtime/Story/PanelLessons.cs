@@ -1,0 +1,33 @@
+using UnityEngine;
+using Skycraft.Art;
+
+namespace Skycraft
+{
+    public sealed partial class SkySession
+    {
+        sealed partial class LessonBoard
+        {
+            public void Yoke()
+            {
+                float a=choice<0?.56f*Mathf.Sin(1.5f*Mathf.PI*t):-.56f;
+                float c=Mathf.Cos(a),s=Mathf.Sin(a);
+                Stroke(-5,0,-5,3.24f,Paint.Cream,.54f);
+                for(int i=-1;i<=1;i+=2)
+                {
+                    float x=-5+2.8f*i*c,y=2.8f*i*s;
+                    Stroke(-5,0,x,y,Paint.Gold,.58f);
+                    Stroke(x-s,y+c,x+s,y-c,Paint.Sea,.73f);
+                }
+                if(choice<=0) Bank(4.8f,0,4,a);
+                else if(choice==1)
+                {
+                    Stroke(2,1.38f,8,-1.38f,Paint.Cream,.94f);
+                    Stroke(2,1.38f,1.44f,0,Paint.Sea,.54f);
+                    Arrow(8,2,8,-.2f);
+                }
+                else if(choice==2) ToyAbove(5,0,.84f,.86f);
+                else Burst(5,0,3.13f,Paint.Gold);
+            }
+        }
+    }
+}

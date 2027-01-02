@@ -716,9 +716,20 @@ namespace Skycraft
                     break;
                 }
                 case "G01":
-                    Beam(0,-.22f,0,.17f,1.46f,.19f); Beam(0,.45f,0,1.52f,.15f,.19f);
-                    for(int i=-1;i<=1;i+=2) Bar(root,Paint.Slate,i*.76f,.64f,0,.21f,.62f,.26f);
+                {
+                    Bar(root,Paint.Sea,0,-.4f,0,.206f,1.14f,.25f);
+                    Bar(root,Paint.Slate,0,-.96f,0,.69f,.167f,.52f);
+                    movingPart=DisplayNode(root,"Yoke crossbar",new Vector3(0,.23f,-.13f));
+                    Bar(movingPart,Paint.Gold,0,0,0,1.65f,.16f,.18f);
+                    Disc(movingPart,Paint.Snow,0,0,-.11f,.191f,.126f);
+                    for(int i=-1;i<=1;i+=2)
+                    {
+                        Bar(movingPart,Paint.Sea,i*.79f,.137f,0,.232f,.76f,.284f);
+                        if(!lightCase) Disc(movingPart,Paint.Copper,i*.79f,.367f,-.14f,.071f,.042f);
+                    }
+                    if(!wasFitted) Ellipsoid(root,Paint.Slate,0,-1.07f,0,.67f,.019f,.43f);
                     break;
+                }
                 case "G02":
                     for(int i=-1;i<=1;i+=2) { Beam(i*.53f,0,0,.72f,1.29f,.17f); Beam(i*.53f,-.6f,-.18f,.75f,.1f,.4f); }
                     break;

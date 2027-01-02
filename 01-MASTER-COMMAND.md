@@ -13,7 +13,7 @@
 
 ## کوڈنگ کا حتمی طریقۂ کار • 2.2
 
-**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 104/144 یعنی 72.22% • آخری P-F06 • اگلا P-G01 • [رجسٹر](#ledger)
+**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 105/144 یعنی 72.92% • آخری P-G01 • اگلا P-G02 • [رجسٹر](#ledger)
 
 ### ہر نشست کا اصول
 
@@ -793,7 +793,7 @@ flowchart LR
 
 ## مرکزی رجسٹر • main
 
-**مکمل 104 | ادھورے 0 | باقی 40 | کل نامکمل 40 | اگلا P-G01**
+**مکمل 105 | ادھورے 0 | باقی 39 | کل نامکمل 39 | اگلا P-G02**
 
 ہر قطار کا درجہ باقی، ادھورا یا مکمل ہوگا۔ مکمل کام کے ثبوت کے لیے اصل سورس کا راستہ اور main کی منفرد کمیٹ کلید لازم ہیں۔
 
@@ -915,7 +915,7 @@ flowchart LR
 | P-F04 | پرزہ | Battery module • F04 | مکمل | Assets/Skycraft/Runtime/Story/LearningCards.cs, Assets/Skycraft/Runtime/Story/ModelView.cs, Assets/Skycraft/Runtime/Story/PartGallery.cs, Assets/Skycraft/Runtime/Story/DisplayCase.cs, Assets/Skycraft/Runtime/Story/EnergyLessons.cs | SKY-P-F04-r01 | — |
 | P-F05 | پرزہ | Charging module • F05 | مکمل | Assets/Skycraft/Runtime/Story/LearningCards.cs, Assets/Skycraft/Runtime/Story/ModelView.cs, Assets/Skycraft/Runtime/Story/PartGallery.cs, Assets/Skycraft/Runtime/Story/DisplayCase.cs, Assets/Skycraft/Runtime/Story/EnergyLessons.cs, Assets/Skycraft/Runtime/Story/SystemsExhibit.cs | SKY-P-F05-r01 | — |
 | P-F06 | پرزہ | Electrical distribution/wiring module • F06 | مکمل | Assets/Skycraft/Runtime/Story/LearningCards.cs, Assets/Skycraft/Runtime/Story/ModelView.cs, Assets/Skycraft/Runtime/Story/PartGallery.cs, Assets/Skycraft/Runtime/Story/DisplayCase.cs, Assets/Skycraft/Runtime/Story/EnergyLessons.cs | SKY-P-F06-r01 | — |
-| P-G01 | پرزہ | Control stick/yoke • G01 | باقی | — | — | مکمل قطار |
+| P-G01 | پرزہ | Control stick/yoke • G01 | مکمل | Assets/Skycraft/Runtime/Story/LearningCards.cs, Assets/Skycraft/Runtime/Story/ModelView.cs, Assets/Skycraft/Runtime/Story/PartGallery.cs, Assets/Skycraft/Runtime/Story/DisplayCase.cs, Assets/Skycraft/Runtime/Story/PanelLessons.cs | SKY-P-G01-r01 | — |
 | P-G02 | پرزہ | Pedal set • G02 | باقی | — | — | مکمل قطار |
 | P-G03 | پرزہ | Flight-control linkage module • G03 | باقی | — | — | مکمل قطار |
 | P-G04 | پرزہ | Engine-control console • G04 | باقی | — | — | مکمل قطار |
@@ -1027,3 +1027,4 @@ flowchart LR
 - P-F04 · `SKY-P-F04-r01` · Battery module • F04 · 102/144 (70.83%) · نامکمل 42 · اگلا P-F05 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
 - P-F05 · `SKY-P-F05-r01` · Charging module • F05 · 103/144 (71.53%) · نامکمل 41 · اگلا P-F06 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
 - P-F06 · `SKY-P-F06-r01` · Electrical distribution/wiring module • F06 · 104/144 (72.22%) · نامکمل 40 · اگلا P-G01 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
+- P-G01 · `SKY-P-G01-r01` · Control stick/yoke • G01 · 105/144 (72.92%) · نامکمل 39 · اگلا P-G02 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔

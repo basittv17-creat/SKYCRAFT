@@ -16,7 +16,8 @@ namespace Skycraft
         Paints displayPaint;
         string displayId;
         bool installedView, wasFitted, lightCase;
-        bool compareBefore, displayFitted;
+        bool compareBefore, displayFitted, caseZoom;
+        Transform studySet;
         int displaySlot;
 
         // Preview switches never change the saved rack or fitted IDs.
@@ -124,6 +125,9 @@ namespace Skycraft
                 ReleaseCase();
                 return;
             }
+            bool close=caseZoom && wasFitted;
+            displayCamera.orthographicSize=close?.67f:1.65f;
+            if(studySet) studySet.localPosition=close?-restingPoint:Vector3.zero;
             turntable.localRotation = Quaternion.Euler(elevation,modelTurn,0);
             bool still = Option("reduce");
             if (wasFitted && !compareBefore)
@@ -191,8 +195,10 @@ namespace Skycraft
                 if(id=="F04") { modelTurn=wasFitted?73:18; elevation=wasFitted?-7:19; }
                 if(id=="F05") { modelTurn=wasFitted?-78:25; elevation=wasFitted?-9:13; }
                 if(id=="F06") { modelTurn=wasFitted?-98:14; elevation=6; }
+                if(id=="G01") { modelTurn=wasFitted?152:23; elevation=wasFitted?21:16; }
                 if(id=="A06") modelTurn=wasFitted?70:24;
-                var set=DisplayNode(turntable,"Study",Vector3.zero);
+                caseZoom=false;
+                var set=studySet=DisplayNode(turntable,"Study",Vector3.zero);
                 exhibit=DisplayNode(set,id,Vector3.zero);
                 movingPart=null;
                 Sculpt(id,exhibit);
@@ -241,6 +247,8 @@ namespace Skycraft
             if(!fitted) return;
             if(wasFitted)
             {
+                if(ActionButton(caseZoom?Say("پورا جہاز","Whole aircraft"):Say("قریب سے دیکھیں","Close view"),style))
+                    caseZoom=!caseZoom;
                 Readout(id+" · "+(compareBefore?Say("نصب کرنے سے پہلے","Before fitting"):
                     Say("نصب کرنے کے بعد","After fitting")),style);
                 GUILayout.BeginHorizontal();
@@ -257,7 +265,8 @@ namespace Skycraft
 
         void Trainer(Transform t)
         {
-            if(displayId=="A05")
+            bool cockpit=displayId[0]=='G';
+            if(cockpit || displayId=="A05")
             {
                 // Keep the cabin open in both previews so the deck is visible.
                 Ellipsoid(t,Paint.Cream,0,0,-.86f,.22f,.23f,.34f);
@@ -266,8 +275,17 @@ namespace Skycraft
                     Bar(t,Paint.Cream,side*.21f,-.16f,0,.04f,.05f,1.44f);
             }
             else Ellipsoid(t,Paint.Cream,0,0,0,.26f,.28f,1.2f);
-            Ellipsoid(t,Paint.Sea,0,.16f,-.26f,.23f,.22f,.44f);
-            Ellipsoid(t,Paint.Sky,0,.36f,-.15f,1.44f,.055f,.34f);
+            if(cockpit)
+            {
+                Bar(t,Paint.Slate,0,-.171f,0,.42f,.052f,1.21f);
+                for(int side=-1;side<=1;side+=2)
+                    Ellipsoid(t,Paint.Sky,.86f*side,.36f,-.15f,.58f,.055f,.34f);
+            }
+            else
+            {
+                Ellipsoid(t,Paint.Sea,0,.16f,-.26f,.23f,.22f,.44f);
+                Ellipsoid(t,Paint.Sky,0,.36f,-.15f,1.44f,.055f,.34f);
+            }
             if(displayId!="C01") Ellipsoid(t,Paint.Sky,0,.08f,.94f,.56f,.055f,.2f);
             if(displayId!="C03") Ellipsoid(t,Paint.Cream,0,.25f,1,.045f,.35f,.24f);
             if(displayId=="D04" || displayId=="D06")

@@ -240,6 +240,12 @@ namespace Skycraft
                 "Star with sun","Moon with square",board=>board.Distribution(),
                 sorting:new SortingSet(new[]{"★ Star destination","☾ Moon destination"},
                     new[]{"★ Star token","☾ Moon token","☀ Sun token","□ Square token"})),
+            ["G01"]=new LessonCard("Zara · Aviation Learning Center",false,
+                "The simulator pairs a movement of the gold yoke with a change in the toy’s wings. Which two pictures go together?",
+                "Tilted yoke and banked wings","Tilted yoke and a rising nose",
+                "The virtual yoke sends an input. Here it requests roll, shown by one wing rising as the other drops. Pitch would tip the nose up or down.",
+                "Compare the slopes of the gold handle and the two wings, as if they were the hands of two clocks.",
+                "Tilted yoke and turning nose","Tilted yoke and brighter lamp",board=>board.Yoke(),true),
         };
 
         static readonly string[,] Materials={
