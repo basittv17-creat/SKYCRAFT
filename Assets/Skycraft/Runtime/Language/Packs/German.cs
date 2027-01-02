@@ -14,6 +14,7 @@ namespace Skycraft
                 GermanWords400();
                 GermanWords480();
                 GermanWords560();
+                GermanWords640();
             }
 
             void GermanWords0()
@@ -691,6 +692,91 @@ namespace Skycraft
                 words["Wingspan"]="Spannweite";
                 words["Roll and yaw"]="Rollen und Gieren";
                 words["Wheels and friction"]="Räder und Reibung";
+            }
+
+
+            void GermanWords640()
+            {
+                words["Fan and airflow"]="Ventilator und Luftstrom";
+                words["Heading indicator"]="Kursanzeige";
+                words["Light and glazing"]="Licht und Verglasung";
+                words["Delivery budget"]="Lieferbudget";
+                words["The middle support shares the same load and shortens the unsupported span. The board bends less."]="Die mittlere Stütze nimmt einen Teil derselben Last auf und verkürzt die freitragende Spannweite. Das Brett biegt sich weniger.";
+                words["Each tile has the same area. Adding tiles extends the span and increases the area of this rectangular wing."]="Jedes Segment hat die gleiche Fläche. Zusätzliche Segmente vergrößern die Spannweite und die Fläche dieses rechteckigen Flügels.";
+                words["Roll tilts the wings about the nose-to-tail axis. Yaw swings the nose sideways about the vertical axis."]="Beim Rollen neigen sich die Flügel um die Längsachse. Beim Gieren schwenkt die Nase seitlich um die Hochachse.";
+                words["Both runs start at the same speed. The carpet deforms under the wheels. Greater rolling resistance dissipates the toy’s energy sooner. This differs from the grip that prevents slipping."]="Beide Fahrten beginnen mit gleicher Geschwindigkeit. Der Teppich verformt sich unter den Rädern. Der höhere Rollwiderstand lässt die Energie des Spielzeugs schneller schwinden. Das unterscheidet sich von der Haftung, die ein Rutschen verhindert.";
+                words["The spinning blades push air. The moving air bends the loose ribbons."]="Die rotierenden Blätter drücken Luft. Die strömende Luft biegt die losen Bänder.";
+                words["Both start with five tokens. One lamp uses two tokens in this interval. Two identical lamps use four, leaving one."]="Beide beginnen mit fünf Plättchen. Eine Lampe verbraucht in diesem Zeitraum zwei. Zwei gleiche Lampen verbrauchen vier, sodass eins übrig bleibt.";
+                words["North stays at the top of this dial. Turning east moves the pointer right. The instrument reports the turn."]="Norden bleibt oben auf dieser Skala. Eine Drehung nach Osten bewegt den Zeiger nach rechts. Das Instrument zeigt die Drehung an.";
+                words["Light from the scene passes through clear glass. An opaque curtain blocks that light and hides the view."]="Licht aus der Szene fällt durch klares Glas. Ein undurchsichtiger Vorhang blockiert das Licht und verdeckt die Sicht.";
+                words["Both plans carry the same three crates. A shared trip removes one fixed fare while the per-crate cost stays the same."]="Beide Pläne transportieren dieselben drei Kisten. Eine gemeinsame Fahrt spart eine feste Fahrgebühr, während die Kosten pro Kiste gleich bleiben.";
+                words["Back"]="Zurück";
+                words["Two supports   |   Three supports"]="Zwei Stützen   |   Drei Stützen";
+                words["Four tiles   |   Six tiles"]="Vier Segmente   |   Sechs Segmente";
+                words["Roll from front   |   Yaw from above"]="Rollen von vorn   |   Gieren von oben";
+                words["Smooth floor   |   Soft carpet"]="Glatter Boden   |   Weicher Teppich";
+                words["Fan off   |   Fan on"]="Ventilator aus   |   Ventilator an";
+                words["One lamp   |   Two lamps"]="Eine Lampe   |   Zwei Lampen";
+                words["North   |   Turning east"]="Norden   |   Drehung nach Osten";
+                words["Glass   |   Curtain"]="Glas   |   Vorhang";
+                words["Two trips   |   Shared trip"]="Zwei Fahrten   |   Gemeinsame Fahrt";
+                words["Step"]="Schritt";
+                words["Estimate only · 15 SC per crate. No credits spent."]="Nur eine Schätzung · 15 SC pro Kiste. Es werden keine Credits ausgegeben.";
+                words["Saving"]="Ersparnis";
+                words["Why did this happen?"]="Warum ist das passiert?";
+                words["Practise with a new example"]="Übe mit einem neuen Beispiel";
+                words["Remove the middle support of a loaded shelf. What changes?"]="Entferne die mittlere Stütze eines beladenen Regals. Was ändert sich?";
+                words["More bending"]="Stärkere Biegung";
+                words["Less bending"]="Geringere Biegung";
+                words["The unsupported span grew"]="Die freitragende Spannweite wurde größer";
+                words["The books became heavier"]="Die Bücher wurden schwerer";
+                words["Trim one tile from each tip of an eight-tile wing. How many remain?"]="Entferne je ein Segment von jeder Spitze eines Flügels mit acht Segmenten. Wie viele bleiben übrig?";
+                words["Six"]="Sechs";
+                words["Seven"]="Sieben";
+                words["The two tips lost two tiles in total"]="An beiden Spitzen wurden insgesamt zwei Segmente entfernt";
+                words["Only one tip counts"]="Es zählt nur eine Spitze";
+                words["The wings stay level as the nose swings left. Which motion is this?"]="Die Flügel bleiben waagerecht, während die Nase nach links schwenkt. Um welche Bewegung handelt es sich?";
+                words["The model turned about its vertical axis"]="Das Modell drehte sich um seine Hochachse";
+                words["One wing rose"]="Ein Flügel hob sich";
+                words["Start the same toy at the same speed on sand with greater rolling resistance than carpet. Where will it stop?"]="Starte dasselbe Spielzeug mit gleicher Geschwindigkeit auf Sand, dessen Rollwiderstand größer ist als auf Teppich. Wo kommt es zum Stillstand?";
+                words["Shorter distance than on carpet"]="Eine kürzere Strecke als auf dem Teppich";
+                words["Farther than on carpet"]="Weiter als auf dem Teppich";
+                words["More energy is lost per metre"]="Pro Meter geht mehr Energie verloren";
+                words["The wheels generate energy"]="Die Räder erzeugen Energie";
+                words["Aim the fan away from a paper strip in still air. What happens after it settles?"]="Richte den Ventilator von einem Papierstreifen weg, während die Luft stillsteht. Was passiert, nachdem sich der Streifen beruhigt hat?";
+                words["It hangs straight down"]="Er hängt senkrecht nach unten";
+                words["It bends farther"]="Er biegt sich stärker";
+                words["The air stream misses the strip"]="Der Luftstrom trifft den Streifen nicht";
+                words["The fan blows equally in every direction"]="Der Ventilator bläst in alle Richtungen gleich stark";
+                words["Three lights use two units each from a store of ten. How many remain?"]="Drei Lampen verbrauchen jeweils zwei Einheiten aus einem Vorrat von zehn. Wie viele bleiben übrig?";
+                words["Four"]="Vier";
+                words["Eight"]="Acht";
+                words["Three lights use six units together"]="Drei Lampen verbrauchen zusammen sechs Einheiten";
+                words["Only the first light uses energy"]="Nur die erste Lampe verbraucht Energie";
+                words["North is up. Turn a quarter turn right from east. Where will the pointer point?"]="Norden liegt oben. Drehe vom Osten aus eine Vierteldrehung nach rechts. Wohin zeigt der Zeiger?";
+                words["Down"]="Unten";
+                words["Up"]="Oben";
+                words["The new heading is south"]="Der neue Kurs ist Süden";
+                words["The new heading is north"]="Der neue Kurs ist Norden";
+                words["Frosted glass scatters light passing through it. How will a distant tree appear?"]="Milchglas streut das hindurchfallende Licht. Wie erscheint ein weit entfernter Baum?";
+                words["Blurred"]="Verschwommen";
+                words["Sharper"]="Schärfer";
+                words["Light spreads in many directions"]="Licht breitet sich in viele Richtungen aus";
+                words["All light is blocked"]="Alles Licht wird blockiert";
+                words["Each trip costs 20 SC plus 5 SC per crate. Send four crates in one trip instead of two. How much do you save?"]="Jede Fahrt kostet 20 SC plus 5 SC pro Kiste. Wie viel sparst du, wenn du vier Kisten mit einer statt mit zwei Fahrten verschickst?";
+                words["20 SC"]="20 SC";
+                words["40 SC"]="40 SC";
+                words["Only one trip fee disappears"]="Nur eine Fahrtgebühr entfällt";
+                words["The crate charges disappear too"]="Auch die Gebühren pro Kiste entfallen";
+                words["Remove reminder"]="Erinnerung entfernen";
+                words["Remind me in the journal"]="Erinnere mich im Tagebuch";
+                words["Understood with help"]="Mit Hilfe verstanden";
+                words["Explained independently"]="Selbstständig erklärt";
+                words["Unsaved · Retry save"]="Nicht gespeichert · Erneut speichern";
+                words["Practise again"]="Erneut üben";
+                words["Read the hint and try again."]="Lies den Hinweis und versuche es erneut.";
+                words["Why?"]="Warum?";
+                words["Predict"]="Vorhersagen";
             }
 
         }
