@@ -431,8 +431,24 @@ namespace Skycraft
                     break;
                 }
                 case "D03":
-                    Beam(0,0,0,1.55f,.15f,.14f);
-                    Hub(-.76f,0,.57f); Hub(.76f,0,.57f); break;
+                {
+                    movingPart=DisplayNode(root,"Main wheels",Vector3.zero);
+                    for(int side=-1;side<=1;side+=2)
+                    {
+                        var wheel=DisplayNode(movingPart,"Main hub",Vector3.right*side*.94f);
+                        wheel.localRotation=Quaternion.Euler(0,90,0);
+                        Disc(wheel,Paint.Slate,0,0,0,.42f,.26f);
+                        for(int face=-1;face<=1;face+=2)
+                        {
+                            Disc(wheel,Paint.Snow,0,0,.14f*face,.29f,.03f);
+                            Disc(wheel,Paint.Sea,0,0,.17f*face,.097f,.05f);
+                            Bar(wheel,Paint.Gold,0,.18f,.166f*face,.052f,.16f,.024f);
+                            if(!lightCase) Bar(wheel,Paint.Copper,0,-.18f,.166f*face,.052f,.16f,.024f);
+                        }
+                        if(!wasFitted) Ellipsoid(root,Paint.Slate,side*.94f,-.46f,0,.19f,.023f,.48f);
+                    }
+                    break;
+                }
                 case "D04": Hub(0,0,.81f); Ring(0,0,-.22f,.6f,.6f); break;
                 case "D05":
                     Disc(root,Paint.Snow,0,0,0,.82f,.15f);

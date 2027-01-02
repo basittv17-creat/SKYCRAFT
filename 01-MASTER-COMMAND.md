@@ -13,7 +13,7 @@
 
 ## کوڈنگ کا حتمی طریقۂ کار • 2.2
 
-**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 88/144 یعنی 61.11% • آخری P-D02 • اگلا P-D03 • [رجسٹر](#ledger)
+**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 89/144 یعنی 61.81% • آخری P-D03 • اگلا P-D04 • [رجسٹر](#ledger)
 
 ### ہر نشست کا اصول
 
@@ -793,7 +793,7 @@ flowchart LR
 
 ## مرکزی رجسٹر • main
 
-**مکمل 88 | ادھورے 0 | باقی 56 | کل نامکمل 56 | اگلا P-D03**
+**مکمل 89 | ادھورے 0 | باقی 55 | کل نامکمل 55 | اگلا P-D04**
 
 ہر قطار کا درجہ باقی، ادھورا یا مکمل ہوگا۔ مکمل کام کے ثبوت کے لیے اصل سورس کا راستہ اور main کی منفرد کمیٹ کلید لازم ہیں۔
 
@@ -899,7 +899,7 @@ flowchart LR
 | P-C06 | پرزہ | Flap set • C06 | مکمل | Assets/Skycraft/Runtime/Story/LearningCards.cs, Assets/Skycraft/Runtime/Story/ModelView.cs, Assets/Skycraft/Runtime/Story/PartGallery.cs, Assets/Skycraft/Runtime/Story/DisplayCase.cs, Assets/Skycraft/Runtime/Story/TailLessons.cs | SKY-P-C06-r02 | — |
 | P-D01 | پرزہ | Main landing gear leg set • D01 | مکمل | Assets/Skycraft/Runtime/Core/SkySession.cs, Assets/Skycraft/Runtime/World/Walking.cs, Assets/Skycraft/Runtime/Story/ModelView.cs, Assets/Skycraft/Runtime/Story/PartGallery.cs, Assets/Skycraft/Runtime/Story/DisplayCase.cs, Assets/Skycraft/Runtime/Story/LearningCards.cs, Assets/Skycraft/Runtime/Story/Store.cs, Assets/Skycraft/Runtime/Story/Exhibits.cs, Assets/Skycraft/Runtime/Story/Fit.cs | SKY-P-D01-r01 | — |
 | P-D02 | پرزہ | Nose gear unit • D02 | مکمل | Assets/Skycraft/Runtime/Story/LearningCards.cs, Assets/Skycraft/Runtime/Story/ModelView.cs, Assets/Skycraft/Runtime/Story/PartGallery.cs, Assets/Skycraft/Runtime/Story/DisplayCase.cs, Assets/Skycraft/Runtime/Story/WheelsLessons.cs | SKY-P-D02-r01 | — |
-| P-D03 | پرزہ | Main wheel assemblies • D03 | باقی | — | — | مکمل قطار |
+| P-D03 | پرزہ | Main wheel assemblies • D03 | مکمل | Assets/Skycraft/Runtime/Story/LearningCards.cs, Assets/Skycraft/Runtime/Story/ModelView.cs, Assets/Skycraft/Runtime/Story/PartGallery.cs, Assets/Skycraft/Runtime/Story/DisplayCase.cs, Assets/Skycraft/Runtime/Story/WheelsLessons.cs | SKY-P-D03-r01 | — |
 | P-D04 | پرزہ | Nose wheel assembly • D04 | باقی | — | — | مکمل قطار |
 | P-D05 | پرزہ | Brake module • D05 | باقی | — | — | مکمل قطار |
 | P-D06 | پرزہ | Tire set • D06 | باقی | — | — | مکمل قطار |
@@ -1011,3 +1011,4 @@ flowchart LR
 - P-C05 · `SKY-P-C05-r02` · Aileron set • C05 · 86/144 (59.72%) · نامکمل 58 · اگلا P-C06 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
 - P-C06 · `SKY-P-C06-r02` · Flap set • C06 · 87/144 (60.42%) · نامکمل 57 · اگلا P-D02 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
 - P-D02 · `SKY-P-D02-r01` · Nose gear unit • D02 · 88/144 (61.11%) · نامکمل 56 · اگلا P-D03 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
+- P-D03 · `SKY-P-D03-r01` · Main wheel assemblies • D03 · 89/144 (61.81%) · نامکمل 55 · اگلا P-D04 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔

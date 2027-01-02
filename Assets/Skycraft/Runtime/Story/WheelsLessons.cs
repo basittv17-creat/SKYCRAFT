@@ -30,6 +30,28 @@ namespace Skycraft
                     if(choice<0) Arrow(6-2*t,1.6f,2,1.6f);
                 }
             }
+
+            void Spokes(float x,float y,float radius,float spin,Paint p)
+            {
+                Circle(x,y,radius,p,.43f);
+                for(int i=0;i<3;i++)
+                {
+                    float a=spin+i*2*Mathf.PI/3;
+                    Stroke(x,y,x+radius*Mathf.Cos(a),y+radius*Mathf.Sin(a),p);
+                }
+            }
+
+            public void Pair()
+            {
+                Stroke(0,-4,0,4,Paint.Slate);
+                for(int side=-1;side<=1;side+=2)
+                {
+                    float r=choice==2 || (side>0 && choice==1)?1.46f:2.82f;
+                    float x=side>0 && choice==3?6.46f:side*4;
+                    Circle(side*4,0,3.23f,Paint.Gold,.14f);
+                    Spokes(x,0,r,side*(choice<0?t*4:0),Paint.Sky);
+                }
+            }
         }
     }
 }

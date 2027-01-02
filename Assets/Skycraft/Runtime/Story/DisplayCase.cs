@@ -175,6 +175,7 @@ namespace Skycraft
                 if(id=="C05") { modelTurn=168; elevation=39; }
                 if(id=="C06") { modelTurn=159; elevation=29; }
                 if(id=="D02") { modelTurn=wasFitted?44:10; elevation=1; }
+                if(id=="D03") { modelTurn=wasFitted?42:59; elevation=5; }
                 if(id=="A06") modelTurn=wasFitted?70:24;
                 var set=DisplayNode(turntable,"Study",Vector3.zero);
                 exhibit=DisplayNode(set,id,Vector3.zero);
@@ -254,6 +255,9 @@ namespace Skycraft
             Ellipsoid(t,Paint.Sky,0,.36f,-.15f,1.44f,.055f,.34f);
             if(displayId!="C01") Ellipsoid(t,Paint.Sky,0,.08f,.94f,.56f,.055f,.2f);
             if(displayId!="C03") Ellipsoid(t,Paint.Cream,0,.25f,1,.045f,.35f,.24f);
+            if(displayId=="D03")
+                for(int side=-1;side<=1;side+=2)
+                    Bar(t,Paint.Sea,side*.247f,-.46f,.04f,.065f,.56f,.07f,side*24);
             // B06 supplies both braces so the before view must leave them out.
             if(displayId=="B06") return;
             for(int i=-1;i<=1;i+=2)

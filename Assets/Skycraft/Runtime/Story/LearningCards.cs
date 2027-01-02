@@ -138,6 +138,12 @@ namespace Skycraft
                 "The fork surrounds a single wheel. From the front you see a narrow tread. The same wheel looks round from the side.",
                 "Look at the front wheel of a toy tricycle. Count the supports alongside it.",
                 "Two wheels set far apart","Solid post without a fork",board=>board.Fork(),true),
+            ["D03"]=new LessonCard("Bilal · Wheel Works",true,
+                "Which pair of main wheels fills both large rings and mirrors across the divider?",
+                "Two matching large wheels","One large and one small",
+                "Both main wheels must match the large guides and sit equally far from the divider. Their hubs rotate as the toy rolls along the ground.",
+                "Fold the picture at the centre. The large rims should meet exactly.",
+                "Two matching small wheels","Two large wheels with unequal spacing",board=>board.Pair(),true),
         };
 
         static readonly string[,] Materials={
