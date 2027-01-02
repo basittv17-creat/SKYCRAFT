@@ -793,7 +793,7 @@ flowchart LR
 
 ## مرکزی رجسٹر • main
 
-**مکمل 134 | ادھورے 1 | باقی 10 | کل نامکمل 10 | اگلا L11**
+**مکمل 135 | ادھورے 0 | باقی 9 | کل نامکمل 9 | اگلا L12**
 
 ہر قطار کا درجہ باقی، ادھورا یا مکمل ہوگا۔ مکمل کام کے ثبوت کے لیے اصل سورس کا راستہ اور main کی منفرد کمیٹ کلید لازم ہیں۔
 
@@ -937,7 +937,7 @@ flowchart LR
 | L08 | زبان | pt-BR Português (Brasil) | مکمل | Assets/Skycraft/Runtime/Language/Packs/PortugueseBrazil.cs, Assets/Skycraft/Runtime/Language/Translation.cs, Assets/Skycraft/Runtime/Language/NativeText.cs | SKY-L08-p14 | — |
 | L09 | زبان | fr Français | مکمل | Assets/Skycraft/Runtime/Language/Packs/French.cs, Assets/Skycraft/Runtime/Language/Translation.cs, Assets/Skycraft/Runtime/Language/NativeText.cs, Assets/Skycraft/Runtime/Language/LanguagePicker.cs, Assets/Skycraft/Runtime/Language/Strings.cs | SKY-L09-r01 | 971 منفرد مشترکہ لغوی کلیدیں؛ 48/48 lessons؛ French pack/runtime/Android glyph اور UI/save fallback مربوط؛ source coverage audit مکمل، duplicate registrations ختم |
 | L10 | زبان | de Deutsch | مکمل | Assets/Skycraft/Runtime/Language/Packs/German.cs, Assets/Skycraft/Runtime/Language/Translation.cs, Assets/Skycraft/Runtime/Language/NativeText.cs, Assets/Skycraft/Runtime/Language/LanguagePicker.cs, Assets/Skycraft/Runtime/Language/Strings.cs | SKY-L10-r01 | 971 منفرد مشترکہ لغوی کلیدیں؛ 48/48 lessons؛ German pack/runtime/Android glyph اور UI/save fallback مربوط؛ source coverage audit میں duplicate یا خالی ترجمہ نہیں، تمام lesson IDs اور entry point درست |
-| L11 | زبان | ru Русский | ادھورا | Assets/Skycraft/Runtime/Language/Packs/Russian.cs, Assets/Skycraft/Runtime/Language/Translation.cs, Assets/Skycraft/Runtime/Language/NativeText.cs, Assets/Skycraft/Runtime/Language/LanguagePicker.cs, Assets/Skycraft/Runtime/Language/Strings.cs | SKY-L11-p16 | 971 منفرد مشترکہ لغوی کلیدیں، 48/48 lessons، Russian pack entry point، runtime locale mapping، Android Cyrillic/Ё glyph check اور UI/save fallback مربوط؛ آخری source coverage audit باقی |
+| L11 | زبان | ru Русский | مکمل | Assets/Skycraft/Runtime/Language/Packs/Russian.cs, Assets/Skycraft/Runtime/Language/Translation.cs, Assets/Skycraft/Runtime/Language/NativeText.cs, Assets/Skycraft/Runtime/Language/LanguagePicker.cs, Assets/Skycraft/Runtime/Language/Strings.cs | SKY-L11-r01 | 971 منفرد مشترکہ لغوی کلیدیں؛ 48/48 lessons؛ Russian pack/runtime mapping، Cyrillic/Ё Android glyph، language picker، UI/save fallback اور WorldLabels audit مکمل؛ کوئی duplicate/empty translation یا missing shared key نہیں |
 | L12 | زبان | ja 日本語 | باقی | — | — | مکمل قطار |
 | L13 | زبان | ko 한국어 | باقی | — | — | مکمل قطار |
 | L14 | زبان | id Bahasa Indonesia | باقی | — | — | مکمل قطار |
