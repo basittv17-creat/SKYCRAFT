@@ -935,7 +935,7 @@ flowchart LR
 | L06 | زبان | zh-Hans 简体中文 | مکمل | Assets/Skycraft/Runtime/Language/Translation.cs, Assets/Skycraft/Runtime/Language/NativeText.cs, Assets/Skycraft/Runtime/Language/Packs/Chinese.cs | SKY-L06-r01 | — |
 | L07 | زبان | es Español | مکمل | Assets/Skycraft/Runtime/Language/Translation.cs, Assets/Skycraft/Runtime/Language/NativeText.cs, Assets/Skycraft/Runtime/Language/Packs/Spanish.cs | SKY-L07-r01 | — |
 | L08 | زبان | pt-BR Português (Brasil) | مکمل | Assets/Skycraft/Runtime/Language/Packs/PortugueseBrazil.cs, Assets/Skycraft/Runtime/Language/Translation.cs, Assets/Skycraft/Runtime/Language/NativeText.cs | SKY-L08-p14 | — |
-| L09 | زبان | fr Français | ادھورا | Assets/Skycraft/Runtime/Language/Packs/French.cs, Assets/Skycraft/Runtime/Language/Translation.cs, Assets/Skycraft/Runtime/Language/NativeText.cs | SKY-L09-p16 | 969/969 لغوی کلیدیں، 48/48 lessons، French pack entry point، runtime locale mapping، Android glyph check اور بنیادی UI/save fallback ترجمے مربوط؛ آخری source coverage audit باقی |
+| L09 | زبان | fr Français | مکمل | Assets/Skycraft/Runtime/Language/Packs/French.cs, Assets/Skycraft/Runtime/Language/Translation.cs, Assets/Skycraft/Runtime/Language/NativeText.cs, Assets/Skycraft/Runtime/Language/LanguagePicker.cs, Assets/Skycraft/Runtime/Language/Strings.cs | SKY-L09-r01 | 971 منفرد مشترکہ لغوی کلیدیں؛ 48/48 lessons؛ French pack/runtime/Android glyph اور UI/save fallback مربوط؛ source coverage audit مکمل، duplicate registrations ختم |
 | L10 | زبان | de Deutsch | باقی | — | — | مکمل قطار |
 | L11 | زبان | ru Русский | باقی | — | — | مکمل قطار |
 | L12 | زبان | ja 日本語 | باقی | — | — | مکمل قطار |
