@@ -168,6 +168,12 @@ namespace Skycraft
                 "The engine converts some stored energy to mechanical motion that turns the propeller. Some energy also leaves as heat.",
                 "Find the short white mark on the hub. Follow it around the circle like the painted dot on a toy fan.",
                 "Heat becomes a direction signal","Stored energy becomes a new fuel supply",board=>board.Motor()),
+            ["E02"]=new LessonCard("Wind exhibit · Propeller",false,
+                "Match the gold thrust arrow for the toy and the blue arrow for the air. The nose points right.",
+                "Toy forward, air backward","Toy backward, air forward",
+                "The spinning propeller pushes air backward. The air pushes the toy forward in return. That forward force is thrust.",
+                "Look at the gold hub on the nose. Compare its travel with the blue air streaks behind it.",
+                "Both forward","Both backward",board=>board.Thrust(),true),
         };
 
         static readonly string[,] Materials={

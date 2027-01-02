@@ -534,8 +534,21 @@ namespace Skycraft
                     break;
                 }
                 case "E02":
-                    for(int i=-1;i<=1;i+=2) Ellipsoid(root,Paint.Sky,i*.68f,0,0,.71f,.15f,.08f);
-                    Hub(0,0,.24f); break;
+                {
+                    movingPart=DisplayNode(root,"Propeller",Vector3.zero);
+                    for(int side=-1;side<=1;side+=2)
+                    {
+                        var blade=DisplayNode(movingPart,"Blade",new Vector3(side*.686f,0,0));
+                        blade.localRotation=Quaternion.Euler(side*19,0,0);
+                        Ellipsoid(blade,Paint.Sky,0,0,0,.712f,.167f,.047f);
+                        Ellipsoid(blade,Paint.Gold,side*.609f,0,0,.127f,.095f,.052f);
+                        if(!lightCase) Bar(blade,Paint.Snow,side*.46f,0,0,.082f,.23f,.079f);
+                    }
+                    Disc(movingPart,Paint.Sea,0,0,0,.256f,.33f);
+                    Ellipsoid(movingPart,Paint.Cream,0,0,-.17f,.219f,.219f,.32f);
+                    if(!wasFitted) Ellipsoid(root,Paint.Slate,0,-1.14f,0,1,.019f,.24f);
+                    break;
+                }
                 case "E03":
                     Frame(0,0,1.85f,1.42f);
                     for(int i=-1;i<=1;i+=2) Line3(i*.92f,.7f,0,0,0,-.8f);
