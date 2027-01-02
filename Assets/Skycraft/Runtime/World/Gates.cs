@@ -62,6 +62,7 @@ namespace Skycraft
             missedGate=false;
             gateArmed=true;
             GateScenery(i);
+            Signal(i==0?WorldSynth.Cue.Bridge:i==1?WorldSynth.Cue.Lake:WorldSynth.Cue.Workshop);
             Caption(Number(i+1)+" / 3 · "+GateName(i),3);
             for(int j=0;j<20;j++)
             {
@@ -132,6 +133,7 @@ namespace Skycraft
                 if(!gateArmed) return;
                 gateArmed=false;
                 missedGate=true;
+                Signal(WorldSynth.Cue.Retry);
                 if(++gateMisses>=2)
                 {
                     RecoverGate(true);
@@ -155,6 +157,7 @@ namespace Skycraft
                 if(!saved) { RecoverGate(false); return; }
                 LandClub();
                 OpenFlightAlbum();
+                Signal(WorldSynth.Cue.Finished);
                 Caption(Say("ٹیم • واپسی مبارک، ایان!","Team · Welcome back, Ayan!"),4);
                 return;
             }

@@ -157,6 +157,12 @@ namespace Skycraft
                 r.y+=u*.76f;
                 if(Departing)
                 {
+                    float progress=awaitingLaunch?0:Mathf.Clamp01(departure);
+                    var track=new Rect(safe.center.x-2*u,Screen.height-safe.yMax+1.3f*u,4*u,.19f*u);
+                    Fill(track,Paint.Slate);
+                    Fill(new Rect(track.x,track.y,progress*track.width,track.height),Paint.Gold);
+                    HudLabel(new Rect(track.x,track.yMax,track.width,.7f*u),
+                        Say("ہینگر کی تیاری","Hangar preparation")+" · "+Number(Mathf.RoundToInt(progress*100))+"%");
                     if(awaitingLaunch)
                     {
                         if(HudButton(r,Say("آغاز","Start"))) awaitingLaunch=false;

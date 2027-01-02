@@ -100,6 +100,7 @@ namespace Skycraft
                     if(Button(Say("والدین • اختیاری اپ ڈیٹ","Parents · Optional updates")))
                         Caption(Say("تمام کھیل آف لائن ہے۔ مفت اپ ڈیٹ کے لیے والدین پلے اسٹور دیکھ سکتے ہیں۔",
                             "All play is offline. A parent can check the Play Store for optional free updates."),5);
+                    SoundControls(style,u);
                     ControlsPanel(style,u);
                     Readout(Say("تحریر کا سائز","Text size"),style);
                     TextScale=GUILayout.HorizontalSlider(TextScale,.85f,1.6f,GUILayout.Height(u*.5f));

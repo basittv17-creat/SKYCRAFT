@@ -94,6 +94,8 @@ namespace Skycraft
 
         public void Render(float[] data)
         {
+            TakeSignal();
+            float effects=InterfaceLevel,music=MusicLevel;
             int trigger=Interlocked.Exchange(ref signal,0);
             if(trigger!=0) { active=(Event)trigger; age=0; accent=0; }
             float targetWind=Wind,targetRain=Rain,targetSurf=Surf,targetMachine=Machine;
@@ -126,7 +128,7 @@ namespace Skycraft
                     sample+=motor*(.068f*Osc(ref rotor,rate)+.034f*sine[((int)rotor*2)&1023]+.031f*wash);
                 sample+=Ground(n,mode,speed);
                 if(active!=0) sample+=Accent(n);
-                data[i]=Math.Max(-.8f,Math.Min(.8f,sample*level));
+                data[i]=Math.Max(-.8f,Math.Min(.8f,sample*level+MixSignals(effects,music)));
             }
         }
     }

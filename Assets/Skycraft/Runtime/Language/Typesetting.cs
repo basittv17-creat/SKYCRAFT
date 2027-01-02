@@ -73,7 +73,9 @@ namespace Skycraft
             options.CopyTo(sizing,0);
             float line=content.image?content.image.height:copy.CalcHeight(content,TextWidth);
             sizing[options.Length]=GUILayout.MinHeight(Mathf.Max(TouchHeight,line+12));
-            return GUILayout.Button(content,copy,sizing);
+            bool hit=GUILayout.Button(content,copy,sizing);
+            if(hit) Signal(WorldSynth.Cue.Tap);
+            return hit;
         }
 
         void Readout(string text,params GUILayoutOption[] options) =>
@@ -88,9 +90,9 @@ namespace Skycraft
         {
             style=BodyStyle(style??GUI.skin.button,true);
             var content=Lettering(text,style,box.width-12);
-            if(!content.image) return GUI.Button(box,content,style);
-            bool hit=GUI.Button(box,GUIContent.none,style);
-            DrawInk(box,content.image);
+            bool hit=GUI.Button(box,content.image?GUIContent.none:content,style);
+            if(hit) Signal(WorldSynth.Cue.Tap);
+            if(content.image) DrawInk(box,content.image);
             return hit;
         }
 

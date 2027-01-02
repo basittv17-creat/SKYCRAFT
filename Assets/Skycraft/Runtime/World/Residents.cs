@@ -74,6 +74,7 @@ namespace Skycraft
             listener.Expression=ActorRig.Mood.Thinking;
             listener.Pose=listener.Identity=="ayaan"?ActorRig.Gesture.Reflect:ActorRig.Gesture.Inspect;
             listener.Focus=from.transform;
+            Narrate(line);
             Caption(Catalog.People[from.Identity]+" · "+line,4);
             speechEnds=expires;
         }

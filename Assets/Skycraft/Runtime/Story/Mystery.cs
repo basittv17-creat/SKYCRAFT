@@ -32,6 +32,7 @@ namespace Skycraft
                 {
                     count++;
                     Readout(((char)('A'+i))+" · "+HarbourClue(i),s);
+                    if(i==4) ReadButton(HarbourClue(i),s);
                 }
             if(State.pageRecovered)
             {
@@ -123,7 +124,10 @@ namespace Skycraft
             }
             if(ActionButton(Say("مہر سے صندوق کھلوائیں","Ask Mehr to open the chest"),s))
                 if(RecordChange(()=>State.discoveries.Add("harbour.open")))
+                {
                     WorldSound(WorldSynth.Event.Chest);
+                    Caption("▣ → "+Say("صندوق کھل گیا","Chest opened"),3);
+                }
         }
 
         void DrawDepositSeal(int kind,bool overlay)

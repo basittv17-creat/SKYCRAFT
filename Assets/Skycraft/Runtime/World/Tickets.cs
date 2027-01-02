@@ -18,6 +18,7 @@ namespace Skycraft
         bool RecordChange(System.Action change)
         {
             var snapshot=JsonUtility.ToJson(State);
+            int stampsBefore=State.lessons.Count,visitsBefore=State.discoveries.Count;
             int rackBefore=State.received.Count, balanceBefore=State.credits;
             change();
             // All rack transfers settle with the triggering action, including bulk freight.
@@ -25,6 +26,8 @@ namespace Skycraft
             if(rackBefore!=State.received.Count || prior<balanceBefore) PostGroupRewards();
             if(Save())
             {
+                if(State.lessons.Count>stampsBefore || (visitingPart!=null && State.discoveries.Count>visitsBefore &&
+                    State.discoveries.Contains("visit."+visitingPart))) Signal(WorldSynth.Cue.Stamp);
                 if(State.credits>prior)
                     Caption(Say("گروپ مکمل","Group complete")+" +"+Number(State.credits-prior)+" SC",3);
                 return true;

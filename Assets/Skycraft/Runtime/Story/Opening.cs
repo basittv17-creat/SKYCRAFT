@@ -44,6 +44,7 @@ namespace Skycraft
                 if(line==2) WorldSound(WorldSynth.Event.Creak);
                 if(line==4) WorldSound(WorldSynth.Event.Paper);
                 shotNumber=line;
+                Narrate(Introduction(line));
                 lineStart=Time.unscaledTime;
             }
             bool inside=line>=2,still=Option("reduce") || SystemInfo.systemMemorySize<=1536;
@@ -81,6 +82,7 @@ namespace Skycraft
                 State.checkpoint="desk";
                 State.openingLine=0;
             })) return;
+            StopVoice();
             if(openingSet) Destroy(openingSet);
             walker.gameObject.SetActive(true);
             PlaceSafely(new Vector3(11,.09f,10.65f));

@@ -31,8 +31,12 @@ namespace Skycraft
                 Readout(Say("رحیم • سفر سے پہلے دیکھو کتنے کریڈٹ بچیں گے۔",
                     "Rahim · How much will you have left after the fare?"),s);
                 Readout("600 − 20 = 580 SC    ·    600 − 0 = 600 SC",s);
-                if(ActionButton(Say("رحیم کا لفافہ کھولیں","Open Rahim’s envelope")+" +600",s))
-                    PayOnce("grant",600,()=>State.checkpoint="mehr");
+                if(ActionButton("✉  "+Say("رحیم کا لفافہ کھولیں","Open Rahim’s envelope")+" +600",s) &&
+                    PayOnce("grant",600,()=>State.checkpoint="mehr"))
+                {
+                    Signal(WorldSynth.Cue.Mail);
+                    Caption("✉  ✓  +"+Number(600)+" SC",3);
+                }
                 return;
             }
             if(!State.receipts.Contains("mehr"))

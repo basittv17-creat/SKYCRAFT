@@ -55,14 +55,10 @@ namespace Skycraft
 
         void SoundStep()
         {
+            if(soundSlot!=Slot) { SetVolumes(); weatherCheck=nextCall=0; }
+            VoiceStep();
             if(!channel) OpenSound();
             if(synth==null) return;
-            if(soundSlot!=Slot)
-            {
-                soundSlot=Slot;
-                ambience=Mathf.Clamp01(PlayerPrefs.GetFloat("sky.ambience."+Slot,.62f));
-                weatherCheck=nextCall=0;
-            }
             bool playing=InWorld && !DistrictBusy;
             bool story=playing && Opening;
             bool harbour=playing && journal && currentPlace=="W2" && !State.pageRecovered &&
@@ -97,7 +93,11 @@ namespace Skycraft
                 nextCall=now+7.3f+2*Mathf.Sin(now);
                 WorldSound(DayPeriod==3?WorldSynth.Event.Creak:WorldSynth.Event.Bird);
             }
-            synth.Level=PickingLanguage?0:ambience*(story || speaker || harbour?.35f:1);
+            bool speaking=story || speaker || harbour || now<quietUntil;
+            synth.Level=PickingLanguage?0:ambience*(speaking?.35f:1);
+            synth.InterfaceLevel=effectLevel;
+            synth.MusicLevel=!PickingLanguage && (View==Page.Home || View==Page.Settings || View==Page.DifficultyChoice)
+                ?musicLevel*(speaking?.25f:1):0;
             synth.Rain=wet?1:0;
             synth.Wind=plane?.51f:playing || village?.199f:.055f;
             synth.Surf=water?.27f:playing && (currentPlace=="W2" || currentPlace=="W5" || currentPlace=="W6")?.132f:0;

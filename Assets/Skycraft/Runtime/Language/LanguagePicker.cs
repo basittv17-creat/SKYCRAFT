@@ -19,6 +19,7 @@ namespace Skycraft
 
         public void ShowLanguages()
         {
+            StopVoice(true);
             choosing = true;
             choice = Array.IndexOf(Codes,State.locale);
             if (choice < 0)

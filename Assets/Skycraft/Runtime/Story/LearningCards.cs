@@ -341,6 +341,7 @@ namespace Skycraft
         {
             if(retryFor!=key) { retryFor=key; wrongAnswers=0; }
             wrongAnswers++;
+            Signal(WorldSynth.Cue.Retry);
             Caption(explanation,4);
         }
 
@@ -480,6 +481,7 @@ namespace Skycraft
             const string id="A05";
             if(floorSlot!=Slot) { floorSlot=Slot; floorCrates=0; }
             Readout(card.Prompt,s);
+            ReadButton(card.Prompt+" "+FloorObservation(),s);
             Readout(FloorObservation(),s);
             DrawWorkshop(id,WorkshopSite(id),1,floorCrates);
             int right=0;
@@ -521,6 +523,19 @@ namespace Skycraft
         void CardQuiz(string id,LessonCard card,GUIStyle s,string stamp)
         {
             Readout(card.Prompt,s);
+            if(speechLevel>0 && voiceStatus==1)
+            {
+                string spoken=id+" · "+JournalIndex[id]+" · "+card.Prompt;
+                if(card.Sorting!=null)
+                    for(int i=0;i<card.Sorting.Targets.Length;i++) spoken+=" · "+card.Sorting.Targets[i];
+                else
+                {
+                    spoken+=" · "+card.Contrast+" · "+card.Correct;
+                    if(Difficulty>=1) spoken+=" · "+card.Third;
+                    if(Difficulty>=2) spoken+=" · "+card.Fourth;
+                }
+                ReadButton(spoken,s);
+            }
             if(card.Draw!=null) Demonstrate(stamp,card,s);
             int attempts=retryFor==stamp?wrongAnswers:0;
             if(attempts>0) Readout("Zara · "+card.Reason,s);
