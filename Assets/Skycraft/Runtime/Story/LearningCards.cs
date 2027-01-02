@@ -120,6 +120,12 @@ namespace Skycraft
                 "The nose swings to the right of the dotted line while the tail swings left. This turning motion is yaw, which the rudder helps control.",
                 "Follow the white nose from the top of the dotted line. The short gold strip sits at the other end.",
                 "Straight ahead","Back toward the tail",board=>board.Yaw(),true),
+            ["C05"]=new LessonCard("Learning Lab · Ailerons",false,
+                "Look straight at the toy. Which motion do the two gold surfaces help produce?",
+                "Roll · the wings bank","Pitch · the nose rises or falls",
+                "The wing tips move in opposite directions about the nose-to-tail axis. This is roll. Pitch and yaw change where the nose points up or sideways.",
+                "Hold your arms out like wings. Tilt one up and the other down while looking straight ahead.",
+                "Yaw · the nose swings sideways","Climb with wings level",board=>board.Roll()),
         };
 
         static readonly string[,] Materials={

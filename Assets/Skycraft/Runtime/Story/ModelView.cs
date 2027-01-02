@@ -382,7 +382,22 @@ namespace Skycraft
                     }
                     break;
                 }
-                case "C05": { for(int i=-1;i<=1;i+=2) Beam(i*.76f,i*.17f,0,1,.16f,.42f); break; }
+                case "C05":
+                {
+                    movingPart=DisplayNode(root,"Differential hinges",Vector3.zero);
+                    for(int i=0;i<2;i++)
+                    {
+                        int side=2*i-1;
+                        var flap=DisplayNode(movingPart,"Outboard panel",new Vector3(.96f*side,0,0));
+                        Bar(flap,Paint.Gold,0,0,.16f,.89f,.072f,.32f);
+                        Bar(flap,Paint.Sea,.34f*side,0,.16f,.11f,.08f,.32f);
+                        if(!lightCase)
+                            for(int pin=-1;pin<=1;pin+=2) Bar(flap,Paint.Cream,.26f*pin,0,0,.09f,.1f,.12f);
+                        if(!wasFitted) Ellipsoid(root,Paint.Sky,.91f*side,0,-.33f,.55f,.07f,.37f);
+                    }
+                    if(!wasFitted) Ellipsoid(root,Paint.Slate,0,-.31f,0,1.39f,.017f,.5f);
+                    break;
+                }
                 case "C06": { for(int j=-1;j<=1;j+=2) {Beam(j*.61f,0,0,1.05f,.09f,.66f);Beam(j*.61f,-.21f,.46f,1.05f,.07f,.26f);} break; }
                 case "D02":
                     Beam(0,.46f,0,.22f,1.15f,.24f);

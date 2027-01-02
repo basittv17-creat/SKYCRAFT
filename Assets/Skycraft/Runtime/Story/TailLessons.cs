@@ -10,7 +10,7 @@ namespace Skycraft
             public void Pitch()
             {
                 for(int i=-9;i<=8;i+=2) Stroke(i,0,i+1,0,Paint.Slate,.14f);
-                float angle=.44f*Mathf.Sin(2*Mathf.PI*t);
+                float angle=.44f*Mathf.Sin(1.5f*Mathf.PI*t);
                 float c=Mathf.Cos(angle),s=Mathf.Sin(angle);
                 void Side(float x,float y,float u,float v,Paint p,float w)=>
                     Stroke(c*x-s*y,s*x+c*y,c*u-s*v,s*u+c*v,p,w);
@@ -19,7 +19,7 @@ namespace Skycraft
                 Side(-5,0,-6,0,Paint.Snow,1.08f);
                 Side(-2,.04f,1,.04f,Paint.Cream,.45f);
                 Side(3.9f,0,5,-1.8f,Paint.Sky,.6f);
-                Side(4,0,6,.62f*Mathf.Sin(2*Mathf.PI*t),Paint.Gold,.49f);
+                Side(4,0,6,.62f*Mathf.Sin(1.5f*Mathf.PI*t),Paint.Gold,.49f);
                 Arrow(-8,0,-8,-3);
                 Arrow(-8,0,-8,3);
             }
@@ -67,6 +67,24 @@ namespace Skycraft
                 }
                 for(int n=-4;n<=4;n++) Stroke(0,n-.2f,0,n+.2f,Paint.Slate,.16f);
                 ToyAbove(0,0,1,.83f*Mathf.SmoothStep(0,1,t*1.45f));
+            }
+
+            void Bank(float x,float y,float span,float tilt)
+            {
+                float dx=span*Mathf.Cos(tilt),dy=span*Mathf.Sin(tilt);
+                Stroke(x-span,y,x+span,y,Paint.Slate,.14f);
+                Stroke(x-dx,y-dy,x+dx,y+dy,Paint.Sky,.64f);
+                Stroke(x,y,x+dy*.35f,y-dx*.35f,Paint.Cream,.37f);
+                for(int i=-1;i<=1;i+=2)
+                    Stroke(x+dx*i*.68f,y+dy*i*.68f,x+dx*i,y+dy*i,Paint.Gold,.73f);
+                Stroke(x-.22f,y,x+.22f,y,Paint.Snow,1.18f);
+            }
+
+            public void Roll()
+            {
+                Bank(0,0,7.6f,.47f*Mathf.Sin(t*Mathf.PI*1.5f));
+                Arrow(9,-1,9,1.9f);
+                Arrow(-9,1,-9,-1.9f);
             }
         }
     }
