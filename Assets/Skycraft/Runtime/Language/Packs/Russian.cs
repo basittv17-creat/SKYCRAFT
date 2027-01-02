@@ -7,6 +7,7 @@ namespace Skycraft
             internal void Russian()
             {
                 RussianWords0();
+                RussianWords80();
             }
 
             void RussianWords0()
@@ -92,6 +93,91 @@ namespace Skycraft
                 words["Holds fuel for later use"]="Хранит топливо для дальнейшего использования";
                 words["Supplies fuel to the engine"]="Подаёт топливо к двигателю";
             }
+
+            void RussianWords80()
+            {
+                words["Starts combustion in the sealed model"]="Запускает сгорание в герметичной модели";
+                words["Stores energy to supply electrical power"]="Накапливает энергию для питания электрических устройств";
+                words["Transfers energy to recharge the battery"]="Передаёт энергию для подзарядки аккумулятора";
+                words["Routes electrical power to different devices"]="Направляет электрическую энергию к различным устройствам";
+                words["Lets the pilot request pitch and roll changes"]="Позволяет пилоту задавать изменения тангажа и крена";
+                words["Let the pilot request a change in yaw"]="Позволяют пилоту задавать изменение рыскания";
+                words["Carry the pilot's inputs to moving control surfaces"]="Передают команды пилота подвижным поверхностям управления";
+                words["Lets the pilot request a change in engine power"]="Позволяет пилоту задавать изменение мощности двигателя";
+                words["Shows speed, altitude and how the aircraft is tilted"]="Показывает скорость, высоту и наклон самолёта";
+                words["Carries messages and helps the pilot find the way"]="Передаёт сообщения и помогает пилоту ориентироваться";
+                words["Let occupants see outside"]="Позволяют пассажирам видеть наружу";
+                words["Support the people on board"]="Поддерживают людей на борту";
+                words["Help keep people in their seats"]="Помогают удерживать людей на сиденьях";
+                words["Help others see and identify the aircraft"]="Помогают другим видеть и распознавать самолёт";
+                words["Shows how fresh air enters the cabin"]="Показывает, как свежий воздух поступает в кабину";
+                words["Contains approved small fasteners and protective finishing supplies"]="Содержит разрешённые мелкие крепёжные детали и защитные отделочные материалы";
+                words["North Metal Works"]="Металлообрабатывающий завод «Север»";
+                words["Aero Factory"]="Авиационный завод";
+                words["Wind balcony"]="Ветровая площадка";
+                words["Gear & Wheel Works"]="Мастерская шасси и колёс";
+                words["Powerplant Museum"]="Музей силовых установок";
+                words["Circuit Center"]="Центр электрических цепей";
+                words["Avionics Lab"]="Лаборатория авионики";
+                words["Cabin and supplies"]="Кабина и принадлежности";
+                words["A folded sheet resists bending better than a flat strip."]="Согнутый лист лучше сопротивляется изгибу, чем плоская полоса.";
+                words["Observe the air above and below a wing."]="Наблюдай за воздухом над крылом и под ним.";
+                words["Moving a surface changes how air pushes the model."]="Движение поверхности меняет то, как воздух воздействует на модель.";
+                words["A flexible tread changes shape where it touches the ground."]="Гибкий протектор меняет форму в месте контакта с землёй.";
+                words["The sealed model shows energy becoming motion and heat leaving the case."]="Герметичная модель показывает, как энергия превращается в движение, а тепло выходит из корпуса.";
+                words["Energy tokens power a lamp. A sensor reports the change in light."]="Энергетические жетоны питают лампу. Датчик сообщает об изменении яркости.";
+                words["A direction message travels from a dial to a display."]="Сообщение о направлении передаётся от переключателя на дисплей.";
+                words["Clear glazing lets light through. Woven fabric bends around a seat."]="Прозрачное остекление пропускает свет. Ткань облегает сиденье.";
+                words["Metal sheet"]="Листовой металл";
+                words["Fibre composite"]="Волокнистый композит";
+                words["Light sheet"]="Лёгкий лист";
+                words["Fibre ribbon"]="Волоконная лента";
+                words["Fabric strip"]="Полоска ткани";
+                words["Air arrows"]="Стрелки воздушного потока";
+                words["Rubber"]="Резина";
+                words["Metal"]="Металл";
+                words["Energy"]="Энергия";
+                words["Heat"]="Тепло";
+                words["Stored energy"]="Запасённая энергия";
+                words["Sensor"]="Датчик";
+                words["Direction and message"]="Направление и сообщение";
+                words["Display"]="Дисплей";
+                words["Clear glazing"]="Прозрачное остекление";
+                words["Fabric and supplies"]="Ткань и принадлежности";
+                words["A sheet can hold a fold."]="Лист может сохранять сгиб.";
+                words["Layers can share a load."]="Слои могут распределять нагрузку.";
+                words["A thin skin covers a shape."]="Тонкая обшивка покрывает форму.";
+                words["Fibres can resist pulling."]="Волокна могут сопротивляться растяжению.";
+                words["A strip bends and moves."]="Полоса изгибается и движется.";
+                words["An arrow shows a change in flow."]="Стрелка показывает изменение потока.";
+                words["Flexible tread can grip."]="Гибкий протектор обеспечивает сцепление.";
+                words["A stiff member carries a load."]="Жёсткий элемент несёт нагрузку.";
+                words["Energy can produce motion."]="Энергия может создавать движение.";
+                words["Warm objects transfer heat."]="Нагретые предметы передают тепло.";
+                words["A reserve can supply a system."]="Запас может обеспечивать систему.";
+                words["A sensor reports a change."]="Датчик сообщает об изменении.";
+                words["Signals carry information."]="Сигналы передают информацию.";
+                words["A dial makes a change visible."]="Переключатель делает изменение видимым.";
+                words["A clear surface lets light through."]="Прозрачная поверхность пропускает свет.";
+                words["Soft cloth bends around shapes."]="Мягкая ткань облегает формы.";
+                words["Fuselage"]="Фюзеляж";
+                words["Wing"]="Крыло";
+                words["Tail and surfaces"]="Хвостовое оперение и поверхности";
+                words["Landing gear"]="Шасси";
+                words["Powerplant"]="Силовая установка";
+                words["Energy systems"]="Энергетические системы";
+                words["Cockpit"]="Кабина пилота";
+                words["Cabin"]="Салон";
+                words["Hina · North Metal Works"]="Хина · Металлообрабатывающий завод «Север»";
+                words["Materials Lab"]="Лаборатория материалов";
+                words["Workshop supply depot"]="Склад мастерской";
+                words["Zara · Aero Factory"]="Зара · Авиационный завод";
+                words["Gear Works"]="Мастерская шасси";
+                words["Rahim · Aero Factory"]="Рахим · Авиационный завод";
+                words["Learning Lab · Elevator"]="Учебная лаборатория · Руль высоты";
+                words["Learning Lab · Rudder"]="Учебная лаборатория · Руль направления";
+            }
+
         }
     }
 }
