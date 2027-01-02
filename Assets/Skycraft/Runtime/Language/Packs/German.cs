@@ -15,6 +15,7 @@ namespace Skycraft
                 GermanWords480();
                 GermanWords560();
                 GermanWords640();
+                GermanWords720();
             }
 
             void GermanWords0()
@@ -777,6 +778,91 @@ namespace Skycraft
                 words["Read the hint and try again."]="Lies den Hinweis und versuche es erneut.";
                 words["Why?"]="Warum?";
                 words["Predict"]="Vorhersagen";
+            }
+
+
+            void GermanWords720()
+            {
+                words["Level 1 study summary"]="Lernzusammenfassung – Stufe 1";
+                words["Back to album"]="Zurück zum Album";
+                words["Remaining lessons"]="Verbleibende Lektionen";
+                words["All lessons"]="Alle Lektionen";
+                words["Only remaining lessons"]="Nur verbleibende Lektionen";
+                words["All lessons complete. Choose All lessons to revisit any topic."]="Alle Lektionen abgeschlossen. Wähle „Alle Lektionen“, um ein beliebiges Thema erneut aufzurufen.";
+                words["Short practice"]="Kurze Übung";
+                words["Free study"]="Freies Lernen";
+                words["Lesson and exhibit"]="Lektion und Ausstellung";
+                words["Rahim · Wind balcony"]="Rahim · Windterrasse";
+                words["Bilal · Gear & Wheel Works"]="Bilal · Fahrwerks- und Räderwerkstatt";
+                words["Follow both gold braces from the lower body to the underside of the wing."]="Folge beiden goldenen Streben vom unteren Rumpf bis zur Unterseite des Flügels.";
+                words["Watch the gap between the blue skin and the gold form as the skin settles onto the curve."]="Beobachte den Spalt zwischen der blauen Außenhaut und der goldenen Form, während sich die Haut an die Rundung anschmiegt.";
+                words["The three ribs start at the same line. Compare how far each reaches."]="Die drei Rippen beginnen an derselben Linie. Vergleiche, wie weit jede reicht.";
+                words["Follow the arrow along the gold beam. It passes several short ribs across the wing."]="Folge dem Pfeil entlang des goldenen Trägers. Er verläuft über mehrere kurze Rippen quer durch den Flügel.";
+                words["Compare the bands on either side of the centre line. The right carrier mirrors the left."]="Vergleiche die Streifen auf beiden Seiten der Mittellinie. Der rechte Träger ist das Spiegelbild des linken.";
+                words["The arrow points toward the nose. Follow the marked left wing as the plane turns."]="Der Pfeil zeigt zur Flugzeugnase. Folge dem markierten linken Flügel, während sich das Flugzeug dreht.";
+                words["Watch all four corners of the gold frame meet the doorway. The smaller window has its own frame."]="Beobachte, wie alle vier Ecken des goldenen Rahmens in die Türöffnung passen. Das kleinere Fenster hat einen eigenen Rahmen.";
+                words["Each square is one pretend weight unit. Count the units on each side of the cabin floor."]="Jedes Quadrat steht für eine Gewichtseinheit. Zähle die Einheiten auf jeder Seite des Kabinenbodens.";
+                words["Equal volumes of aluminum (left) and steel (right) sit on the balance. Below, the separate composite sample has layers that share loads."]="Gleich große Volumina aus Aluminium (links) und Stahl (rechts) liegen auf der Waage. Darunter befindet sich die separate Verbundwerkstoffprobe mit lastverteilenden Schichten.";
+                words["The rails run along the body. Compare their lengths from top to bottom."]="Die Schienen verlaufen längs am Rumpf. Vergleiche ihre Längen von oben nach unten.";
+                words["Watch the blue partition slide into the gold circular guide."]="Beobachte, wie die blaue Trennwand in die goldene kreisförmige Führung gleitet.";
+                words["Visit exhibit"]="Ausstellung besuchen";
+                words["Skip exhibit"]="Ausstellung überspringen";
+                words["Reserve"]="Vorrat";
+                words["Direction changing"]="Richtung ändert sich";
+                words["Message in transit"]="Nachricht unterwegs";
+                words["Message received"]="Nachricht empfangen";
+                words["Step through exhibit"]="Ausstellung durchlaufen";
+                words["Watch the white weight. The gold frame supports it even when the blue trim slides away."]="Beobachte das weiße Gewicht. Der goldene Rahmen trägt es auch dann, wenn sich die blaue Zierleiste löst.";
+                words["A sheet takes a fold. Compare its outline with the gold guide."]="Ein Blech lässt sich falten. Vergleiche seinen Umriss mit der goldenen Führung.";
+                words["A light skin settles on the form. The gold marker checks for gaps."]="Eine leichte Außenhaut legt sich auf die Form. Die goldene Markierung prüft auf Spalten.";
+                words["Follow the ribbon and airflow arrows as the model turns."]="Folge dem Band und den Luftstrompfeilen, während sich das Modell dreht.";
+                words["Energy turns the wheel inside the sealed model. Copper arrows show heat moving out."]="Energie setzt das Rad im versiegelten Modell in Bewegung. Kupferfarbene Pfeile zeigen, wie Wärme nach außen gelangt.";
+                words["Two of five tokens power the lamp. The sensor shows the change. One token returns."]="Zwei von fünf Plättchen versorgen die Lampe mit Energie. Der Sensor zeigt die Änderung an. Ein Plättchen kehrt zurück.";
+                words["North is up. Follow the direction message from the dial to the screen, then compare the arrows."]="Norden liegt oben. Folge der Richtungsnachricht vom Drehknopf zur Anzeige und vergleiche anschließend die Pfeile.";
+                words["The mould opens and the toy wheel rolls. The rubber flattens at contact while the metal hub stays round."]="Die Form öffnet sich und das Spielzeugrad rollt. Das Gummi wird an der Kontaktstelle flach, während die Metallnabe rund bleibt.";
+                words["Inspection recorded"]="Inspektion aufgezeichnet";
+                words["Where did the blue section stop?"]="Wo kam der blaue Abschnitt zum Stillstand?";
+                words["What moved away at the end?"]="Was hat sich am Ende entfernt?";
+                words["Which way do the rails run?"]="In welche Richtung verlaufen die Schienen?";
+                words["What can you see in the sample below the balance?"]="Was kannst du in der Probe unter der Waage erkennen?";
+                words["How many units finish on each side?"]="Wie viele Einheiten liegen am Ende auf jeder Seite?";
+                words["Which opening did the gold frame surround?"]="Welche Öffnung umschloss der goldene Rahmen?";
+                words["After the turn, which side of the pilot has the stripe?"]="Nach der Drehung: Auf welcher Seite des Piloten befindet sich der Streifen?";
+                words["Where are the paired bands on both wings?"]="Wo befinden sich die Streifenpaare auf beiden Flügeln?";
+                words["Which path did the arrow trace?"]="Welchem Weg folgte der Pfeil?";
+                words["Where is the shortest rib?"]="Wo befindet sich die kürzeste Rippe?";
+                words["Where do the gold braces end?"]="Wo enden die goldenen Streben?";
+                words["What happens to the gap at the end?"]="Was geschieht am Ende mit dem Spalt?";
+                words["Which outline matches the gold guide?"]="Welcher Umriss passt zur goldenen Führung?";
+                words["Which skin follows the form?"]="Welche Außenhaut passt sich der Form an?";
+                words["What shows the flow beyond the ribbon?"]="Was zeigt die Strömung hinter dem Band?";
+                words["What do the outward arrows represent?"]="Was stellen die nach außen gerichteten Pfeile dar?";
+                words["How many tokens remain at the end?"]="Wie viele Plättchen bleiben am Ende übrig?";
+                words["Which direction does the final message show?"]="Welche Richtung zeigt die letzte Nachricht an?";
+                words["Which part compresses against the ground?"]="Welches Teil wird am Boden zusammengedrückt?";
+                words["Inside the guide"]="Innerhalb der Führung";
+                words["Blue decorative strip"]="Blaue Zierleiste";
+                words["Lengthwise"]="Längs";
+                words["Several layers"]="Mehrere Schichten";
+                words["Door"]="Tür";
+                words["Near the tips"]="Nahe den Flügelspitzen";
+                words["From wing root toward the tip"]="Von der Flügelwurzel zur Spitze";
+                words["At the top"]="Oben";
+                words["Under the wing"]="Unter dem Flügel";
+                words["It closes"]="Sie schließt sich";
+                words["Folded sheet"]="Gefaltetes Blech";
+                words["Smooth curve"]="Glatte Kurve";
+                words["East"]="Osten";
+                words["Arrows"]="Pfeile";
+                words["Rubber tread"]="Gummiprofil";
+                words["Outside the guide"]="Außerhalb der Führung";
+                words["Gold frame"]="Goldener Rahmen";
+                words["Crosswise"]="Quer";
+                words["One solid block"]="Ein massiver Block";
+                words["Window"]="Fenster";
+                words["Near the centre line"]="Nahe der Mittellinie";
+                words["From the leading to the trailing edge"]="Von der Vorderkante zur Hinterkante";
+                words["At the bottom"]="Unten";
             }
 
         }
