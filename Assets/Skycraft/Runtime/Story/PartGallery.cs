@@ -75,6 +75,12 @@ namespace Skycraft
                     // At phase zero the load rests on the upper rail, including reduced motion.
                     movingPart.localPosition=Vector3.up*(.16f*(1-Mathf.Cos(phase)));
                     break;
+                case "C01":
+                {
+                    float wave=Mathf.Repeat(phase,Mathf.PI*2);
+                    movingPart.localRotation=Quaternion.Euler(21*Mathf.Sin(wave*2)*Mathf.Exp(-.55f*wave),0,0);
+                    break;
+                }
                 case "D01":
                     float load=.5f-.5f*Mathf.Cos(phase);
                     movingPart.localScale=new Vector3(1,1-.1f*load,1);
@@ -135,6 +141,12 @@ namespace Skycraft
                     exhibit.localPosition=Vector3.zero;
                     exhibit.localScale=new Vector3(.5f,.65f,.88f);
                     break;
+                case "C01":
+                {
+                    exhibit.localPosition=new Vector3(0,.08f,.94f);
+                    exhibit.localScale=Vector3.one*.45f;
+                    break;
+                }
                 case "D01":
                     exhibit.localPosition=new Vector3(0,-.44f,.04f);
                     exhibit.localScale=Vector3.one*.37f;

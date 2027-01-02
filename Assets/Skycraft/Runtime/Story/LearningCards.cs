@@ -9,8 +9,11 @@ namespace Skycraft
         sealed class LessonCard
         {
             public readonly string Site, Prompt, Correct, Contrast, Reason, Example;
-            public readonly bool Second;
-            public LessonCard(string site,bool second,string prompt,string correct,string contrast,string reason,string example)
+            public readonly bool Second, IllustrateAnswers;
+            public readonly string Third, Fourth;
+            public readonly System.Action<LessonBoard> Draw;
+            public LessonCard(string site,bool second,string prompt,string correct,string contrast,string reason,string example,
+                string third=null,string fourth=null,System.Action<LessonBoard> draw=null,bool illustrateAnswers=false)
             {
                 Site=site;
                 Second=second;
@@ -19,6 +22,10 @@ namespace Skycraft
                 Contrast=contrast;
                 Reason=reason;
                 Example=example;
+                Third=third;
+                Fourth=fourth;
+                Draw=draw;
+                IllustrateAnswers=illustrateAnswers;
             }
         }
 
@@ -89,6 +96,12 @@ namespace Skycraft
                 "↓  ╱ ╲  ━   Ground support","→  ≋   Air thrust",
                 "The two legs pass the weight to the wheels on the ground. Thrust pushes forward.",
                 "A table stands on legs even when nothing is moving."),
+            ["C01"]=new LessonCard("Rahim · Aero Factory",true,
+                "Which picture marks the horizontal stabilizer in gold?",
+                "Short level pair at the tail","Upright fin",
+                "The level pair at the rear helps steady the nose after a pitch disturbance. The upright fin helps steady direction.",
+                "Compare the two crossbars on a toy plane. The shorter one sits behind the wing.",
+                "Long main wing","Body centre line",board=>board.HorizontalTail(),true),
         };
 
         static readonly string[,] Materials={
@@ -241,6 +254,7 @@ namespace Skycraft
                 Readout(Materials[g,StoreSample(id)]+" · "+Properties[g,StoreSample(id)],s);
                 StrutDiagram(-1,1);
             }
+            else if(card.Draw!=null) Readout(Materials[g,StoreSample(id)]+" · "+Properties[g,StoreSample(id)],s);
             else Readout(Demonstrations[g],s);
             CardQuiz(id,card,s,id);
         }
@@ -293,6 +307,7 @@ namespace Skycraft
         void CardQuiz(string id,LessonCard card,GUIStyle s,string stamp)
         {
             Readout(card.Prompt,s);
+            if(card.Draw!=null) Demonstrate(stamp,card,s);
             int attempts=retryFor==stamp?wrongAnswers:0;
             if(attempts>0) Readout("Zara · "+card.Reason,s);
             if(ActionButton(Say("اشارہ","Hint"),s)) { RememberHint(stamp); Caption(card.Example,4); }
@@ -305,8 +320,11 @@ namespace Skycraft
                 int option=(pos+pos/6+j+(id=="B06"?1:0))%choices;
                 bool correct=option==0;
                 string answer=correct?card.Correct:option==1?card.Contrast:Functions[(pos+option*7)%48];
+                if(option==2 && card.Third!=null) answer=card.Third;
+                if(option==3 && card.Fourth!=null) answer=card.Fourth;
                 if((option==1 && attempts>=2) || (!correct && attempts>=3)) continue;
                 if(attempts>=3 && correct) answer=Say("زارا کے ساتھ حل کریں","Solve with Zara")+" · "+answer;
+                if(card.IllustrateAnswers) DrawBoard(card,1,option);
                 bool chosen;
                 if(id=="A02")
                 {

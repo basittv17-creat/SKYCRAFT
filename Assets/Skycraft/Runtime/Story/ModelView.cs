@@ -54,11 +54,6 @@ namespace Skycraft
                     last=v;
                 }
             }
-            void Wing(int sign)
-            {
-                for(int j=0;j<5;j++)
-                    Beam(sign*(j+.5f)*.26f,0,j*.035f,.25f,.12f,.88f-.09f*j);
-            }
             switch(id)
             {
                 case "A01":
@@ -328,7 +323,19 @@ namespace Skycraft
                     }
                     break;
                 }
-                case "C01": { Wing(1);Wing(-1); break; }
+                case "C01":
+                {
+                    movingPart=DisplayNode(root,"Level tailplane",Vector3.zero);
+                    for(int side=-1;side<=1;side+=2)
+                    {
+                        Ellipsoid(movingPart,Paint.Gold,.6f*side,0,0,.73f,.084f,.42f);
+                        Bar(movingPart,Paint.Sea,side*1.07f,0,0,.1f,.126f,.57f);
+                        if(!lightCase) Bar(movingPart,Paint.Snow,.94f*side,0,0,.04f,.16f,.67f);
+                    }
+                    Bar(movingPart,Paint.Cream,0,0,0,.29f,.17f,.82f);
+                    if(!wasFitted) Ellipsoid(root,Paint.Slate,0,-.34f,0,1.28f,.025f,.4f);
+                    break;
+                }
                 case "C02": { for(int i=-1;i<=1;i+=2) Beam(i*.62f,0,0,1.14f,.11f,.53f);Beam(0,0,-.31f,2.52f,.06f,.06f); break; }
                 case "C03": { Line3(-.85f,-.8f,0,.3f,1,0);Line3(.3f,1,0,.65f,1,0);Line3(.65f,1,0,.65f,-.8f,0);Beam(0,-.8f,0,1.8f,.1f,.22f); break; }
                 case "C04": { Beam(.12f,0,0,.55f,1.9f,.1f);for(int j=-1;j<=1;j++) Beam(-.25f,j*.73f,0,.2f,.08f,.1f); break; }

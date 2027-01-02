@@ -185,7 +185,9 @@ namespace Skycraft
                 return;
             }
             ShowPart(id,s);
-            Readout((id=="A05" || id=="A04"?ExhibitTitle(id,site):site==7?CabinSite(id):Sites[site])+" · "+
+            bool specific=Cards.TryGetValue(id,out var entry) && entry.Draw!=null;
+            if(specific) Readout(entry.Site+" · "+entry.Example,s);
+            else Readout((id=="A05" || id=="A04"?ExhibitTitle(id,site):site==7?CabinSite(id):Sites[site])+" · "+
                 (id switch {
                     "B06"=>StrutObservation(),
                     "B05"=>WingSkinObservation(),
@@ -202,7 +204,8 @@ namespace Skycraft
                 }),s);
             if(Option("reduce")) studyPaused=true;
             if(!studyPaused) studyTime=Mathf.Repeat(Time.unscaledTime-studyStart,6f);
-            DrawWorkshop(id,site,studyTime/6f);
+            if(specific) DrawBoard(entry,studyTime/6f);
+            else DrawWorkshop(id,site,studyTime/6f);
             if(!Option("reduce") && ActionButton(studyPaused?Say("جاری رکھیں","Play"):Say("روکیں","Pause"),s))
             {
                 studyPaused=!studyPaused;
