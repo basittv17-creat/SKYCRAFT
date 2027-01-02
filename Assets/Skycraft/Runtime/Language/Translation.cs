@@ -25,6 +25,7 @@ namespace Skycraft
                 "ru"=>new Translation(pack=>pack.Russian()),
                 "pt-BR"=>new Translation(pack=>pack.PortugueseBrazil()),
                 "ja"=>new Translation(pack=>pack.Japanese()),
+                "ko"=>new Translation(pack=>pack.Korean()),
                 _=>null
             };
             translationCode=code;
