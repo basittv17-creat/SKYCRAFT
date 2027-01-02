@@ -52,6 +52,25 @@ namespace Skycraft
                     Spokes(x,0,r,side*(choice<0?t*4:0),Paint.Sky);
                 }
             }
+
+            void Box(float x,float y,float w,float h,Paint p=Paint.Cream,float stroke=.25f)=>
+                TraceOpening(At(x,y),w*.5f*scale,h*.5f*scale,p,Mathf.Max(1,scale*stroke));
+
+            public void Receipt()
+            {
+                if(choice<0)
+                {
+                    Box(4,0,6,6,Paint.Copper,.5f);
+                    Stroke(-9,3,8,3,Paint.Slate,.46f);
+                    float x=Mathf.SmoothStep(-6,4,t);
+                    Spokes(x,.87f,1.9f,(x+6)/1.9f,Paint.Gold);
+                    return;
+                }
+                Box(0,0,13,7,Paint.Sky);
+                if(choice==0 || choice==1 || choice==3) Circle(choice==0?0:-2.7f,0,1.8f);
+                if(choice==1) Circle(2.7f,0,1.8f);
+                if(choice>=2) Box(choice==2?0:2.7f,0,3.6f,3.6f);
+            }
         }
     }
 }

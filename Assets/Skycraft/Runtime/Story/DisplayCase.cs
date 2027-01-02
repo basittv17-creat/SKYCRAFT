@@ -176,6 +176,7 @@ namespace Skycraft
                 if(id=="C06") { modelTurn=159; elevation=29; }
                 if(id=="D02") { modelTurn=wasFitted?44:10; elevation=1; }
                 if(id=="D03") { modelTurn=wasFitted?42:59; elevation=5; }
+                if(id=="D04") { modelTurn=wasFitted?66:22; elevation=wasFitted?0:12; }
                 if(id=="A06") modelTurn=wasFitted?70:24;
                 var set=DisplayNode(turntable,"Study",Vector3.zero);
                 exhibit=DisplayNode(set,id,Vector3.zero);
@@ -255,6 +256,12 @@ namespace Skycraft
             Ellipsoid(t,Paint.Sky,0,.36f,-.15f,1.44f,.055f,.34f);
             if(displayId!="C01") Ellipsoid(t,Paint.Sky,0,.08f,.94f,.56f,.055f,.2f);
             if(displayId!="C03") Ellipsoid(t,Paint.Cream,0,.25f,1,.045f,.35f,.24f);
+            if(displayId=="D04")
+            {
+                Bar(t,Paint.Sea,0,-.313f,-.82f,.08f,.34f,.08f);
+                for(int side=-1;side<=1;side+=2)
+                    Bar(t,Paint.Sky,side*.068f,-.56f,-.82f,.042f,.24f,.045f,side*13);
+            }
             if(displayId=="D03")
                 for(int side=-1;side<=1;side+=2)
                     Bar(t,Paint.Sea,side*.247f,-.46f,.04f,.065f,.56f,.07f,side*24);

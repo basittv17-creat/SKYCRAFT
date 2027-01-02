@@ -144,6 +144,12 @@ namespace Skycraft
                 "Both main wheels must match the large guides and sit equally far from the divider. Their hubs rotate as the toy rolls along the ground.",
                 "Fold the picture at the centre. The large rims should meet exactly.",
                 "Two matching small wheels","Two large wheels with unequal spacing",board=>board.Pair(),true),
+            ["D04"]=new LessonCard("Bilal · Wheel Works",false,
+                "A circle stands for one wheel and a square for a crate. Which receipt records just the nose wheel inside the crate?",
+                "One circle","Two circles",
+                "The nose of this tricycle model has one rolling wheel. Two circles would be the main pair. The square records packaging.",
+                "Count only the round object that rolls into the open box.",
+                "One square","One circle and one square",board=>board.Receipt(),true),
         };
 
         static readonly string[,] Materials={

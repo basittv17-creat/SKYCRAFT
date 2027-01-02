@@ -449,7 +449,25 @@ namespace Skycraft
                     }
                     break;
                 }
-                case "D04": Hub(0,0,.81f); Ring(0,0,-.22f,.6f,.6f); break;
+                case "D04":
+                {
+                    movingPart=DisplayNode(root,"Front roller",Vector3.zero);
+                    Disc(movingPart,Paint.Slate,0,0,0,.91f,.46f);
+                    for(int side=-1;side<=1;side+=2)
+                    {
+                        Disc(movingPart,Paint.Gold,0,0,.231f*side,.63f,.046f);
+                        Disc(movingPart,Paint.Sea,0,0,.27f*side,.41f,.06f);
+                        Disc(movingPart,Paint.Snow,0,0,.31f*side,.139f,.071f);
+                        int holes=lightCase?3:6;
+                        for(int j=0;j<holes;j++)
+                        {
+                            float a=j*Mathf.PI*2/holes;
+                            Disc(movingPart,j==0?Paint.Snow:Paint.Ink,.5f*Mathf.Cos(a),.5f*Mathf.Sin(a),.26f*side,.061f,.034f);
+                        }
+                    }
+                    if(!wasFitted) Ellipsoid(root,Paint.Slate,0,-.95f,0,.79f,.02f,.39f);
+                    break;
+                }
                 case "D05":
                     Disc(root,Paint.Snow,0,0,0,.82f,.15f);
                     Disc(root,Paint.Slate,0,0,0,.31f,.21f);
