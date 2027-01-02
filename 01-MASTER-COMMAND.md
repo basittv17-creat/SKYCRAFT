@@ -13,7 +13,7 @@
 
 ## کوڈنگ کا حتمی طریقۂ کار • 2.2
 
-**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 84/144 یعنی 58.33% • آخری P-C03 • اگلا P-C04 • [رجسٹر](#ledger)
+**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 85/144 یعنی 59.03% • آخری P-C04 • اگلا P-C05 • [رجسٹر](#ledger)
 
 ### ہر نشست کا اصول
 
@@ -793,7 +793,7 @@ flowchart LR
 
 ## مرکزی رجسٹر • main
 
-**مکمل 84 | ادھورے 3 | باقی 57 | کل نامکمل 60 | اگلا P-C04**
+**مکمل 85 | ادھورے 2 | باقی 57 | کل نامکمل 59 | اگلا P-C05**
 
 ہر قطار کا درجہ باقی، ادھورا یا مکمل ہوگا۔ مکمل کام کے ثبوت کے لیے اصل سورس کا راستہ اور main کی منفرد کمیٹ کلید لازم ہیں۔
 
@@ -894,7 +894,7 @@ flowchart LR
 | P-C01 | پرزہ | Horizontal stabilizer • C01 | مکمل | Assets/Skycraft/Runtime/Story/LearningCards.cs, Assets/Skycraft/Runtime/Story/ModelView.cs, Assets/Skycraft/Runtime/Story/PartGallery.cs, Assets/Skycraft/Runtime/Story/DisplayCase.cs, Assets/Skycraft/Runtime/Story/LessonBoard.cs, Assets/Skycraft/Runtime/Story/KnowledgeJournal.cs | SKY-P-C01-r02 | — |
 | P-C02 | پرزہ | Elevator • C02 | مکمل | Assets/Skycraft/Runtime/Story/LearningCards.cs, Assets/Skycraft/Runtime/Story/ModelView.cs, Assets/Skycraft/Runtime/Story/PartGallery.cs, Assets/Skycraft/Runtime/Story/DisplayCase.cs, Assets/Skycraft/Runtime/Story/TailLessons.cs | SKY-P-C02-r02 | — |
 | P-C03 | پرزہ | Vertical stabilizer • C03 | مکمل | Assets/Skycraft/Runtime/Story/LearningCards.cs, Assets/Skycraft/Runtime/Story/ModelView.cs, Assets/Skycraft/Runtime/Story/PartGallery.cs, Assets/Skycraft/Runtime/Story/DisplayCase.cs, Assets/Skycraft/Runtime/Story/TailLessons.cs | SKY-P-C03-r02 | — |
-| P-C04 | پرزہ | Rudder • C04 | ادھورا | Assets/Skycraft/Runtime/Story/ModelView.cs | SKY-P-C04-r01 | مخصوص پہیلی، وضاحت، حرکتی مثال اور نصب شکل |
+| P-C04 | پرزہ | Rudder • C04 | مکمل | Assets/Skycraft/Runtime/Story/LearningCards.cs, Assets/Skycraft/Runtime/Story/ModelView.cs, Assets/Skycraft/Runtime/Story/PartGallery.cs, Assets/Skycraft/Runtime/Story/DisplayCase.cs, Assets/Skycraft/Runtime/Story/TailLessons.cs | SKY-P-C04-r02 | — |
 | P-C05 | پرزہ | Aileron set • C05 | ادھورا | Assets/Skycraft/Runtime/Story/ModelView.cs | SKY-P-C05-r01 | مخصوص پہیلی، وضاحت، حرکتی مثال اور نصب شکل |
 | P-C06 | پرزہ | Flap set • C06 | ادھورا | Assets/Skycraft/Runtime/Story/ModelView.cs | SKY-P-C06-r01 | مخصوص پہیلی، وضاحت، حرکتی مثال اور نصب شکل |
 | P-D01 | پرزہ | Main landing gear leg set • D01 | مکمل | Assets/Skycraft/Runtime/Core/SkySession.cs, Assets/Skycraft/Runtime/World/Walking.cs, Assets/Skycraft/Runtime/Story/ModelView.cs, Assets/Skycraft/Runtime/Story/PartGallery.cs, Assets/Skycraft/Runtime/Story/DisplayCase.cs, Assets/Skycraft/Runtime/Story/LearningCards.cs, Assets/Skycraft/Runtime/Story/Store.cs, Assets/Skycraft/Runtime/Story/Exhibits.cs, Assets/Skycraft/Runtime/Story/Fit.cs | SKY-P-D01-r01 | — |
@@ -1007,3 +1007,4 @@ flowchart LR
 - P-C01 · `SKY-P-C01-r02` · Horizontal stabilizer • C01 · 82/144 (56.94%) · نامکمل 62 · اگلا P-C02 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
 - P-C02 · `SKY-P-C02-r02` · Elevator • C02 · 83/144 (57.64%) · نامکمل 61 · اگلا P-C03 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
 - P-C03 · `SKY-P-C03-r02` · Vertical stabilizer • C03 · 84/144 (58.33%) · نامکمل 60 · اگلا P-C04 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
+- P-C04 · `SKY-P-C04-r02` · Rudder • C04 · 85/144 (59.03%) · نامکمل 59 · اگلا P-C05 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔

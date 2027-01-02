@@ -365,7 +365,23 @@ namespace Skycraft
                     if(!wasFitted) Ellipsoid(root,Paint.Slate,0,-1.1f,-.16f,.38f,.025f,.94f);
                     break;
                 }
-                case "C04": { Beam(.12f,0,0,.55f,1.9f,.1f);for(int j=-1;j<=1;j++) Beam(-.25f,j*.73f,0,.2f,.08f,.1f); break; }
+                case "C04":
+                {
+                    movingPart=DisplayNode(root,"Rudder pivot",Vector3.zero);
+                    Bar(movingPart,Paint.Gold,0,0,.3f,.15f,1.94f,.59f);
+                    Ellipsoid(movingPart,Paint.Sea,0,0,.59f,.075f,.96f,.12f);
+                    for(int i=-1;i<=1;i++)
+                    {
+                        Bar(root,Paint.Cream,0,i*.76f,0,.22f,.16f,.25f);
+                        if(!lightCase) Bar(movingPart,Paint.Snow,0,i*.76f,.34f,.16f,.075f,.41f);
+                    }
+                    if(!wasFitted)
+                    {
+                        Bar(root,Paint.Sky,0,0,-.32f,.14f,2.05f,.55f);
+                        Ellipsoid(root,Paint.Slate,0,-1.08f,0,.4f,.015f,.76f);
+                    }
+                    break;
+                }
                 case "C05": { for(int i=-1;i<=1;i+=2) Beam(i*.76f,i*.17f,0,1,.16f,.42f); break; }
                 case "C06": { for(int j=-1;j<=1;j+=2) {Beam(j*.61f,0,0,1.05f,.09f,.66f);Beam(j*.61f,-.21f,.46f,1.05f,.07f,.26f);} break; }
                 case "D02":

@@ -43,6 +43,31 @@ namespace Skycraft
                 Stroke((half-1.4f)*x,baseY-y*h,half*x,baseY-y*h,ink,.4f);
                 Stroke(half*x,baseY-y*h,half*x,baseY,ink,.4f);
             }
+
+            void ToyAbove(float x,float y,float size,float rotation)
+            {
+                float c=size*Mathf.Cos(rotation),s=size*Mathf.Sin(rotation);
+                void Top(float a,float b,float u,float v,Paint p,float w)=>
+                    Stroke(x+c*a-s*b,y+s*a+c*b,x+c*u-s*v,y+s*u+c*v,p,w*size);
+                Top(0,-3,0,3,Paint.Sky,.77f);
+                Top(-4,-.6f,4,-.6f,Paint.Cream,.94f);
+                Top(-1.6f,2.7f,1.6f,2.7f,Paint.Sea,.63f);
+                Top(0,-3,0,-3.8f,Paint.Snow,.69f);
+                Top(0,2.8f,0,3.85f,Paint.Gold,.42f);
+            }
+
+            public void Yaw()
+            {
+                if(choice>=0)
+                {
+                    float angle=choice==0?.83f:choice==1?-.83f:choice==2?0:Mathf.PI;
+                    ToyAbove(0,0,.62f,0);
+                    Arrow(0,0,4.2f*Mathf.Sin(angle),-4.2f*Mathf.Cos(angle));
+                    return;
+                }
+                for(int n=-4;n<=4;n++) Stroke(0,n-.2f,0,n+.2f,Paint.Slate,.16f);
+                ToyAbove(0,0,1,.83f*Mathf.SmoothStep(0,1,t*1.45f));
+            }
         }
     }
 }

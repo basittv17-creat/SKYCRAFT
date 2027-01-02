@@ -114,6 +114,12 @@ namespace Skycraft
                 "The fin stands above the body, with its tall edge at the back. Air flowing past it helps steady the direction of the nose.",
                 "Imagine a weather vane seen from the side. Find the edge rising straight above the right end.",
                 "Fin below the body","Upright fin with a sloping back",board=>board.Fin(),true),
+            ["C04"]=new LessonCard("Learning Lab · Rudder",true,
+                "Look down on the toy. Choose the arrow showing where the white nose turns from the centre line.",
+                "Right","Left",
+                "The nose swings to the right of the dotted line while the tail swings left. This turning motion is yaw, which the rudder helps control.",
+                "Follow the white nose from the top of the dotted line. The short gold strip sits at the other end.",
+                "Straight ahead","Back toward the tail",board=>board.Yaw(),true),
         };
 
         static readonly string[,] Materials={
