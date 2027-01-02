@@ -198,7 +198,29 @@ namespace Skycraft
                     }
                     break;
                 }
-                case "B01": { Wing(-1);Beam(.85f,0,0,.15f,.48f,1); break; }
+                case "B01":
+                {
+                    // The trainer points along -Z. Its pilot's left is local +X.
+                    var carrier=DisplayNode(root,"Left carrier",Vector3.zero);
+                    Bar(carrier,Paint.Slate,-1.04f,0,0,.14f,.21f,1.04f);
+                    for(int edge=-1;edge<=1;edge+=2)
+                        Bar(carrier,Paint.Gold,0,0,edge*.36f,2.12f,.12f,.085f);
+                    int bays=lightCase?3:6;
+                    for(int rib=0;rib<=bays;rib++)
+                    {
+                        float u=(float)rib/bays;
+                        Bar(carrier,Paint.Sky,-1+2*u,0,0,.075f,.09f,1.04f-.27f*u);
+                    }
+                    Bar(carrier,Paint.Copper,1.08f,0,0,.13f,.15f,.8f);
+                    if(!lightCase)
+                        Bar(carrier,Paint.Snow,1.08f,.08f,0,.14f,.022f,.16f);
+                    if(!wasFitted)
+                    {
+                        movingPart=carrier;
+                        Ellipsoid(root,Paint.Slate,0,-.29f,0,1.12f,.02f,.51f);
+                    }
+                    break;
+                }
                 case "B02": { Wing(1);Beam(-.85f,0,0,.15f,.48f,1); break; }
                 case "B03": { Beam(0,0,0,2.6f,.35f,.07f);for(int i=-1;i<=1;i+=2) Beam(0,i*.18f,0,2.6f,.04f,.27f); break; }
                 case "B04": { for(int i=-1;i<=1;i++) Ring(0,0,i*.55f,1.13f,.28f); break; }

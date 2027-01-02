@@ -164,6 +164,7 @@ namespace Skycraft
                 caseChangedFrame=Time.frameCount;
                 displayId=id;
                 wasFitted=installedView && fitted;
+                if(id=="B01") { modelTurn=180; elevation=52; }
                 if(id=="A06") modelTurn=wasFitted?70:24;
                 var set=DisplayNode(turntable,"Study",Vector3.zero);
                 exhibit=DisplayNode(set,id,Vector3.zero);

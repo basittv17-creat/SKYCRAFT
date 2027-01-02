@@ -35,6 +35,11 @@ namespace Skycraft
         {
             switch(id)
             {
+                case "B01":
+                    // Tip rises around the fixed root in the teaching view.
+                    movingPart.localRotation=Quaternion.AngleAxis(3*(1-Mathf.Cos(phase)),Vector3.forward);
+                    movingPart.localPosition=Vector3.left*1.04f-movingPart.localRotation*(Vector3.left*1.04f);
+                    break;
                 case "A06":
                     movingPart.localPosition=new Vector3(-.54f,0,-.25f*(1-Mathf.Cos(phase)));
                     break;
@@ -66,6 +71,10 @@ namespace Skycraft
         {
             switch(id)
             {
+                case "B01":
+                    exhibit.localPosition=new Vector3(.81f,.445f,-.15f);
+                    exhibit.localScale=new Vector3(.55f,.48f,.56f);
+                    break;
                 case "A06":
                     exhibit.localRotation=Quaternion.Euler(0,-90,0);
                     exhibit.localPosition=new Vector3(.265f,0,.06f);
@@ -102,7 +111,7 @@ namespace Skycraft
                     exhibit.localScale=Vector3.one*.29f;
                     exhibit.localPosition=id[0] switch {
                         'A'=>new Vector3(.29f,0,.12f),
-                        'B'=>new Vector3(id=="B01"?-.77f:.77f,.45f,-.15f),
+                        'B'=>new Vector3(.77f,.45f,-.15f),
                         'C'=>new Vector3(0,.41f,.95f),
                         'D'=>new Vector3(0,-.49f,-.18f),
                         'E'=>new Vector3(0,0,-1.23f),

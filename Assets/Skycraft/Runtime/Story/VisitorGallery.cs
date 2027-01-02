@@ -29,6 +29,37 @@ namespace Skycraft
             _=>site==7?CabinSite(id):VisitorTitle(site)
         };
 
+        string LeftCarrierObservation()=>Say("تیر ناک کا رخ دکھاتا ہے۔ جہاز گھومتے وقت پائلٹ کے بائیں پر کا نشان دیکھیں۔",
+            "The arrow points toward the nose. Follow the marked left wing as the plane turns.");
+
+        void LeftCarrierDiagram(float angle,int mark,float height)
+        {
+            Rect board=GUILayoutUtility.GetRect(100,height,GUILayout.ExpandWidth(true));
+            if(Event.current.type!=EventType.Repaint) return;
+            Fill(board,Paint.Ink);
+            float unit=Mathf.Min(board.width,board.height)/12;
+            Vector2 right=new Vector2(Mathf.Cos(angle),Mathf.Sin(angle));
+            Vector2 aft=new Vector2(-right.y,right.x);
+            Vector2 Point(float x,float y)=>board.center+(right*x+aft*y)*unit;
+            void Stroke(float x,float y,float a,float b,float width,Paint color)=>
+                MapInk.Line(Point(x,y),Point(a,b),unit*width,color);
+            Stroke(0,-3.8f,0,4,1,Paint.Cream);
+            Stroke(-2,3.6f,2,3.6f,.65f,Paint.Sky);
+            for(int side=-1;side<=1;side+=2)
+            {
+                bool selected=mark==(side<0?0:1);
+                Stroke(side*.4f,-.8f,side*5,-.4f,1.25f,selected?Paint.Gold:Paint.Sky);
+                if(selected) Stroke(side*4.6f,-1.6f,side*4.6f,.7f,.45f,Paint.Copper);
+                Stroke(0,-5,side*1.1f,-3.4f,.4f,Paint.Snow);
+            }
+            if(mark>=2)
+            {
+                float y=mark==2?3.6f:-3.4f;
+                TraceOpening(Point(0,y),unit,unit,Paint.Gold,unit*.4f);
+            }
+            MapInk.Frame(board);
+        }
+
         string OpeningObservation()=>Say("سنہری فریم کے چاروں کونے دروازے کے کناروں سے ملائیں۔ چھوٹی کھڑکی الگ ہے۔",
             "Watch all four corners of the gold frame meet the doorway. The smaller window has its own frame.");
 
@@ -133,6 +164,7 @@ namespace Skycraft
             }
             Readout(part=="A02" ? BulkheadObservation() : part=="A01" ? Say("سفید وزن کو دیکھیں۔ نیلی پٹی ہٹنے پر بھی سنہری ڈھانچہ اسے سہارا دیتا ہے۔",
                 "Watch the white weight. The gold frame supports it even when the blue trim slides away.") : site switch {
+                1 when part=="B01"=>LeftCarrierObservation(),
                 0 when part=="A06"=>OpeningObservation(),
                 0 when part=="A05"=>FloorObservation(),
                 0 when part=="A04"=>PanelObservation(),
@@ -156,6 +188,7 @@ namespace Skycraft
                 0 when part=="A04"=>Say("نیچے والے نمونے میں کیا نظر آتا ہے؟","What can you see in the sample below the balance?"),
                 0 when part=="A05"=>Say("آخر میں ہر طرف کتنی اکائیاں ہیں؟","How many units finish on each side?"),
                 0 when part=="A06"=>Say("سنہری فریم کس کے گرد لگا؟","Which opening did the gold frame surround?"),
+                1 when part=="B01"=>Say("جہاز گھومنے کے بعد نشان پائلٹ کی کس طرف ہے؟","After the turn, which side of the pilot has the stripe?"),
                 7=>CabinQuestion(part),
                 0=>Say("کون سی شکل سنہری لکیر سے ملتی ہے؟","Which outline matches the gold guide?"),
                 1=>Say("کون سی تہہ سانچے سے ملتی ہے؟","Which skin follows the form?"),
@@ -171,6 +204,7 @@ namespace Skycraft
                 0 when part=="A04"=>Say("کئی تہیں","Several layers"),
                 0 when part=="A05"=>Number(3),
                 0 when part=="A06"=>Say("دروازہ","Door"),
+                1 when part=="B01"=>Say("بائیں","Left"),
                 7=>CabinChoice(part,true),
                 0=>Say("مڑی ہوئی شیٹ","Folded sheet"),1=>Say("ہموار خم","Smooth curve"),
                 4=>Say("حرارت","Heat"),5=>Number(4),6=>Say("مشرق","East"),
@@ -181,6 +215,7 @@ namespace Skycraft
                 0 when part=="A04"=>Say("ایک ٹھوس ٹکڑا","One solid block"),
                 0 when part=="A05"=>Number(6),
                 0 when part=="A06"=>Say("کھڑکی","Window"),
+                1 when part=="B01"=>Say("دائیں","Right"),
                 7=>CabinChoice(part,false),
                 0=>Say("سیدھی شیٹ","Flat sheet"),1=>Say("خلا والی تہہ","Skin with a gap"),
                 4=>Say("پہیے کی گردش","Wheel rotation"),5=>Number(3),6=>Say("شمال","North"),
@@ -242,6 +277,11 @@ namespace Skycraft
 
         void DrawWorkshop(string part,int site,float t,int floorMask=-1)
         {
+            if(part=="B01")
+            {
+                LeftCarrierDiagram(Mathf.SmoothStep(0,Mathf.PI,t),0,Mathf.Clamp(Screen.height*.32f,112,310));
+                return;
+            }
             var r=GUILayoutUtility.GetRect(100,Mathf.Clamp(Screen.height*.32f,112,310),GUILayout.ExpandWidth(true));
             if(Event.current.type!=EventType.Repaint) return;
             Fill(r,Paint.Ink);

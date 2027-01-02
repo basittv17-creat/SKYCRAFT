@@ -54,6 +54,11 @@ namespace Skycraft
                 "Tall rectangular frame","Wide rectangular frame",
                 "The tall frame lines up with the top, bottom and both sides. It supports the edges around the opening.",
                 "A picture frame should follow every edge of the picture."),
+            ["B01"]=new LessonCard("Zara · Aero Factory",true,
+                "The arrow points toward the nose. Which picture marks the left wing carrier?",
+                "Wing on the right of the screen","Wing on the left of the screen",
+                "The plane faces you, so the pilot’s left appears on your right. The carrier supports that wing.",
+                "Face a friend and watch where their left hand appears."),
             ["D01"]=new LessonCard("Gear Works",true,
                 "Bilal lowers the model onto two pads. Which symbol carries its weight?",
                 "↓  ╱ ╲  ━   Ground support","→  ≋   Air thrust",
@@ -189,6 +194,7 @@ namespace Skycraft
                 Readout(Say("دروازے کا خاکہ","Doorway outline"),s);
                 OpeningTile(0,Art.Paint.Gold,96);
             }
+            else if(id=="B01") Readout(Properties[g,StoreSample(id)],s);
             else Readout(Demonstrations[g],s);
             CardQuiz(id,card,s,id);
         }
@@ -285,6 +291,13 @@ namespace Skycraft
                     OpeningTile(option,Art.Paint.Sky,60);
                     chosen=ActionButton(answer,s);
                     GUILayout.EndHorizontal();
+                }
+                else if(id=="B01")
+                {
+                    if(option==2) answer=Say("دم","Tail");
+                    if(option==3) answer=Say("ناک","Nose");
+                    LeftCarrierDiagram(Mathf.PI,option,106);
+                    chosen=ActionButton(answer,s);
                 }
                 else chosen=ActionButton(answer,s);
                 if(!chosen) continue;
