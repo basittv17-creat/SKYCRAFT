@@ -260,6 +260,12 @@ namespace Skycraft
                 "Two stripes with three","One stripe with three",board=>board.Relay(),
                 sorting:new SortingSet(new[]{"Send · Gold |","Send · Blue ||","Send · White |||"},
                     new[]{"Receive · Gold |","Receive · Blue ||","Receive · White |||","Receive · Gold ||","Receive · Blue |"})),
+            ["G04"]=new LessonCard("Simulator exhibit · Power game",true,
+                "The fictional slider changes the number of bars and the toy fan speeds up. What does this control request?",
+                "A change in power","A change in map direction",
+                "The control sends a power request. More bars mean more power in this game. The spinning output changes while the direction stays the same.",
+                "Think about a desk fan with several speed settings. Watch the bars beside the moving tile.",
+                "A change in cabin light","A change in message volume",board=>board.PowerRequest()),
         };
 
         static readonly string[,] Materials={

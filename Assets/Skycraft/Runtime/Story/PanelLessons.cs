@@ -64,6 +64,17 @@ namespace Skycraft
                     }
                 }
             }
+
+            public void PowerRequest()
+            {
+                Box(-5,0,8,7,Paint.Sea,.38f);
+                Stroke(-7.46f,-2.34f,-7.46f,2.34f,Paint.Cream);
+                float y=2.29f-4.58f*t;
+                Stroke(-8.24f,y,-6.69f,y,Paint.Gold,.64f);
+                for(int i=0;i<4;i++)
+                    Stroke(-5.82f,2.12f-1.37f*i,-2.56f,2.12f-1.37f*i,t*4>=i?Paint.Gold:Paint.Slate,.73f);
+                Spokes(5,0,3.23f,t*(1+12*t),Paint.Sky);
+            }
         }
     }
 }

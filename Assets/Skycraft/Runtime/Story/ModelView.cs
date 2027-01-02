@@ -763,9 +763,17 @@ namespace Skycraft
                     break;
                 }
                 case "G04":
-                    Beam(0,-.51f,0,1.65f,.57f,.95f);
-                    for(int i=-1;i<=1;i++) { Beam(i*.5f,.06f,0,.1f,.68f,.1f); Hub(i*.5f,.49f,.19f); }
+                {
+                    Bar(root,Paint.Sea,0,-.17f,0,1.94f,1.25f,.81f);
+                    Bar(root,Paint.Ink,-.43f,-.16f,-.414f,.16f,.96f,.069f);
+                    movingPart=DisplayNode(root,"Power request tab",Vector3.zero);
+                    Bar(movingPart,Paint.Gold,-.43f,-.16f,-.519f,.57f,.18f,.219f);
+                    for(int i=0;i<4;i++)
+                        Bar(root,i<3?Paint.Cream:Paint.Slate,.413f,-.51f+.23f*i,-.435f,.54f,.122f,.07f);
+                    if(!lightCase) Bar(root,Paint.Copper,0,.434f,0,1.99f,.098f,.84f);
+                    if(!wasFitted) Ellipsoid(root,Paint.Slate,0,-.86f,0,1.08f,.019f,.49f);
                     break;
+                }
                 case "G05":
                     Beam(0,0,0,2.45f,1.52f,.29f);
                     for(int i=-1;i<=1;i++) { Dial(i*.74f,.35f,.3f); Dial(i*.74f,-.35f,.27f); }
