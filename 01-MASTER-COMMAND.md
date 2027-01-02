@@ -13,7 +13,7 @@
 
 ## کوڈنگ کا حتمی طریقۂ کار • 2.2
 
-**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 106/144 یعنی 73.61% • آخری P-G02 • اگلا P-G03 • [رجسٹر](#ledger)
+**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 107/144 یعنی 74.31% • آخری P-G03 • اگلا P-G04 • [رجسٹر](#ledger)
 
 ### ہر نشست کا اصول
 
@@ -793,7 +793,7 @@ flowchart LR
 
 ## مرکزی رجسٹر • main
 
-**مکمل 106 | ادھورے 0 | باقی 38 | کل نامکمل 38 | اگلا P-G03**
+**مکمل 107 | ادھورے 0 | باقی 37 | کل نامکمل 37 | اگلا P-G04**
 
 ہر قطار کا درجہ باقی، ادھورا یا مکمل ہوگا۔ مکمل کام کے ثبوت کے لیے اصل سورس کا راستہ اور main کی منفرد کمیٹ کلید لازم ہیں۔
 
@@ -917,7 +917,7 @@ flowchart LR
 | P-F06 | پرزہ | Electrical distribution/wiring module • F06 | مکمل | Assets/Skycraft/Runtime/Story/LearningCards.cs, Assets/Skycraft/Runtime/Story/ModelView.cs, Assets/Skycraft/Runtime/Story/PartGallery.cs, Assets/Skycraft/Runtime/Story/DisplayCase.cs, Assets/Skycraft/Runtime/Story/EnergyLessons.cs | SKY-P-F06-r01 | — |
 | P-G01 | پرزہ | Control stick/yoke • G01 | مکمل | Assets/Skycraft/Runtime/Story/LearningCards.cs, Assets/Skycraft/Runtime/Story/ModelView.cs, Assets/Skycraft/Runtime/Story/PartGallery.cs, Assets/Skycraft/Runtime/Story/DisplayCase.cs, Assets/Skycraft/Runtime/Story/PanelLessons.cs | SKY-P-G01-r01 | — |
 | P-G02 | پرزہ | Pedal set • G02 | مکمل | Assets/Skycraft/Runtime/Story/LearningCards.cs, Assets/Skycraft/Runtime/Story/ModelView.cs, Assets/Skycraft/Runtime/Story/PartGallery.cs, Assets/Skycraft/Runtime/Story/DisplayCase.cs, Assets/Skycraft/Runtime/Story/PanelLessons.cs | SKY-P-G02-r01 | — |
-| P-G03 | پرزہ | Flight-control linkage module • G03 | باقی | — | — | مکمل قطار |
+| P-G03 | پرزہ | Flight-control linkage module • G03 | مکمل | Assets/Skycraft/Runtime/Story/LearningCards.cs, Assets/Skycraft/Runtime/Story/ModelView.cs, Assets/Skycraft/Runtime/Story/PartGallery.cs, Assets/Skycraft/Runtime/Story/DisplayCase.cs, Assets/Skycraft/Runtime/Story/PanelLessons.cs | SKY-P-G03-r01 | — |
 | P-G04 | پرزہ | Engine-control console • G04 | باقی | — | — | مکمل قطار |
 | P-G05 | پرزہ | Flight instrument panel • G05 | باقی | — | — | مکمل قطار |
 | P-G06 | پرزہ | Radio/navigation unit • G06 | باقی | — | — | مکمل قطار |
@@ -1029,3 +1029,4 @@ flowchart LR
 - P-F06 · `SKY-P-F06-r01` · Electrical distribution/wiring module • F06 · 104/144 (72.22%) · نامکمل 40 · اگلا P-G01 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
 - P-G01 · `SKY-P-G01-r01` · Control stick/yoke • G01 · 105/144 (72.92%) · نامکمل 39 · اگلا P-G02 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
 - P-G02 · `SKY-P-G02-r01` · Pedal set • G02 · 106/144 (73.61%) · نامکمل 38 · اگلا P-G03 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
+- P-G03 · `SKY-P-G03-r01` · Flight-control linkage module • G03 · 107/144 (74.31%) · نامکمل 37 · اگلا P-G04 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔

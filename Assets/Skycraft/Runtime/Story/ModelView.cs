@@ -744,8 +744,24 @@ namespace Skycraft
                     break;
                 }
                 case "G03":
-                    for(int i=-1;i<=1;i+=2) { Hub(i,.42f,.18f); Line3(i,.42f,0,0,-.42f,0); }
-                    Hub(0,-.42f,.23f); break;
+                {
+                    movingPart=DisplayNode(root,"Motion relay",Vector3.zero);
+                    for(int i=-1;i<=1;i++)
+                    {
+                        Paint p=i<0?Paint.Gold:i==0?Paint.Sky:Paint.Snow;
+                        Bar(movingPart,p,0,i*.54f,0,1.95f,.099f,.106f);
+                        for(int end=-1;end<=1;end+=2)
+                        {
+                            Disc(movingPart,Paint.Sea,.96f*end,i*.54f,0,.205f,.235f);
+                            Disc(movingPart,p,.96f*end,i*.54f,-.14f,.116f,.079f);
+                        }
+                        if(!lightCase)
+                            for(int j=0;j<=i+1;j++) Bar(movingPart,p,.16f*j-.08f*(i+1),i*.54f,0,.06f,.26f,.127f);
+                    }
+                    Bar(root,Paint.Slate,0,0,.182f,.53f,1.54f,.17f);
+                    if(!wasFitted) Ellipsoid(root,Paint.Slate,0,-.82f,0,1.23f,.018f,.36f);
+                    break;
+                }
                 case "G04":
                     Beam(0,-.51f,0,1.65f,.57f,.95f);
                     for(int i=-1;i<=1;i++) { Beam(i*.5f,.06f,0,.1f,.68f,.1f); Hub(i*.5f,.49f,.19f); }

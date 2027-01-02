@@ -252,6 +252,14 @@ namespace Skycraft
                 "The left tile moves and the arrow points left in the same view. The pedals send directional input to the toy.",
                 "Use the vertical divider as a guide. Compare the side of the moving tile with the tip of the arrow.",
                 "Left pedal and right arrow","Right pedal and left arrow",board=>board.Pedals(),true),
+            ["G03"]=new LessonCard("Learning Center · Motion relay",false,
+                "Make three pairs. Each receiving tile needs the same pattern and colour as its sending tile.",
+                "One, two and three stripes paired alike","One stripe with two",
+                "The matching pattern arrives unchanged at the other end. A linkage transfers a control input, just as the game passes a pattern between tiles.",
+                "Count the strokes if the colours look similar. Each pattern on the left needs its twin.",
+                "Two stripes with three","One stripe with three",board=>board.Relay(),
+                sorting:new SortingSet(new[]{"Send · Gold |","Send · Blue ||","Send · White |||"},
+                    new[]{"Receive · Gold |","Receive · Blue ||","Receive · White |||","Receive · Gold ||","Receive · Blue |"})),
         };
 
         static readonly string[,] Materials={

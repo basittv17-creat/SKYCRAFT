@@ -44,6 +44,26 @@ namespace Skycraft
                 }
                 Arrow(0,-3,direction*(2+4*slide),-3);
             }
+
+            public void Relay()
+            {
+                for(int row=0;row<3;row++)
+                {
+                    float y=3.15f*(row-1);
+                    Paint p=row==0?Paint.Gold:row==1?Paint.Sky:Paint.Snow;
+                    float u=Mathf.SmoothStep(0,1,3*t-row);
+                    Box(-6,y,4,2.56f,p);
+                    Box(6,y,4,2.56f,Paint.Slate);
+                    Arrow(-3,y,3,y,p);
+                    for(int i=0;i<=row;i++)
+                    {
+                        float offset=.89f*(i-row*.5f);
+                        Stroke(-6+offset,y-.63f,-6+offset,y+.63f,p,.36f);
+                        float x=-6+12*u+offset;
+                        Stroke(x,y-.63f,x,y+.63f,p,.36f);
+                    }
+                }
+            }
         }
     }
 }
