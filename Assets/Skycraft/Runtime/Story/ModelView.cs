@@ -282,7 +282,26 @@ namespace Skycraft
                     }
                     break;
                 }
-                case "B05": { for(int i=-2;i<=2;i++) Beam(i*.5f,0,0,.49f,.065f,1.2f-.09f*i*i); break; }
+                case "B05":
+                {
+                    int strips=lightCase?5:12;
+                    movingPart=DisplayNode(root,"Center skin panel",Vector3.zero);
+                    for(int panel=-1;panel<=1;panel++)
+                    {
+                        float chord=1.64f-.22f*panel;
+                        Vector3 Edge(float u)=>new Vector3(panel*.8f,.34f*SkinArch(u),chord*(u-.5f));
+                        for(int i=0;i<strips;i++)
+                        {
+                            Vector3 a=Edge((float)i/strips),b=Edge((i+1f)/strips);
+                            var tile=Solid(panel==0?movingPart:root,displayBlock,
+                                panel==0?Paint.Gold:Paint.Cream,(a+b)*.5f,
+                                new Vector3(.785f,.046f,(b-a).magnitude+.012f));
+                            tile.localRotation=Quaternion.FromToRotation(Vector3.forward,b-a);
+                        }
+                    }
+                    if(!wasFitted) Ellipsoid(root,Paint.Slate,0,-.11f,0,1.22f,.015f,.94f);
+                    break;
+                }
                 case "B06": { Line3(-1,-.6f,0,1,.6f,0);Line3(-1,-.5f,0,1,.7f,0);Ring(-1,-.55f,0,.1f,.1f);Ring(1,.65f,0,.1f,.1f); break; }
                 case "C01": { Wing(1);Wing(-1); break; }
                 case "C02": { for(int i=-1;i<=1;i+=2) Beam(i*.62f,0,0,1.14f,.11f,.53f);Beam(0,0,-.31f,2.52f,.06f,.06f); break; }

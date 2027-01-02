@@ -13,7 +13,7 @@
 
 ## کوڈنگ کا حتمی طریقۂ کار • 2.2
 
-**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 79/144 یعنی 54.86% • آخری P-B04 • اگلا P-B05 • [رجسٹر](#ledger)
+**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 80/144 یعنی 55.56% • آخری P-B05 • اگلا P-B06 • [رجسٹر](#ledger)
 
 ### ہر نشست کا اصول
 
@@ -793,7 +793,7 @@ flowchart LR
 
 ## مرکزی رجسٹر • main
 
-**مکمل 79 | ادھورے 8 | باقی 57 | کل نامکمل 65 | اگلا P-B05**
+**مکمل 80 | ادھورے 7 | باقی 57 | کل نامکمل 64 | اگلا P-B06**
 
 ہر قطار کا درجہ باقی، ادھورا یا مکمل ہوگا۔ مکمل کام کے ثبوت کے لیے اصل سورس کا راستہ اور main کی منفرد کمیٹ کلید لازم ہیں۔
 
@@ -889,7 +889,7 @@ flowchart LR
 | P-B02 | پرزہ | Right wing structural carrier • B02 | مکمل | Assets/Skycraft/Runtime/Story/ModelView.cs, Assets/Skycraft/Runtime/Story/PartGallery.cs, Assets/Skycraft/Runtime/Story/DisplayCase.cs, Assets/Skycraft/Runtime/Story/VisitorGallery.cs, Assets/Skycraft/Runtime/Story/KnowledgeJournal.cs, Assets/Skycraft/Runtime/Story/LearningCards.cs | SKY-P-B02-r02 | — |
 | P-B03 | پرزہ | Spar set • B03 | مکمل | Assets/Skycraft/Runtime/Story/ModelView.cs, Assets/Skycraft/Runtime/Story/PartGallery.cs, Assets/Skycraft/Runtime/Story/DisplayCase.cs, Assets/Skycraft/Runtime/Story/VisitorGallery.cs, Assets/Skycraft/Runtime/Story/KnowledgeJournal.cs, Assets/Skycraft/Runtime/Story/LearningCards.cs | SKY-P-B03-r02 | — |
 | P-B04 | پرزہ | Rib set • B04 | مکمل | Assets/Skycraft/Runtime/Story/ModelView.cs, Assets/Skycraft/Runtime/Story/PartGallery.cs, Assets/Skycraft/Runtime/Story/DisplayCase.cs, Assets/Skycraft/Runtime/Story/VisitorGallery.cs, Assets/Skycraft/Runtime/Story/KnowledgeJournal.cs, Assets/Skycraft/Runtime/Story/LearningCards.cs | SKY-P-B04-r02 | — |
-| P-B05 | پرزہ | Wing exterior panel set • B05 | ادھورا | Assets/Skycraft/Runtime/Story/ModelView.cs | SKY-P-B05-r01 | مخصوص پہیلی، وضاحت، حرکتی مثال اور نصب شکل |
+| P-B05 | پرزہ | Wing exterior panel set • B05 | مکمل | Assets/Skycraft/Runtime/Story/ModelView.cs, Assets/Skycraft/Runtime/Story/PartGallery.cs, Assets/Skycraft/Runtime/Story/DisplayCase.cs, Assets/Skycraft/Runtime/Story/VisitorGallery.cs, Assets/Skycraft/Runtime/Story/KnowledgeJournal.cs, Assets/Skycraft/Runtime/Story/LearningCards.cs | SKY-P-B05-r02 | — |
 | P-B06 | پرزہ | Wing strut set • B06 | ادھورا | Assets/Skycraft/Runtime/Story/ModelView.cs | SKY-P-B06-r01 | مخصوص پہیلی، وضاحت، حرکتی مثال اور نصب شکل |
 | P-C01 | پرزہ | Horizontal stabilizer • C01 | ادھورا | Assets/Skycraft/Runtime/Story/ModelView.cs | SKY-P-C01-r01 | مخصوص پہیلی، وضاحت، حرکتی مثال اور نصب شکل |
 | P-C02 | پرزہ | Elevator • C02 | ادھورا | Assets/Skycraft/Runtime/Story/ModelView.cs | SKY-P-C02-r01 | مخصوص پہیلی، وضاحت، حرکتی مثال اور نصب شکل |
@@ -1002,3 +1002,4 @@ flowchart LR
 - P-B02 · `SKY-P-B02-r02` · دائیں پر کی عکس نما پٹیوں کی پہیلی، ہوا گھر اور ڈائری میں متحرک موازنہ اور پائلٹ کی دائیں جانب نصب ڈھانچہ · 77/144 (53.47%) · نامکمل 67 · اگلا P-B03 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
 - P-B03 · `SKY-P-B03-r02` · پر کے لمبے سہارے کی شناخت، حرکت کرتے تیر سے اسپار اور پسلیوں کا فرق، پہیلی اور جہاز پر نصب دو اسپار · 78/144 (54.17%) · نامکمل 66 · اگلا P-B04 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
 - P-B04 · `SKY-P-B04-r02` · تین پسلیوں کے خاکوں کو چھوٹے سے بڑے کی ترتیب میں چننے کی پہیلی، متحرک پیمائش اور پر پر نصب خم دار پسلیاں · 79/144 (54.86%) · نامکمل 65 · اگلا P-B05 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
+- P-B05 · `SKY-P-B05-r02` · ہموار سطح کے خاکے سے کارڈ کا ملاپ، حرکتی مثال اور پر پر نصب خم دار پینل · 80/144 (55.56%) · نامکمل 64 · اگلا P-B06 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔

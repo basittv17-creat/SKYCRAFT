@@ -165,6 +165,7 @@ namespace Skycraft
                 displayId=id;
                 wasFitted=installedView && fitted;
                 if(id=="B01" || id=="B02" || id=="B03") { modelTurn=180; elevation=52; }
+                if(id=="B05") { modelTurn=160; elevation=45; }
                 if(id=="B04") { modelTurn=wasFitted?180:42; elevation=wasFitted?54:28; }
                 if(id=="A06") modelTurn=wasFitted?70:24;
                 var set=DisplayNode(turntable,"Study",Vector3.zero);

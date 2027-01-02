@@ -74,6 +74,11 @@ namespace Skycraft
                 "B → C → A","A → C → B",
                 "B ends first, then C, then A. Ribs support the wing covering and give it a curved shape.",
                 "Compare the right ends of the three outlines, just as you would compare rulers lined up at zero."),
+            ["B05"]=new LessonCard("Zara · Aero Factory",false,
+                "Which blue wing panel matches the gold sample from edge to edge?",
+                "Continuous curve","Raised bump",
+                "The skin covers the ribs. Only the uninterrupted curve follows the sample without a bump, dent or gap.",
+                "Trace the gold line with your eyes. Look closely at the middle of each blue line."),
             ["D01"]=new LessonCard("Gear Works",true,
                 "Bilal lowers the model onto two pads. Which symbol carries its weight?",
                 "↓  ╱ ╲  ━   Ground support","→  ≋   Air thrust",
@@ -221,6 +226,11 @@ namespace Skycraft
                 Readout(RibObservation(),s);
                 RibDiagram(1,true);
             }
+            else if(id=="B05")
+            {
+                Readout(Properties[g,StoreSample(id)],s);
+                WingSkinDiagram(4,1,72);
+            }
             else Readout(Demonstrations[g],s);
             CardQuiz(id,card,s,id);
         }
@@ -342,6 +352,13 @@ namespace Skycraft
                 {
                     if(option==2) answer="C → B → A";
                     if(option==3) answer="B → A → C";
+                    chosen=ActionButton(answer,s);
+                }
+                else if(id=="B05")
+                {
+                    if(option==2) answer=Say("دبی ہوئی سطح","Dent");
+                    if(option==3) answer=Say("درمیان میں خلا","Gap in the middle");
+                    WingSkinDiagram(option,1,72);
                     chosen=ActionButton(answer,s);
                 }
                 else chosen=ActionButton(answer,s);
