@@ -8,6 +8,7 @@ namespace Skycraft
             {
                 PortugueseWords0();
                 PortugueseWords160();
+                PortugueseWords240();
                 PortugueseWords80();
                 PortugueseLessonsA(); PortugueseLessonsB(); PortugueseLessonsC(); PortugueseLessonsD();
                 PortugueseLessonsE(); PortugueseLessonsF(); PortugueseLessonsG(); PortugueseLessonsH();
@@ -222,6 +223,54 @@ namespace Skycraft
                 words["Leave your ride first."]="Saia do veículo primeiro."; words["Pause"]="Pausar"; words["Paused"]="Em pausa";
                 words["Journal and paused jobs"]="Diário e tarefas pausadas"; words["Save and return to menu"]="Salvar e voltar ao menu";
                 words["High contrast"]="Alto contraste"; words["Text size"]="Tamanho do texto"; words["Scene brightness"]="Brilho da cena";
+            }
+
+
+            void PortugueseWords240()
+            {
+                words["North Metal Works"]="Metalúrgica do Norte";
+                words["Aero Factory"]="Fábrica Aeronáutica";
+                words["Wind balcony"]="Varanda do Vento";
+                words["Gear & Wheel Works"]="Oficina de Trens de Pouso e Rodas";
+                words["Powerplant Museum"]="Museu de Motores";
+                words["Circuit Center"]="Centro de Circuitos";
+                words["Avionics Lab"]="Laboratório de Aviônica";
+                words["Cabin and supplies"]="Cabine e suprimentos";
+                words["A folded sheet resists bending better than a flat strip."]="Uma folha dobrada resiste mais à flexão do que uma tira plana.";
+                words["Observe the air above and below a wing."]="Observe o ar acima e abaixo de uma asa.";
+                words["Moving a surface changes how air pushes the model."]="Mover uma superfície altera a maneira como o ar empurra o modelo.";
+                words["A flexible tread changes shape where it touches the ground."]="Uma banda de rodagem flexível muda de forma no contato com o solo.";
+                words["The sealed model shows energy becoming motion and heat leaving the case."]="O modelo selado mostra a energia se transformando em movimento e o calor saindo da carcaça.";
+                words["Energy tokens power a lamp. A sensor reports the change in light."]="Fichas de energia alimentam uma lâmpada. Um sensor informa a mudança na luz.";
+                words["A direction message travels from a dial to a display."]="Uma mensagem de direção vai de um seletor até um visor.";
+                words["Clear glazing lets light through. Woven fabric bends around a seat."]="O vidro transparente deixa a luz passar. O tecido se ajusta ao redor do assento.";
+                words["Metal sheet"]="Chapa metálica"; words["Fibre composite"]="Compósito de fibras";
+                words["Light sheet"]="Chapa leve"; words["Fibre ribbon"]="Fita de fibras";
+                words["Fabric strip"]="Tira de tecido"; words["Air arrows"]="Setas do fluxo de ar";
+                words["Rubber"]="Borracha"; words["Metal"]="Metal"; words["Energy"]="Energia";
+                words["Heat"]="Calor"; words["Stored energy"]="Energia armazenada";
+                words["Sensor"]="Sensor"; words["Direction and message"]="Direção e mensagem";
+                words["Display"]="Visor"; words["Clear glazing"]="Vidro transparente";
+                words["Fabric and supplies"]="Tecidos e suprimentos";
+                words["A sheet can hold a fold."]="Uma folha pode manter uma dobra.";
+                words["Layers can share a load."]="As camadas podem compartilhar uma carga.";
+                words["A thin skin covers a shape."]="Uma cobertura fina reveste uma forma.";
+                words["Fibres can resist pulling."]="As fibras podem resistir à tração.";
+                words["A strip bends and moves."]="Uma tira se dobra e se movimenta.";
+                words["An arrow shows a change in flow."]="Uma seta mostra uma mudança no fluxo.";
+                words["Flexible tread can grip."]="Uma banda flexível pode oferecer aderência.";
+                words["A stiff member carries a load."]="Um elemento rígido suporta uma carga.";
+                words["Energy can produce motion."]="A energia pode produzir movimento.";
+                words["Warm objects transfer heat."]="Objetos quentes transferem calor.";
+                words["A reserve can supply a system."]="Uma reserva pode abastecer um sistema.";
+                words["A sensor reports a change."]="Um sensor informa uma mudança.";
+                words["Signals carry information."]="Os sinais transportam informações.";
+                words["A dial makes a change visible."]="Um seletor torna uma mudança visível.";
+                words["A clear surface lets light through."]="Uma superfície transparente deixa a luz passar.";
+                words["Soft cloth bends around shapes."]="Um tecido macio se ajusta às formas.";
+                words["Fuselage"]="Fuselagem"; words["Wing"]="Asa";
+                words["Tail and surfaces"]="Cauda e superfícies"; words["Landing gear"]="Trem de pouso";
+                words["Powerplant"]="Grupo motopropulsor"; words["Energy systems"]="Sistemas de energia";
             }
 
             void PortugueseLessonsA()
