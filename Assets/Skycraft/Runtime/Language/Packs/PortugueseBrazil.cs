@@ -7,6 +7,7 @@ namespace Skycraft
             internal void PortugueseBrazil()
             {
                 PortugueseWords0();
+                PortugueseWords80();
                 PortugueseLessonsA(); PortugueseLessonsB(); PortugueseLessonsC(); PortugueseLessonsD();
                 PortugueseLessonsE(); PortugueseLessonsF(); PortugueseLessonsG(); PortugueseLessonsH();
             }
@@ -90,6 +91,91 @@ namespace Skycraft
                 words["Not enough storage. The change was not saved. Free some space and retry."]="Espaço insuficiente. A alteração não foi salva. Libere espaço e tente novamente.";
                 words["Could not save. Free some space and retry."]="Não foi possível salvar. Libere espaço e tente novamente.";
             }
+
+            void PortugueseWords80()
+            {
+                words["Cockpit"]="Cabine de comando"; words["Cabin"]="Cabine";
+                words["Hina · North Metal Works"]="Hina · Metalúrgica do Norte";
+                words["Materials Lab"]="Laboratório de Materiais"; words["Workshop supply depot"]="Depósito de Suprimentos da Oficina";
+                words["Zara · Aero Factory"]="Zara · Fábrica Aeronáutica"; words["Gear Works"]="Oficina do Trem de Pouso";
+                words["Rahim · Aero Factory"]="Rahim · Fábrica Aeronáutica";
+                words["Learning Lab · Elevator"]="Laboratório Didático · Profundor";
+                words["Learning Lab · Rudder"]="Laboratório Didático · Leme";
+                words["Learning Lab · Ailerons"]="Laboratório Didático · Ailerons";
+                words["Wind exhibit · Aero Factory"]="Exposição do Vento · Fábrica Aeronáutica";
+                words["Bilal · Gear Works"]="Bilal · Oficina do Trem de Pouso";
+                words["Bilal · Wheel Works"]="Bilal · Oficina de Rodas";
+                words["Learning Lab · Friction"]="Laboratório Didático · Atrito";
+                words["Polymer Works"]="Oficina de Polímeros";
+                words["Rahim · Powerplant Museum"]="Rahim · Museu de Motores";
+                words["Wind exhibit · Propeller"]="Exposição do Vento · Hélice";
+                words["Powerplant supplier · Model gallery"]="Fornecedor de Motores · Galeria de Modelos";
+                words["Powerplant supplier · Exterior shapes"]="Fornecedor de Motores · Formas Externas";
+                words["Training Lab · Cooling"]="Laboratório de Treinamento · Arrefecimento";
+                words["Powerplant Museum · Flow cards"]="Museu de Motores · Cartões de Fluxo";
+                words["Systems Lab · Sealed model"]="Laboratório de Sistemas · Modelo Selado";
+                words["Systems Lab · Supply game"]="Laboratório de Sistemas · Jogo de Abastecimento";
+                words["Powerplant Museum · Ignition"]="Museu de Motores · Ignição";
+                words["Hina · Circuit Center"]="Hina · Centro de Circuitos";
+                words["Zara · Aviation Learning Center"]="Zara · Centro de Aprendizagem Aeronáutica";
+                words["Training exhibit · Direction game"]="Exposição de Treinamento · Jogo de Direção";
+                words["Learning Center · Motion relay"]="Centro de Aprendizagem · Transmissão de Movimento";
+                words["Simulator exhibit · Power game"]="Exposição do Simulador · Jogo de Potência";
+                words["Zara · Avionics Lab"]="Zara · Laboratório de Aviônica";
+                words["Mehr · Glass & Polymer Lab"]="Mehr · Laboratório de Vidro e Polímeros";
+                words["Mehr · Cabin Works"]="Mehr · Oficina de Cabines";
+                words["Mehr · Supply Depot"]="Mehr · Depósito de Suprimentos";
+                words["The main body of an aircraft."]="O corpo principal de uma aeronave.";
+                words["Longeron"]="Longarina da fuselagem";
+                words["A support running along the body."]="Um reforço que percorre a fuselagem no sentido do comprimento.";
+                words["Lift"]="Sustentação";
+                words["The component of aerodynamic force perpendicular to the airflow."]="Componente da força aerodinâmica perpendicular ao fluxo de ar.";
+                words["Spar"]="Longarina da asa";
+                words["A major support running along a wing."]="Um suporte principal que percorre a asa.";
+                words["Pitch"]="Arfagem";
+                words["The nose tilting up or down."]="Movimento do nariz para cima ou para baixo.";
+                words["Yaw"]="Guinada";
+                words["The nose turning left or right."]="Giro do nariz para a esquerda ou para a direita.";
+                words["Roll"]="Rolagem";
+                words["One wing rising as the other lowers."]="Uma asa sobe enquanto a outra desce.";
+                words["Drag"]="Arrasto";
+                words["Air resistance opposing motion through the air."]="Resistência do ar que se opõe ao movimento.";
+                words["Friction"]="Atrito";
+                words["A force resisting sliding between surfaces."]="Força que se opõe ao deslizamento entre superfícies.";
+                words["Tread"]="Banda de rodagem";
+                words["The outer surface of a tire that meets the ground."]="Superfície externa do pneu que entra em contato com o solo.";
+                words["Thrust"]="Empuxo";
+                words["A push produced by moving air backward."]="Força produzida ao impulsionar o ar para trás.";
+                words["Cowling"]="Carenagem do motor";
+                words["A cover around the engine."]="Cobertura que envolve o motor.";
+                words["Charge"]="Carga";
+                words["A battery's available stored capacity in everyday language."]="Energia armazenada disponível em uma bateria, em linguagem cotidiana.";
+                words["Altimeter"]="Altímetro";
+                words["An instrument that indicates altitude."]="Instrumento que indica a altitude.";
+                words["Heading"]="Rumo";
+                words["The direction the aircraft's nose points."]="Direção para a qual aponta o nariz da aeronave.";
+                words["Transparency"]="Transparência";
+                words["The ability to see through a material."]="Propriedade de um material que permite enxergar através dele.";
+                words["Air enters"]="O ar entra"; words["Gases leave"]="Os gases saem";
+                words["Air leaves"]="O ar sai"; words["Gases enter"]="Os gases entram";
+                words["★ Star destination"]="★ Destino da estrela"; words["☾ Moon destination"]="☾ Destino da lua";
+                words["★ Star token"]="★ Ficha de estrela"; words["☾ Moon token"]="☾ Ficha de lua";
+                words["☀ Sun token"]="☀ Ficha de sol"; words["□ Square token"]="□ Ficha quadrada";
+                words["Send · Gold |"]="Enviar · Dourado |"; words["Send · Blue ||"]="Enviar · Azul ||";
+                words["Send · White |||"]="Enviar · Branco |||"; words["Receive · Gold |"]="Receber · Dourado |";
+                words["Receive · Blue ||"]="Receber · Azul ||"; words["Receive · White |||"]="Receber · Branco |||";
+                words["Receive · Gold ||"]="Receber · Dourado ||"; words["Receive · Blue |"]="Receber · Azul |";
+                words["△ Large parts bay"]="△ Área de peças grandes"; words["□ Glazing stand"]="□ Suporte de vidros";
+                words["◇ Small accessories"]="◇ Acessórios pequenos"; words["△ Large panel"]="△ Painel grande";
+                words["□ Clear pane"]="□ Vidro transparente"; words["◇ Hardware and finishing packet"]="◇ Pacote de fixadores e acabamento";
+                words["○ Wheel crate"]="○ Caixa de rodas"; words["★ Star message"]="★ Mensagem de estrela";
+                words["Karakoram"]="Karakoram"; words["Harbour"]="Porto"; words["Green Valley"]="Vale Verde";
+                words["Sun Dunes"]="Dunas do Sol"; words["Coral Lagoon"]="Lagoa de Coral"; words["Northern Fjord"]="Fiorde do Norte";
+                words["Ayaan"]="Ayaan"; words["Zara"]="Zara"; words["Ustad Rahim"]="Mestre Rahim";
+                words["Mehr"]="Mehr"; words["Bilal"]="Bilal"; words["Dr Hina"]="Dra. Hina"; words["Sameer"]="Sameer";
+                words["Bicycle"]="Bicicleta"; words["Buggy"]="Búgui"; words["Boat"]="Barco"; words["Ferry"]="Balsa";
+            }
+
             void PortugueseLessonsA()
             {
                 Lesson("A01","Hina remove a faixa colorida do avião de brinquedo. O que continua sustentando a fuselagem?","Anéis unidos por longarinas","Faixa decorativa","As longarinas distribuem a carga entre os anéis. A faixa muda apenas a aparência.","Retirar a decoração da borda de um guarda-chuva não faz com que ele se feche.","A pintura enfeita; a estrutura suporta as cargas.","As varetas mantêm o formato do guarda-chuva.");
