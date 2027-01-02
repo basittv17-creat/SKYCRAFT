@@ -13,7 +13,7 @@
 
 ## کوڈنگ کا حتمی طریقۂ کار • 2.2
 
-**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 120/144 یعنی 83.33% • آخری S072 • اگلا S073 • [رجسٹر](#ledger)
+**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 121/144 یعنی 84.03% • آخری S073 • اگلا S074 • [رجسٹر](#ledger)
 
 ### ہر نشست کا اصول
 
@@ -793,7 +793,7 @@ flowchart LR
 
 ## مرکزی رجسٹر • main
 
-**مکمل 120 | ادھورے 0 | باقی 24 | کل نامکمل 24 | اگلا S073**
+**مکمل 121 | ادھورے 0 | باقی 23 | کل نامکمل 23 | اگلا S074**
 
 ہر قطار کا درجہ باقی، ادھورا یا مکمل ہوگا۔ مکمل کام کے ثبوت کے لیے اصل سورس کا راستہ اور main کی منفرد کمیٹ کلید لازم ہیں۔
 
@@ -871,7 +871,7 @@ flowchart LR
 | S070 | آواز و رسائی | اشاروں کی آواز، بصری متبادل اور الگ کنٹرول | مکمل | Assets/Skycraft/Runtime/Sound/Signals.cs, Assets/Skycraft/Runtime/Sound/SoundControls.cs, Assets/Skycraft/Runtime/Sound/Soundscape.cs, Assets/Skycraft/Runtime/Sound/WorldSynth.cs, Assets/Skycraft/Runtime/Core/SkySession.cs, Assets/Skycraft/Runtime/Interface/Home.cs, Assets/Skycraft/Runtime/Language/LanguagePicker.cs, Assets/Skycraft/Runtime/Language/Typesetting.cs, Assets/Skycraft/Runtime/Story/Contract.cs, Assets/Skycraft/Runtime/Story/LearningCards.cs, Assets/Skycraft/Runtime/Story/Mystery.cs, Assets/Skycraft/Runtime/Story/Opening.cs, Assets/Skycraft/Runtime/World/Gates.cs, Assets/Skycraft/Runtime/World/Residents.cs, Assets/Skycraft/Runtime/World/Rides.cs, Assets/Skycraft/Runtime/World/Tickets.cs, Assets/Plugins/Android/SkyReader.java | SKY-S070-r01 | — |
 | S071 | آواز و رسائی | رنگ کے ساتھ شکل، متن کا سائز اور تضاد | مکمل | Assets/Skycraft/Runtime/Interface/Reading.cs, Assets/Skycraft/Runtime/Interface/Home.cs, Assets/Skycraft/Runtime/Interface/TravelMap.cs, Assets/Skycraft/Runtime/Art/MapInk.cs, Assets/Skycraft/Runtime/Core/SkySession.cs, Assets/Skycraft/Runtime/Language/Captions.cs, Assets/Skycraft/Runtime/Language/LanguagePicker.cs, Assets/Skycraft/Runtime/Language/Typesetting.cs, Assets/Skycraft/Runtime/Story/Fit.cs, Assets/Skycraft/Runtime/Story/VisitorGallery.cs, Assets/Skycraft/Runtime/World/Follow.cs, Assets/Skycraft/Runtime/World/Gates.cs, Assets/Skycraft/Runtime/World/Walking.cs, Assets/Skycraft/Resources/SkySurface.shader | SKY-S071-r01 | — |
 | S072 | آواز و رسائی | توقف، واپس جانا اور رکا ہوا کام بحال کرنا | مکمل | Assets/Skycraft/Runtime/Interface/Pause.cs, Assets/Skycraft/Runtime/Interface/Home.cs, Assets/Skycraft/Runtime/Core/Profiles.cs, Assets/Skycraft/Runtime/Core/SkySession.cs, Assets/Skycraft/Runtime/Language/LanguagePicker.cs, Assets/Skycraft/Runtime/Sound/Soundscape.cs, Assets/Skycraft/Runtime/Story/DisplayCase.cs, Assets/Skycraft/Runtime/Story/Fit.cs, Assets/Skycraft/Runtime/Story/Journal.cs, Assets/Skycraft/Runtime/Story/KnowledgeJournal.cs, Assets/Skycraft/Runtime/Story/LessonBoard.cs, Assets/Skycraft/Runtime/Story/Opening.cs, Assets/Skycraft/Runtime/Story/StudyComparison.cs, Assets/Skycraft/Runtime/Story/VisitorGallery.cs, Assets/Skycraft/Runtime/World/Album.cs, Assets/Skycraft/Runtime/World/Follow.cs, Assets/Skycraft/Runtime/World/Walking.cs | SKY-S072-r01 | — |
-| S073 | موبائل | مقامی صلاحیت اور خودکار گرافکس | باقی | — | — | مکمل قطار |
+| S073 | موبائل | مقامی صلاحیت اور خودکار گرافکس | مکمل | Assets/Skycraft/Runtime/Core/DeviceProfile.cs, Assets/Skycraft/Runtime/Core/SkySession.cs, Assets/Skycraft/Runtime/Actors/ActorRig.cs, Assets/Skycraft/Runtime/Interface/FrontPorch.cs, Assets/Skycraft/Runtime/Interface/Home.cs, Assets/Skycraft/Runtime/Interface/Pause.cs, Assets/Skycraft/Runtime/Story/DisplayCase.cs, Assets/Skycraft/Runtime/Story/Opening.cs, Assets/Skycraft/Runtime/World/Climate.cs, Assets/Skycraft/Runtime/World/Landscape.cs, Assets/Skycraft/Runtime/World/Residents.cs, Assets/Skycraft/Runtime/World/Walking.cs, Assets/Plugins/Android/SkyDevice.java | SKY-S073-r01 | — |
 | S074 | موبائل | کم میموری، محدود ذخیرہ اور اشیا کا دوبارہ استعمال | باقی | — | — | مکمل قطار |
 | S075 | موبائل | حرارت اور فریم وقت کے مطابق منظر کی تبدیلی | باقی | — | — | مکمل قطار |
 | S076 | موبائل | ایپ پس منظر، کم جگہ اور محفوظ واپسی | باقی | — | — | مکمل قطار |
@@ -1043,3 +1043,4 @@ flowchart LR
 - S070 · `SKY-S070-r01` · اشاروں کی آواز، بصری متبادل اور الگ کنٹرول · 118/144 (81.94%) · نامکمل 26 · اگلا S071 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
 - S071 · `SKY-S071-r01` · رنگ کے ساتھ شکل، متن کا سائز اور تضاد · 119/144 (82.64%) · نامکمل 25 · اگلا S072 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
 - S072 · `SKY-S072-r01` · توقف، واپس جانا اور رکا ہوا کام بحال کرنا · 120/144 (83.33%) · نامکمل 24 · اگلا S073 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
+- S073 · `SKY-S073-r01` · مقامی صلاحیت اور خودکار گرافکس · 121/144 (84.03%) · نامکمل 23 · اگلا S074 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔

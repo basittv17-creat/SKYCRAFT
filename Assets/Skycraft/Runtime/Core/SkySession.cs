@@ -28,6 +28,7 @@ namespace Skycraft
             Current = this;
             DontDestroyOnLoad(gameObject);
             Application.targetFrameRate = 30;
+            DetectGraphics();
             Screen.orientation = ScreenOrientation.AutoRotation;
             Screen.autorotateToPortrait = Screen.autorotateToPortraitUpsideDown = false;
             Screen.autorotateToLandscapeLeft = Screen.autorotateToLandscapeRight = true;
@@ -36,6 +37,7 @@ namespace Skycraft
         void OnDestroy()
         {
             if(paused) Time.timeScale=savedScale;
+            ReleaseGraphics();
             ReleasePlates();
             StopVoice(true);
             CloseSound();

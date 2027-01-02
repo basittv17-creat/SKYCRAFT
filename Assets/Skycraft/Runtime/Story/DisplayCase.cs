@@ -90,7 +90,7 @@ namespace Skycraft
 
         void CreateCase()
         {
-            lightCase = SystemInfo.systemMemorySize <= 2048;
+            lightCase = DetailTier<=1;
             display = new GameObject("Club gallery") { layer = DisplayLayer };
             display.transform.SetParent(transform,false);
             display.transform.localPosition = Vector3.down * 400;

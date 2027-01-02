@@ -36,7 +36,7 @@ namespace Skycraft
                 return;
             }
             if(!porch) OpenPorch();
-            bool still=Option("reduce") || SystemInfo.systemMemorySize<=1536;
+            bool still=Option("reduce") || DetailTier==0;
             float t=Time.unscaledTime-openedAt;
             float pan=still?0:Mathf.Sin(t*.32f)*.13f;
             menuEye.transform.localPosition=new Vector3(Rtl?1.65f:-1.65f,1.37f+pan,-4.6f);

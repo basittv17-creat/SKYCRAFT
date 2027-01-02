@@ -12,11 +12,11 @@ namespace Skycraft
         {
             EnsureCamera();
             var generator=new System.Random(SceneSeed);
-            roundMesh=Surfaces.Oval(Vector3.one,12);
+            roundMesh=Surfaces.Oval(Vector3.one,9+DetailTier*2);
             farRound=Surfaces.Oval(Vector3.one,7);
-            nearRound=SystemInfo.systemMemorySize<=2048?roundMesh:Surfaces.Oval(Vector3.one,24);
+            nearRound=DetailTier<=1?roundMesh:Surfaces.Oval(Vector3.one,15+DetailTier*3);
             switch(currentPlace) { case "W6": District6(); break;  case "W5": District5(); break;  case "W4": District4(); break;  case "W3": District3(); break;  case "W2": District2(); break;  case "W1": District1(); break; }
-            for(int i=0;i<9;i++)
+            for(int i=0;i<4+2*DetailTier;i++)
                 Piece(yard.transform,"Cloud",new Vector3(generator.Next(-42,43),generator.Next(23,31),
                     generator.Next(37,58)),new Vector3(4+generator.Next(6),1.5f,3),Paint.Cream,true);
         }
@@ -31,7 +31,7 @@ namespace Skycraft
         }
         void Detail(Transform t,Mesh near,Mesh far,float w,float d)
         {
-            float range=SystemInfo.systemMemorySize<=2048?9:21;
+            float range=DetailRange;
             t.gameObject.AddComponent<ScenicForm>().Configure(follow,yardPaint,near,far,
                 farRound,new Vector2(w,d),range,0);
         }

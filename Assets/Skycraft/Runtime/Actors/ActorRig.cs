@@ -49,7 +49,7 @@ namespace Skycraft.Actors
 
         void Awake()
         {
-            sphere=Surfaces.Oval(Vector3.one,SystemInfo.systemMemorySize<=2048?8:16);
+            sphere=Surfaces.Oval(Vector3.one,8+SkySession.DetailLevel*3);
             chest=Joint(transform,"Spine",0,.62f,0);
             head=Joint(chest,"Head",0,.62f,0);
             Shape(head,"Face",Paint.Sand,Vector3.zero,new Vector3(.255f,.275f,.23f));

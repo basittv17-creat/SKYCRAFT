@@ -123,7 +123,7 @@ namespace Skycraft
             int offset=System.Array.IndexOf(RegionOrder,currentPlace);
             ServiceBoard();
             locals[0]=ActorRig.Spawn("mehr",yard.transform);
-            int count=SystemInfo.systemMemorySize<=2048 ? 2 : 4;
+            int count=Mathf.Min(4,2+DetailTier);
             for(int i=1;i<count;i++)
                 locals[i]=ActorRig.Spawn(localIds[(offset+i-1)%localIds.Length],yard.transform);
             AddCompanion();

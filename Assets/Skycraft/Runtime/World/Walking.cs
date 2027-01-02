@@ -102,6 +102,7 @@ namespace Skycraft
 
         void Update()
         {
+            GraphicsStep();
             PollBack();
             SoundStep();
             if(paused) return;

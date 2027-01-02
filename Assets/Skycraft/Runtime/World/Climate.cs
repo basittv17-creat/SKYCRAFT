@@ -31,7 +31,7 @@ namespace Skycraft
         void RainStrokes(float clock)
         {
             if(Event.current.type!=EventType.Repaint) return;
-            for(int i=0;i<32;i++)
+            for(int i=0;i<16+8*DetailTier;i++)
             {
                 var p=new Vector2(Mathf.Repeat(i*.618f-clock*.1f,1)*Screen.width,
                     Mathf.Repeat(i*.317f+clock*.81f,1)*Screen.height);

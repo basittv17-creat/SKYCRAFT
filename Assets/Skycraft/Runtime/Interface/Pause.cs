@@ -55,6 +55,7 @@ namespace Skycraft
             if(pauseOptions)
             {
                 if(ActionButton("← "+Say("توقف","Pause"),style)) { pauseOptions=false; pauseScroll=Vector2.zero; }
+                GraphicsControls(style);
                 ReadingControls(style,h);
                 SoundControls(style,h);
                 ControlsPanel(style,h);
