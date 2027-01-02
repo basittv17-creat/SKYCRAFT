@@ -17,6 +17,7 @@ namespace Skycraft
                 PortugueseWords720();
                 PortugueseWords800();
                 PortugueseWords880();
+                PortugueseWords960();
                 PortugueseWords80();
                 PortugueseLessonsA(); PortugueseLessonsB(); PortugueseLessonsC(); PortugueseLessonsD();
                 PortugueseLessonsE(); PortugueseLessonsF(); PortugueseLessonsG(); PortugueseLessonsH();
@@ -919,6 +920,20 @@ namespace Skycraft
                 words["trips"]="viagens";
                 words["Complete the bridge reflected in the water."]="Complete a ponte refletida na água.";
                 words["Which way does the next reflected span go?"]="Em que direção segue o próximo trecho refletido?";
+            }
+
+
+            void PortugueseWords960()
+            {
+                words["Water swaps up and down. Left stays left."]="A água inverte o que está em cima e embaixo. A esquerda continua à esquerda.";
+                words["Deliver flowers and tea in just two stops."]="Entregue flores e chá em apenas duas paradas.";
+                words["Farm · Take both baskets together."]="Fazenda · Leve as duas cestas juntas.";
+                words["Flowers and tea · Deliver to the station."]="Flores e chá · Entregue na estação.";
+                words["Unload both"]="Descarregar ambos";
+                words["Flowers"]="Flores";
+                words["Tea"]="Chá";
+                words["Flowers + tea"]="Flores + chá";
+                words["A second pickup would need a third stop."]="Uma segunda coleta exigiria uma terceira parada.";
             }
 
             void PortugueseLessonsA()
