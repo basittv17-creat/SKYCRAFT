@@ -13,6 +13,7 @@ namespace Skycraft
                 RussianWords320();
                 RussianWords400();
                 RussianWords480();
+                RussianWords560();
             }
 
             void RussianWords0()
@@ -606,6 +607,91 @@ namespace Skycraft
                 words["Sameer · The roof leaked. I left the page to dry in the fair chest. It shipped that day. I should have told you."]="Самир · Крыша протекала. Я оставил страницу сушиться в ящике на ярмарке. В тот же день его отправили. Мне следовало тебе сказать.";
                 words["Zara · Did you send the envelope?"]="Зара · Ты отправил конверт?";
                 words["Sameer · Yes. All I had was a copy of the receipt."]="Самир · Да. У меня была только копия квитанции.";
+            }
+
+
+            void RussianWords560()
+            {
+                words["Rahim · Turn the paper over."]="Рахим · Переверни лист.";
+                words["Our first flight · The old valley"]="Наш первый полёт · Старая долина";
+                words["Soft rain and thunder at the harbour"]="Небольшой дождь и гром в гавани";
+                words[" · Extra challenge"]=" · Дополнительное задание";
+                words["Rahim · Match three functions in sequence."]="Рахим · Расставь три функции по порядку.";
+                words["Mehr · Compare two shipping plans for the same receipts."]="Мехр · Сравни два плана доставки по одним и тем же квитанциям.";
+                words["Zara · Reflect three symbols including an arrow."]="Зара · Отрази три символа, включая стрелку.";
+                words["Ayaan · Find the next two symbols in the fair puzzle."]="Аян · Найди следующие два символа в головоломке на ярмарке.";
+                words["Rahim · Match the wing, wheel and propeller to their jobs."]="Рахим · Сопоставь крыло, колесо и воздушный винт с их задачами.";
+                words["Mehr · Send one box plus two more in a single trip."]="Мехр · Отправь одну коробку вместе с ещё двумя за одну поездку.";
+                words["Zara · Find two identical reflections in the vertical mirror."]="Зара · Найди два одинаковых отражения в вертикальном зеркале.";
+                words["Ayaan · The fair host invites you to the pretend vault. Complete the pattern."]="Аян · Хозяин ярмарки приглашает тебя в игровой сейф. Заверши узор.";
+                words["Mehr · Look around before deciding."]="Мехр · Осмотрись, прежде чем принять решение.";
+                words["Preview"]="Предпросмотр";
+                words["About one minute · 0 SC · Choose another offer or explore freely."]="Около одной минуты · 0 SC · Выбери другое предложение или исследуй мир свободно.";
+                words["Accepting pauses your current job."]="Принятие приостановит текущее задание.";
+                words["Accept"]="Принять";
+                words["Not now"]="Не сейчас";
+                words["Got it · Show challenge"]="Понятно · Показать задание";
+                words["Compare other offers"]="Сравнить другие предложения";
+                words["Explore freely"]="Свободно исследовать";
+                words["Cancel and reset steps"]="Отменить и сбросить шаги";
+                words[" · Star only, 0 SC"]=" · Только звезда, 0 SC";
+                words["Ask Zara"]="Спросить Зару";
+                words["Wheel"]="Колесо";
+                words["Seat"]="Сиденье";
+                words["Match in order: rolling on the ground, pushing air back, generating lift."]="Сопоставь по порядку: движение по земле, отбрасывание воздуха назад, создание подъёмной силы.";
+                words["Start with wheels and end with wings."]="Начни с колёс и закончи крыльями.";
+                words["Which surface produces lift?"]="Какая поверхность создаёт подъёмную силу?";
+                words["Follow the airflow around the wing."]="Следи за потоком воздуха вокруг крыла.";
+                words["Which part rolls along the runway?"]="Какая деталь катится по взлётной полосе?";
+                words["The round wheel touches the ground."]="Круглое колесо касается земли.";
+                words["Which part spins to push air backward?"]="Какая деталь вращается, чтобы отбрасывать воздух назад?";
+                words["The propeller blades spin."]="Лопасти воздушного винта вращаются.";
+                words["Slip A · 1 crate     Slip B · 2 crates"]="Накладная A · 1 ящик     Накладная B · 2 ящика";
+                words["Estimate only · Train 40 SC per trip plus 15 per crate. Combined cost and saving over two trips?"]="Только оценка · Поезд: 40 SC за поездку плюс 15 за каждый ящик. Какова общая стоимость и экономия по сравнению с двумя поездками?";
+                words["Both plans pay for three crates. Combining saves one fare."]="Оба плана перевозят три ящика. Совместная перевозка экономит стоимость одной поездки.";
+                words["How many crates are on both slips together?"]="Сколько ящиков указано в обеих накладных вместе?";
+                words["Add one and two."]="Сложи один и два.";
+                words["Mehr covers the fare. Dispatch all three in the smallest service that fits."]="Мехр оплачивает проезд. Отправь все три ящика самым маленьким подходящим транспортом.";
+                words["The bus takes two and the train takes four."]="Автобус вмещает два, а поезд — четыре.";
+                words["Choose the pair of identical mirror images."]="Выбери пару одинаковых зеркальных изображений.";
+                words["Reverse both the order and the arrow direction."]="Измени на обратный порядок и направление стрелки.";
+                words["Repeat the four-symbol group."]="Повтори группу из четырёх символов.";
+                words["One circle, two triangles."]="Один круг, два треугольника.";
+                words["Every invention starts with a question. You two can finish this story."]="Каждое изобретение начинается с вопроса. Вы вдвоём можете завершить эту историю.";
+                words["But where do we start?"]="Но с чего нам начать?";
+                words["Whose old journal is this?"]="Чей это старый дневник?";
+                words["My teacher's. It tells us about the parts of a plane."]="Моего учителя. В нём рассказывается о деталях самолёта.";
+                words["Wait, a page is missing!"]="Подожди, одной страницы не хватает!";
+                words["Maybe the other pages hold a clue."]="Возможно, подсказка есть на других страницах.";
+                words["Look at these three symbols first. Think together."]="Сначала посмотрите на эти три символа. Подумайте вместе.";
+                words["Walk to the desk and inspect the journal."]="Подойди к столу и осмотри дневник.";
+                words["Skip"]="Пропустить";
+                words["Air flowing around a wing helps generate lift."]="Воздушный поток вокруг крыла помогает создавать подъёмную силу.";
+                words["The propeller moves air backward for forward thrust."]="Воздушный винт отбрасывает воздух назад, создавая тягу вперёд.";
+                words["The wheels support the plane on the ground."]="Колёса поддерживают самолёт на земле.";
+                words["Spaces"]="Ячейки";
+                words["Circle moving toward the box"]="Круг движется к коробке";
+                words["Square moving away from the box"]="Квадрат удаляется от коробки";
+                words["Available cards"]="Доступные карточки";
+                words["Select a space, then a card. Tap a filled space to lift its card."]="Выбери ячейку, затем карточку. Коснись заполненной ячейки, чтобы убрать карточку.";
+                words["Reset cards"]="Сбросить карточки";
+                words["Check matches"]="Проверить соответствия";
+                words["Parts store"]="Магазин деталей";
+                words["Cargo"]="Груз";
+                words["On the rack"]="На стеллаже";
+                words["In cargo. Deliver to the rack to fit it."]="В грузе. Доставь деталь на стеллаж, чтобы установить её.";
+                words["Complete the learning card first."]="Сначала заверши учебную карточку.";
+                words["Voucher for this part only"]="Купон только на эту деталь";
+                words["Deliver cargo to the rack first."]="Сначала доставь груз на стеллаж.";
+                words["Use the free voucher question above."]="Используй вопрос о бесплатном купоне выше.";
+                words["Group reward"]="Награда группы";
+                words["Review order"]="Проверить заказ";
+                words["Cancel order"]="Отменить заказ";
+                words["Confirm"]="Подтвердить";
+                words["Support and bending"]="Опора и изгиб";
+                words["Wingspan"]="Размах крыла";
+                words["Roll and yaw"]="Крен и рыскание";
+                words["Wheels and friction"]="Колёса и трение";
             }
 
         }
