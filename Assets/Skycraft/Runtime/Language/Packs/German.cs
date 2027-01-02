@@ -8,6 +8,7 @@ namespace Skycraft
             {
                 GermanWords0();
                 GermanWords80();
+                GermanWords160();
             }
 
             void GermanWords0()
