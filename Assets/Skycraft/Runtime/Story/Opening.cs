@@ -45,10 +45,10 @@ namespace Skycraft
                 if(line==4) WorldSound(WorldSynth.Event.Paper);
                 shotNumber=line;
                 Narrate(Introduction(line));
-                lineStart=Time.unscaledTime;
+                lineStart=Time.time;
             }
             bool inside=line>=2,still=Option("reduce") || SystemInfo.systemMemorySize<=1536;
-            float t=still?1:Mathf.Clamp01((Time.unscaledTime-lineStart)*.28f);
+            float t=still?1:Mathf.Clamp01((Time.time-lineStart)*.28f);
             float advance=line==0?t:1;
             var desk=new Vector3(11,1,14.32f);
             for(int i=0;i<3;i++)

@@ -59,6 +59,12 @@ namespace Skycraft
             VoiceStep();
             if(!channel) OpenSound();
             if(synth==null) return;
+            if(paused)
+            {
+                synth.Level=synth.MusicLevel=0;
+                synth.InterfaceLevel=effectLevel;
+                return;
+            }
             bool playing=InWorld && !DistrictBusy;
             bool story=playing && Opening;
             bool harbour=playing && journal && currentPlace=="W2" && !State.pageRecovered &&

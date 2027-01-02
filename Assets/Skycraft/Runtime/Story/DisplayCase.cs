@@ -25,7 +25,7 @@ namespace Skycraft
         {
             compareBefore=before;
             exhibit.gameObject.SetActive(!before);
-            snapTime=before ? -10 : Time.unscaledTime;
+            snapTime=before ? -10 : Time.time;
         }
         int lastDisplayFrame, caseChangedFrame, caseHandle;
         void EndCaseDrag()
@@ -132,12 +132,12 @@ namespace Skycraft
             bool still = Option("reduce");
             if (wasFitted && !compareBefore)
             {
-                float t = still ? 1 : Mathf.SmoothStep(0,1,(Time.unscaledTime-snapTime)*2);
+                float t = still ? 1 : Mathf.SmoothStep(0,1,(Time.time-snapTime)*2);
                 exhibit.localPosition = restingPoint + Vector3.down*(1-t)*.45f;
             }
             if (movingPart)
             {
-                float phase = still || wasFitted ? 0 : Time.unscaledTime*2.4f;
+                float phase = still || wasFitted ? 0 : Time.time*2.4f;
                 AnimateSample(displayId,phase);
             }
         }

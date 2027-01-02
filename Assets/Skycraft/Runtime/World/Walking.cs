@@ -102,7 +102,9 @@ namespace Skycraft
 
         void Update()
         {
+            PollBack();
             SoundStep();
+            if(paused) return;
             UpdatePorch();
             UpdateCase();
             if(!InWorld) { if(yard) yard.SetActive(false); walkingTo=false; movement=lookInput=Vector2.zero; return; }

@@ -65,13 +65,11 @@ namespace Skycraft
             Fill(pane,Art.Paint.Ink);
             GUILayout.BeginArea(pane,GUI.skin.box);
             GUILayout.BeginHorizontal();
-            void CloseBook() { if(ActionButton("←",style,GUILayout.Width(u)) &&
-                (string.IsNullOrEmpty(State.activeJob) || RecordChange(ParkJob)))
+            void CloseBook()
             {
-                pendingPart=null;
-                journal=atCounter=contractBoard=false;
-                previewJob=-1;
-            } }
+                if(ActionButton("←",style,GUILayout.Width(u))) CloseJournal();
+            }
+            if(ActionButton("Ⅱ",style,GUILayout.Width(u))) SetPaused(true);
             if(!Rtl) CloseBook();
             Readout(RackCounts()+"   "+Number(State.credits)+" SC",style);
             if(Rtl) CloseBook();

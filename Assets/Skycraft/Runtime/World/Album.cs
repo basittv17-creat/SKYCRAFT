@@ -86,6 +86,14 @@ namespace Skycraft
             zoom=savedZoom;
         }
 
+        void ReturnToCamera()
+        {
+            browsing=false;
+            replaceIndex=frameIndex=-1;
+            pendingShot=null;
+            SwitchFrame(originalFrame);
+        }
+
         void LeaveCamera()
         {
             framing=cleanView=browsing=false;
@@ -147,13 +155,7 @@ namespace Skycraft
             }
             if(Key("←"))
             {
-                if(browsing)
-                {
-                    browsing=false;
-                    replaceIndex=frameIndex=-1;
-                    pendingShot=null;
-                    SwitchFrame(originalFrame);
-                }
+                if(browsing) ReturnToCamera();
                 else LeaveCamera();
                 return true;
             }

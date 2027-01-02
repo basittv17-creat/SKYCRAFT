@@ -83,7 +83,7 @@ namespace Skycraft
             comparison=practiceTopic=-1;
             studyPart=id;
             studyPrompt=0;
-            studyStart=Time.unscaledTime;
+            studyStart=Time.time;
             studyTime=0;
             studyPaused=Option("reduce");
             if(id!=null) studyGroup=id[0]-'A';
@@ -203,13 +203,13 @@ namespace Skycraft
                     _=>site==7?CabinObservation(id):Demonstrations[site]
                 }),s);
             if(Option("reduce")) studyPaused=true;
-            if(!studyPaused) studyTime=Mathf.Repeat(Time.unscaledTime-studyStart,6f);
+            if(!studyPaused) studyTime=Mathf.Repeat(Time.time-studyStart,6f);
             if(specific) DrawBoard(entry,studyTime/6f);
             else DrawWorkshop(id,site,studyTime/6f);
             if(!Option("reduce") && ActionButton(studyPaused?Say("جاری رکھیں","Play"):Say("روکیں","Pause"),s))
             {
                 studyPaused=!studyPaused;
-                studyStart=Time.unscaledTime-studyTime;
+                studyStart=Time.time-studyTime;
             }
             float frame=GUILayout.HorizontalSlider(studyTime,0,6);
             if(!Mathf.Approximately(frame,studyTime)) { studyPaused=true; studyTime=frame; }

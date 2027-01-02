@@ -49,6 +49,17 @@ namespace Skycraft
                 { broken = true; }
             }
             if (broken && best == null) { SaveError = "save.unreadable"; return false; }
+            DiscardParkedView();
+            if(Slot>=0)
+            {
+                if(yard) ClearYard();
+                loading=null;
+                loadFailed=false;
+                retryFor=caption=null;
+                journal=storeOpen=contractBoard=ledger=false;
+                selectedPart="A01";
+                shelf=0;
+            }
             State = best ?? Progress.Fresh();
             Slot = slot;
             latest = selected;

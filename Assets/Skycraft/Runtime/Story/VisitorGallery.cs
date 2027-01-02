@@ -210,7 +210,7 @@ namespace Skycraft
             storeOpen=true;
             visitingPart=part;
             visitorSlot=Slot;
-            tourStart=Time.unscaledTime;
+            tourStart=Time.time;
             tourPosition=Option("reduce")?1f:0f;
             tourPaused=Option("reduce");
         }
@@ -272,7 +272,7 @@ namespace Skycraft
                 visitingPart=null;
                 return;
             }
-            if(!tourPaused) tourPosition=Mathf.Clamp01((Time.unscaledTime-tourStart)/6f);
+            if(!tourPaused) tourPosition=Mathf.Clamp01((Time.time-tourStart)/6f);
             if(Option("reduce") || tourPosition>=1) tourPaused=true;
             DrawWorkshop(part,site,tourPosition);
             if(site==5)
@@ -298,7 +298,7 @@ namespace Skycraft
             {
                 if(tourPosition>=1) tourPosition=0;
                 tourPaused=!tourPaused;
-                tourStart=Time.unscaledTime-6f*tourPosition;
+                tourStart=Time.time-6f*tourPosition;
             }
             Readout(part=="A02" ? BulkheadObservation() : part=="A01" ? Say("سفید وزن کو دیکھیں۔ نیلی پٹی ہٹنے پر بھی سنہری ڈھانچہ اسے سہارا دیتا ہے۔",
                 "Watch the white weight. The gold frame supports it even when the blue trim slides away.") : site switch {

@@ -13,6 +13,7 @@ namespace Skycraft
 
         void Enter(string region,Page page)
         {
+            DiscardParkedView();
             string prior=State.region;
             bool started=State.storyStarted;
             State.region=region;
@@ -44,7 +45,12 @@ namespace Skycraft
             if(InWorld)
             {
                 if(DistrictBusy) { LoadingPanel(safe,u,style); return; }
-                if(Opening) { OpeningPanel(safe,u,style); return; }
+                if(Opening)
+                {
+                    if(HudButton(new Rect(safe.x,Screen.height-safe.yMax,u,u),"Ⅱ",style)) SetPaused(true);
+                    else OpeningPanel(safe,u,style);
+                    return;
+                }
                 if(salon) { StudioPanel(safe,u,style); return; }
                 if(edgePrompt) { EdgePanel(safe,u,style); return; }
                 if(Book(safe,u,style)) return;
@@ -65,7 +71,7 @@ namespace Skycraft
                 WalkPad();
                 CameraPad();
                 TapGround();
-                if(HudButton(new Rect(safe.x+8,Screen.height-safe.yMax+8,u,u),"☰",style)) Home();
+                if(HudButton(new Rect(safe.x+8,Screen.height-safe.yMax+8,u,u),"Ⅱ",style)) SetPaused(true);
                 return;
             }
             if(Title(safe,style)) return;
@@ -84,7 +90,7 @@ namespace Skycraft
                     if(Button(TextFor("roam"))) { listMode=false; View=Page.Destinations; }
                     if(Button(TextFor("story"))) { preferredHelp=Difficulty; View=Page.DifficultyChoice; menuScroll=Vector2.zero; }
                     if((State.storyStarted || State.arrivals.Count>0 || State.receipts.Count>0 || State.discoveries.Contains("exploring"))
-                        && Button(TextFor("continue"))) Enter(State.region,Page.Explore);
+                        && Button(TextFor("continue"))) ContinueSession();
                     if(Button(Say("ترتیبات","Settings"))) { View=Page.Settings; menuScroll=Vector2.zero; }
                     if(Button(TextFor("profile")+" "+Number(Slot+1))) View=Page.Profiles;
                     break;

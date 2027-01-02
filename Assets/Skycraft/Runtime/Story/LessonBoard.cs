@@ -63,14 +63,14 @@ namespace Skycraft
             if(activeDrawing!=key)
             {
                 activeDrawing=key;
-                drawingStart=Time.unscaledTime;
+                drawingStart=Time.time;
                 drawingHeld=Option("reduce");
                 drawingTime=drawingHeld?1:0;
             }
             if(Option("reduce")) drawingHeld=true;
             if(!drawingHeld)
             {
-                drawingTime=Mathf.Clamp01((Time.unscaledTime-drawingStart)/5);
+                drawingTime=Mathf.Clamp01((Time.time-drawingStart)/5);
                 if(drawingTime>=1) drawingHeld=true;
             }
             DrawBoard(card,drawingTime);
@@ -86,7 +86,7 @@ namespace Skycraft
             {
                 if(drawingTime>=1) drawingTime=0;
                 drawingHeld=!drawingHeld;
-                drawingStart=Time.unscaledTime-drawingTime*5;
+                drawingStart=Time.time-drawingTime*5;
             }
         }
     }

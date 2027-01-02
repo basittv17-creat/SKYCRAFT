@@ -13,7 +13,7 @@ namespace Skycraft
         {
             comparison=topic;
             comparePaused=Option("reduce");
-            compareStart=Time.unscaledTime;
+            compareStart=Time.time;
             compareFrame=comparePaused?1:0;
             showCause=causeRead=false;
             bookScroll=Vector2.zero;
@@ -76,7 +76,7 @@ namespace Skycraft
             if(Option("reduce")) comparePaused=true;
             if(!comparePaused)
             {
-                compareFrame=Mathf.Clamp01((Time.unscaledTime-compareStart)/4);
+                compareFrame=Mathf.Clamp01((Time.time-compareStart)/4);
                 if(compareFrame>=1) comparePaused=true;
             }
             Rect board=GUILayoutUtility.GetRect(120,Mathf.Clamp(Screen.height*.35f,108,340),GUILayout.ExpandWidth(true));
@@ -96,7 +96,7 @@ namespace Skycraft
             {
                 if(compareFrame>=1) compareFrame=0;
                 comparePaused=!comparePaused;
-                compareStart=Time.unscaledTime-4*compareFrame;
+                compareStart=Time.time-4*compareFrame;
             }
             if(comparison==8)
             {

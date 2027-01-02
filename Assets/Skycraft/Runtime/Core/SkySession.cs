@@ -35,6 +35,7 @@ namespace Skycraft
 
         void OnDestroy()
         {
+            if(paused) Time.timeScale=savedScale;
             ReleasePlates();
             StopVoice(true);
             CloseSound();

@@ -249,7 +249,7 @@ namespace Skycraft
                 missedZone=-1;
                 if(GroupCount(target,State.fitted)==6) reviewGroup=target;
                 installedView=true;
-                snapTime=Time.unscaledTime;
+                snapTime=Time.time;
                 Caption("✓ "+part+" · "+Zones[target]+" · "+Functions[IndexOfPart(part)],4);
             }
         }

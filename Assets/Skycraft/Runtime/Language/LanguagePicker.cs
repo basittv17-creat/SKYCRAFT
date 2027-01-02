@@ -36,6 +36,12 @@ namespace Skycraft
         void OnGUI()
         {
             ReadingProfile();
+            if(Event.current.type==EventType.KeyDown && Event.current.keyCode==KeyCode.Escape)
+            {
+                BackPressed();
+                Event.current.Use();
+                return;
+            }
             if (Slot != observing)
             {
                 observing = Slot;
@@ -44,6 +50,7 @@ namespace Skycraft
             }
             if (Slot >= 0 && !choosing)
             {
+                if(paused) { PausePanel(); return; }
                 Menu();
                 if(!cleanView) DrawCaption();
                 if(!cleanView && (!InWorld || salon || journal || localMap || showTasks || framing))
