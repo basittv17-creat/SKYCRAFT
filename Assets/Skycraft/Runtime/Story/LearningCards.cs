@@ -520,68 +520,80 @@ namespace Skycraft
             }
         }
 
+        // All quiz modes use the same option text, order and retry rules for
+        // both visible labels and offline speech. Never read hidden choices.
+        string AnswerText(string id,LessonCard card,int option)
+        {
+            if(id=="F05") return Number(option==0?4:option==1?3:option==2?5:2);
+            if(option==0) return card.Correct;
+            if(option==1) return card.Contrast;
+            bool third=option==2;
+            return id switch
+            {
+                "A01"=>third?Say("رنگین حروف","Painted letters"):Say("پرچم کا اسٹیکر","Flag sticker"),
+                "D01"=>third?Say("روشنی کا نشان","Light signal"):Say("ریڈیو کا پیغام","Radio message"),
+                "A02"=>third?Say("بیضوی حصہ","Oval section"):Say("مثلث حصہ","Triangular section"),
+                "A03"=>third?Say("درمیانی پٹی","Medium rail"):Say("دو لمبی پٹیاں","Two long rails"),
+                "A04"=>third?Say("دونوں کی کمیت برابر ہے","Both have equal mass"):Say("ترازو سے فرق معلوم نہیں ہوتا","The balance shows no difference"),
+                "A06"=>third?Say("گول فریم","Round frame"):Say("مربع فریم","Square frame"),
+                "B01"=>third?Say("دم","Tail"):Say("ناک","Nose"),
+                "B02"=>third?Say("دونوں جگہ ایک ایک پٹی","Single bands at both ends"):Say("دونوں جگہ دو دو پٹیاں","Pairs at both ends"),
+                "B03"=>third?Say("بیرونی تہہ جو پر کو ڈھانپتی ہے","Skin · covers the wing"):Say("ترچھا سہارا جو پر کو جسم سے ملاتا ہے","Strut · braces the wing against the body"),
+                "B04"=>third?"C → B → A":"B → A → C",
+                "B05"=>third?Say("دبی ہوئی سطح","Dent"):Say("درمیان میں خلا","Gap in the middle"),
+                "B06"=>third?Say("سیدھے اوپر","Straight up"):Say("باہر کی طرف نیچے","Slope down outward"),
+                _=>third?card.Third:card.Fourth
+            };
+        }
+
         void CardQuiz(string id,LessonCard card,GUIStyle s,string stamp)
         {
+            int attempts=retryFor==stamp?wrongAnswers:0;
+            int choices=Difficulty+2;
+            int pos=IndexOfPart(id);
+            int OptionAt(int j)=>(pos+pos/6+j+(id=="B06"?1:0))%choices;
+            string VisibleAnswer(int option)
+            {
+                if((option==1 && attempts>=2) || (option!=0 && attempts>=3)) return null;
+                string answer=AnswerText(id,card,option);
+                return attempts>=3?Say("زارا کے ساتھ حل کریں","Solve with Zara")+" · "+answer:answer;
+            }
             Readout(card.Prompt,s);
             if(speechLevel>0 && voiceStatus==1)
             {
                 string spoken=id+" · "+JournalIndex[id]+" · "+card.Prompt;
-                if(card.Sorting!=null)
-                    for(int i=0;i<card.Sorting.Targets.Length;i++) spoken+=" · "+card.Sorting.Targets[i];
+                if(card.Sorting!=null) spoken+=SortingSpeech(id,stamp,card.Sorting);
                 else
-                {
-                    spoken+=" · "+card.Contrast+" · "+card.Correct;
-                    if(Difficulty>=1 && card.Third!=null) spoken+=" · "+card.Third;
-                    if(Difficulty>=2 && card.Fourth!=null) spoken+=" · "+card.Fourth;
-                }
+                    for(int j=0;j<choices;j++)
+                    {
+                        string answer=VisibleAnswer(OptionAt(j));
+                        if(answer!=null) spoken+=" · "+answer;
+                    }
                 ReadButton(spoken,s);
             }
             if(card.Draw!=null) Demonstrate(stamp,card,s);
-            int attempts=retryFor==stamp?wrongAnswers:0;
             if(attempts>0) Readout(Say("زارا","Zara")+" · "+card.Reason,s);
             if(ActionButton(Say("اشارہ","Hint"),s)) { RememberHint(stamp); Caption(card.Example,4); }
             if(Difficulty==0) Readout(card.Example,s);
             if(card.Sorting!=null) { SortTiles(id,stamp,card,s,attempts); return; }
-            int choices=Difficulty+2;
-            int pos=IndexOfPart(id);
             if(Difficulty==2) Readout("◇ "+Properties[WorkshopSite(id),card.Second?1:0],s);
             for(int j=0;j<choices;j++)
             {
-                int option=(pos+pos/6+j+(id=="B06"?1:0))%choices;
+                int option=OptionAt(j);
                 bool correct=option==0;
-                string answer=correct?card.Correct:option==1?card.Contrast:Functions[(pos+option*7)%48];
-                if(option==2 && card.Third!=null) answer=card.Third;
-                if(option==3 && card.Fourth!=null) answer=card.Fourth;
-                if(id=="F05") answer=Number(option==0?4:option==1?3:option==2?5:2);
-                if((option==1 && attempts>=2) || (!correct && attempts>=3)) continue;
-                if(attempts>=3 && correct) answer=Say("زارا کے ساتھ حل کریں","Solve with Zara")+" · "+answer;
+                string answer=VisibleAnswer(option);
+                if(answer==null) continue;
                 if(card.IllustrateAnswers) DrawBoard(card,1,option);
                 bool chosen;
                 if(id=="A02")
                 {
-                    if(option==2) answer=Say("بیضوی حصہ","Oval section");
-                    if(option==3) answer=Say("مثلث حصہ","Triangular section");
                     GUILayout.BeginHorizontal();
                     DrawBulkheadOutline(option,Art.Paint.Sky,54);
                     chosen=ActionButton(answer,s);
                     GUILayout.EndHorizontal();
                 }
-                else if(id=="A03")
-                {
-                    if(option==2) answer=Say("درمیانی پٹی","Medium rail");
-                    if(option==3) answer=Say("دو لمبی پٹیاں","Two long rails");
-                    chosen=ActionButton(answer,s);
-                }
-                else if(id=="A04")
-                {
-                    if(option==2) answer=Say("دونوں کی کمیت برابر ہے","Both have equal mass");
-                    if(option==3) answer=Say("ترازو سے فرق معلوم نہیں ہوتا","The balance shows no difference");
-                    chosen=ActionButton(answer,s);
-                }
                 else if(id=="A06")
                 {
-                    if(option==2) answer=Say("گول فریم","Round frame");
-                    if(option==3) answer=Say("مربع فریم","Square frame");
                     GUILayout.BeginHorizontal();
                     OpeningTile(option,Art.Paint.Sky,60);
                     chosen=ActionButton(answer,s);
@@ -589,41 +601,21 @@ namespace Skycraft
                 }
                 else if(id=="B01")
                 {
-                    if(option==2) answer=Say("دم","Tail");
-                    if(option==3) answer=Say("ناک","Nose");
                     LeftCarrierDiagram(Mathf.PI,option,106);
                     chosen=ActionButton(answer,s);
                 }
                 else if(id=="B02")
                 {
-                    if(option==2) answer=Say("دونوں جگہ ایک ایک پٹی","Single bands at both ends");
-                    if(option==3) answer=Say("دونوں جگہ دو دو پٹیاں","Pairs at both ends");
                     CarrierMirror(option,1,114);
-                    chosen=ActionButton(answer,s);
-                }
-                else if(id=="B03")
-                {
-                    if(option==2) answer=Say("بیرونی تہہ جو پر کو ڈھانپتی ہے","Skin · covers the wing");
-                    if(option==3) answer=Say("ترچھا سہارا جو پر کو جسم سے ملاتا ہے","Strut · braces the wing against the body");
-                    chosen=ActionButton(answer,s);
-                }
-                else if(id=="B04")
-                {
-                    if(option==2) answer="C → B → A";
-                    if(option==3) answer="B → A → C";
                     chosen=ActionButton(answer,s);
                 }
                 else if(id=="B05")
                 {
-                    if(option==2) answer=Say("دبی ہوئی سطح","Dent");
-                    if(option==3) answer=Say("درمیان میں خلا","Gap in the middle");
                     WingSkinDiagram(option,1,72);
                     chosen=ActionButton(answer,s);
                 }
                 else if(id=="B06")
                 {
-                    if(option==2) answer=Say("سیدھے اوپر","Straight up");
-                    if(option==3) answer=Say("باہر کی طرف نیچے","Slope down outward");
                     StrutDiagram(option,1);
                     chosen=ActionButton(answer,s);
                 }

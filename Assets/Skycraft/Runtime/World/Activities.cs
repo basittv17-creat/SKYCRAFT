@@ -9,6 +9,22 @@ namespace Skycraft
         string TaskId(int n)=>currentPlace+"."+n;
         void ResetActivities() { routeLength=0; ReleaseFraming(); flagRun=false; showTasks=false; taskIndex=stage=visited=0; }
 
+        string ActivityTitle(int index)=>index switch
+        {
+            0=>Say("چوٹی کی تصویر","Photograph the peak"),
+            1=>Say("پتنگ کا نقش","Kite pattern"),
+            2=>Say("گھاٹ کے نشان","Dock markings"),
+            3=>Say("بازار کی تلاش","Market search"),
+            4=>Say("پل کا عکس","Bridge reflection"),
+            5=>Say("ٹوکریاں پہنچائیں","Basket delivery"),
+            6=>Say("صحرائی راستہ","Desert circuit"),
+            7=>Say("ستاروں کا نقشہ","Star chart"),
+            8=>Say("محراب کی تصویر","Photograph the arch"),
+            9=>Say("تیرتے نشانوں کا راستہ","Buoy trail"),
+            10=>Say("شمالی روشنیوں کی تصویر","Photograph the aurora"),
+            _=>Say("برف کے جوڑے","Ice pairs")
+        };
+
         void Activities(Rect safe,float u,GUIStyle style)
         {
             if(!walker || !follow || currentPlace!=State.region || owner!=Slot) return;
@@ -23,7 +39,8 @@ namespace Skycraft
             if(taskIndex==0)
             {
                 for(int i=1;i<=2;i++)
-                    if(ActionButton(currentPlace+" · "+Number(i)+(State.discoveries.Contains(TaskId(i))?" ✓":" +50"),style,GUILayout.MinHeight(u)))
+                    if(ActionButton(ActivityTitle(RegionNumber(currentPlace)*2+i-1)+
+                        (State.discoveries.Contains(TaskId(i))?" ✓":" +50 SC"),style,GUILayout.MinHeight(u)))
                     { taskScroll=Vector2.zero; taskIndex=i; stage=visited=0; }
             }
             else

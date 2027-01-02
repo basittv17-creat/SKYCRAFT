@@ -14,6 +14,25 @@ namespace Skycraft
         string sortingKey;
         int sortingSlot=-1,sortingRow;
         int[] placements;
+        string SortingSpeech(string id,string stamp,SortingSet set)
+        {
+            bool active=sortingSlot==Slot && sortingKey==stamp;
+            string text=" · "+Say("خانے","Spaces");
+            for(int i=0;i<set.Targets.Length;i++)
+            {
+                string target=set.Targets[i];
+                if(id=="E06")
+                    target=i==0?Say("دائرہ ڈبے کی طرف","Circle moving toward the box"):
+                        Say("مربع ڈبے سے دور","Square moving away from the box");
+                text+=" · "+target;
+                if(active && placements[i]>=0) text+=" · "+set.Tiles[placements[i]];
+            }
+            text+=" · "+Say("دستیاب کارڈ","Available cards");
+            for(int i=Mathf.Min(set.Tiles.Length,set.Targets.Length+Difficulty)-1;i>=0;i--)
+                if(!active || System.Array.IndexOf(placements,i)<0) text+=" · "+set.Tiles[i];
+            return text;
+        }
+
         void SortTiles(string id,string stamp,LessonCard card,GUIStyle s,int attempts)
         {
             var set=card.Sorting;

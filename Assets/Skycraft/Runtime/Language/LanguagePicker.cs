@@ -20,6 +20,7 @@ namespace Skycraft
         public void ShowLanguages()
         {
             StopVoice(true);
+            EndSpeech();
             choosing = true;
             choice = Array.IndexOf(Codes,State.locale);
             if (choice < 0)
@@ -50,7 +51,7 @@ namespace Skycraft
             }
             if (Slot >= 0 && !choosing)
             {
-                if(paused) { PausePanel(); return; }
+                if(paused) { PausePanel(); Globe(); return; }
                 Menu();
                 if(!cleanView) DrawCaption();
                 if(!cleanView && (!InWorld || salon || journal || localMap || showTasks || framing))
@@ -93,19 +94,24 @@ namespace Skycraft
                         bool supported=Readable(j);
                         string title=supported?Names[j]+"  ·  "+Codes[j]:Codes[j]+"  →  English";
                         if(j==choice) title="✓ "+title;
-                        if(LanguageButton(title,Codes[j],button,space/columns-6,unit))
+                        if(LanguageButton(title,supported?Codes[j]:"en",button,space/columns-6,unit))
                             choice=supported?j:1;
                         GUI.backgroundColor = old;
                     }
                     GUILayout.EndHorizontal();
                 }
                 GUILayout.EndScrollView();
-                if (SaveError != null) Readout(TextFor(SaveError,Codes[choice]));
-                if (LanguageButton(TextFor("continue",Codes[choice]),Codes[choice],button,space,unit))
+                if (SaveError != null)
+                {
+                    var error=BodyStyle(GUI.skin.label,false);
+                    var message=Lettering(TextFor(SaveError,selected),error,space,selected);
+                    GUILayout.Label(message,error);
+                }
+                if (LanguageButton(TextFor("continue",selected),selected,button,space,unit))
                 {
                     string previous = State.locale;
-                    State.locale = Codes[choice];
-                    if (Save()) { ClearText(); choosing = false; Caption(Names[choice], 2f); }
+                    State.locale = selected;
+                    if (Save()) { ClearText(); choosing = false; Caption(Names[Array.IndexOf(Codes,selected)], 2f); }
                     else State.locale = previous;
                 }
             }
@@ -117,7 +123,7 @@ namespace Skycraft
             Rect safe=Screen.safeArea;
             float u=Mathf.Clamp(safe.height/9,38,100);
             var rect=new Rect(safe.xMax-u,Screen.height-safe.yMin-u,u,u);
-            if(InWorld && !journal) rect.y=Screen.height-safe.yMax+(localMap || framing ? 0 : 4.6f*u);
+            if(!paused && InWorld && !journal) rect.y=Screen.height-safe.yMax+(localMap || framing ? 0 : 4.6f*u);
             if(GUI.Button(rect,GUIContent.none)) ShowLanguages();
             for(int i=0;i<20;i++)
             {

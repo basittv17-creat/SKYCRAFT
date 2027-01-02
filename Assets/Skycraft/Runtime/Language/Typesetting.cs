@@ -34,6 +34,7 @@ namespace Skycraft
             get
             {
                 float w=Screen.safeArea.width;
+                if(paused) return Mathf.Min(w*.88f,Screen.safeArea.height*1.1f)-72;
                 if(View==Page.Home || View==Page.DifficultyChoice) return Mathf.Min(w*.49f,Screen.safeArea.height*1.1f)-64;
                 if(localMap) return w-Mathf.Min(Screen.safeArea.height-24,w*.61f)-96;
                 if(journal) return w*.86f-72;
@@ -42,12 +43,12 @@ namespace Skycraft
             }
         }
 
-        GUIContent Lettering(string text,GUIStyle style,float width)
+        GUIContent Lettering(string text,GUIStyle style,float width,string language=null)
         {
             if(string.IsNullOrEmpty(text)) return GUIContent.none;
-            string code=State.locale ?? "en";
+            string code=language ?? State.locale ?? "en";
             int size=style.fontSize>0?style.fontSize:Mathf.RoundToInt(Mathf.Clamp(Screen.height*.037f,16,40)*TextScale);
-            var ink=Glyphs(Rtl?IsolateRuns(text):text,code,size,Mathf.FloorToInt(width));
+            var ink=Glyphs(RightToLeft(code)?IsolateRuns(text):text,code,size,Mathf.FloorToInt(width));
             return ink ? new GUIContent(ink) : new GUIContent(text);
         }
 

@@ -179,6 +179,8 @@ namespace Skycraft
             if(ActionButton((saved?"★ ":"☆ ")+id+" · "+JournalIndex[id],s))
                 RecordChange(()=>{ if(saved) State.discoveries.Remove(star); else State.discoveries.Add(star); });
             Readout(Functions[pos],s);
+            if(speechLevel>0 && voiceStatus==1)
+                ReadButton(JournalIndex[id]+" · "+Functions[pos]+" · "+note.Contrast+" · "+note.Example,s);
             if(ActionButton(Say("گروپ کا موازنہ","Group comparison")+" · "+ComparisonTitle(pos/6),s))
             {
                 studyPaused=true;

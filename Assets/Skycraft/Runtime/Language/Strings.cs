@@ -36,7 +36,7 @@ namespace Skycraft
 
         public string TextFor(string key, string language = null)
         {
-            if (string.IsNullOrEmpty(key)) return "…";
+            if (string.IsNullOrEmpty(key)) key="save.write";
             if (!Words.TryGetValue(key, out var row)) return key.Replace('.', ' ');
             int i = Array.IndexOf(Codes, language ?? State.locale);
             return i >= 0 && i < row.Length && !string.IsNullOrWhiteSpace(row[i]) ? row[i] : row[1];
