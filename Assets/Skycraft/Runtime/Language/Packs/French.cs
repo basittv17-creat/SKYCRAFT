@@ -93,6 +93,91 @@ namespace Skycraft
 
 
 
+
+            void FrenchWords480()
+            {
+                words["Reminder"]="Rappel";
+                words["Studied"]="Étudié";
+                words["All groups"]="Tous les groupes";
+                words["Bookmarks"]="Signets";
+                words["Compare"]="Comparer";
+                words["Optional practice"]="Exercice facultatif";
+                words["Open a page and tap its star to save it."]="Ouvrez une page et touchez son étoile pour l'enregistrer.";
+                words["Group comparison"]="Comparaison des groupes";
+                words["Play"]="Jouer";
+                words["Common mix-up"]="Confusion fréquente";
+                words["Everyday example"]="Exemple du quotidien";
+                words["What did you observe?"]="Qu'avez-vous observé ?";
+                words["Why did it happen?"]="Pourquoi cela s'est-il produit ?";
+                words["Where else could you use this idea?"]="Où pourriez-vous utiliser cette idée ailleurs ?";
+                words["Seen"]="Vu";
+                words["Mark as seen"]="Marquer comme vu";
+                words["Free voucher · Which sample has this property?"]="Bon gratuit · Quel échantillon possède cette propriété ?";
+                words["Voucher earned"]="Bon obtenu";
+                words["Lesson stamp"]="Tampon de leçon";
+                words["Collect and compare both samples"]="Récupérez et comparez les deux échantillons";
+                words["Place the matching sample on the card"]="Placez l'échantillon correspondant sur la fiche";
+                words["Watch exhibit"]="Voir la démonstration";
+                words["Skip to puzzle"]="Passer directement à l'énigme";
+                words["Doorway outline"]="Contour de l'encadrement de porte";
+                words["Move left"]="Déplacer vers la gauche";
+                words["Move right"]="Déplacer vers la droite";
+                words["Left"]="Gauche";
+                words["Right"]="Droite";
+                words["Solve with Zara"]="Résoudre avec Zara";
+                words["Check both bays"]="Vérifier les deux compartiments";
+                words["Painted letters"]="Lettres peintes";
+                words["Flag sticker"]="Autocollant de drapeau";
+                words["Light signal"]="Signal lumineux";
+                words["Radio message"]="Message radio";
+                words["Oval section"]="Section ovale";
+                words["Triangular section"]="Section triangulaire";
+                words["Medium rail"]="Longeron moyen";
+                words["Two long rails"]="Deux longerons longs";
+                words["Both have equal mass"]="Les deux ont la même masse";
+                words["The balance shows no difference"]="La balance n'indique aucune différence";
+                words["Round frame"]="Cadre rond";
+                words["Square frame"]="Cadre carré";
+                words["Tail"]="Queue";
+                words["Nose"]="Nez";
+                words["Single bands at both ends"]="Une bande à chaque extrémité";
+                words["Pairs at both ends"]="Deux bandes à chaque extrémité";
+                words["Skin · covers the wing"]="Revêtement · couvre l'aile";
+                words["Strut · braces the wing against the body"]="Contrefiche · renforce la liaison entre l'aile et le fuselage";
+                words["Dent"]="Bosse";
+                words["Gap in the middle"]="Espace au milieu";
+                words["Straight up"]="À la verticale";
+                words["Slope down outward"]="Pente descendante vers l'extérieur";
+                words["Next frame"]="Image suivante";
+                words["Replay"]="Rejouer";
+                words["Resume"]="Reprendre";
+                words["Sameer’s name appears under Hina’s receipt."]="Le nom de Sameer apparaît sous le reçu de Hina.";
+                words["Zara found half a kite stamp. Check the wind balcony."]="Zara a trouvé la moitié d'un tampon de cerf-volant. Vérifiez le balcon du vent.";
+                words["Rahim’s port register shows a chest."]="Le registre portuaire de Rahim indique un coffre.";
+                words["Mehr’s second receipt maps another route to the harbour."]="Le deuxième reçu de Mehr indique un autre itinéraire vers le port.";
+                words["Rain recording · Sameer calls out, ‘Save the paper!’"]="Enregistrement sous la pluie · Sameer crie : « Sauvez le papier ! »";
+                words["The lit photograph shows the kite on the chest. Visit the instrument lab."]="La photo éclairée montre le cerf-volant sur le coffre. Visitez le laboratoire d'instruments.";
+                words["The photo and warehouse slip both point to locker 3."]="La photo et le bon de l'entrepôt indiquent tous deux le casier 3.";
+                words["Deposit receipt · Blue chest, wing and three dots."]="Reçu de dépôt · Coffre bleu, aile et trois points.";
+                words["Return to workshop"]="Retour à l'atelier";
+                words["Seals"]="Sceaux";
+                words["Harbour shuttle"]="Navette du port";
+                words["Meet Mehr at locker 3"]="Retrouvez Mehr au casier 3";
+                words["Invite Sameer to sign first"]="Invitez Sameer à signer en premier";
+                words["I’ll sign first"]="Je signerai en premier";
+                words["The whole team signed the page."]="Toute l'équipe a signé la page.";
+                words["Thunder rolls. Mehr · Lay the journal stamp over each receipt."]="Le tonnerre gronde. Mehr · Superposez le tampon du journal à chaque reçu.";
+                words["Bird"]="Oiseau";
+                words["One dot is missing."]="Il manque un point.";
+                words["The bird does not match the aircraft wing."]="L'oiseau ne correspond pas à l'aile de l'aéronef.";
+                words["Ask Mehr to open the chest"]="Demandez à Mehr d'ouvrir le coffre";
+                words["Chest opened"]="Coffre ouvert";
+                words["Ayaan · Your name was on the receipt. I thought you took the page."]="Ayaan · Ton nom figurait sur le reçu. J'ai cru que tu avais pris la page.";
+                words["Sameer · The roof leaked. I left the page to dry in the fair chest. It shipped that day. I should have told you."]="Sameer · Le toit fuyait. J'ai laissé la page sécher dans le coffre de la foire. Il a été expédié ce jour-là. J'aurais dû te le dire.";
+                words["Zara · Did you send the envelope?"]="Zara · As-tu envoyé l'enveloppe ?";
+                words["Sameer · Yes. All I had was a copy of the receipt."]="Sameer · Oui. Je n'avais qu'une copie du reçu.";
+            }
+
             void FrenchWords400()
             {
                 words["Compare four offers"]="Comparer quatre offres";
