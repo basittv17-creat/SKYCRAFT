@@ -793,7 +793,7 @@ flowchart LR
 
 ## مرکزی رجسٹر • main
 
-**مکمل 132 | ادھورے 0 | باقی 12 | کل نامکمل 12 | اگلا L09**
+**مکمل 132 | ادھورے 1 | باقی 12 | کل نامکمل 12 | اگلا L09**
 
 ہر قطار کا درجہ باقی، ادھورا یا مکمل ہوگا۔ مکمل کام کے ثبوت کے لیے اصل سورس کا راستہ اور main کی منفرد کمیٹ کلید لازم ہیں۔
 
@@ -935,7 +935,7 @@ flowchart LR
 | L06 | زبان | zh-Hans 简体中文 | مکمل | Assets/Skycraft/Runtime/Language/Translation.cs, Assets/Skycraft/Runtime/Language/NativeText.cs, Assets/Skycraft/Runtime/Language/Packs/Chinese.cs | SKY-L06-r01 | — |
 | L07 | زبان | es Español | مکمل | Assets/Skycraft/Runtime/Language/Translation.cs, Assets/Skycraft/Runtime/Language/NativeText.cs, Assets/Skycraft/Runtime/Language/Packs/Spanish.cs | SKY-L07-r01 | — |
 | L08 | زبان | pt-BR Português (Brasil) | مکمل | Assets/Skycraft/Runtime/Language/Packs/PortugueseBrazil.cs, Assets/Skycraft/Runtime/Language/Translation.cs, Assets/Skycraft/Runtime/Language/NativeText.cs | SKY-L08-p14 | — |
-| L09 | زبان | fr Français | باقی | — | — | مکمل قطار |
+| L09 | زبان | fr Français | ادھورا | Assets/Skycraft/Runtime/Language/Packs/French.cs | SKY-L09-p01 | 80/969 لغوی کلیدیں شامل؛ باقی 889 کلیدیں، تمام 48 اسباق، Translation/Android رسم الخط کنکشن، مینو/مکالمہ/نقشہ/کنٹرول/غلطی/کامیابی کے متن کا جائزہ؛ پیک مکمل ہونے تک رجسٹر نہ کریں |
 | L10 | زبان | de Deutsch | باقی | — | — | مکمل قطار |
 | L11 | زبان | ru Русский | باقی | — | — | مکمل قطار |
 | L12 | زبان | ja 日本語 | باقی | — | — | مکمل قطار |
@@ -1058,3 +1058,4 @@ flowchart LR
 - L06 · `SKY-L06-r01` · zh-Hans 简体中文 · 130/144 (90.28%) · نامکمل 14 · اگلا L07 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
 - L07 · `SKY-L07-r01` · ہسپانوی مینو، مکالمے، نقشے، سرگرمیاں، کنٹرول، پیغامات، ڈائری اور 48 پرزوں کے اسباق · 131/144 (90.97%) · نامکمل 13 · اگلا L08 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
 - L08 · `SKY-L08-p14` · pt-BR: 971 منفرد لغوی کلیدیں (ہسپانوی حوالہ پیک کی تمام 969 کلیدیں اور دو اضافی Strings fallback لیبل)، 48/48 اسباق، 48/48 پرزوں کے نام، 6/6 خطے، 48/48 عالمی لیبل، 8/8 سائٹس، 8/8 مظاہرے، 48/48 افعال، 8/8 زونز، 16/16 مواد اور 16/16 خصوصیات؛ مینو، مکالمہ، نقشہ، کنٹرول، محفوظ پیش رفت اور Android رسم الخط کے راستوں کا سورس جائزہ · 132/144 (91.67%) · نامکمل 12 · اگلا L09 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
+- L09 · `SKY-L09-p01` · fr Français: 80/969 بنیادی پرزوں اور ان کے افعال کی لغوی کلیدیں شامل؛ پیک ابھی رجسٹر نہیں، باقی 889 کلیدیں، 48 اسباق اور مکمل locale integration باقی · 132/144 (91.67%) · نامکمل 12 · اگلا L09 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
