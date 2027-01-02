@@ -13,7 +13,7 @@
 
 ## کوڈنگ کا حتمی طریقۂ کار • 2.2
 
-**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 132/144 یعنی 91.67% • آخری L08 • اگلا L09 • [رجسٹر](#ledger)
+**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 136/144 یعنی 94.44% • آخری L12 • اگلا L13 • [رجسٹر](#ledger)
 
 ### ہر نشست کا اصول
 
@@ -793,7 +793,7 @@ flowchart LR
 
 ## مرکزی رجسٹر • main
 
-**مکمل 135 | ادھورے 0 | باقی 9 | کل نامکمل 9 | اگلا L12**
+**مکمل 136 | ادھورے 0 | باقی 8 | کل نامکمل 8 | اگلا L13**
 
 ہر قطار کا درجہ باقی، ادھورا یا مکمل ہوگا۔ مکمل کام کے ثبوت کے لیے اصل سورس کا راستہ اور main کی منفرد کمیٹ کلید لازم ہیں۔
 
@@ -938,7 +938,7 @@ flowchart LR
 | L09 | زبان | fr Français | مکمل | Assets/Skycraft/Runtime/Language/Packs/French.cs, Assets/Skycraft/Runtime/Language/Translation.cs, Assets/Skycraft/Runtime/Language/NativeText.cs, Assets/Skycraft/Runtime/Language/LanguagePicker.cs, Assets/Skycraft/Runtime/Language/Strings.cs | SKY-L09-r01 | 971 منفرد مشترکہ لغوی کلیدیں؛ 48/48 lessons؛ French pack/runtime/Android glyph اور UI/save fallback مربوط؛ source coverage audit مکمل، duplicate registrations ختم |
 | L10 | زبان | de Deutsch | مکمل | Assets/Skycraft/Runtime/Language/Packs/German.cs, Assets/Skycraft/Runtime/Language/Translation.cs, Assets/Skycraft/Runtime/Language/NativeText.cs, Assets/Skycraft/Runtime/Language/LanguagePicker.cs, Assets/Skycraft/Runtime/Language/Strings.cs | SKY-L10-r01 | 971 منفرد مشترکہ لغوی کلیدیں؛ 48/48 lessons؛ German pack/runtime/Android glyph اور UI/save fallback مربوط؛ source coverage audit میں duplicate یا خالی ترجمہ نہیں، تمام lesson IDs اور entry point درست |
 | L11 | زبان | ru Русский | مکمل | Assets/Skycraft/Runtime/Language/Packs/Russian.cs, Assets/Skycraft/Runtime/Language/Translation.cs, Assets/Skycraft/Runtime/Language/NativeText.cs, Assets/Skycraft/Runtime/Language/LanguagePicker.cs, Assets/Skycraft/Runtime/Language/Strings.cs | SKY-L11-r01 | 971 منفرد مشترکہ لغوی کلیدیں؛ 48/48 lessons؛ Russian pack/runtime mapping، Cyrillic/Ё Android glyph، language picker، UI/save fallback اور WorldLabels audit مکمل؛ کوئی duplicate/empty translation یا missing shared key نہیں |
-| L12 | زبان | ja 日本語 | باقی | — | — | مکمل قطار |
+| L12 | زبان | ja 日本語 | مکمل | Assets/Skycraft/Runtime/Language/Translation.cs, Assets/Skycraft/Runtime/Language/NativeText.cs, Assets/Skycraft/Runtime/Language/Packs/Japanese.cs | SKY-L12-r01 | — |
 | L13 | زبان | ko 한국어 | باقی | — | — | مکمل قطار |
 | L14 | زبان | id Bahasa Indonesia | باقی | — | — | مکمل قطار |
 | L15 | زبان | tr Türkçe | باقی | — | — | مکمل قطار |
@@ -1068,3 +1068,4 @@ flowchart LR
 - L09 · `SKY-L09-p08` · fr Français: مشن/آفر UI، ترسیل و بجٹ کی مشقیں، ابتدائی کہانی اور کارگو/پرزہ اسٹور کے مزید ترجمے؛ 640/969 حوالہ کلیدیں اور دو fallback لیبل، باقی 329 حوالہ کلیدیں، 48 اسباق اور locale integration باقی · 132/144 (91.67%) · نامکمل 12 · اگلا L09 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
 - L09 · `SKY-L09-p09` · fr Français: سائنس کی مشقیں، طبیعیات/سمت/روشنی/بجٹ کے وضاحتی متن اور مطالعہ فیڈبیک شامل؛ 720/969 حوالہ کلیدیں اور دو fallback لیبل، باقی 249 حوالہ کلیدیں، 48 اسباق اور locale integration باقی · 132/144 (91.67%) · نامکمل 12 · اگلا L09 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
 - L09 · `SKY-L09-p10` · fr Français: مطالعہ خلاصہ، نمائش کی ہدایات، معائنہ سوالات اور تعلیمی جوابات شامل؛ 800/969 حوالہ کلیدیں اور دو fallback لیبل، باقی 169 حوالہ کلیدیں، 48 اسباق اور locale integration باقی · 132/144 (91.67%) · نامکمل 12 · اگلا L09 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
+- L12 · `SKY-L12-r01` · جاپانی مینو، مکالمے، نقشے، سرگرمیاں، کنٹرول، پیغامات، ڈائری اور 48 پرزوں کے اسباق · 136/144 (94.44%) · نامکمل 8 · اگلا L13 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
