@@ -793,7 +793,7 @@ flowchart LR
 
 ## مرکزی رجسٹر • main
 
-**مکمل 131 | ادھورے 0 | باقی 13 | کل نامکمل 13 | اگلا L08**
+**مکمل 131 | ادھورے 1 | باقی 13 | کل نامکمل 13 | اگلا L08**
 
 ہر قطار کا درجہ باقی، ادھورا یا مکمل ہوگا۔ مکمل کام کے ثبوت کے لیے اصل سورس کا راستہ اور main کی منفرد کمیٹ کلید لازم ہیں۔
 
@@ -934,7 +934,7 @@ flowchart LR
 | L05 | زبان | bn বাংলা | مکمل | Assets/Skycraft/Runtime/Language/Translation.cs, Assets/Skycraft/Runtime/Language/NativeText.cs, Assets/Skycraft/Runtime/Language/Packs/Bengali.cs | SKY-L05-r01 | — |
 | L06 | زبان | zh-Hans 简体中文 | مکمل | Assets/Skycraft/Runtime/Language/Translation.cs, Assets/Skycraft/Runtime/Language/NativeText.cs, Assets/Skycraft/Runtime/Language/Packs/Chinese.cs | SKY-L06-r01 | — |
 | L07 | زبان | es Español | مکمل | Assets/Skycraft/Runtime/Language/Translation.cs, Assets/Skycraft/Runtime/Language/NativeText.cs, Assets/Skycraft/Runtime/Language/Packs/Spanish.cs | SKY-L07-r01 | — |
-| L08 | زبان | pt-BR Português (Brasil) | باقی | — | — | مکمل قطار |
+| L08 | زبان | pt-BR Português (Brasil) | ادھورا | Assets/Skycraft/Runtime/Language/Packs/PortugueseBrazil.cs, Assets/Skycraft/Runtime/Language/Translation.cs, Assets/Skycraft/Runtime/Language/NativeText.cs | SKY-L08-p01 | باقی لغوی کلیدیں، مکمل مینو/مکالمہ/نقشہ/کنٹرول/غلطی/کامیابی کے ترجمے اور تمام متن راستوں کا جائزہ |
 | L09 | زبان | fr Français | باقی | — | — | مکمل قطار |
 | L10 | زبان | de Deutsch | باقی | — | — | مکمل قطار |
 | L11 | زبان | ru Русский | باقی | — | — | مکمل قطار |
