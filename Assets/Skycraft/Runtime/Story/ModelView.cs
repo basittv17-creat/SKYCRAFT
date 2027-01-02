@@ -826,9 +826,21 @@ namespace Skycraft
                     break;
                 }
                 case "H02":
-                    Beam(0,-.38f,0,1.34f,.28f,1.25f); Beam(0,.36f,.52f,1.34f,1.46f,.25f);
-                    for(int i=-1;i<=1;i+=2) Beam(i*.48f,-.76f,0,.16f,.57f,.74f);
+                {
+                    movingPart=DisplayNode(root,"Seat upholstery",Vector3.zero);
+                    for(int side=-1;side<=1;side+=2)
+                    {
+                        float x=side*.624f;
+                        Bar(root,Paint.Slate,x,-.75f,0,.72f,.41f,.75f);
+                        Bar(root,Paint.Sea,x,-.466f,0,1.07f,.137f,1.1f);
+                        Bar(root,Paint.Sea,x,.173f,.481f,1.07f,1.39f,.17f).localRotation=Quaternion.Euler(11,0,0);
+                        Ellipsoid(movingPart,Paint.Gold,x,-.312f,-.084f,.53f,.18f,.535f);
+                        Ellipsoid(movingPart,Paint.Cream,x,.236f,.342f,.506f,.602f,.137f).localRotation=Quaternion.Euler(11,0,0);
+                        if(!lightCase) Ellipsoid(root,Paint.Gold,x,.908f,.58f,.327f,.198f,.18f);
+                        if(!wasFitted) Ellipsoid(root,Paint.Slate,x,-1,0,.54f,.016f,.65f);
+                    }
                     break;
+                }
                 case "H03":
                     for(int i=-1;i<=1;i+=2) { Bar(root,Paint.Sea,i*.38f,.27f,0,.19f,1.54f,.1f,-i*33); Beam(i*.6f,-.4f,0,1.11f,.18f,.12f); }
                     Hub(0,-.4f,.24f); break;

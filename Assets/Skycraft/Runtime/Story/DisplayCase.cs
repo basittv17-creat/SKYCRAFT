@@ -202,6 +202,7 @@ namespace Skycraft
                 if(id=="G05") { modelTurn=wasFitted?163:12; elevation=wasFitted?26:8; }
                 if(id=="G06") { modelTurn=wasFitted?158:17; elevation=wasFitted?27:11; }
                 if(id=="H01") { modelTurn=wasFitted?25:14; elevation=wasFitted?26:6; }
+                if(id=="H02") { modelTurn=wasFitted?34:39; elevation=wasFitted?17:23; }
                 if(id=="A06") modelTurn=wasFitted?70:24;
                 caseZoom=false;
                 var set=studySet=DisplayNode(turntable,"Study",Vector3.zero);
@@ -271,7 +272,7 @@ namespace Skycraft
 
         void Trainer(Transform t)
         {
-            bool cockpit=displayId[0]=='G' || displayId=="H01";
+            bool cockpit=displayId[0]=='G' || displayId=="H01" || displayId=="H02";
             if(cockpit || displayId=="A05")
             {
                 // Keep the cabin open in both previews so the deck is visible.

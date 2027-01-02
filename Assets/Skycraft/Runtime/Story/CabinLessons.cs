@@ -28,6 +28,21 @@ namespace Skycraft
                     if(choice==3) for(int i=-1;i<=1;i++) Stroke(i*2-1,1.96f,i*2+1,-1.96f,Paint.Snow,.4f);
                 }
             }
+
+            public void Seating()
+            {
+                if(choice<0) { DrawCabin("H02",t,centre,scale); return; }
+                Stroke(-9,3.64f,9,3.64f,Paint.Slate,.42f);
+                Stroke(-9,3.64f,-9,-2,Paint.Sea,.48f);
+                Stroke(-9,-2,-5.7f,-4,Paint.Sea,.48f);
+                Stroke(-5.7f,-4,9,-4,Paint.Sea,.48f);
+                int side=choice==1?-1:1;
+                if(choice!=3) Stroke(side*(choice==2?-2:-4),-3,side*-2,2,Paint.Sky,.51f);
+                float end=choice==2?2:5;
+                Stroke(side*-2,2,side*end,2,Paint.Sky,.51f);
+                Stroke(-side,2,-side,3.44f,Paint.Cream,.5f);
+                Stroke(side*(end-1),2,side*(end-1),3.44f,Paint.Cream,.5f);
+            }
         }
     }
 }

@@ -284,6 +284,12 @@ namespace Skycraft
                 "Light passes through clear glazing, so both mountain slopes and the summit remain visible. A shiny reflection alone cannot show the scene behind a surface.",
                 "Find the white cap and follow both slopes all the way down to the base.",
                 "Half-covered pane","Reflective screen",board=>board.View(),true),
+            ["H02"]=new LessonCard("Mehr · Cabin Works",true,
+                "Choose the place in the cabin that fits the gold seat. Match the backrest, cushion and both feet without turning the seat.",
+                "Sloping back on the left and long base","Sloping back on the right",
+                "The back tilts left, both feet reach the floor and the cushion occupies the full guide. The seat supports the occupant while its cover bends around it.",
+                "Start with the tall end of the gold outline. Then check where each short leg meets the floor.",
+                "Vertical back and short base","Low bench with no backrest",board=>board.Seating(),true),
         };
 
         static readonly string[,] Materials={
