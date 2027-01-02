@@ -24,6 +24,8 @@ namespace Skycraft
                 GermanLessonsB();
                 GermanLessonsC();
                 GermanLessonsD();
+                GermanLessonsE();
+                GermanLessonsF();
             }
 
             void GermanWords0()
@@ -1291,6 +1293,135 @@ namespace Skycraft
                     "Gezahnter Block · Steif und griffig",
                     "Der Reifen haftet am Boden und die Nabe stützt die Mitte des Rades.",
                     "Eine Gummisohle haftet anders am Boden als eine Socke.");
+            }
+
+
+            void GermanLessonsE()
+            {
+                Lesson("E01",
+                    "Ein goldenes Plättchen gelangt in das versiegelte Museumsmodell. Welche nützliche Änderung stellt die rotierende Markierung dar?",
+                    "Gespeicherte Energie wird in Drehbewegung umgewandelt",
+                    "Drehung wird in eine gespeicherte Nachricht umgewandelt",
+                    "Der Motor wandelt einen Teil der gespeicherten Energie in Bewegung um, die den Propeller dreht. Ein anderer Teil wird als Wärme abgegeben.",
+                    "Verfolge die weiße Markierung auf der Nabe wie einen auf einen Ventilator gemalten Punkt.",
+                    "Wärme wird in ein Kurs-Signal umgewandelt",
+                    "Gespeicherte Energie erzeugt mehr Kraftstoff",
+                    "Der Motor dreht den Propeller, der die Luft bewegt.",
+                    "Der Motor des Ventilators bewegt die Rotorblätter.");
+                Lesson("E02",
+                    "Die Nase zeigt nach rechts. Kombiniere den goldenen Schubpfeil mit dem blauen Luftstrompfeil.",
+                    "Flugzeug nach vorn, Luft nach hinten",
+                    "Flugzeug nach hinten, Luft nach vorn",
+                    "Der Propeller drückt Luft nach hinten und die Luft schiebt das Flugzeug nach vorn. Diese Kraft heißt Schub.",
+                    "Vergleiche die Vorwärtsbewegung der goldenen Nabe an der Nase mit den blauen Luftlinien.",
+                    "Beide nach vorn",
+                    "Beide nach hinten",
+                    "Der Propeller bewegt die Luft entgegengesetzt zur Vorwärtsbewegung des Flugzeugs.",
+                    "Ein Tischventilator bläst Luft durch den Raum.");
+                Lesson("E03",
+                    "Das blaue Modell steht auf einer goldenen Basis. Welches Symbol beschreibt die Aufgabe der Motorhalterung?",
+                    "Verstärkte Basis · Trägt den Motor",
+                    "Rotierende Scheibe · Erzeugt Bewegung",
+                    "Die Struktur trägt das Gewicht, während sich die Markierung dreht. Der Motor erzeugt die Leistung.",
+                    "Suche das Teil, das stillsteht, wie den Standfuß eines Ventilators.",
+                    "Geschlossene Verkleidung · Schützt die Außenseite",
+                    "Pfeile · Leiten Wärme ab",
+                    "Die Motorhalterung stützt den Motor, ohne Leistung zu erzeugen.",
+                    "Der Fuß des Ventilators trägt ihn, während sich die Rotorblätter drehen.");
+                Lesson("E04",
+                    "Wähle die Form, die das gesamte blaue Modell umschließt und der goldenen Kontur folgt.",
+                    "Abgerundete Außenverkleidung",
+                    "Kleine mittlere Abdeckung",
+                    "Die Motorhaube bildet die gewölbte Außenfläche des Motors. Die kleine Abdeckung bedeckt nur die Mitte, während das Gerüst das Modell trägt.",
+                    "Suche nach einer durchgehenden Rundung um das ganze Modell, wie bei einer Brotdose.",
+                    "Quadratischer Stützrahmen",
+                    "Flaches Flügelpaneel",
+                    "Die Motorverkleidung ist die Abdeckung um den Motor.",
+                    "Der Motor einer Nähmaschine hat ein Gehäuse.");
+                Lesson("E05",
+                    "Vergleiche die heißen Proben. Wohin zeigen die kupferfarbenen Pfeile?",
+                    "Bei beiden nach außen",
+                    "Bei beiden nach innen",
+                    "Beide übertragen Wärme an die kühlere Umgebung, aber mit unterschiedlicher Geschwindigkeit. Wärme verschwindet nicht.",
+                    "Stell dir zwei abkühlende Tassen vor. Folge den Pfeilspitzen von jeder kupferfarbenen Mitte aus.",
+                    "Nur links nach außen",
+                    "Nur rechts nach außen",
+                    "Wenn ein Gegenstand abkühlt, wird Wärme an einen anderen Ort übertragen.",
+                    "Eine heiße Tasse gibt Wärme an die Umgebung ab.");
+                Lesson("E06",
+                    "Platziere die beiden Etiketten neben ihren Pfeilen. Kreise stehen für Luft und Quadrate für Abgase.",
+                    "Luft strömt hinein und Gase strömen hinaus",
+                    "Gase strömen hinein und Luft strömt hinaus",
+                    "Die Kreise bewegen sich auf das Modell zu und die Quadrate davon weg. Jeder Strömung ist ein Etikett zugeordnet.",
+                    "Beobachte, ob sich jedes Symbol der geschlossenen Box nähert oder sich von ihr entfernt.",
+                    "Beide strömen hinein",
+                    "Beide strömen hinaus",
+                    "Ansaugluft und Abgase strömen in entgegengesetzte Richtungen.",
+                    "Ein Raum kann getrennte Gitter für Zu- und Abluft haben.");
+            }
+
+            void GermanLessonsF()
+            {
+                Lesson("F01",
+                    "Die goldenen Plättchen bleiben im Tank und die äußere Anzeige bewegt sich. Welches Symbol steht für den Tank?",
+                    "Gespeicherter Vorrat",
+                    "Drehachse",
+                    "Der Tank speichert Kraftstoff. Die Anzeige zeigt, wie viel noch vorhanden ist, ohne neuen Kraftstoff zu erzeugen.",
+                    "Denke an eine geschlossene Wasserflasche. Suche die Plättchen innerhalb einer Umrandung.",
+                    "Nachrichtenpfeil",
+                    "Lichtsensor",
+                    "Der Tank speichert Kraftstoff für die spätere Verwendung.",
+                    "Eine Flasche bewahrt Wasser für später auf.");
+                Lesson("F02",
+                    "Folge dem goldenen Plättchen. In welche Richtung fließt die Versorgung im Museumsspiel?",
+                    "Vom Vorrat zum Verbraucher",
+                    "Vom Verbraucher zum Vorrat",
+                    "Die Box speichert den Vorrat. Ein Teil gelangt zum Motor, der durch das rotierende Rad dargestellt wird.",
+                    "Folge dem Plättchen vom Auslass bis zu dem Punkt, an dem sich das Rad zu drehen beginnt.",
+                    "Im Kreis innerhalb des Vorrats",
+                    "Vom Verbraucher zu einer Nachrichtenanzeige",
+                    "Die Versorgung transportiert den Vorrat vom Speicher dorthin, wo er gebraucht wird.",
+                    "Ein Spender gibt Wasser aus einem Behälter ab.");
+                Lesson("F03",
+                    "Der Sensor zeigt die erste Änderung im versiegelten Modell an. Welche Karte zeigt den Beginn der Verbrennung?",
+                    "Funke",
+                    "Speicherbox",
+                    "Im Modell löst ein Funke die Verbrennung aus. Die freigesetzte Energie kann Wärme und Bewegung erzeugen.",
+                    "Der unregelmäßig gezackte Stern erscheint, bevor sich das Rad bewegt.",
+                    "Kühlpfeile",
+                    "Drehendes Rad",
+                    "Die Zündung startet einen Vorgang. Der Tank speichert den Kraftstoff.",
+                    "Die Starttaste setzt ein Spielzeug in Bewegung, ohne ihm Energie zu geben.");
+                Lesson("F04",
+                    "Die Lampe verbraucht ein goldenes Plättchen. Welches Symbol zeigt die gespeicherte Energiequelle?",
+                    "Batterie mit verbleibenden Balken",
+                    "Lampe mit Lichtstrahlen",
+                    "Die Batterie speichert Energie zur Stromversorgung. Wenn die Lampe eingeschaltet wird, nimmt die Anzahl der Balken ab.",
+                    "Suche das Rechteck, dessen Balken sich wie bei der Batterie eines Telefons verändern.",
+                    "Drehende Anzeige",
+                    "Richtungspfeil",
+                    "Die Energie wird weniger, auch wenn die Batterie von außen gleich aussieht.",
+                    "Eine Taschenlampe wird dunkler, wenn ihre Batterien leer werden.");
+                Lesson("F05",
+                    "Oben liegen fünf Plättchen. Die Lampe verbraucht zwei und die Ablage gibt eines zurück. Wie viele liegen danach oben?",
+                    "4",
+                    "3",
+                    "Fünf minus zwei ergibt drei. Mit dem einen Plättchen aus der Ablage sind es wieder vier. Beim Laden wird Energie aus einer anderen Quelle übertragen.",
+                    "Halte an, wenn die Lampe leuchtet. Folge dem goldenen Quadrat von der blauen Ablage zur freien Stelle.",
+                    "5",
+                    "2",
+                    "Ein Ladegerät überträgt Energie aus einer Quelle, ohne sie zu erzeugen.",
+                    "Eine Powerbank lädt ein Telefon auf.");
+                Lesson("F06",
+                    "Sende ein Energieplättchen an jedes Ziel. Ordne die Symbole auf den Karten zu.",
+                    "Stern zu Stern und Mond zu Mond",
+                    "Stern zu Mond",
+                    "Jedes Symbol kennzeichnet ein Ziel. Das Modul verteilt die verfügbare Energie auf die Verbraucher.",
+                    "Suche die fünf Spitzen des Sterns und die Kurve des Mondes, auch wenn sich die Farben ändern.",
+                    "Stern zu Sonne",
+                    "Mond zu Quadrat",
+                    "Die Verteilung leitet Strom an mehrere Geräte weiter, ohne ihn zu erzeugen.",
+                    "Eine Mehrfachsteckdose verteilt Strom auf mehrere Lampen.");
             }
 
         }
