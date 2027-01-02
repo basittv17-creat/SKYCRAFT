@@ -7,6 +7,7 @@ namespace Skycraft
             internal void PortugueseBrazil()
             {
                 PortugueseWords0();
+                PortugueseWords160();
                 PortugueseWords80();
                 PortugueseLessonsA(); PortugueseLessonsB(); PortugueseLessonsC(); PortugueseLessonsD();
                 PortugueseLessonsE(); PortugueseLessonsF(); PortugueseLessonsG(); PortugueseLessonsH();
@@ -174,6 +175,53 @@ namespace Skycraft
                 words["Ayaan"]="Ayaan"; words["Zara"]="Zara"; words["Ustad Rahim"]="Mestre Rahim";
                 words["Mehr"]="Mehr"; words["Bilal"]="Bilal"; words["Dr Hina"]="Dra. Hina"; words["Sameer"]="Sameer";
                 words["Bicycle"]="Bicicleta"; words["Buggy"]="Búgui"; words["Boat"]="Barco"; words["Ferry"]="Balsa";
+            }
+
+
+            void PortugueseWords160()
+            {
+                words["Van"]="Van"; words["Train"]="Trem"; words["Bus"]="Ônibus"; words["Pickup"]="Picape";
+                words["Shuttle"]="Transporte interno"; words["Club plane"]="Avião do clube"; words["Personal plane"]="Avião próprio";
+                words["Workshop"]="Oficina"; words["Cedar bridge"]="Ponte dos Cedros"; words["Village"]="Vila";
+                words["Airfield"]="Aeródromo"; words["Science fair"]="Feira de Ciências"; words["Desk"]="Escrivaninha";
+                words["Bench"]="Bancada"; words["Rack"]="Prateleira"; words["Pier"]="Cais"; words["Warehouse"]="Armazém";
+                words["Market"]="Mercado"; words["Farm"]="Fazenda"; words["Station"]="Estação";
+                words["Mirror bridge"]="Ponte do Espelho"; words["Observatory"]="Observatório"; words["West track"]="Pista Oeste";
+                words["South turn"]="Curva Sul"; words["East track"]="Pista Leste"; words["Boathouse"]="Casa de Barcos";
+                words["Rock arch"]="Arco de Pedra"; words["Jetty"]="Píer"; words["Lighthouse"]="Farol";
+                words["Ice"]="Gelo"; words["Fjord club"]="Clube do Fiorde";
+                words["A–D · Workshop · Metal · Wind · Wheels"]="A–D · Oficina · Metal · Vento · Rodas";
+                words["E–H · Museum · Circuits · Avionics · Cabin"]="E–H · Museu · Circuitos · Aviônica · Cabine";
+                words["Rail · Farm · Baskets"]="Trem · Fazenda · Cestas";
+                words["Buggy park · Stars"]="Parque de Búgui · Estrelas";
+                words["Boat · Buoys · Reefs"]="Barco · Boias · Recifes";
+                words["Lighthouse · Ice · Aurora"]="Farol · Gelo · Aurora";
+                words["Study"]="Estudo"; words["Delivery"]="Entrega"; words["Vault of patterns"]="Galeria de Padrões";
+                words["Morning"]="Manhã"; words["Noon"]="Meio-dia"; words["Sunset"]="Pôr do sol"; words["Night"]="Noite";
+                words["Battery saver"]="Economia de bateria"; words["Auto"]="Automático"; words["Lite"]="Leve";
+                words["Low"]="Baixo"; words["Balanced"]="Equilibrado"; words["High"]="Alto"; words["Ultra"]="Ultra";
+                words["Active graphics"]="Gráficos ativos"; words["FPS target"]="Meta de FPS";
+                words["Quality cap"]="Limite de qualidade"; words["FPS cap"]="Limite de FPS";
+                words["Recalibrate automatic graphics"]="Recalibrar gráficos automáticos";
+                words["Retry saving current progress"]="Tentar salvar o progresso atual novamente";
+                words["Current progress saved."]="Progresso atual salvo.";
+                words["Storage is low. Free up space on this device. Your existing progress is kept."]="O espaço de armazenamento está acabando. Libere espaço neste dispositivo. Seu progresso atual foi preservado.";
+                words["Recovered progress from the last intact copy."]="O progresso foi recuperado da última cópia íntegra.";
+                words["Progress saved. Using Lite graphics while memory is low."]="Progresso salvo. Os gráficos leves serão usados enquanto houver pouca memória.";
+                words["Memory protection"]="Proteção de memória"; words["Cooling down"]="Resfriamento";
+                words["Power saving"]="Economia de energia"; words["Adjusted for frame pacing"]="Ajustado para estabilizar os quadros";
+                words["Recent play"]="Jogo recente"; words["FPS"]="FPS"; words["slow frames"]="quadros lentos";
+                words["Explorer"]="Explorador"; words["Engineer"]="Engenheiro"; words["Expert"]="Especialista";
+                words["Examples and two choices"]="Exemplos e duas opções"; words["Three choices with a clue"]="Três opções com uma pista";
+                words["Two conditions and four choices"]="Duas condições e quatro opções";
+                words["Begin journey"]="Iniciar jornada"; words["Settings"]="Configurações";
+                words["Parents · Optional updates"]="Responsáveis · Atualizações opcionais";
+                words["All play is offline. A parent can check the Play Store for optional free updates."]="Todo o jogo funciona offline. Um responsável pode consultar a Play Store para obter atualizações gratuitas opcionais.";
+                words["Lost? Return to the club"]="Se perdeu? Volte ao clube"; words["Club"]="Clube";
+                words["Walk to pin"]="Caminhar até o marcador"; words["Learning counters"]="Balcões de aprendizagem";
+                words["Leave your ride first."]="Saia do veículo primeiro."; words["Pause"]="Pausar"; words["Paused"]="Em pausa";
+                words["Journal and paused jobs"]="Diário e tarefas pausadas"; words["Save and return to menu"]="Salvar e voltar ao menu";
+                words["High contrast"]="Alto contraste"; words["Text size"]="Tamanho do texto"; words["Scene brightness"]="Brilho da cena";
             }
 
             void PortugueseLessonsA()
