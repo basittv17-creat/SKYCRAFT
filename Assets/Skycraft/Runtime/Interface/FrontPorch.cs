@@ -30,7 +30,7 @@ namespace Skycraft
 
         void UpdatePorch()
         {
-            if(InWorld || PickingLanguage || View==Page.Destinations || View==Page.Transit || View==Page.Journey)
+            if(MemoryGuard || InWorld || PickingLanguage || View==Page.Destinations || View==Page.Transit || View==Page.Journey)
             {
                 ClosePorch();
                 return;

@@ -31,6 +31,11 @@ namespace Skycraft
         }
         void Detail(Transform t,Mesh near,Mesh far,float w,float d)
         {
+            if(MemoryGuard)
+            {
+                t.GetComponent<MeshFilter>().sharedMesh=far;
+                return;
+            }
             float range=DetailRange;
             t.gameObject.AddComponent<ScenicForm>().Configure(follow,yardPaint,near,far,
                 farRound,new Vector2(w,d),range,0);

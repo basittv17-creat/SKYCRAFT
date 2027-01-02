@@ -90,7 +90,7 @@ namespace Skycraft
 
         void CreateCase()
         {
-            lightCase = DetailTier<=1;
+            lightCase = MemoryGuard || DetailTier<=1;
             display = new GameObject("Club gallery") { layer = DisplayLayer };
             display.transform.SetParent(transform,false);
             display.transform.localPosition = Vector3.down * 400;
@@ -105,7 +105,7 @@ namespace Skycraft
             displayCamera.nearClipPlane = .1f;
             displayCamera.farClipPlane = 9;
             displayCamera.depth = -10;
-            int side = lightCase ? 256 : 512;
+            int side = MemoryGuard?192:lightCase?256:512;
             displayTarget = new RenderTexture(side,side,16,RenderTextureFormat.ARGB32);
             displayCamera.targetTexture = displayTarget;
             displayPaint = new Paints();

@@ -33,6 +33,15 @@ namespace Skycraft.Art
             shade.gameObject.SetActive(false);
         }
 
+        public void DropDetail()
+        {
+            nearMesh=farMesh;
+            surface.sharedMesh=farMesh;
+            if(shade) Destroy(shade.gameObject);
+            shade=null;
+            enabled=false;
+        }
+
         void LateUpdate()
         {
             if(!eye || Time.time<next) return;

@@ -99,7 +99,7 @@ namespace Skycraft
             requestGraphics=false;
             int desire=qualityPreference==-2?0:qualityPreference<0?4:qualityPreference;
             int hardware=Mathf.Min(device.Ceiling,ultraReady?4:3);
-            DetailTier=Mathf.Min(desire,Mathf.Min(hardware,safetyCap));
+            DetailTier=MemoryGuard?0:Mathf.Min(desire,Mathf.Min(hardware,safetyCap));
             DetailRange=9+DetailTier*5;
             int cap=DetailTier<2?30:DetailTier==2?45:60;
             Application.targetFrameRate=device.Pace(Mathf.Min(cap,TargetRate));

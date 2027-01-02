@@ -6,6 +6,7 @@ namespace Skycraft
     {
         bool course;
         GameObject ring;
+        Transform gateLandmark;
         readonly Vector3[] gates={new Vector3(9,20,18),new Vector3(20,20,-9),new Vector3(-12,20,-15)};
         int gateMisses;
         bool missedGate,gateArmed;
@@ -15,7 +16,7 @@ namespace Skycraft
         void GateScenery(int i)
         {
             // A miniature landscape below the active hoop stays clear of the flight band.
-            var t=ring.transform;
+            var t=gateLandmark;
             void BlockAt(string name,float x,float y,float z,float w,float h,float d,Paint color)=>
                 Piece(t,name,new Vector3(x,y,z),new Vector3(w,h,d),color);
             Piece(t,"Valley",new Vector3(0,-10,0),new Vector3(8,1.7f,6),Paint.Pine,true);
@@ -52,10 +53,20 @@ namespace Skycraft
 
         void ShowGate()
         {
-            if(ring) Destroy(ring);
             int i=Mathf.Clamp(State.nextGate,0,2);
-            ring=new GameObject("Gate");
-            ring.transform.SetParent(yard.transform,false);
+            bool create=!ring;
+            if(create)
+            {
+                ring=new GameObject("Gate");
+                ring.transform.SetParent(yard.transform,false);
+            }
+            else if(gateLandmark)
+            {
+                gateLandmark.gameObject.SetActive(false);
+                Destroy(gateLandmark.gameObject);
+            }
+            gateLandmark=new GameObject("Checkpoint landscape").transform;
+            gateLandmark.SetParent(ring.transform,false);
             ring.transform.position=gates[i];
             ring.transform.rotation=Quaternion.LookRotation(gates[i]-(i==0?Vector3.up*20:gates[i-1]));
             gateMisses=0;
@@ -64,6 +75,7 @@ namespace Skycraft
             GateScenery(i);
             Signal(i==0?WorldSynth.Cue.Bridge:i==1?WorldSynth.Cue.Lake:WorldSynth.Cue.Workshop);
             Caption(Number(i+1)+" / 3 · "+GateName(i),3);
+            if(!create) return;
             for(int j=0;j<20;j++)
             {
                 float a=j*18*Mathf.Deg2Rad;

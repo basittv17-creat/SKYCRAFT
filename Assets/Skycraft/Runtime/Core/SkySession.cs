@@ -29,6 +29,7 @@ namespace Skycraft
             DontDestroyOnLoad(gameObject);
             Application.targetFrameRate = 30;
             DetectGraphics();
+            Application.lowMemory+=ReduceResidency;
             Screen.orientation = ScreenOrientation.AutoRotation;
             Screen.autorotateToPortrait = Screen.autorotateToPortraitUpsideDown = false;
             Screen.autorotateToLandscapeLeft = Screen.autorotateToLandscapeRight = true;
@@ -36,6 +37,7 @@ namespace Skycraft
 
         void OnDestroy()
         {
+            Application.lowMemory-=ReduceResidency;
             if(paused) Time.timeScale=savedScale;
             ReleaseGraphics();
             ReleasePlates();

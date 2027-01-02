@@ -27,11 +27,18 @@ namespace Skycraft
 
         // Cache just the coverage channel. The platform does shaping and line layout.
         readonly Dictionary<(string,string,int,int),Texture2D> labels=new Dictionary<(string,string,int,int),Texture2D>();
+        // Evict only the least recently used labels. Refreshing a distance
+        // readout should not discard an entire journal page on every tick.
+        readonly LinkedList<(string,string,int,int)> labelOrder=new LinkedList<(string,string,int,int)>();
+        readonly Dictionary<(string,string,int,int),LinkedListNode<(string,string,int,int)>> labelNodes=
+            new Dictionary<(string,string,int,int),LinkedListNode<(string,string,int,int)>>();
         int glyphBytes;
         void ClearText()
         {
             foreach(var texture in labels.Values) Destroy(texture);
             labels.Clear();
+            labelNodes.Clear();
+            labelOrder.Clear();
             glyphBytes=0;
 #if UNITY_ANDROID && !UNITY_EDITOR
             typeEngine?.Dispose();
@@ -45,7 +52,16 @@ namespace Skycraft
             width=Mathf.Clamp(width,32,2048);
             size=Mathf.Clamp(size,12,96);
             var key=(value,code,size,width);
-            if(labels.TryGetValue(key,out var existing)) return existing;
+            if(labels.TryGetValue(key,out var existing))
+            {
+                var node=labelNodes[key];
+                if(node!=labelOrder.First)
+                {
+                    labelOrder.Remove(node);
+                    labelOrder.AddFirst(node);
+                }
+                return existing;
+            }
             try
             {
                 int[] data=TextEngine.CallStatic<int[]>("label",value,code,size,width,RightToLeft(code));
@@ -55,12 +71,23 @@ namespace Skycraft
                 for(int y=0;y<h;y++)
                     for(int x=0;x<w;x++)
                         alpha[(h-y-1)*w+x]=(byte)((uint)data[2+y*w+x]>>24);
-                if(glyphBytes+alpha.Length>4194304 || labels.Count>=128) ClearText();
+                int budget=TextBudget;
+                while(labelOrder.Count>0 && (glyphBytes+alpha.Length>budget || labels.Count>=128))
+                {
+                    var last=labelOrder.Last.Value;
+                    var stale=labels[last];
+                    glyphBytes-=stale.width*stale.height;
+                    labelOrder.RemoveLast();
+                    labelNodes.Remove(last);
+                    labels.Remove(last);
+                    Destroy(stale);
+                }
                 var result=new Texture2D(w,h,TextureFormat.Alpha8,false);
                 result.wrapMode=TextureWrapMode.Clamp;
                 result.LoadRawTextureData(alpha);
                 result.Apply(false,true);
                 labels.Add(key,result);
+                labelNodes.Add(key,labelOrder.AddFirst(key));
                 glyphBytes+=alpha.Length;
                 return result;
             }

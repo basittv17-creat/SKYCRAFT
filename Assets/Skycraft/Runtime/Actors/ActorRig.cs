@@ -4,8 +4,6 @@ namespace Skycraft.Actors
 {
     public sealed partial class ActorRig : MonoBehaviour
     {
-        readonly Paints paints=new Paints();
-        Mesh sphere;
         Transform chest,head,mouth;
         readonly Transform[] arms=new Transform[2], legs=new Transform[2], eyes=new Transform[2];
         readonly Transform[] elbows=new Transform[2],hands=new Transform[2],thumbs=new Transform[2];
@@ -42,14 +40,16 @@ namespace Skycraft.Actors
         {
             var t=Joint(parent,label,position.x,position.y,position.z);
             t.localScale=radii;
-            t.gameObject.AddComponent<MeshFilter>().sharedMesh=sphere;
+            var surface=t.gameObject.AddComponent<MeshFilter>();
+            surface.sharedMesh=sphere;
+            shapes.Add(surface);
             t.gameObject.AddComponent<MeshRenderer>().sharedMaterial=paints.Shared(color);
             return t;
         }
 
         void Awake()
         {
-            sphere=Surfaces.Oval(Vector3.one,8+SkySession.DetailLevel*3);
+            AcquireRig();
             chest=Joint(transform,"Spine",0,.62f,0);
             head=Joint(chest,"Head",0,.62f,0);
             Shape(head,"Face",Paint.Sand,Vector3.zero,new Vector3(.255f,.275f,.23f));
@@ -86,6 +86,5 @@ namespace Skycraft.Actors
                 feet[i]=Shape(knees[i],"Boot",Paint.Ink,new Vector3(0,-.27f,.036f),new Vector3(.095f,.082f,.148f));
             }
         }
-        void OnDestroy() { paints.Dispose(); if(sphere) Destroy(sphere); }
     }
 }
