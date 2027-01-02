@@ -4,6 +4,19 @@ namespace Skycraft.Art
 {
     public static class MapInk
     {
+        public static bool Contrast { get; internal set; }
+        public static Color Colour(Paint ink)
+        {
+            if(!Contrast) return Paints.Tint(ink);
+            return ink switch
+            {
+                Paint.Ink=>Color.black, Paint.Gold=>new Color32(255,218,26,255),
+                Paint.Sky=>new Color32(93,216,255,255), Paint.Sea=>new Color32(0,202,166,255),
+                Paint.Copper=>new Color32(255,127,78,255), Paint.Snow=>Color.white,
+                Paint.Slate=>new Color32(106,119,137,255), _=>Paints.Tint(ink)
+            };
+        }
+
         static readonly Vector2[] Wing = {
             new Vector2(0,-1), new Vector2(.15f,-.35f), new Vector2(1,.2f),
             new Vector2(1,.38f), new Vector2(.13f,.2f), new Vector2(.09f,.7f),
@@ -21,7 +34,8 @@ namespace Skycraft.Art
             Color old=GUI.color;
             try
             {
-                GUI.color=Paints.Tint(ink);
+                GUI.color=Colour(ink);
+                if(Contrast) width=Mathf.Max(width,2);
                 GUIUtility.RotateAroundPivot(Mathf.Atan2(delta.y,delta.x)*Mathf.Rad2Deg,a);
                 GUI.DrawTexture(new Rect(a.x-width*.5f,a.y-width*.5f,delta.magnitude+width,width),
                     Texture2D.whiteTexture);

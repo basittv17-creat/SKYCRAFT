@@ -35,6 +35,7 @@ namespace Skycraft
 
         void OnGUI()
         {
+            ReadingProfile();
             if (Slot != observing)
             {
                 observing = Slot;
@@ -53,6 +54,7 @@ namespace Skycraft
             float unit = Mathf.Clamp(safe.height / 8f,42f,120f);
             var button = new GUIStyle(GUI.skin.button) {
                 fontSize = Mathf.RoundToInt(unit * .39f * TextScale), wordWrap = true };
+            AccessibleStyle(button,true);
             Fill(new Rect(0,0,Screen.width,Screen.height),Art.Paint.Ink);
             GUILayout.BeginArea(new Rect(safe.x,Screen.height-safe.yMax,safe.width,safe.height),GUI.skin.box);
             if (Slot < 0)
@@ -77,6 +79,7 @@ namespace Skycraft
                         GUI.backgroundColor = j == choice ? new Color(1f,.72f,.23f) : new Color(.2f,.55f,.76f);
                         bool supported=Readable(j);
                         string title=supported?Names[j]+"  ·  "+Codes[j]:Codes[j]+"  →  English";
+                        if(j==choice) title="✓ "+title;
                         if(LanguageButton(title,Codes[j],button,space/columns-6,unit))
                             choice=supported?j:1;
                         GUI.backgroundColor = old;

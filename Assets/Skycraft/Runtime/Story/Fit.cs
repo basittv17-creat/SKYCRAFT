@@ -10,6 +10,20 @@ namespace Skycraft
         void RackSummary(GUIStyle s)
         {
             Readout(RackCounts(),s);
+            if(Art.MapInk.Contrast)
+            {
+                Readout(Say("خالی، موصول، نصب","Missing, received, fitted")+"   –   □   ✓",s);
+                for(int row=0;row<8;row++)
+                {
+                    string marks=((char)('A'+row))+"  ";
+                    for(int n=1;n<=6;n++)
+                    {
+                        string code=((char)('A'+row))+"0"+n;
+                        marks+=Number(n)+(State.fitted.Contains(code)?"✓":State.received.Contains(code)?"□":"–")+"  ";
+                    }
+                    Readout(marks,s);
+                }
+            }
             var r=GUILayoutUtility.GetRect(100,132,GUILayout.ExpandWidth(true));
             if(Event.current.type!=EventType.Repaint) return;
             var c=r.center;
@@ -23,7 +37,13 @@ namespace Skycraft
                     string id=group+"0"+(j+1);
                     var color=State.fitted.Contains(id)?Art.Paint.Gold:
                         State.received.Contains(id)?Art.Paint.Sky:Art.Paint.Ink;
-                    Fill(new Rect(pos.x+(j-3)*4,pos.y,3,5),color);
+                    float x=pos.x+(j-3)*4;
+                    if(color==Art.Paint.Ink) Fill(new Rect(x,pos.y+3,3,1),Art.Paint.Slate);
+                    else
+                    {
+                        Fill(new Rect(x,pos.y,3,color==Art.Paint.Gold?7:3),color);
+                        if(color==Art.Paint.Gold) Fill(new Rect(x,pos.y+3,3,1),Art.Paint.Ink);
+                    }
                 }
             }
         }
@@ -172,9 +192,16 @@ namespace Skycraft
                 Vector2 point=board.center+ZonePoints[zone]*size;
                 Art.MapInk.Line(button.center,point,2,tint);
                 Fill(new Rect(point.x-4,point.y-4,8,8),tint);
-                Fill(button,Art.Paint.Slate);
+                Fill(button,Art.MapInk.Contrast?Art.Paint.Ink:Art.Paint.Slate);
                 Art.MapInk.Frame(button);
                 ZoneSymbol(button.center,15,zone,tint);
+                if(zone==missedZone)
+                {
+                    Art.MapInk.Line(button.min+new Vector2(6,6),button.min+new Vector2(13,13),3,tint);
+                    Art.MapInk.Line(button.min+new Vector2(6,13),button.min+new Vector2(13,6),3,tint);
+                }
+                else if(tint==Art.Paint.Gold)
+                    Art.MapInk.Frame(new Rect(button.x+4,button.y+4,button.width-8,button.height-8));
             }
             return choice;
         }

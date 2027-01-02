@@ -20,6 +20,7 @@ Shader "Skycraft/SkySurface"
                 half _Bands;
             CBUFFER_END
             half4 _SkyDaylight;
+            half _SkyBrightness;
             struct OutVertex
             {
                 float4 position : SV_POSITION;
@@ -41,7 +42,7 @@ Shader "Skycraft/SkySurface"
                 half pattern=1.0h-_Bands*abs(frac(i.uv.y*12.0+i.uv.x*2.0)-.5h)*2.0h;
                 // Camera galleries and boot scenes have a neutral fallback.
                 half3 light = lerp(half3(1,1,1),_SkyDaylight.rgb,_SkyDaylight.a);
-                return half4(i.shade*_Tint.rgb*pattern*light,1);
+                return half4(i.shade*_Tint.rgb*pattern*light*(_SkyBrightness>0 ? _SkyBrightness : 1.0h),1);
             }
             ENDHLSL
         }

@@ -60,6 +60,7 @@ namespace Skycraft
                 copy.fontSize=Mathf.RoundToInt(Mathf.Clamp(Screen.safeArea.height*.038f,16,42)*TextScale);
             if(button) copy.alignment=TextAnchor.MiddleCenter;
             else copy.alignment=Rtl?TextAnchor.MiddleRight:TextAnchor.MiddleLeft;
+            AccessibleStyle(copy,button);
             return copy;
         }
 
@@ -90,6 +91,8 @@ namespace Skycraft
         {
             style=BodyStyle(style??GUI.skin.button,true);
             var content=Lettering(text,style,box.width-12);
+            if(!content.image)
+                while(style.fontSize>12 && style.CalcHeight(content,box.width)>box.height) style.fontSize--;
             bool hit=GUI.Button(box,content.image?GUIContent.none:content,style);
             if(hit) Signal(WorldSynth.Cue.Tap);
             if(content.image) DrawInk(box,content.image);
@@ -100,8 +103,16 @@ namespace Skycraft
         {
             style=BodyStyle(style??GUI.skin.label,false);
             var content=Lettering(text,style,box.width-12);
-            if(content.image) DrawInk(box,content.image);
-            else GUI.Label(box,content,style);
+            if(content.image)
+            {
+                if(Art.MapInk.Contrast && Event.current.type==EventType.Repaint) Fill(box,Art.Paint.Ink);
+                DrawInk(box,content.image);
+            }
+            else
+            {
+                while(style.fontSize>12 && style.CalcHeight(content,box.width)>box.height) style.fontSize--;
+                GUI.Label(box,content,style);
+            }
         }
 
         static void DrawInk(Rect box,Texture text)

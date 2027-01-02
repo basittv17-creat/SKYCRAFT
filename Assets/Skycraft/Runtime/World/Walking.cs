@@ -160,13 +160,13 @@ namespace Skycraft
                     if(levelAssist) axis.y=0;
                     movement=held && axis.sqrMagnitude>.012f?Vector2.ClampMagnitude(axis,1):Vector2.zero;
                     GUI.Label(pad,levelAssist?"◀       ▶":"      ▲\n◀       ▶\n      ▼",
-                        new GUIStyle(GUI.skin.label){alignment=TextAnchor.MiddleCenter,fontSize=Mathf.RoundToInt(size*.45f)});
+                        new GUIStyle(GUI.skin.label){alignment=TextAnchor.MiddleCenter,fontSize=Mathf.RoundToInt(size*Mathf.Min(.54f,.4f*TextScale))});
                     var knob=pad.center+new Vector2(movement.x,-movement.y)*size;
                     Fill(new Rect(knob.x-size*.14f,knob.y-size*.14f,size*.28f,size*.28f),Art.Paint.Gold);
                 }
                 return;
             }
-            bool Pad(int dx,int dy,string key)=>GUI.RepeatButton(new Rect(x+dx*size,y+dy*size,size,size),key);
+            bool Pad(int dx,int dy,string key)=>HoldKey(new Rect(x+dx*size,y+dy*size,size,size),key);
             float h=(Pad(1,0,"▶")?1:0)-(Pad(-1,0,"◀")?1:0);
             float v=(Pad(0,-1,"▲")?1:0)-(Pad(0,1,"▼")?1:0);
             if(Event.current.type==EventType.Repaint) movement=Vector2.ClampMagnitude(new Vector2(h,v),1);

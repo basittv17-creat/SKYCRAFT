@@ -112,9 +112,9 @@ namespace Skycraft
             string title=GateName(State.nextGate)+cue;
             if(missedGate) title=Say("واپس","Turn back")+" · "+title;
             var label=new GUIStyle(GUI.skin.label){alignment=TextAnchor.MiddleCenter,wordWrap=true,
-                fontSize=Mathf.RoundToInt(u*.26f)};
+                fontSize=Mathf.RoundToInt(u*.26f*TextScale)};
             label.normal.textColor=Paints.Tint(ink);
-            GUI.Label(new Rect(centre.x-.57f*u,centre.y-.47f*u,2*u,.94f*u),title,label);
+            HudLabel(new Rect(centre.x-.57f*u,centre.y-.47f*u,2*u,.94f*u),title,label);
         }
 
         void GateStep(Vector3 previous)

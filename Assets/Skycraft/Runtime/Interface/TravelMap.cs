@@ -16,7 +16,7 @@ namespace Skycraft
         static void Fill(Rect area,Paint ink)
         {
             var previous=GUI.color;
-            GUI.color=Paints.Tint(ink);
+            GUI.color=MapInk.Colour(ink);
             GUI.DrawTexture(area,Texture2D.whiteTexture);
             GUI.color=previous;
         }
@@ -32,7 +32,7 @@ namespace Skycraft
             var field=new Rect(bounds.x,bounds.y+u,bounds.width,bounds.height-u);
             for(int i=1;i<Circuit.Length;i++)
                 MapInk.Route(Node(field,Circuit[i-1]),Node(field,Circuit[i]));
-            var label=new GUIStyle(style){fontSize=Mathf.Min(style.fontSize,(int)(field.width/33))};
+            var label=new GUIStyle(style){fontSize=Mathf.Min(style.fontSize,(int)(field.width/33*TextScale))};
             float width=field.width*.285f;
             for(int i=0;i<RegionOrder.Length;i++)
             {

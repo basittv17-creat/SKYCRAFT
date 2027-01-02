@@ -32,6 +32,7 @@ namespace Skycraft
                 alignment = TextAnchor.MiddleCenter,
                 padding = new RectOffset(12,12,8,8)
             };
+            AccessibleStyle(style,false);
             float width = safe.width * .88f;
             float close=TouchHeight;
             float available=Mathf.Max(width-close-68,50);

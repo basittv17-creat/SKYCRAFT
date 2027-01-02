@@ -136,7 +136,7 @@ namespace Skycraft
             MouseOrbit();
             float w=Mathf.Clamp(Screen.height*.1f,38,112);
             float x=Option("swap")?Screen.safeArea.x+.2f*w:Screen.safeArea.xMax-2.2f*w,y=Screen.height-Screen.safeArea.yMin-2.2f*w;
-            bool Key(int i,int j,string key)=>GUI.RepeatButton(new Rect(x+i*w,y+j*w,w,w),key);
+            bool Key(int i,int j,string key)=>HoldKey(new Rect(x+i*w,y+j*w,w,w),key);
             float spin=(Key(1,0,"↷")?1:0)-(Key(0,0,"↶")?1:0);
             float push=(Key(0,1,"+")?1:0)-(Key(1,1,"−")?1:0);
             if(Event.current.type==EventType.Repaint) lookInput=new Vector2(spin,push);

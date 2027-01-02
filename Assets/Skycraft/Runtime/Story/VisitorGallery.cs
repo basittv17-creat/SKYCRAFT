@@ -109,7 +109,7 @@ namespace Skycraft
                 int rank=puzzle?(row+2)%3:row;
                 float length=(6+4*rank)*scale;
                 Vector2 origin=start+Vector2.up*((row-1)*3.75f+.5f)*scale;
-                if(puzzle) GUI.Label(new Rect(origin.x-3*scale,origin.y-12,28,24),((char)('A'+row)).ToString());
+                if(puzzle) HudLabel(new Rect(origin.x-3*scale,origin.y-12,28,24),((char)('A'+row)).ToString());
                 Vector2 Point(float u,float side)=>origin+new Vector2(u,Mathf.Sqrt(u)*(1-u)*side)*length;
                 for(int i=0;i<18;i++)
                 {
