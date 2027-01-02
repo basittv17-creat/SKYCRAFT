@@ -20,6 +20,8 @@ namespace Skycraft
                 GermanWords880();
                 GermanWords960();
                 GermanWords1040();
+                GermanLessonsA();
+                GermanLessonsB();
             }
 
             void GermanWords0()
@@ -1055,6 +1057,111 @@ namespace Skycraft
             {
                 words["Free roam"]="Freies Spiel";
                 words["Story"]="Geschichte";
+            }
+
+
+            void GermanLessonsA()
+            {
+                Lesson("A01",
+                    "Hina entfernt den farbigen Streifen vom Spielzeugflugzeug. Was trägt den Rumpf weiterhin?",
+                    "Die durch Längsstringer verbundenen Ringe",
+                    "Der dekorative Streifen",
+                    "Die Stringer verteilen die Last zwischen den Ringen. Der Streifen verändert nur das Aussehen.",
+                    "Wenn du die Verzierung am Rand eines Regenschirms entfernst, klappt er dadurch nicht zu.",
+                    "Farbe schmückt, das Gerüst trägt die Lasten.",
+                    "Die Streben halten die Form des Regenschirms.");
+                Lesson("A02",
+                    "Welches Schott folgt der gesamten goldenen Kontur?",
+                    "Runder Querschnitt",
+                    "Quadratischer Querschnitt",
+                    "Der runde Rand passt zum gesamten Kreis. Das Schott teilt den Innenraum und erhält die Form des Rumpfes.",
+                    "Denke an den Deckel einer runden Dose.",
+                    "Ein Schott unterteilt den Raum und dient zugleich als Verstärkung.",
+                    "Die Trennwände in einer Kiste verhindern, dass sie zusammengedrückt wird.");
+                Lesson("A03",
+                    "Betrachte die Längsstringer von oben nach unten. Lang, kurz, lang … was kommt als Nächstes?",
+                    "Kurzer Längsstringer",
+                    "Langer Längsstringer",
+                    "Ein Paar aus einem langen und einem kurzen Stringer wiederholt sich. Längsversteifungen begrenzen die Biegung des Rumpfes.",
+                    "Folge den beiden langen Holmen einer Leiter.",
+                    "Längsstringer verlaufen entlang des Rumpfes, während Spanten ihn quer durchziehen.",
+                    "Die langen Holme halten die Leiter gerade.");
+                Lesson("A04",
+                    "Die Proben haben dasselbe Volumen. Welche hat die geringere Masse?",
+                    "Aluminium",
+                    "Stahl",
+                    "Aluminium ist weniger dicht als Stahl und hat bei gleichem Volumen eine geringere Masse. Die Schichten einer Verbundplatte teilen sich die Last.",
+                    "Auf einer gleicharmigen Waage steigt die leichtere Probe nach oben.",
+                    "Dünne Platten bedecken Öffnungen und können auch Lasten tragen.",
+                    "Gefaltetes Papier verleiht einer Laterne Steifigkeit.");
+                Lesson("A05",
+                    "Verschiebe die drei Kisten so, dass beide Seiten des Kabinenbodens dieselbe Anzahl an Gewichtseinheiten tragen.",
+                    "3 = 2 + 1",
+                    "3 + 1 ≠ 2",
+                    "Der Boden trägt die Last der Kabine. Wenn sechs Einheiten gleichmäßig verteilt werden, liegen auf jeder Seite drei.",
+                    "Lege die größte Kiste auf eine Seite und die beiden kleinen auf die andere.",
+                    "Der Teppich bedeckt den Boden. Die darunterliegende Struktur trägt die Personen.",
+                    "Die Bodenbretter verteilen das Gewicht eines Stuhls.");
+                Lesson("A06",
+                    "Welcher Rahmen passt ohne Drehung in die Tür?",
+                    "Hoher rechteckiger Rahmen",
+                    "Breiter rechteckiger Rahmen",
+                    "Der hohe Rahmen passt zu allen vier Seiten und verstärkt die Ränder der Öffnung.",
+                    "Suche einen Rahmen, der dem gesamten Rand des Fotos folgt.",
+                    "Das Glas ermöglicht den Blick hindurch, der Rahmen hält es.",
+                    "Der Rahmen hält die Ränder eines Fotos an ihrem Platz.");
+            }
+
+            void GermanLessonsB()
+            {
+                Lesson("B01",
+                    "Der Pfeil zeigt auf die Nase. Welches Bild markiert die Halterung des linken Flügels?",
+                    "Flügel rechts auf dem Bildschirm",
+                    "Flügel links auf dem Bildschirm",
+                    "Das Flugzeug ist von vorn zu sehen. Die linke Seite des Piloten liegt rechts von dir. Die Halterung stützt diesen Flügel.",
+                    "Stell dich einer anderen Person gegenüber und suche ihre linke Hand.",
+                    "Die linke Seite des Flugzeugs ist immer die linke Seite des Piloten.",
+                    "Dein linker Handschuh bleibt dein linker Handschuh, wenn du dich drehst.");
+                Lesson("B02",
+                    "Welcher rechte Flügel stimmt mit dem linken überein, wenn entlang der Mittellinie gefaltet wird?",
+                    "Ein Streifen nahe dem Rumpf und zwei an der Spitze",
+                    "Zwei nahe dem Rumpf und einer an der Spitze",
+                    "Die Spiegelung bewahrt den Abstand zur Mitte. Beide Träger haben zwei Streifen an der Spitze.",
+                    "Stell dir vor, du faltest das Papierflugzeug, um die Flügelspitzen zusammenzubringen.",
+                    "Deine rechte Seite kann der linken Seite des Piloten entsprechen.",
+                    "Stellt euch einem Freund gegenüber und vergleicht eure rechten Hände.");
+                Lesson("B03",
+                    "Welches Teil zeigt der Pfeil und wozu dient es?",
+                    "Flügelholm · Trägt Lasten entlang des Flügels",
+                    "Rippe · Formt den Flügel von vorne nach hinten",
+                    "Der Holm verläuft durch den Flügel und widersteht der Biegung. Die kurzen Rippen geben dem Profil seine Form.",
+                    "Denke an einen Balken, der ein Bücherregal trägt.",
+                    "Der Holm trägt Lasten entlang des Flügels. Die Außenhaut bedeckt ihn.",
+                    "Ein Balken verhindert, dass sich ein Regalbrett unter Büchern durchbiegt.");
+                Lesson("B04",
+                    "Ordne die drei Rippenkarten von der kürzesten bis zur längsten.",
+                    "B → C → A",
+                    "A → C → B",
+                    "Zuerst endet B, dann C und zuletzt A. Die Rippen stützen die Außenhaut und geben ihr eine Krümmung.",
+                    "Vergleiche die rechten Enden, als wären die Lineale an der Null ausgerichtet.",
+                    "Die Rippen geben dem Flügel von vorne nach hinten sein Profil.",
+                    "Die Bögen eines Zelts geben dem Stoff seine Form.");
+                Lesson("B05",
+                    "Welche blaue Platte stimmt von einem Ende zum anderen mit der goldenen Probe überein?",
+                    "Durchgehende Kurve",
+                    "Beule",
+                    "Die Außenhaut bedeckt die Rippen. Die durchgehende Kurve folgt der Probe ohne Beulen, Dellen oder Lücken.",
+                    "Folge der goldenen Linie und vergleiche die Mitte jeder blauen Linie.",
+                    "Die Oberfläche beeinflusst das Aussehen und die Luftströmung.",
+                    "Über glattes und zerknittertes Papier strömt die Luft unterschiedlich.");
+                Lesson("B06",
+                    "Welches Symbol verbindet dieselben Punkte wie die goldenen Streben?",
+                    "Sie steigen nach außen an",
+                    "Sie bleiben waagerecht",
+                    "Auf jeder Seite verläuft die Strebe vom unteren Rumpf zum Flügel und stützt ihn wie ein Winkel.",
+                    "Folge jeder Linie von den inneren zu den äußeren Punkten unter dem blauen Flügel.",
+                    "Die Streben stützen den Flügel. Der Pilot verwendet andere Steuerungen zum Drehen.",
+                    "Ein diagonaler Winkel stützt ein Regal.");
             }
 
         }
