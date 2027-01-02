@@ -9,6 +9,7 @@ namespace Skycraft
                 GermanWords0();
                 GermanWords80();
                 GermanWords160();
+                GermanWords240();
             }
 
             void GermanWords0()
@@ -261,6 +262,91 @@ namespace Skycraft
                 words["□ Clear pane"]="□ Klare Scheibe";
                 words["◇ Hardware and finishing packet"]="◇ Befestigungs- und Fertigungspaket";
                 words["○ Wheel crate"]="○ Radkiste";
+            }
+
+
+            void GermanWords240()
+            {
+                words["★ Star message"]="★ Sternnachricht";
+                words["Language"]="Sprache";
+                words["Map"]="Karte";
+                words["List"]="Liste";
+                words["Clear pin"]="Markierung entfernen";
+                words["Tap map to pin"]="Karte antippen, um eine Markierung zu setzen";
+                words["Swap controls"]="Steuerung tauschen";
+                words["Tap to walk"]="Zum Gehen tippen";
+                words["Reduce motion"]="Bewegung reduzieren";
+                words["This save needs a newer version."]="Dieser Spielstand benötigt eine neuere Version.";
+                words["Unable to read this profile."]="Dieses Profil kann nicht gelesen werden.";
+                words["Not enough storage. The change was not saved. Free some space and retry."]="Nicht genügend Speicherplatz. Die Änderung wurde nicht gespeichert. Gib Speicherplatz frei und versuche es erneut.";
+                words["Could not save. Free some space and retry."]="Speichern nicht möglich. Gib Speicherplatz frei und versuche es erneut.";
+                words["Karakoram"]="Karakorum";
+                words["Harbour"]="Hafen";
+                words["Green Valley"]="Grünes Tal";
+                words["Sun Dunes"]="Sonnendünen";
+                words["Coral Lagoon"]="Korallenlagune";
+                words["Northern Fjord"]="Nördlicher Fjord";
+                words["Ayaan"]="Ayaan";
+                words["Zara"]="Zara";
+                words["Ustad Rahim"]="Ustad Rahim";
+                words["Mehr"]="Mehr";
+                words["Bilal"]="Bilal";
+                words["Dr Hina"]="Dr. Hina";
+                words["Sameer"]="Sameer";
+                words["Bicycle"]="Fahrrad";
+                words["Buggy"]="Buggy";
+                words["Boat"]="Boot";
+                words["Ferry"]="Fähre";
+                words["Van"]="Lieferwagen";
+                words["Train"]="Zug";
+                words["Bus"]="Bus";
+                words["Pickup"]="Pick-up";
+                words["Shuttle"]="Pendelbus";
+                words["Club plane"]="Vereinsflugzeug";
+                words["Personal plane"]="Eigenes Flugzeug";
+                words["Workshop"]="Werkstatt";
+                words["Cedar bridge"]="Zedernbrücke";
+                words["Village"]="Dorf";
+                words["Airfield"]="Flugplatz";
+                words["Science fair"]="Wissenschaftsmesse";
+                words["Desk"]="Schreibtisch";
+                words["Bench"]="Werkbank";
+                words["Rack"]="Regal";
+                words["Pier"]="Landungssteg";
+                words["Warehouse"]="Lagerhaus";
+                words["Market"]="Markt";
+                words["Farm"]="Bauernhof";
+                words["Station"]="Bahnhof";
+                words["Mirror bridge"]="Spiegelbrücke";
+                words["Observatory"]="Sternwarte";
+                words["West track"]="Westpfad";
+                words["South turn"]="Südkurve";
+                words["East track"]="Ostpfad";
+                words["Boathouse"]="Bootshaus";
+                words["Rock arch"]="Felsbogen";
+                words["Jetty"]="Steg";
+                words["Lighthouse"]="Leuchtturm";
+                words["Ice"]="Eis";
+                words["Fjord club"]="Fjord-Club";
+                words["A–D · Workshop · Metal · Wind · Wheels"]="A–D · Werkstatt · Metall · Wind · Räder";
+                words["E–H · Museum · Circuits · Avionics · Cabin"]="E–H · Museum · Schaltungen · Avionik · Kabine";
+                words["Rail · Farm · Baskets"]="Bahn · Bauernhof · Körbe";
+                words["Buggy park · Stars"]="Buggy-Park · Sterne";
+                words["Boat · Buoys · Reefs"]="Boot · Bojen · Riffe";
+                words["Lighthouse · Ice · Aurora"]="Leuchtturm · Eis · Polarlicht";
+                words["Study"]="Lernen";
+                words["Delivery"]="Lieferung";
+                words["Vault of patterns"]="Tresor der Muster";
+                words["Morning"]="Morgen";
+                words["Noon"]="Mittag";
+                words["Sunset"]="Sonnenuntergang";
+                words["Night"]="Nacht";
+                words["Battery saver"]="Energiesparmodus";
+                words["Auto"]="Automatisch";
+                words["Lite"]="Leicht";
+                words["Low"]="Niedrig";
+                words["Balanced"]="Ausgewogen";
+                words["High"]="Hoch";
             }
 
         }
