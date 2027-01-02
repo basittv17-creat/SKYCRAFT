@@ -296,6 +296,12 @@ namespace Skycraft
                 "The bands meet at the safety badge. A restraint helps hold an occupant in place. The seat cushion has a separate supporting role.",
                 "Follow the two straps down to the white check mark between them.",
                 "Two arrows · moves air","A star · marks a favourite",board=>board.Harness(),true),
+            ["H04"]=new LessonCard("Hina · Circuit Center",true,
+                "The viewing sensor finds three bright points on a dim toy. Select the picture that explains what the lights help people do.",
+                "Notice the aircraft in dim light","Hear a radio message",
+                "The bright points make the aircraft easier to notice and identify against a dark background. The light rays mark visibility in this picture.",
+                "Think about spotting a bicycle after sunset. Find the picture with the bright points and the watching eye.",
+                "Slow a rolling wheel","Store fuel",board=>board.Visibility(),true),
         };
 
         static readonly string[,] Materials={

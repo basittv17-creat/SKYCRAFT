@@ -58,6 +58,28 @@ namespace Skycraft
                 else if(choice==2) for(int i=-1;i<=1;i+=2) Arrow(-2,i,2,i,Paint.Sky);
                 else Emblem(0,0,true,Paint.Gold);
             }
+
+            void Watch(float x,float y)
+            {
+                for(int i=-1;i<=1;i+=2)
+                {
+                    Stroke(x-2.4f,y,x,y+i*1.46f);
+                    Stroke(x,y+i*1.46f,x+2.4f,y);
+                }
+                Circle(x,y,.71f,Paint.Sky,.47f);
+            }
+
+            public void Visibility()
+            {
+                if(choice==1) { Box(0,0,6,4); Arrow(-8,0,-4,0); Arrow(4,0,8,0); return; }
+                if(choice==2) { Spokes(0,0,3,.68f,Paint.Sky); Stroke(3.27f,-1,3.27f,1,Paint.Copper,.91f); return; }
+                if(choice==3) { Box(0,0,7,5); Box(0,0,2,2,Paint.Gold); return; }
+                Watch(-6,0);
+                MapInk.Plane(At(3,0),scale*3.87f,Paint.Slate);
+                float power=choice==0?1:Mathf.SmoothStep(.12f,1,t*1.6f);
+                for(int i=-1;i<=1;i++)
+                    Burst(3+3.8f*i,i==0?3.2f:1.12f,power,Paint.Gold);
+            }
         }
     }
 }

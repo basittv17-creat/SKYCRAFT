@@ -857,8 +857,26 @@ namespace Skycraft
                     break;
                 }
                 case "H04":
-                    for(int i=-1;i<=1;i++) { Disc(root,Paint.Slate,i*.82f,0,0,.38f,.53f); Ellipsoid(root,i<0?Paint.Copper:i==0?Paint.Snow:Paint.Gold,i*.82f,0,-.27f,.33f,.33f,.24f); }
+                {
+                    movingPart=DisplayNode(root,"Visibility halos",Vector3.zero);
+                    for(int i=-1;i<=1;i++)
+                    {
+                        var point=wasFitted?(i==0?new Vector3(0,.573f,1.05f):new Vector3(1.395f*i,.36f,-.15f))
+                            :new Vector3(.864f*i,0,0);
+                        var lamp=DisplayNode(root,"Signal lens",point);
+                        lamp.localScale=Vector3.one*(wasFitted?.238f:1);
+                        Disc(lamp,Paint.Slate,0,0,0,.358f,.42f);
+                        Ellipsoid(lamp,i==0?Paint.Snow:i<0?Paint.Copper:Paint.Gold,0,0,-.194f,.324f,.324f,.271f);
+                        if(!lightCase) Disc(lamp,Paint.Cream,0,0,.201f,.299f,.07f);
+                        if(!wasFitted)
+                        {
+                            for(int k=-1;k<=1;k++)
+                                Bar(movingPart,Paint.Gold,point.x+k*.29f,.624f,0,.051f,.23f,.052f,-k*22);
+                            Ellipsoid(root,Paint.Slate,point.x,-.429f,0,.341f,.017f,.34f);
+                        }
+                    }
                     break;
+                }
                 case "H05":
                     Disc(root,Paint.Slate,0,0,0,.93f,.41f);
                     for(int i=-3;i<=3;i++) Beam(0,i*.22f,-.27f,1.68f-i*i*.06f,.09f,.16f);
