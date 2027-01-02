@@ -239,6 +239,11 @@ namespace Skycraft
                     movingPart.localPosition=Vector3.up*(.07f*(1-Mathf.Cos(phase)));
                     break;
                 }
+                case "H03":
+                {
+                    movingPart.localPosition=new Vector3(0,-.471f,-.075f-.143f*(1-Mathf.Cos(phase)));
+                    break;
+                }
                 case "D01":
                     float load=.5f-.5f*Mathf.Cos(phase);
                     movingPart.localScale=new Vector3(1,1-.1f*load,1);
@@ -497,6 +502,12 @@ namespace Skycraft
                 {
                     exhibit.localPosition=new Vector3(0,.035f,.08f);
                     exhibit.localScale=Vector3.one*.185f;
+                    break;
+                }
+                case "H03":
+                {
+                    exhibit.localPosition=new Vector3(0,.123f,.032f);
+                    exhibit.localScale=Vector3.one*.177f;
                     break;
                 }
                 case "D01":

@@ -43,6 +43,21 @@ namespace Skycraft
                 Stroke(-side,2,-side,3.44f,Paint.Cream,.5f);
                 Stroke(side*(end-1),2,side*(end-1),3.44f,Paint.Cream,.5f);
             }
+
+            public void Harness()
+            {
+                if(choice<0) { DrawCabin("H03",t,centre,scale); return; }
+                Box(0,0,8,8,Paint.Slate,.43f);
+                if(choice==0)
+                {
+                    for(int side=-1;side<=1;side+=2) Stroke(3*side,-3,.67f*side,.36f,Paint.Sky,.58f);
+                    Stroke(-1.3f,1.25f,-.26f,2.33f,Paint.Snow,.5f);
+                    Stroke(-.26f,2.33f,1.6f,.54f,Paint.Snow,.5f);
+                }
+                else if(choice==1) Box(0,1.2f,5.1f,1.66f,Paint.Cream,.64f);
+                else if(choice==2) for(int i=-1;i<=1;i+=2) Arrow(-2,i,2,i,Paint.Sky);
+                else Emblem(0,0,true,Paint.Gold);
+            }
         }
     }
 }

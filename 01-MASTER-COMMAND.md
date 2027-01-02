@@ -13,7 +13,7 @@
 
 ## کوڈنگ کا حتمی طریقۂ کار • 2.2
 
-**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 112/144 یعنی 77.78% • آخری P-H02 • اگلا P-H03 • [رجسٹر](#ledger)
+**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 113/144 یعنی 78.47% • آخری P-H03 • اگلا P-H04 • [رجسٹر](#ledger)
 
 ### ہر نشست کا اصول
 
@@ -793,7 +793,7 @@ flowchart LR
 
 ## مرکزی رجسٹر • main
 
-**مکمل 112 | ادھورے 0 | باقی 32 | کل نامکمل 32 | اگلا P-H03**
+**مکمل 113 | ادھورے 0 | باقی 31 | کل نامکمل 31 | اگلا P-H04**
 
 ہر قطار کا درجہ باقی، ادھورا یا مکمل ہوگا۔ مکمل کام کے ثبوت کے لیے اصل سورس کا راستہ اور main کی منفرد کمیٹ کلید لازم ہیں۔
 
@@ -923,7 +923,7 @@ flowchart LR
 | P-G06 | پرزہ | Radio/navigation unit • G06 | مکمل | Assets/Skycraft/Runtime/Story/LearningCards.cs, Assets/Skycraft/Runtime/Story/ModelView.cs, Assets/Skycraft/Runtime/Story/PartGallery.cs, Assets/Skycraft/Runtime/Story/DisplayCase.cs, Assets/Skycraft/Runtime/Story/PanelLessons.cs | SKY-P-G06-r01 | — |
 | P-H01 | پرزہ | Windshield/window set • H01 | مکمل | Assets/Skycraft/Runtime/Story/LearningCards.cs, Assets/Skycraft/Runtime/Story/ModelView.cs, Assets/Skycraft/Runtime/Story/PartGallery.cs, Assets/Skycraft/Runtime/Story/DisplayCase.cs, Assets/Skycraft/Runtime/Story/CabinLessons.cs, Assets/Skycraft/Runtime/Story/CabinExhibit.cs | SKY-P-H01-r01 | — |
 | P-H02 | پرزہ | Seat set • H02 | مکمل | Assets/Skycraft/Runtime/Story/LearningCards.cs, Assets/Skycraft/Runtime/Story/ModelView.cs, Assets/Skycraft/Runtime/Story/PartGallery.cs, Assets/Skycraft/Runtime/Story/DisplayCase.cs, Assets/Skycraft/Runtime/Story/CabinLessons.cs | SKY-P-H02-r01 | — |
-| P-H03 | پرزہ | Restraint set • H03 | باقی | — | — | مکمل قطار |
+| P-H03 | پرزہ | Restraint set • H03 | مکمل | Assets/Skycraft/Runtime/Story/LearningCards.cs, Assets/Skycraft/Runtime/Story/ModelView.cs, Assets/Skycraft/Runtime/Story/PartGallery.cs, Assets/Skycraft/Runtime/Story/DisplayCase.cs, Assets/Skycraft/Runtime/Story/CabinLessons.cs | SKY-P-H03-r01 | — |
 | P-H04 | پرزہ | Aircraft light set • H04 | باقی | — | — | مکمل قطار |
 | P-H05 | پرزہ | Cabin ventilation module • H05 | باقی | — | — | مکمل قطار |
 | P-H06 | پرزہ | Hardware and finishing kit • H06 | باقی | — | — | مکمل قطار |
@@ -1035,3 +1035,4 @@ flowchart LR
 - P-G06 · `SKY-P-G06-r01` · Radio/navigation unit • G06 · 110/144 (76.39%) · نامکمل 34 · اگلا P-H01 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
 - P-H01 · `SKY-P-H01-r01` · Windshield/window set • H01 · 111/144 (77.08%) · نامکمل 33 · اگلا P-H02 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
 - P-H02 · `SKY-P-H02-r01` · Seat set • H02 · 112/144 (77.78%) · نامکمل 32 · اگلا P-H03 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
+- P-H03 · `SKY-P-H03-r01` · Restraint set • H03 · 113/144 (78.47%) · نامکمل 31 · اگلا P-H04 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔

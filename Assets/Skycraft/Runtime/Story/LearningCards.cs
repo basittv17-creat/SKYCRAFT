@@ -290,6 +290,12 @@ namespace Skycraft
                 "The back tilts left, both feet reach the floor and the cushion occupies the full guide. The seat supports the occupant while its cover bends around it.",
                 "Start with the tall end of the gold outline. Then check where each short leg meets the floor.",
                 "Vertical back and short base","Low bench with no backrest",board=>board.Seating(),true),
+            ["H03"]=new LessonCard("Mehr · Cabin Works",true,
+                "Match the safety label on the toy seat. Which symbol shows the restraint and its purpose?",
+                "Two straps and a check mark · limits movement","A cushion · supports weight",
+                "The bands meet at the safety badge. A restraint helps hold an occupant in place. The seat cushion has a separate supporting role.",
+                "Follow the two straps down to the white check mark between them.",
+                "Two arrows · moves air","A star · marks a favourite",board=>board.Harness(),true),
         };
 
         static readonly string[,] Materials={

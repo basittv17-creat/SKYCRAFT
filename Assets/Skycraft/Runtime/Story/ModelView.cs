@@ -842,8 +842,20 @@ namespace Skycraft
                     break;
                 }
                 case "H03":
-                    for(int i=-1;i<=1;i+=2) { Bar(root,Paint.Sea,i*.38f,.27f,0,.19f,1.54f,.1f,-i*33); Beam(i*.6f,-.4f,0,1.11f,.18f,.12f); }
-                    Hub(0,-.4f,.24f); break;
+                {
+                    for(int i=-1;i<=1;i+=2)
+                    {
+                        Bar(root,Paint.Sea,.373f*i,.209f,0,.174f,1.57f,.094f,-i*29);
+                        Bar(root,Paint.Sky,.55f*i,-.469f,0,1.13f,.18f,.123f);
+                        if(!lightCase) Bar(root,Paint.Snow,.52f*i,.45f,-.052f,.22f,.103f,.036f,-i*29);
+                    }
+                    movingPart=DisplayNode(root,"Restraint badge",new Vector3(0,-.471f,-.075f));
+                    Disc(movingPart,Paint.Gold,0,0,0,.285f,.172f);
+                    Bar(movingPart,Paint.Pine,-.083f,-.042f,-.101f,.177f,.051f,.037f,-45);
+                    Bar(movingPart,Paint.Pine,.067f,.001f,-.102f,.282f,.051f,.037f,52);
+                    if(!wasFitted) Ellipsoid(root,Paint.Slate,0,-.858f,0,1.044f,.023f,.248f);
+                    break;
+                }
                 case "H04":
                     for(int i=-1;i<=1;i++) { Disc(root,Paint.Slate,i*.82f,0,0,.38f,.53f); Ellipsoid(root,i<0?Paint.Copper:i==0?Paint.Snow:Paint.Gold,i*.82f,0,-.27f,.33f,.33f,.24f); }
                     break;
