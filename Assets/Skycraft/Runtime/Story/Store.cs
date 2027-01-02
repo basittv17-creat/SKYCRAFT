@@ -10,7 +10,7 @@ namespace Skycraft
         int pendingSlot;
         long pendingRevision;
 
-        static int StoreSample(string part)=>Cards[part].Second?1:0;
+        static int StoreSample(string part)=>EnglishCards[part].Second?1:0;
 
         void SelectStock(string id)
         {

@@ -31,7 +31,7 @@ namespace Skycraft
             }
         }
 
-        static readonly Dictionary<string,LessonCard> Cards=new Dictionary<string,LessonCard>
+        static readonly Dictionary<string,LessonCard> EnglishCards=new Dictionary<string,LessonCard>
         {
             ["A01"]=new LessonCard("Hina · North Metal Works",false,
                 "Hina removes the coloured trim from a toy plane. Which piece still supports the body?",
@@ -531,14 +531,14 @@ namespace Skycraft
                 else
                 {
                     spoken+=" · "+card.Contrast+" · "+card.Correct;
-                    if(Difficulty>=1) spoken+=" · "+card.Third;
-                    if(Difficulty>=2) spoken+=" · "+card.Fourth;
+                    if(Difficulty>=1 && card.Third!=null) spoken+=" · "+card.Third;
+                    if(Difficulty>=2 && card.Fourth!=null) spoken+=" · "+card.Fourth;
                 }
                 ReadButton(spoken,s);
             }
             if(card.Draw!=null) Demonstrate(stamp,card,s);
             int attempts=retryFor==stamp?wrongAnswers:0;
-            if(attempts>0) Readout("Zara · "+card.Reason,s);
+            if(attempts>0) Readout(Say("زارا","Zara")+" · "+card.Reason,s);
             if(ActionButton(Say("اشارہ","Hint"),s)) { RememberHint(stamp); Caption(card.Example,4); }
             if(Difficulty==0) Readout(card.Example,s);
             if(card.Sorting!=null) { SortTiles(id,stamp,card,s,attempts); return; }
