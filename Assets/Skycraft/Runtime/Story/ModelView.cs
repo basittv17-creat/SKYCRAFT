@@ -469,9 +469,22 @@ namespace Skycraft
                     break;
                 }
                 case "D05":
-                    Disc(root,Paint.Snow,0,0,0,.82f,.15f);
-                    Disc(root,Paint.Slate,0,0,0,.31f,.21f);
-                    Bar(root,Paint.Copper,.7f,0,0,.41f,.85f,.39f); break;
+                {
+                    movingPart=DisplayNode(root,"Brake rotor",Vector3.zero);
+                    Disc(movingPart,Paint.Cream,0,0,0,.91f,.15f);
+                    Disc(movingPart,Paint.Sea,0,0,0,.36f,.22f);
+                    int vents=lightCase?5:11;
+                    for(int i=0;i<vents;i++)
+                    {
+                        float a=2*Mathf.PI*i/vents;
+                        Disc(movingPart,i==0?Paint.Gold:Paint.Slate,.63f*Mathf.Cos(a),.63f*Mathf.Sin(a),0,.086f,.17f);
+                    }
+                    for(int side=-1;side<=1;side+=2)
+                        Bar(root,Paint.Copper,.74f,0,.182f*side,.39f,.76f,.173f);
+                    Bar(root,Paint.Gold,.96f,0,0,.17f,.85f,.55f);
+                    if(!wasFitted) Ellipsoid(root,Paint.Slate,0,-.97f,0,.78f,.024f,.32f);
+                    break;
+                }
                 case "D06":
                     for(int i=-1;i<=1;i+=2)
                     {

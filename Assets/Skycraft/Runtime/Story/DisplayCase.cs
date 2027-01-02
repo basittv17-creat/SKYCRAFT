@@ -177,6 +177,7 @@ namespace Skycraft
                 if(id=="D02") { modelTurn=wasFitted?44:10; elevation=1; }
                 if(id=="D03") { modelTurn=wasFitted?42:59; elevation=5; }
                 if(id=="D04") { modelTurn=wasFitted?66:22; elevation=wasFitted?0:12; }
+                if(id=="D05") { modelTurn=wasFitted?-67:28; elevation=wasFitted?-3:13; }
                 if(id=="A06") modelTurn=wasFitted?70:24;
                 var set=DisplayNode(turntable,"Study",Vector3.zero);
                 exhibit=DisplayNode(set,id,Vector3.zero);
@@ -262,7 +263,14 @@ namespace Skycraft
                 for(int side=-1;side<=1;side+=2)
                     Bar(t,Paint.Sky,side*.068f,-.56f,-.82f,.042f,.24f,.045f,side*13);
             }
-            if(displayId=="D03")
+            if(displayId=="D05")
+            {
+                var hub=DisplayNode(t,"Brake carrier",new Vector3(.357f,-.71f,.04f));
+                hub.localRotation=Quaternion.Euler(0,90,0);
+                Disc(hub,Paint.Slate,0,0,0,.166f,.096f);
+                Disc(hub,Paint.Sky,0,0,0,.05f,.15f);
+            }
+            if(displayId=="D03" || displayId=="D05")
                 for(int side=-1;side<=1;side+=2)
                     Bar(t,Paint.Sea,side*.247f,-.46f,.04f,.065f,.56f,.07f,side*24);
             // B06 supplies both braces so the before view must leave them out.

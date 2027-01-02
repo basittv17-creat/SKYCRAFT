@@ -150,6 +150,12 @@ namespace Skycraft
                 "The nose of this tricycle model has one rolling wheel. Two circles would be the main pair. The square records packaging.",
                 "Count only the round object that rolls into the open box.",
                 "One square","One circle and one square",board=>board.Receipt(),true),
+            ["D05"]=new LessonCard("Learning Lab · Friction",false,
+                "The toy wheels start together at the same speed. Which stops sooner in this demonstration?",
+                "Lower wheel on the rough mat","Upper wheel on the smooth mat",
+                "The rough mat resists rolling more in this example. A brake also uses friction to slow a moving wheel, transferring some of its motion energy into heat.",
+                "Use the slider. Find the moment when one gold spoke stops while the other still turns.",
+                "They stop together","Both roll forever",board=>board.Resistance()),
         };
 
         static readonly string[,] Materials={

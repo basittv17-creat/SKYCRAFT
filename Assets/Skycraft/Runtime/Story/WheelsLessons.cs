@@ -71,6 +71,24 @@ namespace Skycraft
                 if(choice==1) Circle(2.7f,0,1.8f);
                 if(choice>=2) Box(choice==2?0:2.7f,0,3.6f,3.6f);
             }
+
+            public void Resistance()
+            {
+                for(int row=0;row<2;row++)
+                {
+                    float y=-1+5*row;
+                    Stroke(-9,y,9,y,Paint.Cream,.22f);
+                    if(row==1)
+                        for(int i=-9;i<9;i++) Stroke(i,y,i+.46f,y+.57f,Paint.Copper,.24f);
+                    // Constant starting speed, different deceleration and stopping times.
+                    float stop=row==0?.91f:.43f;
+                    float elapsed=Mathf.Min(t,stop);
+                    float distance=30*elapsed*(1-.5f*elapsed/stop);
+                    float x=-7+distance;
+                    Spokes(x,y-1.56f,1.26f,distance/1.26f,Paint.Gold);
+                    if(t>=stop) Stroke(x+1.87f,y-2.8f,x+1.87f,y-.2f,Paint.Sky,.42f);
+                }
+            }
         }
     }
 }
