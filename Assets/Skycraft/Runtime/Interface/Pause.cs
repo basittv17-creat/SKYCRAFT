@@ -64,6 +64,7 @@ namespace Skycraft
             {
                 Readout("Ⅱ  "+Say("توقف","Paused")+" · "+PlaceName(State.region),style);
                 Readout(RackCounts()+" · "+Number(State.credits)+" SC",style);
+                PacingReadout(style);
                 if(ActionButton("▶ "+TextFor("continue"),style)) SetPaused(false);
                 if(ActionButton(Say("ترتیبات","Settings"),style)) { pauseOptions=true; pauseScroll=Vector2.zero; }
                 if(!DistrictBusy && !Opening && !framing && !salon && View!=Page.Journey)

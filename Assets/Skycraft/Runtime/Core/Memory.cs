@@ -19,6 +19,9 @@ namespace Skycraft
             {
                 lightUntil=Time.realtimeSinceStartup+180;
                 requestGraphics=true;
+                safetyCap=0;
+                decorationCut=1;
+                stablePlay=0;
                 ClearText();
                 ReleaseCase();
                 if(!InWorld) ClosePorch();

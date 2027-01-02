@@ -134,7 +134,7 @@ namespace Skycraft
         void Residents(bool initial=false)
         {
             if(!initial && Time.time<residentsAt) return;
-            residentsAt=Time.time+.12f;
+            residentsAt=Time.time+(LightEffects?.18f:.12f);
             if(speaker && (Time.unscaledTime>speechEnds || ride ||
                 (speaker.transform.position-walker.transform.position).sqrMagnitude>16)) EndSpeech();
             closest=null;
@@ -170,6 +170,7 @@ namespace Skycraft
                 if(initial || (t.position-target).sqrMagnitude>9) t.position=target;
                 Consider(actor);
                 bool greeting=(t.position-walker.transform.position).sqrMagnitude<8;
+                actor.Distant=!greeting && (t.position-walker.transform.position).sqrMagnitude>36;
                 actor.ReduceMotion=Option("reduce");
                 actor.Focus=greeting?walker.transform:null;
                 actor.Expression=greeting?ActorRig.Mood.Happy:ActorRig.Mood.Calm;

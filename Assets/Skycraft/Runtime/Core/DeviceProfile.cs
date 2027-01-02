@@ -83,6 +83,14 @@ namespace Skycraft
         {
             device.Inspect();
             ultraReady=false;
+            stablePlay=0;
+            slowWindows=0;
+            if(!MemoryGuard && powerLimit==4)
+            {
+                safetyCap=4;
+                decorationCut=0;
+                scalePenalty=0;
+            }
             requestGraphics=true;
         }
 
@@ -99,9 +107,10 @@ namespace Skycraft
             requestGraphics=false;
             int desire=qualityPreference==-2?0:qualityPreference<0?4:qualityPreference;
             int hardware=Mathf.Min(device.Ceiling,ultraReady?4:3);
-            DetailTier=MemoryGuard?0:Mathf.Min(desire,Mathf.Min(hardware,safetyCap));
+            DetailTier=MemoryGuard?0:Mathf.Min(desire,Mathf.Min(hardware,Mathf.Min(powerLimit,safetyCap)));
             DetailRange=9+DetailTier*5;
             int cap=DetailTier<2?30:DetailTier==2?45:60;
+            if(criticalHeat || MemoryGuard) cap=24;
             Application.targetFrameRate=device.Pace(Mathf.Min(cap,TargetRate));
             if(!runtimePipeline && GraphicsSettings.currentRenderPipeline is UniversalRenderPipelineAsset source)
             {
@@ -141,6 +150,7 @@ namespace Skycraft
         {
             Readout(Say("موجودہ گرافکس","Active graphics")+" · "+TierName(DetailTier)+" · "+
                 Number(Application.targetFrameRate)+" "+Say("فریم فی سیکنڈ کا ہدف","FPS target"),s);
+            PacingReadout(s);
             if(ActionButton(Say("گرافکس کی حد","Quality cap")+" · "+TierName(qualityPreference),s))
             {
                 int top=Mathf.Min(device.Ceiling,ultraReady?4:3);

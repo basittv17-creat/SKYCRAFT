@@ -13,7 +13,7 @@
 
 ## کوڈنگ کا حتمی طریقۂ کار • 2.2
 
-**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 122/144 یعنی 84.72% • آخری S074 • اگلا S075 • [رجسٹر](#ledger)
+**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 123/144 یعنی 85.42% • آخری S075 • اگلا S076 • [رجسٹر](#ledger)
 
 ### ہر نشست کا اصول
 
@@ -793,7 +793,7 @@ flowchart LR
 
 ## مرکزی رجسٹر • main
 
-**مکمل 122 | ادھورے 0 | باقی 22 | کل نامکمل 22 | اگلا S075**
+**مکمل 123 | ادھورے 0 | باقی 21 | کل نامکمل 21 | اگلا S076**
 
 ہر قطار کا درجہ باقی، ادھورا یا مکمل ہوگا۔ مکمل کام کے ثبوت کے لیے اصل سورس کا راستہ اور main کی منفرد کمیٹ کلید لازم ہیں۔
 
@@ -873,7 +873,7 @@ flowchart LR
 | S072 | آواز و رسائی | توقف، واپس جانا اور رکا ہوا کام بحال کرنا | مکمل | Assets/Skycraft/Runtime/Interface/Pause.cs, Assets/Skycraft/Runtime/Interface/Home.cs, Assets/Skycraft/Runtime/Core/Profiles.cs, Assets/Skycraft/Runtime/Core/SkySession.cs, Assets/Skycraft/Runtime/Language/LanguagePicker.cs, Assets/Skycraft/Runtime/Sound/Soundscape.cs, Assets/Skycraft/Runtime/Story/DisplayCase.cs, Assets/Skycraft/Runtime/Story/Fit.cs, Assets/Skycraft/Runtime/Story/Journal.cs, Assets/Skycraft/Runtime/Story/KnowledgeJournal.cs, Assets/Skycraft/Runtime/Story/LessonBoard.cs, Assets/Skycraft/Runtime/Story/Opening.cs, Assets/Skycraft/Runtime/Story/StudyComparison.cs, Assets/Skycraft/Runtime/Story/VisitorGallery.cs, Assets/Skycraft/Runtime/World/Album.cs, Assets/Skycraft/Runtime/World/Follow.cs, Assets/Skycraft/Runtime/World/Walking.cs | SKY-S072-r01 | — |
 | S073 | موبائل | مقامی صلاحیت اور خودکار گرافکس | مکمل | Assets/Skycraft/Runtime/Core/DeviceProfile.cs, Assets/Skycraft/Runtime/Core/SkySession.cs, Assets/Skycraft/Runtime/Actors/ActorRig.cs, Assets/Skycraft/Runtime/Interface/FrontPorch.cs, Assets/Skycraft/Runtime/Interface/Home.cs, Assets/Skycraft/Runtime/Interface/Pause.cs, Assets/Skycraft/Runtime/Story/DisplayCase.cs, Assets/Skycraft/Runtime/Story/Opening.cs, Assets/Skycraft/Runtime/World/Climate.cs, Assets/Skycraft/Runtime/World/Landscape.cs, Assets/Skycraft/Runtime/World/Residents.cs, Assets/Skycraft/Runtime/World/Walking.cs, Assets/Plugins/Android/SkyDevice.java | SKY-S073-r01 | — |
 | S074 | موبائل | کم میموری، محدود ذخیرہ اور اشیا کا دوبارہ استعمال | مکمل | Assets/Skycraft/Runtime/Core/Memory.cs, Assets/Skycraft/Runtime/Core/DeviceProfile.cs, Assets/Skycraft/Runtime/Core/SkySession.cs, Assets/Skycraft/Runtime/Actors/ActorRig.cs, Assets/Skycraft/Runtime/Actors/RigResources.cs, Assets/Skycraft/Runtime/Art/ScenicForm.cs, Assets/Skycraft/Runtime/Interface/FrontPorch.cs, Assets/Skycraft/Runtime/Language/NativeText.cs, Assets/Skycraft/Runtime/Story/DisplayCase.cs, Assets/Skycraft/Runtime/World/Gates.cs, Assets/Skycraft/Runtime/World/Landscape.cs | SKY-S074-r01 | — |
-| S075 | موبائل | حرارت اور فریم وقت کے مطابق منظر کی تبدیلی | باقی | — | — | مکمل قطار |
+| S075 | موبائل | حرارت اور فریم وقت کے مطابق منظر کی تبدیلی | مکمل | Assets/Skycraft/Runtime/Core/Pacing.cs, Assets/Skycraft/Runtime/Core/DeviceProfile.cs, Assets/Skycraft/Runtime/Core/Memory.cs, Assets/Skycraft/Runtime/Actors/Acting.cs, Assets/Skycraft/Runtime/Art/ScenicForm.cs, Assets/Skycraft/Runtime/Sound/Soundscape.cs, Assets/Skycraft/Runtime/World/Residents.cs, Assets/Skycraft/Runtime/World/Walking.cs, Assets/Skycraft/Runtime/Interface/Pause.cs, Assets/Plugins/Android/SkyDevice.java | SKY-S075-r01 | — |
 | S076 | موبائل | ایپ پس منظر، کم جگہ اور محفوظ واپسی | باقی | — | — | مکمل قطار |
 | S077 | مکمل ربط | آغاز سے ہر علاقے تک براہ راست ربط | باقی | — | — | مکمل قطار |
 | S078 | مکمل ربط | کسی بھی ترتیب میں پہلے حاصل شدہ پرزوں کی مطابقت | باقی | — | — | مکمل قطار |
@@ -1045,3 +1045,4 @@ flowchart LR
 - S072 · `SKY-S072-r01` · توقف، واپس جانا اور رکا ہوا کام بحال کرنا · 120/144 (83.33%) · نامکمل 24 · اگلا S073 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
 - S073 · `SKY-S073-r01` · مقامی صلاحیت اور خودکار گرافکس · 121/144 (84.03%) · نامکمل 23 · اگلا S074 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
 - S074 · `SKY-S074-r01` · کم میموری، محدود ذخیرہ اور اشیا کا دوبارہ استعمال · 122/144 (84.72%) · نامکمل 22 · اگلا S075 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
+- S075 · `SKY-S075-r01` · حرارت اور فریم وقت کے مطابق منظر کی تبدیلی · 123/144 (85.42%) · نامکمل 21 · اگلا S076 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔

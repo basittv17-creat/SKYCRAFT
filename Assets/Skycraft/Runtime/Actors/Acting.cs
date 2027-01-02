@@ -10,6 +10,8 @@ namespace Skycraft.Actors
         public Transform Focus { get; set; }
         public bool Speaking { get; set; }
         public bool ReduceMotion { get; set; }
+        public bool Distant { get; set; }
+        float deferred;
         float phase, motion, life;
         Vector3 last;
         void OnEnable() => last=transform.position;
@@ -17,6 +19,13 @@ namespace Skycraft.Actors
         {
             float dt=Time.deltaTime;
             if(dt<=0 || (SkySession.Current && SkySession.Current.PhotoPaused)) return;
+            if(Distant && !Speaking && SkySession.Current && SkySession.Current.DistantAnimationBudget)
+            {
+                deferred+=dt;
+                if(deferred<.095f) return;
+                dt=deferred;
+            }
+            deferred=0;
             Vector3 delta=transform.position-last;
             last=transform.position;
             delta.y=0;

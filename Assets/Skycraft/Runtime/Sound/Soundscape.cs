@@ -94,7 +94,7 @@ namespace Skycraft
             }
             if(playing && journal && !bookSound && !story) WorldSound(WorldSynth.Event.Paper);
             bookSound=playing && journal;
-            if(now>=nextCall && village && !wet && !plane && !story && !journal)
+            if(decorationCut==0 && now>=nextCall && village && !wet && !plane && !story && !journal)
             {
                 nextCall=now+7.3f+2*Mathf.Sin(now);
                 WorldSound(DayPeriod==3?WorldSynth.Event.Creak:WorldSynth.Event.Bird);
@@ -106,7 +106,7 @@ namespace Skycraft
                 ?musicLevel*(speaking?.25f:1):0;
             synth.Rain=wet?1:0;
             synth.Wind=plane?.51f:playing || village?.199f:.055f;
-            synth.Surf=water?.27f:playing && (currentPlace=="W2" || currentPlace=="W5" || currentPlace=="W6")?.132f:0;
+            synth.Surf=decorationCut>0?0:water?.27f:playing && (currentPlace=="W2" || currentPlace=="W5" || currentPlace=="W6")?.132f:0;
             synth.Machine=exhibition?1:0;
             synth.Motor=plane?.86f:road || rail?.63f:water?.4f:0;
             synth.Revolutions=plane?87+velocity*4:journey?78:48+velocity*6;

@@ -45,8 +45,10 @@ namespace Skycraft.Art
         void LateUpdate()
         {
             if(!eye || Time.time<next) return;
-            next=Time.time+.2f;
-            float limit=close?range*1.15f:range;
+            var session=SkySession.Current;
+            next=Time.time+(session && session.DistantAnimationBudget?.46f:.2f);
+            float radius=session?session.SceneryRange:range;
+            float limit=close?radius*1.15f:radius;
             bool visible=(eye.position-transform.position).sqrMagnitude < limit*limit;
             if(visible==close) return;
             close=visible;

@@ -102,6 +102,7 @@ namespace Skycraft
 
         void Update()
         {
+            SampleFrames();
             GraphicsStep();
             PollBack();
             SoundStep();
@@ -121,9 +122,13 @@ namespace Skycraft
             if(salon || localMap || framing || aligned || journal || edgePrompt) return;
             float dt=Mathf.Min(.05f,Time.deltaTime);
             walker.GetComponent<ActorRig>().ReduceMotion=Option("reduce");
-            Festival();
+            if(!LightEffects || Time.time>=effectsAt)
+            {
+                effectsAt=Time.time+.095f;
+                Festival();
+                NorthernLights(DayPeriod);
+            }
             FaceBuoys();
-            NorthernLights(DayPeriod);
             AdvanceRoute();
             Residents();
             if(ByRail) { RailwayStep(dt); return; }
