@@ -180,6 +180,12 @@ namespace Skycraft
                 "The frame carries the model’s weight and keeps it supported as the marker turns. Power comes from the engine.",
                 "A desk fan has a stand. Watch which part stays still while the blue model rests on it.",
                 "Closed shell · covers the outside","Arrows · releases heat",board=>board.Cradle(),true),
+            ["E04"]=new LessonCard("Powerplant supplier · Exterior shapes",true,
+                "Choose the exterior shape card that wraps around the entire blue model and follows the gold outline.",
+                "Rounded outer cover","Small central cap",
+                "The cowling forms the curved outside of the engine area. A small cap covers only the centre and the frame supports the model.",
+                "Look for the continuous curved edge around the whole model, like the shell of a lunch box.",
+                "Square support frame","Flat wing panel",board=>board.Cover(),true),
         };
 
         static readonly string[,] Materials={

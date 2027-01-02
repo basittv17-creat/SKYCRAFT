@@ -65,6 +65,21 @@ namespace Skycraft
                     Arrow(-5,-2,-5,1.8f);
                 }
             }
+
+            public void Cover()
+            {
+                Box(0,0,4.7f,3,Paint.Sky,.52f);
+                Circle(0,0,.72f,Paint.Sky);
+                if(choice==1) Circle(0,0,1.31f,Paint.Cream,.47f);
+                else if(choice==2) Box(0,0,7,7);
+                else if(choice==3) Stroke(-7,-2.25f,7,-2.25f,Paint.Cream,.73f);
+                else
+                {
+                    float y=choice<0?Mathf.SmoothStep(-1,0,t*1.9f):0;
+                    TraceBulkhead(At(0,y),5.61f*scale,2,choice<0?Paint.Gold:Paint.Cream,.52f*scale);
+                    if(choice<0) Arrow(9,0,6.45f,0);
+                }
+            }
         }
     }
 }
