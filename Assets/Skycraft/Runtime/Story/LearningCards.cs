@@ -318,13 +318,13 @@ namespace Skycraft
                     new[]{"△ Large panel","□ Clear pane","◇ Hardware and finishing packet","○ Wheel crate","★ Star message"})),
         };
 
-        static readonly string[,] Materials={
+        static readonly string[,] EnglishMaterials={
             {"Metal sheet","Fibre composite"}, {"Light sheet","Fibre ribbon"},
             {"Fabric strip","Air arrows"}, {"Rubber","Metal"},
             {"Energy","Heat"}, {"Stored energy","Sensor"},
             {"Direction and message","Display"}, {"Clear glazing","Fabric and supplies"}
         };
-        static readonly string[,] Properties={
+        static readonly string[,] EnglishProperties={
             {"A sheet can hold a fold.","Layers can share a load."},
             {"A thin skin covers a shape.","Fibres can resist pulling."},
             {"A strip bends and moves.","An arrow shows a change in flow."},
@@ -415,7 +415,7 @@ namespace Skycraft
         void PartLesson(string id,LessonCard card,GUIStyle s)
         {
             int g=WorkshopSite(id);
-            Readout(card.Site+" · "+Functions[IndexOfPart(id)],s);
+            Readout(LessonSite(card.Site)+" · "+Functions[IndexOfPart(id)],s);
             if(State.lessons.Contains(id))
             {
                 Readout("✓ "+card.Reason+" "+card.Example,s);

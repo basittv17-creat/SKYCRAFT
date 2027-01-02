@@ -3,8 +3,8 @@ namespace Skycraft
 {
     public sealed partial class SkySession
     {
-        static readonly string[] Sites={"North Metal Works","Aero Factory","Wind balcony","Gear & Wheel Works","Powerplant Museum","Circuit Center","Avionics Lab","Cabin and supplies"};
-        static readonly string[] Demonstrations={
+        static readonly string[] EnglishSites={"North Metal Works","Aero Factory","Wind balcony","Gear & Wheel Works","Powerplant Museum","Circuit Center","Avionics Lab","Cabin and supplies"};
+        static readonly string[] EnglishDemonstrations={
             "A folded sheet resists bending better than a flat strip.",
             "Observe the air above and below a wing.",
             "Moving a surface changes how air pushes the model.",
@@ -14,7 +14,7 @@ namespace Skycraft
             "A direction message travels from a dial to a display.",
             "Clear glazing lets light through. Woven fabric bends around a seat."
         };
-        static readonly string[] Functions={
+        static readonly string[] EnglishFunctions={
             "Supports the aircraft's body",
             "Separates/supports structural sections",
             "Supports body structure along its length",

@@ -3,7 +3,7 @@ namespace Skycraft
 {
     public sealed partial class SkySession
     {
-        static readonly string[] Zones={"Fuselage","Wing","Tail and surfaces","Landing gear","Powerplant","Energy systems","Cockpit","Cabin"};
+        static readonly string[] EnglishZones={"Fuselage","Wing","Tail and surfaces","Landing gear","Powerplant","Energy systems","Cockpit","Cabin"};
         string RackCounts() => Say("موصول","Received")+" "+Number(State.received.Count)+"/48   "+
             Say("نصب","Fitted")+" "+Number(State.fitted.Count)+"/48";
 

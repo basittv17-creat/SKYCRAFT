@@ -186,7 +186,7 @@ namespace Skycraft
             }
             ShowPart(id,s);
             bool specific=Cards.TryGetValue(id,out var entry) && entry.Draw!=null;
-            if(specific) Readout(entry.Site+" · "+entry.Example,s);
+            if(specific) Readout(LessonSite(entry.Site)+" · "+entry.Example,s);
             else Readout((id=="A05" || id=="A04"?ExhibitTitle(id,site):site==7?CabinSite(id):Sites[site])+" · "+
                 (id switch {
                     "B06"=>StrutObservation(),
