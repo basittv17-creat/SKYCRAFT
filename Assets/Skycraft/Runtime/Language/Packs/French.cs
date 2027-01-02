@@ -1268,6 +1268,135 @@ namespace Skycraft
                     "Une semelle en caoutchouc adhère au sol différemment d'une chaussette.");
             }
 
+
+            void FrenchLessonsE()
+            {
+                Lesson("E01",
+                    "Un jeton doré entre dans la maquette scellée du musée. Quel changement utile représente le repère qui tourne ?",
+                    "L'énergie stockée se transforme en mouvement de rotation",
+                    "La rotation se transforme en message enregistré",
+                    "Le moteur transforme une partie de l'énergie stockée en mouvement qui fait tourner l'hélice. Une autre partie est dissipée sous forme de chaleur.",
+                    "Suivez le repère blanc sur le moyeu comme un point peint sur un ventilateur.",
+                    "La chaleur se transforme en signal de cap",
+                    "L'énergie stockée crée davantage de carburant",
+                    "Le moteur fait tourner l'hélice, qui met l'air en mouvement.",
+                    "Le moteur du ventilateur fait tourner les pales.");
+                Lesson("E02",
+                    "Le nez pointe vers la droite. Combinez la flèche dorée de la poussée et la flèche bleue de l'air.",
+                    "Avion vers l'avant, air vers l'arrière",
+                    "Avion vers l'arrière, air vers l'avant",
+                    "L'hélice propulse l'air vers l'arrière et l'air pousse l'avion vers l'avant. Cette force est la poussée.",
+                    "Comparez l'avancée du moyeu doré au nez avec les lignes bleues représentant l'air.",
+                    "Les deux vers l'avant",
+                    "Les deux vers l'arrière",
+                    "L'hélice propulse l'air dans le sens opposé au déplacement de l'avion.",
+                    "Un ventilateur de table envoie de l'air à travers la pièce.");
+                Lesson("E03",
+                    "La maquette bleue repose sur une base dorée. Quel symbole décrit la fonction du bâti moteur ?",
+                    "Base renforcée · Soutient le moteur",
+                    "Disque rotatif · Produit le mouvement",
+                    "La structure supporte le poids tandis que le repère tourne. Le moteur produit la puissance.",
+                    "Cherchez la partie qui reste immobile, comme le socle d'un ventilateur.",
+                    "Capot fermé · Protège l'extérieur",
+                    "Flèches · Évacuent la chaleur",
+                    "Le bâti soutient le moteur sans produire de puissance.",
+                    "Le pied du ventilateur le soutient pendant que les pales tournent.");
+                Lesson("E04",
+                    "Choisissez la forme qui entoure toute la maquette bleue et suit le contour doré.",
+                    "Capot extérieur arrondi",
+                    "Petit couvercle central",
+                    "Le capot forme la surface extérieure courbe du moteur. Le petit couvercle ne recouvre que le centre et le bâti soutient la maquette.",
+                    "Cherchez un bord arrondi continu autour de toute la maquette, comme celui d'une boîte à lunch.",
+                    "Cadre de support carré",
+                    "Panneau d'aile plat",
+                    "Le capot est l'enveloppe qui entoure le moteur.",
+                    "Le moteur d'une machine à coudre possède un carter.");
+                Lesson("E05",
+                    "Comparez les échantillons chauds. Où pointent les flèches cuivrées ?",
+                    "Vers l'extérieur pour les deux",
+                    "Vers l'intérieur pour les deux",
+                    "Les deux transfèrent de la chaleur vers l'environnement plus froid, à des vitesses différentes. La chaleur ne disparaît pas.",
+                    "Imaginez deux tasses qui refroidissent. Suivez les pointes des flèches depuis chaque centre cuivré.",
+                    "Vers l'extérieur uniquement à gauche",
+                    "Vers l'extérieur uniquement à droite",
+                    "Lorsqu'un objet refroidit, la chaleur est transférée ailleurs.",
+                    "Une tasse chaude transmet de la chaleur à l'air ambiant.");
+                Lesson("E06",
+                    "Placez les deux étiquettes près de leurs flèches. Les cercles représentent l'air et les carrés les gaz d'échappement.",
+                    "L'air entre et les gaz sortent",
+                    "Les gaz entrent et l'air sort",
+                    "Les cercles se rapprochent de la maquette et les carrés s'en éloignent. Chaque flux possède son étiquette.",
+                    "Observez si chaque symbole se rapproche de la boîte fermée ou s'en éloigne.",
+                    "Les deux entrent",
+                    "Les deux sortent",
+                    "L'air d'admission et les gaz d'échappement circulent dans des sens différents.",
+                    "Une pièce peut avoir des grilles séparées pour l'entrée et la sortie d'air.");
+            }
+
+            void FrenchLessonsF()
+            {
+                Lesson("F01",
+                    "Les jetons dorés restent dans le réservoir et l'indicateur extérieur bouge. Quel symbole correspond au réservoir ?",
+                    "Réserve stockée",
+                    "Axe rotatif",
+                    "Le réservoir conserve le carburant. L'indicateur montre la quantité restante sans en créer davantage.",
+                    "Pensez à une bouteille d'eau fermée. Cherchez les jetons à l'intérieur d'un contour.",
+                    "Flèche de message",
+                    "Capteur de lumière",
+                    "Le réservoir stocke le carburant pour une utilisation ultérieure.",
+                    "Une bouteille conserve de l'eau pour plus tard.");
+                Lesson("F02",
+                    "Suivez le jeton doré. Dans quel sens l'alimentation circule-t-elle dans le jeu du musée ?",
+                    "De la réserve vers le consommateur",
+                    "Du consommateur vers la réserve",
+                    "La boîte conserve la réserve. Une partie arrive au moteur, représenté par la roue qui tourne.",
+                    "Suivez le jeton depuis la sortie jusqu'au moment où la roue commence à tourner.",
+                    "En cercle à l'intérieur de la réserve",
+                    "Du consommateur vers un écran de messages",
+                    "L'alimentation achemine les ressources du stockage vers l'endroit où elles sont utilisées.",
+                    "Un distributeur fournit de l'eau à partir d'un réservoir.");
+                Lesson("F03",
+                    "Le capteur indique le premier changement dans la maquette scellée. Quelle carte montre le début de la combustion ?",
+                    "Étincelle",
+                    "Boîte de stockage",
+                    "Dans la maquette, une étincelle déclenche la combustion. L'énergie libérée peut produire de la chaleur et du mouvement.",
+                    "L'étoile aux pointes irrégulières apparaît avant que la roue ne bouge.",
+                    "Flèches de refroidissement",
+                    "Roue en mouvement",
+                    "L'allumage déclenche un processus. Le réservoir stocke le carburant.",
+                    "Le bouton de démarrage met un jouet en marche sans lui fournir d'énergie.");
+                Lesson("F04",
+                    "La lampe consomme un jeton doré. Quelle icône montre la source d'énergie stockée ?",
+                    "Batterie avec des barres restantes",
+                    "Lampe avec des rayons",
+                    "La batterie stocke l'énergie destinée à fournir de l'électricité. Lorsque la lampe s'allume, le nombre de barres diminue.",
+                    "Cherchez le rectangle dont les barres changent comme celles de la batterie d'un téléphone.",
+                    "Indicateur rotatif",
+                    "Flèche de direction",
+                    "L'énergie s'épuise même si la batterie semble identique à l'extérieur.",
+                    "Une lampe de poche perd de son éclat lorsque ses piles se vident.");
+                Lesson("F05",
+                    "Il y a cinq jetons en haut. La lampe en consomme deux et le plateau en rend un. Combien en reste-t-il en haut ?",
+                    "4",
+                    "3",
+                    "Cinq moins deux font trois. En ajoutant un jeton rendu par le plateau, il en reste quatre. La recharge transfère de l'énergie depuis une autre source.",
+                    "Faites une pause lorsque la lampe brille. Suivez le carré doré du plateau bleu jusqu'à l'emplacement vide.",
+                    "5",
+                    "2",
+                    "Un chargeur transfère l'énergie d'une source sans en créer.",
+                    "Une batterie externe recharge un téléphone.");
+                Lesson("F06",
+                    "Envoyez un jeton d'énergie à chaque destination. Associez les symboles des cartes.",
+                    "Étoile avec étoile et lune avec lune",
+                    "Étoile avec lune",
+                    "Chaque symbole indique une destination. Le module distribue l'énergie disponible entre les utilisateurs.",
+                    "Cherchez les cinq pointes de l'étoile et la courbe de la lune, même si les couleurs changent.",
+                    "Étoile avec soleil",
+                    "Lune avec carré",
+                    "La distribution achemine l'électricité vers plusieurs appareils sans la produire.",
+                    "Une multiprise distribue l'alimentation à plusieurs lampes.");
+            }
+
         }
     }
 }
