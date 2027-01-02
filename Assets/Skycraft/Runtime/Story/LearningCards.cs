@@ -232,6 +232,14 @@ namespace Skycraft
                 "Five minus two leaves three. Adding one from the separate tray brings the reserve back to four. Charging transfers energy from a source.",
                 "Pause when the lamp is bright. Then follow the single gold square from the blue tray into an empty space.",
                 "5","2",board=>board.Recharge()),
+            ["F06"]=new LessonCard("Hina · Circuit Center",true,
+                "Send a power token to each matching picture. Pair the symbols on the two game cards.",
+                "Star with star, moon with moon","Star with moon",
+                "Each symbol identifies a destination. The distribution module shares available power among users. The cards are a matching game.",
+                "Trace the five points of the star and the curved edge of the moon. Match by shape even when colours differ.",
+                "Star with sun","Moon with square",board=>board.Distribution(),
+                sorting:new SortingSet(new[]{"★ Star destination","☾ Moon destination"},
+                    new[]{"★ Star token","☾ Moon token","☀ Sun token","□ Square token"})),
         };
 
         static readonly string[,] Materials={

@@ -84,6 +84,40 @@ namespace Skycraft
             }
 
             public void Recharge()=>DrawSystemsExhibit(5,t,centre,scale);
+
+            void Emblem(float x,float y,bool star,Paint p)
+            {
+                if(star)
+                {
+                    Vector2 Point(int i)
+                    {
+                        float r=i%2==0?1.61f:.78f;
+                        float a=i*Mathf.PI/5;
+                        return At(x+r*Mathf.Sin(a),y-r*Mathf.Cos(a));
+                    }
+                    for(int i=0;i<10;i++) MapInk.Line(Point(i),Point(i+1),scale*.22f,p);
+                }
+                else
+                {
+                    for(int i=0;i<12;i++)
+                    {
+                        float a=(i-6)*Mathf.PI/12,b=a+Mathf.PI/12;
+                        foreach(float r in new[]{.68f,-.37f})
+                            Stroke(x-.42f-r*Mathf.Cos(a)*1.5f,y+1.55f*Mathf.Sin(a),
+                                x-.42f-r*Mathf.Cos(b)*1.5f,y+1.55f*Mathf.Sin(b),p);
+                    }
+                }
+            }
+
+            public void Distribution()
+            {
+                for(int row=0;row<2;row++)
+                {
+                    float y=row*4.6f-2.3f;
+                    Emblem(6,y,row==0,Paint.Sky);
+                    Emblem(Mathf.SmoothStep(-7,2,t*2-row),y,row==0,Paint.Gold);
+                }
+            }
         }
     }
 }
