@@ -644,23 +644,33 @@ namespace Skycraft
                     break;
                 }
                 case "F02":
-                    Beam(0,0,0,1.9f,.26f,.33f); Hub(0,0,.55f);
-                    Line3(-1,0,0,-1,.63f,0); Line3(1,0,0,1,-.63f,0); break;
-                case "F03": case "F04": case "F05":
+                {
+                    Bar(root,Paint.Sea,0,0,0,2.35f,1,.46f);
+                    Bar(root,Paint.Ink,0,0,-.256f,1.52f,.37f,.08f);
+                    Bar(root,Paint.Cream,-.883f,0,-.3f,.35f,.52f,.12f);
+                    Disc(root,Paint.Copper,.858f,0,-.3f,.247f,.13f);
+                    movingPart=DisplayNode(root,"Supply token",Vector3.zero);
+                    Bar(movingPart,Paint.Gold,0,0,-.362f,.27f,.28f,.13f);
+                    if(!lightCase)
+                        for(int i=-1;i<=1;i++) Bar(root,Paint.Snow,i*.48f,.346f,-.24f,.21f,.07f,.04f);
+                    if(!wasFitted) Ellipsoid(root,Paint.Slate,0,-.57f,0,1.1f,.019f,.36f);
+                    break;
+                }
+                case "F03":
                     Beam(0,0,0,1.74f,1.24f,.78f);
-                    if(id=="F03")
-                    {
-                        Line3(.3f,.52f,-.43f,-.24f,0,-.43f);
-                        Line3(-.24f,0,-.43f,.24f,0,-.43f);
-                        Line3(.24f,0,-.43f,-.3f,-.52f,-.43f);
-                    }
-                    else if(id=="F04")
-                    {
-                        for(int i=-1;i<=1;i+=2) Bar(root,Paint.Slate,i*.51f,.69f,0,.26f,.17f,.26f);
-                        Line3(-.7f,0,-.42f,-.3f,0,-.42f);
-                        Line3(.3f,0,-.42f,.7f,0,-.42f); Line3(.5f,-.2f,-.42f,.5f,.2f,-.42f);
-                    }
-                    else for(int i=-1;i<=1;i++) Bar(root,Paint.Gold,i*.44f,i*.12f,-.42f,.26f,.67f+i*.24f,.08f);
+                    Line3(.3f,.52f,-.43f,-.24f,0,-.43f);
+                    Line3(-.24f,0,-.43f,.24f,0,-.43f);
+                    Line3(.24f,0,-.43f,-.3f,-.52f,-.43f);
+                    break;
+                case "F04":
+                    Beam(0,0,0,1.74f,1.24f,.78f);
+                    for(int i=-1;i<=1;i+=2) Bar(root,Paint.Slate,i*.51f,.69f,0,.26f,.17f,.26f);
+                    Line3(-.7f,0,-.42f,-.3f,0,-.42f);
+                    Line3(.3f,0,-.42f,.7f,0,-.42f); Line3(.5f,-.2f,-.42f,.5f,.2f,-.42f);
+                    break;
+                case "F05":
+                    Beam(0,0,0,1.74f,1.24f,.78f);
+                    for(int i=-1;i<=1;i++) Bar(root,Paint.Gold,i*.44f,i*.12f,-.42f,.26f,.67f+i*.24f,.08f);
                     break;
                 case "F06":
                     Hub(-.76f,0,.34f);

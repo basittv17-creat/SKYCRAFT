@@ -208,6 +208,12 @@ namespace Skycraft
                 "The tank holds a supply for later use. The moving marker shows how much is inside. It does not create more fuel.",
                 "Think of a closed water bottle waiting in a bag. Look for counters held inside a border.",
                 "A message arrow","A light sensor",board=>board.Reserve(),true),
+            ["F02"]=new LessonCard("Systems Lab · Supply game",false,
+                "Watch the gold token. Which direction describes delivery in this museum game?",
+                "From the storage box to the consumer","From the consumer back to storage",
+                "The box is a reserve. Delivery makes a portion available to the powerplant, represented by the turning wheel.",
+                "Follow the single moving token from where it starts until the wheel starts turning.",
+                "Around inside storage","From the consumer to a message display",board=>board.Supply()),
         };
 
         static readonly string[,] Materials={
