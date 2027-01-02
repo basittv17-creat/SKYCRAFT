@@ -92,6 +92,91 @@ namespace Skycraft
 
 
 
+
+            void FrenchWords400()
+            {
+                words["Compare four offers"]="Comparer quatre offres";
+                words["Mentor shuttle · Metal Works"]="Navette du mentor · Métallerie";
+                words["Zara · The blue chest appears inside the frame too."]="Zara · Le coffre bleu apparaît aussi à l'intérieur du cadre.";
+                words["Deliver to rack"]="Livrer à l'étagère";
+                words["Match the body zone"]="Associer à la zone du fuselage";
+                words["Hina · Frame or decoration?"]="Hina · Structure ou décoration ?";
+                words["Whole aircraft"]="Aéronef entier";
+                words["Close view"]="Vue rapprochée";
+                words["Before fitting"]="Avant le montage";
+                words["After fitting"]="Après le montage";
+                words["Before"]="Avant";
+                words["After"]="Après";
+                words["Part only"]="Pièce seule";
+                words["View on aircraft"]="Voir sur l'aéronef";
+                words["Received"]="Reçu";
+                words["Fitted"]="Installé";
+                words["Missing, received, fitted"]="Manquant, reçu, installé";
+                words["Rahim’s virtual inspection"]="Inspection virtuelle de Rahim";
+                words["Review"]="Révision";
+                words["Reviews"]="Avis";
+                words["Recover the journal page"]="Récupérer la page du journal";
+                words["Rahim’s virtual badge"]="Insigne virtuel de Rahim";
+                words["Training field"]="Terrain d'entraînement";
+                words["Correct the journal label ‘Wheels generate lift in flight.’ Which part should replace wheels?"]="Corrigez l'étiquette du journal « Les roues produisent la portance en vol. » Quelle pièce doit remplacer les roues ?";
+                words["Wheels"]="Roues";
+                words["Wings"]="Ailes";
+                words["The body gives the aircraft its shape."]="Le fuselage donne sa forme à l'aéronef.";
+                words["Wings create lift as air moves past."]="Les ailes produisent la portance lorsque l'air passe autour d'elles.";
+                words["The tail and moving surfaces help balance and steer."]="L'empennage et les gouvernes mobiles aident à équilibrer et à diriger l'aéronef.";
+                words["Landing gear supports the plane on the ground."]="Le train d'atterrissage soutient l'avion au sol.";
+                words["The engine and propeller move the plane forward."]="Le moteur et l'hélice font avancer l'avion.";
+                words["Energy systems store and supply energy."]="Les systèmes énergétiques stockent et fournissent de l'énergie.";
+                words["Pilots read instruments and use controls here."]="Les pilotes lisent les instruments et utilisent les commandes ici.";
+                words["The cabin group includes seats, windows and accessories."]="L'ensemble de la cabine comprend les sièges, les fenêtres et les accessoires.";
+                words["Match the gold symbol above the plane or choose a zone by name."]="Associez le symbole doré au-dessus de l'avion ou choisissez une zone par son nom.";
+                words["Back to journal"]="Retour au journal";
+                words["Back to inspection"]="Retour à l'inspection";
+                words["Journal"]="Journal";
+                words["Knowledge journal and glossary"]="Journal des connaissances et glossaire";
+                words["Virtual inspection"]="Inspection virtuelle";
+                words["Resume free"]="Reprendre l'exploration libre";
+                words["Job board"]="Tableau des tâches";
+                words["First flight album"]="Album du premier vol";
+                words["First flight badge"]="Insigne du premier vol";
+                words["Skip to results"]="Passer directement aux résultats";
+                words["Team · Welcome back, Ayaan!"]="Équipe · Bon retour, Ayaan !";
+                words["Slide to compare the old photograph with today's valley."]="Faites glisser pour comparer l'ancienne photo avec la vallée d'aujourd'hui.";
+                words["Ayaan · There’s still room on this page!"]="Ayaan · Il reste encore de la place sur cette page !";
+                words["Turn the page"]="Tourner la page";
+                words["Zara · Shall we fly to this island next?"]="Zara · Et si nous volions vers cette île ensuite ?";
+                words["Results"]="Résultats";
+                words["Karakoram Flight Club · Team"]="Club de vol du Karakoram · Équipe";
+                words["Pilot"]="Pilote";
+                words["Maps"]="Cartes";
+                words["Mentoring"]="Mentorat";
+                words["Science"]="Sciences";
+                words["Journal rescue"]="Sauvetage du journal";
+                words["Lessons"]="Leçons";
+                words["First flight"]="Premier vol";
+                words["30s flight medal"]="Médaille de vol de 30 s";
+                words["Replay course"]="Rejouer le parcours";
+                words["Free flight in my plane"]="Vol libre dans mon avion";
+                words["Free world"]="Monde libre";
+                words["Credits"]="Crédits";
+                words["Replay album"]="Revoir l'album";
+                words["Journey"]="Voyage";
+                words["No hint recorded."]="Aucun indice enregistré.";
+                words["Last lesson with a hint"]="Dernière leçon avec un indice";
+                words["The missing page"]="La page manquante";
+                words["Inspect the journal on the desk."]="Examinez le journal posé sur le bureau.";
+                words["Propeller"]="Hélice";
+                words["Which helps create lift?"]="Qu'est-ce qui aide à produire la portance ?";
+                words["Which pushes air backwards?"]="Qu'est-ce qui pousse l'air vers l'arrière ?";
+                words["Which supports weight on the ground?"]="Qu'est-ce qui supporte le poids au sol ?";
+                words["Zara: A page is missing. Three symbols remain."]="Zara : Il manque une page. Il reste trois symboles.";
+                words["Hint"]="Indice";
+                words["Back to summary"]="Retour au résumé";
+                words["Index"]="Index";
+                words["Parts"]="Pièces";
+                words["Glossary"]="Glossaire";
+            }
+
             void FrenchWords320()
             {
                 words["Ultra"]="Ultra";
