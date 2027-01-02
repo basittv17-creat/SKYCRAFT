@@ -4,7 +4,7 @@ namespace Skycraft
 {
     public sealed partial class SkySession
     {
-        IReadOnlyDictionary<string,LessonCard> Cards => UrduPartsSelected ? UrduLessons.Cards : EnglishCards;
+        IReadOnlyDictionary<string,LessonCard> Cards => UrduPartsSelected ? UrduLessons.Cards : CurrentText?.Cards ?? EnglishCards;
 
         static class UrduLessons
         {

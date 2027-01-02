@@ -43,7 +43,6 @@ namespace Skycraft
             menuScroll=Vector2.zero;
         }
         Vector2 bookScroll;
-        string Say(string ur,string en)=>UrduPartsSelected?ur:en;
         bool Book(Rect safe,float u,GUIStyle style)
         {
             if(localMap || framing || riding!="") return false;

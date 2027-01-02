@@ -13,7 +13,7 @@
 
 ## کوڈنگ کا حتمی طریقۂ کار • 2.2
 
-**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 126/144 یعنی 87.50% • آخری L02 • اگلا L03 • [رجسٹر](#ledger)
+**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 127/144 یعنی 88.19% • آخری L03 • اگلا L04 • [رجسٹر](#ledger)
 
 ### ہر نشست کا اصول
 
@@ -793,7 +793,7 @@ flowchart LR
 
 ## مرکزی رجسٹر • main
 
-**مکمل 126 | ادھورے 0 | باقی 18 | کل نامکمل 18 | اگلا L03**
+**مکمل 127 | ادھورے 0 | باقی 17 | کل نامکمل 17 | اگلا L04**
 
 ہر قطار کا درجہ باقی، ادھورا یا مکمل ہوگا۔ مکمل کام کے ثبوت کے لیے اصل سورس کا راستہ اور main کی منفرد کمیٹ کلید لازم ہیں۔
 
@@ -929,7 +929,7 @@ flowchart LR
 | P-H06 | پرزہ | Hardware and finishing kit • H06 | مکمل | Assets/Skycraft/Runtime/Story/LearningCards.cs, Assets/Skycraft/Runtime/Story/ModelView.cs, Assets/Skycraft/Runtime/Story/PartGallery.cs, Assets/Skycraft/Runtime/Story/DisplayCase.cs, Assets/Skycraft/Runtime/Story/CabinLessons.cs, Assets/Skycraft/Runtime/Story/Exhibits.cs, Assets/Skycraft/Runtime/Story/Fit.cs, Assets/Skycraft/Runtime/Story/Store.cs | SKY-P-H06-r01 | — |
 | L01 | زبان | ur-PK اردو | مکمل | Assets/Skycraft/Runtime/Language/UrduParts.cs, Assets/Skycraft/Runtime/Core/Catalog.cs, Assets/Skycraft/Runtime/Story/Exhibits.cs, Assets/Skycraft/Runtime/Story/Fit.cs, Assets/Skycraft/Runtime/Story/LearningCards.cs, Assets/Skycraft/Runtime/Story/KnowledgeJournal.cs, Assets/Skycraft/Runtime/Language/UrduStudy.cs, Assets/Skycraft/Runtime/Language/UrduLessons.cs, Assets/Skycraft/Runtime/Story/Store.cs, Assets/Skycraft/Runtime/Language/WorldLabels.cs, Assets/Skycraft/Runtime/Language/LanguagePicker.cs, Assets/Skycraft/Runtime/Language/Strings.cs, Assets/Skycraft/Runtime/Language/Typesetting.cs, Assets/Skycraft/Runtime/Language/NativeText.cs, Assets/Skycraft/Runtime/Core/Pacing.cs, Assets/Plugins/Android/SkyText.java, Assets/Skycraft/Runtime/Story/Contract.cs, Assets/Skycraft/Runtime/Story/Journal.cs, Assets/Skycraft/Runtime/Story/Mystery.cs, Assets/Skycraft/Runtime/Story/Opening.cs, Assets/Skycraft/Runtime/Story/Wallet.cs, Assets/Skycraft/Runtime/Interface/Home.cs, Assets/Skycraft/Runtime/Interface/LocalGuide.cs, Assets/Skycraft/Runtime/Interface/TravelMap.cs, Assets/Skycraft/Runtime/World/Activities.cs, Assets/Skycraft/Runtime/World/Climate.cs, Assets/Skycraft/Runtime/World/ClubMembers.cs, Assets/Skycraft/Runtime/World/Journey.cs, Assets/Skycraft/Runtime/World/Residents.cs, Assets/Skycraft/Runtime/World/Rides.cs, Assets/Skycraft/Runtime/World/Routes.cs, Assets/Skycraft/Runtime/World/Tickets.cs, Assets/Skycraft/Runtime/World/Walking.cs | SKY-L01-r04 | — |
 | L02 | زبان | en English | مکمل | Assets/Skycraft/Runtime/Language/LanguagePicker.cs, Assets/Skycraft/Runtime/Language/Strings.cs, Assets/Skycraft/Runtime/Language/Typesetting.cs, Assets/Skycraft/Runtime/Story/Exhibits.cs, Assets/Skycraft/Runtime/Story/KnowledgeJournal.cs, Assets/Skycraft/Runtime/Story/LearningCards.cs, Assets/Skycraft/Runtime/Story/SortingTable.cs, Assets/Skycraft/Runtime/World/Activities.cs | SKY-L02-r01 | — |
-| L03 | زبان | ar العربية | باقی | — | — | مکمل قطار |
+| L03 | زبان | ar العربية | مکمل | Assets/Skycraft/Runtime/Language/Packs/Arabic.cs, Assets/Skycraft/Runtime/Language/Translation.cs, Assets/Skycraft/Runtime/Language/Strings.cs, Assets/Skycraft/Runtime/Language/Typesetting.cs, Assets/Skycraft/Runtime/Language/UrduLessons.cs, Assets/Skycraft/Runtime/Language/UrduParts.cs, Assets/Skycraft/Runtime/Core/Catalog.cs, Assets/Skycraft/Runtime/Story/Journal.cs, Assets/Skycraft/Runtime/Story/KnowledgeJournal.cs, Assets/Skycraft/Runtime/Story/Wallet.cs | SKY-L03-r01 | — |
 | L04 | زبان | hi हिन्दी | باقی | — | — | مکمل قطار |
 | L05 | زبان | bn বাংলা | باقی | — | — | مکمل قطار |
 | L06 | زبان | zh-Hans 简体中文 | باقی | — | — | مکمل قطار |
@@ -1052,3 +1052,4 @@ flowchart LR
 - L01 · `SKY-L01-r03` · A01 تا D06 کے 24 اسباق کے سوال، جوابات، وجوہات اور اشارے اردو میں۔ Assets/Skycraft/Runtime/Language/UrduLessons.cs, Assets/Skycraft/Runtime/Story/LearningCards.cs, Assets/Skycraft/Runtime/Story/Store.cs · قطار ادھوری ہے۔ 124/144 (86.11%) · نامکمل 20 · اگلا L01 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
 - L01 · `SKY-L01-r04` · ur-PK اردو · 125/144 (86.81%) · نامکمل 19 · اگلا L02 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
 - L02 · `SKY-L02-r01` · en English · 126/144 (87.50%) · نامکمل 18 · اگلا L03 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
+- L03 · `SKY-L03-r01` · ar العربية · 127/144 (88.19%) · نامکمل 17 · اگلا L04 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔

@@ -39,7 +39,8 @@ namespace Skycraft
             if (string.IsNullOrEmpty(key)) key="save.write";
             if (!Words.TryGetValue(key, out var row)) return key.Replace('.', ' ');
             int i = Array.IndexOf(Codes, language ?? State.locale);
-            return i >= 0 && i < row.Length && !string.IsNullOrWhiteSpace(row[i]) ? row[i] : row[1];
+            if(i>=0 && i<row.Length && !string.IsNullOrWhiteSpace(row[i])) return row[i];
+            return ForLanguage(language??State.locale)?.Word(row[1])??row[1];
         }
 
         public string Number(long value)

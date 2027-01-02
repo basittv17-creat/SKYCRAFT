@@ -12,7 +12,7 @@ namespace Skycraft
         {
             bool Ltr(char c) => char.IsDigit(c) || (c>='A' && c<='Z') ||
                 (c>='a' && c<='z') || "→←↑↓↶↷◀▶▲▼◆◇△□○●■▣★☾☀≈▱✓|?".IndexOf(c)>=0;
-            bool Join(char c) => " /+−×=.,:-٫٬–%".IndexOf(c)>=0;
+            bool Join(char c) => " /+−×=.,:-٫٬–%≠".IndexOf(c)>=0;
             var b=new StringBuilder(value.Length+8);
             for(int i=0;i<value.Length;)
             {

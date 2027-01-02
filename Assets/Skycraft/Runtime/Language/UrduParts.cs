@@ -7,14 +7,14 @@ namespace Skycraft
     {
         // Resolve display text on access so a profile or language switch keeps the same saved IDs.
         bool UrduPartsSelected => State?.locale=="ur-PK";
-        string[] Functions => UrduPartsSelected ? UrduParts.Functions : EnglishFunctions;
-        string[] Zones => UrduPartsSelected ? UrduParts.Zones : EnglishZones;
-        string[] Sites => UrduPartsSelected ? UrduParts.Sites : EnglishSites;
-        string[] Demonstrations => UrduPartsSelected ? UrduParts.Demonstrations : EnglishDemonstrations;
-        string[,] Materials => UrduPartsSelected ? UrduParts.Materials : EnglishMaterials;
-        string[,] Properties => UrduPartsSelected ? UrduParts.Properties : EnglishProperties;
+        string[] Functions => UrduPartsSelected ? UrduParts.Functions : CurrentText?.Functions ?? EnglishFunctions;
+        string[] Zones => UrduPartsSelected ? UrduParts.Zones : CurrentText?.Zones ?? EnglishZones;
+        string[] Sites => UrduPartsSelected ? UrduParts.Sites : CurrentText?.Sites ?? EnglishSites;
+        string[] Demonstrations => UrduPartsSelected ? UrduParts.Demonstrations : CurrentText?.Demonstrations ?? EnglishDemonstrations;
+        string[,] Materials => UrduPartsSelected ? UrduParts.Materials : CurrentText?.Materials ?? EnglishMaterials;
+        string[,] Properties => UrduPartsSelected ? UrduParts.Properties : CurrentText?.Properties ?? EnglishProperties;
 
-        string LessonSite(string site)=>UrduPartsSelected ? UrduParts.Site(site) : site;
+        string LessonSite(string site)=>UrduPartsSelected ? UrduParts.Site(site) : CurrentText?.Word(site) ?? site;
 
         static class UrduParts
         {

@@ -173,7 +173,7 @@ namespace Skycraft
         {
             int pos=IndexOfPart(id),site=WorkshopSite(id);
             var note=UrduPartsSelected && UrduStudy.Notes.TryGetValue(id,out var translated)
-                ? translated : StudyNotes[id];
+                ? translated : (CurrentText?.Notes??StudyNotes)[id];
             string star="study.star."+id;
             bool saved=State.discoveries.Contains(star);
             if(ActionButton((saved?"★ ":"☆ ")+id+" · "+JournalIndex[id],s))

@@ -82,6 +82,6 @@ namespace Skycraft
     public sealed partial class SkySession
     {
         public IReadOnlyDictionary<string,string> Destinations => Catalog.Regions;
-        public IReadOnlyDictionary<string,string> JournalIndex => UrduPartsSelected ? UrduParts.Names : Catalog.Parts;
+        public IReadOnlyDictionary<string,string> JournalIndex => UrduPartsSelected ? UrduParts.Names : CurrentText?.Names ?? Catalog.Parts;
     }
 }

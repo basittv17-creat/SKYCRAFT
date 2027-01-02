@@ -57,6 +57,11 @@ namespace Skycraft
             switch(fields[0])
             {
                 case "grant": return Say("رحیم کا تحفہ","Rahim’s grant");
+                case "flight" when id=="flight.medal": return Say("وقت کا تمغہ","30s flight medal");
+                case "inspection": return Say("ورچوئل معائنہ","Virtual inspection");
+                case "mehr": return PersonName("mehr")+" · "+Say("تعلیمی مہر","Lesson stamp");
+                case "rack" when fields.Length==2: return Say("ریک پر موجود","On the rack")+" · "+fields[1];
+                case "voucher" when fields.Length==2: return Say("واؤچر مل گیا","Voucher earned")+" · "+fields[1];
                 case "flight": return Say("پہلی پرواز","First flight");
                 case "post": return Say("ڈاک کی دوڑ","Postal run");
                 case "order" when fields.Length==2:
@@ -72,7 +77,10 @@ namespace Skycraft
                 case "activity" when fields.Length==3:
                     return Say("سرگرمی","Activity")+" · "+fields[1]+" · "+fields[2];
                 case "fare" when fields.Length==7:
-                    return fields[2]+" → "+fields[3]+" · "+fields[4]+" · ▣ "+fields[6];
+                    if(Catalog.Vehicles.ContainsKey(fields[4]) && Catalog.Regions.ContainsKey(fields[2])
+                        && Catalog.Regions.ContainsKey(fields[3]))
+                        return PlaceName(fields[2])+" → "+PlaceName(fields[3])+" · "+RideName(fields[4])+" · ▣ "+fields[6];
+                    break;
                 case "freight" when fields.Length==4:
                     return Say("سامان کی ترسیل","Freight")+" · "+fields[3];
                 case "sale": return Say("وین کی فروخت","Van trade-in");
@@ -105,7 +113,7 @@ namespace Skycraft
             var posted=new System.Collections.Generic.HashSet<string>();
             foreach(var e in entries) posted.Add(e.id);
             foreach(string id in State.receipts)
-                if(!posted.Contains(id)) Readout(id,s);
+                if(!posted.Contains(id)) Readout(ReceiptTitle(id),s);
             foreach(string region in RegionOrder)
                 for(int i=1;i<=2;i++)
                 {
