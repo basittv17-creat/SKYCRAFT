@@ -79,6 +79,11 @@ namespace Skycraft
                 "Continuous curve","Raised bump",
                 "The skin covers the ribs. Only the uninterrupted curve follows the sample without a bump, dent or gap.",
                 "Trace the gold line with your eyes. Look closely at the middle of each blue line."),
+            ["B06"]=new LessonCard("North Metal Works",false,
+                "Which support symbol joins the same points as the gold struts on the toy aircraft?",
+                "Rise outward","Run level",
+                "The struts rise from the lower body to the wing on each side. They brace the wing like brackets under a shelf.",
+                "Start at the two inner pins. Trace each line toward the outer pin under the blue wing."),
             ["D01"]=new LessonCard("Gear Works",true,
                 "Bilal lowers the model onto two pads. Which symbol carries its weight?",
                 "↓  ╱ ╲  ━   Ground support","→  ≋   Air thrust",
@@ -231,6 +236,11 @@ namespace Skycraft
                 Readout(Properties[g,StoreSample(id)],s);
                 WingSkinDiagram(4,1,72);
             }
+            else if(id=="B06")
+            {
+                Readout(Materials[g,StoreSample(id)]+" · "+Properties[g,StoreSample(id)],s);
+                StrutDiagram(-1,1);
+            }
             else Readout(Demonstrations[g],s);
             CardQuiz(id,card,s,id);
         }
@@ -292,7 +302,7 @@ namespace Skycraft
             if(Difficulty==2) Readout("◇ "+Properties[WorkshopSite(id),card.Second?1:0],s);
             for(int j=0;j<choices;j++)
             {
-                int option=(pos+pos/6+j)%choices;
+                int option=(pos+pos/6+j+(id=="B06"?1:0))%choices;
                 bool correct=option==0;
                 string answer=correct?card.Correct:option==1?card.Contrast:Functions[(pos+option*7)%48];
                 if((option==1 && attempts>=2) || (!correct && attempts>=3)) continue;
@@ -359,6 +369,13 @@ namespace Skycraft
                     if(option==2) answer=Say("دبی ہوئی سطح","Dent");
                     if(option==3) answer=Say("درمیان میں خلا","Gap in the middle");
                     WingSkinDiagram(option,1,72);
+                    chosen=ActionButton(answer,s);
+                }
+                else if(id=="B06")
+                {
+                    if(option==2) answer=Say("سیدھے اوپر","Straight up");
+                    if(option==3) answer=Say("باہر کی طرف نیچے","Slope down outward");
+                    StrutDiagram(option,1);
                     chosen=ActionButton(answer,s);
                 }
                 else chosen=ActionButton(answer,s);

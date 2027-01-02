@@ -29,6 +29,39 @@ namespace Skycraft
             _=>site==7?CabinSite(id):VisitorTitle(site)
         };
 
+        string StrutObservation()=>Say("دونوں سنہری لکیروں کو جسم سے پر تک دیکھیں۔",
+            "Follow both gold braces from the lower body to the underside of the wing.");
+
+        void StrutDiagram(int symbol,float progress)
+        {
+            bool trainer=symbol<0;
+            float height=trainer?Mathf.Clamp(Screen.height*.25f,112,240):66;
+            Rect board=GUILayoutUtility.GetRect(100,height,GUILayout.ExpandWidth(true));
+            if(Event.current.type!=EventType.Repaint) return;
+            Fill(board,Paint.Ink);
+            float unit=Mathf.Min(board.width/12,height/5);
+            Vector2 Point(float x,float y)=>board.center+new Vector2(x,y)*unit;
+            if(trainer)
+            {
+                MapInk.Line(Point(-5,-1.3f),Point(5,-1.3f),unit*.52f,Paint.Sky);
+                MapInk.Line(Point(0,-1.3f),Point(0,1.6f),unit*1.7f,Paint.Cream);
+            }
+            for(int side=-1;side<=1;side+=2)
+            {
+                Vector2 foot=Point(side*.8f,1.2f);
+                Vector2 tip=Point(side*3.4f,-1.1f);
+                if(symbol==1) foot.y=tip.y;
+                if(symbol==2) foot.x=tip.x;
+                if(symbol==3) { foot.y=tip.y; tip.y=Point(0,1.2f).y; }
+                Vector2 end=Vector2.Lerp(foot,tip,Mathf.SmoothStep(0,1,progress));
+                MapInk.Line(foot,end,unit*.28f,Paint.Gold);
+                Vector2 radius=Vector2.right*unit*.21f;
+                MapInk.Line(foot-radius,foot+radius,unit*.42f,Paint.Sea);
+                MapInk.Line(end-radius,end+radius,unit*.42f,Paint.Sea);
+            }
+            MapInk.Frame(board);
+        }
+
         static float SkinArch(float u)=>4*u*(1-u);
 
         string WingSkinObservation()=>Say("نیلی تہہ سنہری سانچے کے خم پر بیٹھتی ہے۔ درمیان میں خلا دیکھیں۔",
@@ -269,6 +302,7 @@ namespace Skycraft
             }
             Readout(part=="A02" ? BulkheadObservation() : part=="A01" ? Say("سفید وزن کو دیکھیں۔ نیلی پٹی ہٹنے پر بھی سنہری ڈھانچہ اسے سہارا دیتا ہے۔",
                 "Watch the white weight. The gold frame supports it even when the blue trim slides away.") : site switch {
+                0 when part=="B06"=>StrutObservation(),
                 1 when part=="B05"=>WingSkinObservation(),
                 1 when part=="B04"=>RibObservation(),
                 1 when part=="B03"=>SparObservation(),
@@ -301,6 +335,7 @@ namespace Skycraft
                 1 when part=="B02"=>Say("دونوں پروں پر دو پٹیاں کہاں ہیں؟","Where are the paired bands on both wings?"),
                 1 when part=="B03"=>Say("تیر نے کس کا راستہ دکھایا؟","Which path did the arrow trace?"),
                 1 when part=="B04"=>Say("سب سے چھوٹی پسلی کہاں ہے؟","Where is the shortest rib?"),
+                0 when part=="B06"=>Say("سنہری سہارے کہاں ختم ہوتے ہیں؟","Where do the gold braces end?"),
                 1 when part=="B05"=>Say("آخر میں خلا کا کیا ہوتا ہے؟","What happens to the gap at the end?"),
                 7=>CabinQuestion(part),
                 0=>Say("کون سی شکل سنہری لکیر سے ملتی ہے؟","Which outline matches the gold guide?"),
@@ -321,6 +356,7 @@ namespace Skycraft
                 1 when part=="B02"=>Say("بیرونی سروں پر","Near the tips"),
                 1 when part=="B03"=>Say("پر کی جڑ سے سرے تک","From wing root toward the tip"),
                 1 when part=="B04"=>Say("اوپر","At the top"),
+                0 when part=="B06"=>Say("پر کے نیچے","Under the wing"),
                 1 when part=="B05"=>Say("خلا بند ہو جاتا ہے","It closes"),
                 7=>CabinChoice(part,true),
                 0=>Say("مڑی ہوئی شیٹ","Folded sheet"),1=>Say("ہموار خم","Smooth curve"),
@@ -336,6 +372,7 @@ namespace Skycraft
                 1 when part=="B02"=>Say("درمیانی لکیر کے پاس","Near the centre line"),
                 1 when part=="B03"=>Say("اگلے کنارے سے پچھلے کنارے تک","From the leading to the trailing edge"),
                 1 when part=="B04"=>Say("نیچے","At the bottom"),
+                0 when part=="B06"=>Say("دم پر","At the tail"),
                 1 when part=="B05"=>Say("خلا بڑھ جاتا ہے","It widens"),
                 7=>CabinChoice(part,false),
                 0=>Say("سیدھی شیٹ","Flat sheet"),1=>Say("خلا والی تہہ","Skin with a gap"),
@@ -398,6 +435,7 @@ namespace Skycraft
 
         void DrawWorkshop(string part,int site,float t,int floorMask=-1)
         {
+            if(part=="B06") { StrutDiagram(-1,t); return; }
             if(part=="B05") { WingSkinDiagram(-1,t,Mathf.Clamp(Screen.height*.32f,112,310)); return; }
             if(part=="B04") { RibDiagram(t,false); return; }
             if(part=="B02")

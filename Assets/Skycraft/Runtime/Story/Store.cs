@@ -20,7 +20,7 @@ namespace Skycraft
         static int StoreSample(string part)
         {
             if(Cards.TryGetValue(part,out var lesson)) return lesson.Second?1:0;
-            if(part=="B06" || part=="H04") return 0;
+            if(part=="H04") return 0;
             return VoucherSamples[part[0]-'A'][part[2]-'1']-'0';
         }
 

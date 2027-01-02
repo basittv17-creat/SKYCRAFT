@@ -302,7 +302,32 @@ namespace Skycraft
                     if(!wasFitted) Ellipsoid(root,Paint.Slate,0,-.11f,0,1.22f,.015f,.94f);
                     break;
                 }
-                case "B06": { Line3(-1,-.6f,0,1,.6f,0);Line3(-1,-.5f,0,1,.7f,0);Ring(-1,-.55f,0,.1f,.1f);Ring(1,.65f,0,.1f,.1f); break; }
+                case "B06":
+                {
+                    movingPart=DisplayNode(root,"Paired wing braces",Vector3.zero);
+                    for(int side=-1;side<=1;side+=2)
+                    {
+                        Vector3 lower=new Vector3(side*.3f,-.3f,0);
+                        Vector3 upper=new Vector3(side*1.18f,.29f,0);
+                        Vector3 axis=upper-lower;
+                        var brace=DisplayNode(movingPart,"Strut",(lower+upper)*.5f);
+                        brace.localRotation=Quaternion.FromToRotation(Vector3.right,axis);
+                        Bar(brace,Paint.Gold,0,0,0,axis.magnitude,.085f,.12f);
+                        foreach(Vector3 end in new[]{lower,upper})
+                        {
+                            Disc(movingPart,Paint.Sea,end.x,end.y,0,.09f,.15f);
+                            if(!lightCase)
+                            {
+                                Disc(movingPart,Paint.Snow,end.x,end.y,-.08f,.04f,.02f);
+                                Disc(movingPart,Paint.Snow,end.x,end.y,.08f,.04f,.02f);
+                            }
+                        }
+                        if(!lightCase) Bar(brace,Paint.Cream,0,0,0,.16f,.1f,.14f);
+                        if(!wasFitted)
+                            Ellipsoid(root,Paint.Slate,side*.74f,-.51f,0,.54f,.018f,.13f);
+                    }
+                    break;
+                }
                 case "C01": { Wing(1);Wing(-1); break; }
                 case "C02": { for(int i=-1;i<=1;i+=2) Beam(i*.62f,0,0,1.14f,.11f,.53f);Beam(0,0,-.31f,2.52f,.06f,.06f); break; }
                 case "C03": { Line3(-.85f,-.8f,0,.3f,1,0);Line3(.3f,1,0,.65f,1,0);Line3(.65f,1,0,.65f,-.8f,0);Beam(0,-.8f,0,1.8f,.1f,.22f); break; }

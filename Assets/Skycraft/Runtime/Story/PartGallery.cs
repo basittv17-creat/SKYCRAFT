@@ -35,6 +35,9 @@ namespace Skycraft
         {
             switch(id)
             {
+                case "B06":
+                    movingPart.localPosition=Vector3.up*(.09f*(1-Mathf.Cos(phase)));
+                    break;
                 case "B05":
                     movingPart.localPosition=Vector3.up*(.15f*(1-Mathf.Cos(phase)));
                     break;
@@ -84,6 +87,10 @@ namespace Skycraft
         {
             switch(id)
             {
+                case "B06":
+                    exhibit.localPosition=new Vector3(0,.106f,-.18f);
+                    exhibit.localScale=Vector3.one*.77f;
+                    break;
                 case "B05":
                     exhibit.localPosition=new Vector3(.81f,.401f,-.15f);
                     exhibit.localScale=new Vector3(.48f,.25f,.32f);
