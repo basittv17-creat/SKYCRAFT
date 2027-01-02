@@ -935,7 +935,7 @@ flowchart LR
 | L06 | زبان | zh-Hans 简体中文 | مکمل | Assets/Skycraft/Runtime/Language/Translation.cs, Assets/Skycraft/Runtime/Language/NativeText.cs, Assets/Skycraft/Runtime/Language/Packs/Chinese.cs | SKY-L06-r01 | — |
 | L07 | زبان | es Español | مکمل | Assets/Skycraft/Runtime/Language/Translation.cs, Assets/Skycraft/Runtime/Language/NativeText.cs, Assets/Skycraft/Runtime/Language/Packs/Spanish.cs | SKY-L07-r01 | — |
 | L08 | زبان | pt-BR Português (Brasil) | مکمل | Assets/Skycraft/Runtime/Language/Packs/PortugueseBrazil.cs, Assets/Skycraft/Runtime/Language/Translation.cs, Assets/Skycraft/Runtime/Language/NativeText.cs | SKY-L08-p14 | — |
-| L09 | زبان | fr Français | ادھورا | Assets/Skycraft/Runtime/Language/Packs/French.cs | SKY-L09-p09 | 720/969 ہسپانوی حوالہ کلیدیں اور دو TextFor fallback لیبل شامل؛ باقی 249 حوالہ کلیدیں، تمام 48 اسباق، Translation/Android رسم الخط کنکشن اور مکمل متن راستوں کا جائزہ؛ پیک مکمل ہونے تک رجسٹر نہ کریں |
+| L09 | زبان | fr Français | ادھورا | Assets/Skycraft/Runtime/Language/Packs/French.cs | SKY-L09-p10 | 800/969 ہسپانوی حوالہ کلیدیں اور دو TextFor fallback لیبل شامل؛ باقی 169 حوالہ کلیدیں، تمام 48 اسباق، Translation/Android رسم الخط کنکشن اور مکمل متن راستوں کا جائزہ؛ پیک مکمل ہونے تک رجسٹر نہ کریں |
 | L10 | زبان | de Deutsch | باقی | — | — | مکمل قطار |
 | L11 | زبان | ru Русский | باقی | — | — | مکمل قطار |
 | L12 | زبان | ja 日本語 | باقی | — | — | مکمل قطار |
@@ -1067,3 +1067,4 @@ flowchart LR
 - L09 · `SKY-L09-p07` · fr Français: مطالعہ/مشق UI، بصری پہیلی لیبل اور بندرگاہی کہانی کے مکالمے شامل؛ 560/969 حوالہ کلیدیں اور دو fallback لیبل، باقی 409 حوالہ کلیدیں، 48 اسباق اور locale integration باقی · 132/144 (91.67%) · نامکمل 12 · اگلا L09 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
 - L09 · `SKY-L09-p08` · fr Français: مشن/آفر UI، ترسیل و بجٹ کی مشقیں، ابتدائی کہانی اور کارگو/پرزہ اسٹور کے مزید ترجمے؛ 640/969 حوالہ کلیدیں اور دو fallback لیبل، باقی 329 حوالہ کلیدیں، 48 اسباق اور locale integration باقی · 132/144 (91.67%) · نامکمل 12 · اگلا L09 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
 - L09 · `SKY-L09-p09` · fr Français: سائنس کی مشقیں، طبیعیات/سمت/روشنی/بجٹ کے وضاحتی متن اور مطالعہ فیڈبیک شامل؛ 720/969 حوالہ کلیدیں اور دو fallback لیبل، باقی 249 حوالہ کلیدیں، 48 اسباق اور locale integration باقی · 132/144 (91.67%) · نامکمل 12 · اگلا L09 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
+- L09 · `SKY-L09-p10` · fr Français: مطالعہ خلاصہ، نمائش کی ہدایات، معائنہ سوالات اور تعلیمی جوابات شامل؛ 800/969 حوالہ کلیدیں اور دو fallback لیبل، باقی 169 حوالہ کلیدیں، 48 اسباق اور locale integration باقی · 132/144 (91.67%) · نامکمل 12 · اگلا L09 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
