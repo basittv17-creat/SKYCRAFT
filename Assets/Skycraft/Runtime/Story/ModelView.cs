@@ -398,7 +398,20 @@ namespace Skycraft
                     if(!wasFitted) Ellipsoid(root,Paint.Slate,0,-.31f,0,1.39f,.017f,.5f);
                     break;
                 }
-                case "C06": { for(int j=-1;j<=1;j+=2) {Beam(j*.61f,0,0,1.05f,.09f,.66f);Beam(j*.61f,-.21f,.46f,1.05f,.07f,.26f);} break; }
+                case "C06":
+                {
+                    movingPart=DisplayNode(root,"Paired inboard flaps",Vector3.zero);
+                    for(int side=-1;side<=1;side+=2)
+                    {
+                        Bar(movingPart,Paint.Gold,side*.81f,0,.29f,.93f,.105f,.58f);
+                        Bar(movingPart,Paint.Sea,side*.81f,0,.56f,.93f,.09f,.11f);
+                        if(!lightCase)
+                            for(int i=-1;i<=1;i++) Bar(movingPart,Paint.Snow,side*.81f+i*.32f,-.06f,.27f,.048f,.04f,.45f);
+                        if(!wasFitted) Bar(root,Paint.Sky,.81f*side,0,-.37f,.98f,.15f,.69f);
+                    }
+                    if(!wasFitted) Ellipsoid(root,Paint.Slate,0,-.53f,0,1.26f,.015f,.71f);
+                    break;
+                }
                 case "D02":
                     Beam(0,.46f,0,.22f,1.15f,.24f);
                     for(int i=-1;i<=1;i+=2) Beam(0,-.2f,i*.26f,.15f,.9f,.09f);

@@ -86,6 +86,30 @@ namespace Skycraft
                 Arrow(9,-1,9,1.9f);
                 Arrow(-9,1,-9,-1.9f);
             }
+
+            public void Flow()
+            {
+                if(choice>=0)
+                {
+                    Stroke(-6,-.45f,0,-.45f,Paint.Sky,.48f);
+                    Arrow(0,-.45f,choice==3?-4:5,choice==0?2:choice==1?-.45f:choice==2?-2.9f:2);
+                    return;
+                }
+                for(int row=0;row<2;row++)
+                {
+                    float y=-2.2f+row*4;
+                    float bend=row*Mathf.SmoothStep(0,1,t*1.7f);
+                    Stroke(-6,y,-4,y-.45f,Paint.Sky,.72f);
+                    Stroke(-4,y-.45f,0,y,Paint.Sky,.72f);
+                    Stroke(-6,y,0,y,Paint.Sky,.49f);
+                    Stroke(0,y,2.65f,y+bend,Paint.Gold,.48f);
+                    Stroke(-9,y-1.42f,0,y-1.42f);
+                    Arrow(0,y-1.42f,8,y-1.42f+3*bend);
+                    float x=Mathf.Lerp(-8,7,t);
+                    float h=y-1.42f+Mathf.Max(0,x)*.375f*bend;
+                    Stroke(x-.25f,h,x+.25f,h,Paint.Gold,.48f);
+                }
+            }
         }
     }
 }

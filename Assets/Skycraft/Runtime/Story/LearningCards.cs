@@ -126,6 +126,12 @@ namespace Skycraft
                 "The wing tips move in opposite directions about the nose-to-tail axis. This is roll. Pitch and yaw change where the nose points up or sideways.",
                 "Hold your arms out like wings. Tilt one up and the other down while looking straight ahead.",
                 "Yaw · the nose swings sideways","Climb with wings level",board=>board.Roll()),
+            ["C06"]=new LessonCard("Wind exhibit · Aero Factory",true,
+                "The top wing is the starting shape. Which flow arrow matches the lower wing after the gold flap moves?",
+                "Bends down behind the flap","Continues straight",
+                "The lowered flap changes the wing’s curve and turns more air downward in this sketch. A flap can increase both lift and drag.",
+                "Compare the arrows to the right of the two gold edges. Follow each one from left to right.",
+                "Bends up","Reverses toward the nose",board=>board.Flow(),true),
         };
 
         static readonly string[,] Materials={
