@@ -9,6 +9,7 @@ namespace Skycraft
                 PortugueseWords0();
                 PortugueseWords160();
                 PortugueseWords240();
+                PortugueseWords320();
                 PortugueseWords80();
                 PortugueseLessonsA(); PortugueseLessonsB(); PortugueseLessonsC(); PortugueseLessonsD();
                 PortugueseLessonsE(); PortugueseLessonsF(); PortugueseLessonsG(); PortugueseLessonsH();
@@ -271,6 +272,51 @@ namespace Skycraft
                 words["Fuselage"]="Fuselagem"; words["Wing"]="Asa";
                 words["Tail and surfaces"]="Cauda e superfícies"; words["Landing gear"]="Trem de pouso";
                 words["Powerplant"]="Grupo motopropulsor"; words["Energy systems"]="Sistemas de energia";
+            }
+
+
+            void PortugueseWords320()
+            {
+                words["Restore reading defaults"]="Restaurar padrões de leitura";
+                words["m"]="m";
+                words["Music"]="Música";
+                words["Ambience and movement"]="Ambiente e movimento";
+                words["Cues and buttons"]="Sinais e botões";
+                words["Offline speech"]="Voz offline";
+                words["Checking installed voices"]="Verificando vozes instaladas";
+                words["Offline voice unavailable. All cues are also shown on screen."]="Voz offline indisponível. Todos os avisos também são exibidos na tela.";
+                words["Read aloud"]="Ler em voz alta";
+                words["Both windows face the mountain. Only the clear sample reveals its peak."]="As duas janelas estão voltadas para a montanha. Somente a amostra transparente revela seu pico.";
+                words["The fabric bends over the seat. Compare its edge with the gold mould."]="O tecido se curva sobre o assento. Compare sua borda com o molde dourado.";
+                words["Follow the bands on the toy seat. Both lead to the safety badge."]="Siga as tiras no assento de brinquedo. Ambas levam ao símbolo de segurança.";
+                words["The fresh air arrows travel through the grille into the cabin."]="As setas do ar fresco atravessam a grade e entram na cabine.";
+                words["Follow the small label from the blue chest to the bin with the matching shape."]="Siga a pequena etiqueta do baú azul até o recipiente com o formato correspondente.";
+                words["Which sample reveals the peak?"]="Qual amostra revela o pico?";
+                words["Which sample bends around the seat?"]="Qual amostra se ajusta ao redor do assento?";
+                words["What symbol appears between the bands?"]="Qual símbolo aparece entre as tiras?";
+                words["Where do the airflow arrows lead?"]="Para onde apontam as setas do fluxo de ar?";
+                words["Which bin matches the small label?"]="Qual recipiente corresponde à pequena etiqueta?";
+                words["Clear window"]="Janela transparente";
+                words["Covered window"]="Janela coberta";
+                words["Fabric"]="Tecido";
+                words["Glass"]="Vidro";
+                words["Check mark"]="Marca de verificação";
+                words["Star"]="Estrela";
+                words["Into the cabin"]="Para dentro da cabine";
+                words["Out of the cabin"]="Para fora da cabine";
+                words["Diamond · small supplies"]="Losango · suprimentos pequenos";
+                words["Triangle · large items"]="Triângulo · itens grandes";
+                words["Zara · A wing, three dots and a blue chest. The envelope has the same stamp!"]="Zara · Uma asa, três pontos e um baú azul. O envelope tem o mesmo carimbo!";
+                words["Rahim · How much will you have left after the fare?"]="Rahim · Quanto sobrará depois de pagar a passagem?";
+                words["Open Rahim’s envelope"]="Abrir o envelope de Rahim";
+                words["Zara · Walk across the square to Mehr or open her counter here."]="Zara · Atravesse a praça até Mehr ou abra o balcão dela aqui.";
+                words["Counter"]="Balcão";
+                words["Mehr · Two receipts for one blue chest. Check more than the colour."]="Mehr · Dois recibos para um único baú azul. Confira mais do que a cor.";
+                words["Blue wing"]="Asa azul";
+                words["Blue bird"]="Pássaro azul";
+                words["Check both shape and count."]="Confira tanto o formato quanto a quantidade.";
+                words["Next clue · North Metal Works"]="Próxima pista · Metalúrgica do Norte";
+                words["Ayaan · Which route could carry two boxes together?"]="Ayaan · Qual rota poderia transportar duas caixas juntas?";
             }
 
             void PortugueseLessonsA()
