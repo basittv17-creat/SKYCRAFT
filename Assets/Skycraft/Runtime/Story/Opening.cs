@@ -41,6 +41,8 @@ namespace Skycraft
             int line=Mathf.Clamp(State.openingLine,0,6);
             if(shotNumber!=line)
             {
+                if(line==2) WorldSound(WorldSynth.Event.Creak);
+                if(line==4) WorldSound(WorldSynth.Event.Paper);
                 shotNumber=line;
                 lineStart=Time.unscaledTime;
             }

@@ -13,7 +13,7 @@
 
 ## کوڈنگ کا حتمی طریقۂ کار • 2.2
 
-**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 116/144 یعنی 80.56% • آخری P-H06 • اگلا S069 • [رجسٹر](#ledger)
+**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 117/144 یعنی 81.25% • آخری S069 • اگلا S070 • [رجسٹر](#ledger)
 
 ### ہر نشست کا اصول
 
@@ -793,7 +793,7 @@ flowchart LR
 
 ## مرکزی رجسٹر • main
 
-**مکمل 116 | ادھورے 0 | باقی 28 | کل نامکمل 28 | اگلا S069**
+**مکمل 117 | ادھورے 0 | باقی 27 | کل نامکمل 27 | اگلا S070**
 
 ہر قطار کا درجہ باقی، ادھورا یا مکمل ہوگا۔ مکمل کام کے ثبوت کے لیے اصل سورس کا راستہ اور main کی منفرد کمیٹ کلید لازم ہیں۔
 
@@ -867,7 +867,7 @@ flowchart LR
 | S066 | تعلیم | تصویری موازنہ اور وجہ کی وضاحت | مکمل | Assets/Skycraft/Runtime/Story/StudyComparison.cs, Assets/Skycraft/Runtime/Story/KnowledgeJournal.cs | SKY-S066-r01 | — |
 | S067 | تعلیم | نئی مثال، مشق اور یاد دہانی | مکمل | Assets/Skycraft/Runtime/Story/StudyPractice.cs, Assets/Skycraft/Runtime/Story/KnowledgeJournal.cs, Assets/Skycraft/Runtime/Story/StudyComparison.cs | SKY-S067-r01 | — |
 | S068 | تعلیم | لیول کا خلاصہ، باقی سبق اور آزاد مطالعہ | مکمل | Assets/Skycraft/Runtime/Story/StudySummary.cs, Assets/Skycraft/Runtime/Story/KnowledgeJournal.cs, Assets/Skycraft/Runtime/Story/Journal.cs | SKY-S068-r01 | — |
-| S069 | آواز و رسائی | کوڈ سے ماحول اور حرکتی آوازیں | باقی | — | — | مکمل قطار |
+| S069 | آواز و رسائی | کوڈ سے ماحول اور حرکتی آوازیں | مکمل | Assets/Skycraft/Runtime/Sound/WorldSynth.cs, Assets/Skycraft/Runtime/Sound/Soundscape.cs, Assets/Skycraft/Runtime/Core/SkySession.cs, Assets/Skycraft/Runtime/World/Walking.cs, Assets/Skycraft/Runtime/World/Club.cs, Assets/Skycraft/Runtime/World/Journey.cs, Assets/Skycraft/Runtime/Story/Opening.cs, Assets/Skycraft/Runtime/Story/Mystery.cs | SKY-S069-r01 | — |
 | S070 | آواز و رسائی | اشاروں کی آواز، بصری متبادل اور الگ کنٹرول | باقی | — | — | مکمل قطار |
 | S071 | آواز و رسائی | رنگ کے ساتھ شکل، متن کا سائز اور تضاد | باقی | — | — | مکمل قطار |
 | S072 | آواز و رسائی | توقف، واپس جانا اور رکا ہوا کام بحال کرنا | باقی | — | — | مکمل قطار |
@@ -1039,3 +1039,4 @@ flowchart LR
 - P-H04 · `SKY-P-H04-r01` · Aircraft light set • H04 · 114/144 (79.17%) · نامکمل 30 · اگلا P-H05 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
 - P-H05 · `SKY-P-H05-r01` · Cabin ventilation module • H05 · 115/144 (79.86%) · نامکمل 29 · اگلا P-H06 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
 - P-H06 · `SKY-P-H06-r01` · Hardware and finishing kit • H06 · 116/144 (80.56%) · نامکمل 28 · اگلا S069 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
+- S069 · `SKY-S069-r01` · کوڈ سے ماحول اور حرکتی آوازیں · 117/144 (81.25%) · نامکمل 27 · اگلا S070 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔

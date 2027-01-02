@@ -72,7 +72,8 @@ namespace Skycraft
             if(!State.discoveries.Contains("harbour.turned"))
             {
                 if(ActionButton(Say("صفحہ پلٹیں","Turn the page"),s))
-                    RecordChange(()=>State.discoveries.Add("harbour.turned"));
+                    if(RecordChange(()=>State.discoveries.Add("harbour.turned")))
+                        WorldSound(WorldSynth.Event.Paper);
                 return;
             }
             ValleyPage(s);
@@ -121,7 +122,8 @@ namespace Skycraft
                 return;
             }
             if(ActionButton(Say("مہر سے صندوق کھلوائیں","Ask Mehr to open the chest"),s))
-                RecordChange(()=>State.discoveries.Add("harbour.open"));
+                if(RecordChange(()=>State.discoveries.Add("harbour.open")))
+                    WorldSound(WorldSynth.Event.Chest);
         }
 
         void DrawDepositSeal(int kind,bool overlay)
@@ -217,25 +219,7 @@ namespace Skycraft
         void HarbourThunder()
         {
             Caption(Say("بندرگاہ پر ہلکی بارش اور گرج","Soft rain and thunder at the harbour"),4);
-            if(AudioListener.pause || AudioListener.volume<=0) return;
-            const int rate=16000;
-            var samples=new float[rate*2];
-            var noise=new System.Random(37);
-            float rumble=0;
-            for(int i=0;i<samples.Length;i++)
-            {
-                float t=(float)i/rate;
-                rumble=.96f*rumble+.04f*(float)(noise.NextDouble()*2-1);
-                samples[i]=rumble*Mathf.Min(1,t*6)*(1-t*.5f)*.42f;
-            }
-            var clip=AudioClip.Create("Harbour thunder",samples.Length,1,rate,false);
-            clip.SetData(samples,0);
-            var source=gameObject.AddComponent<AudioSource>();
-            source.playOnAwake=false;
-            source.spatialBlend=0;
-            source.PlayOneShot(clip);
-            Destroy(source,3);
-            Destroy(clip,3);
+            WorldSound(WorldSynth.Event.Thunder);
         }
     }
 }

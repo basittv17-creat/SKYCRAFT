@@ -5,7 +5,7 @@ namespace Skycraft
 {
     public sealed partial class SkySession
     {
-        string serviceUsed,departure;
+        string serviceUsed,journeyOrigin;
         float departed;
         int paidFare;
         int offerIndex=-1;
@@ -25,7 +25,7 @@ namespace Skycraft
                 if(place==Catalog.Home) Unload();
             })) return;
 
-            departure=origin;
+            journeyOrigin=origin;
             serviceUsed=vehicle;
             paidFare=cost;
             offerIndex=-1;
@@ -41,7 +41,7 @@ namespace Skycraft
             Rect bounds=new Rect(safe.x,Screen.height-safe.yMax,safe.width,safe.height);
             Fill(bounds,Paint.Ink);
             Rect routeArea=new Rect(bounds.x,bounds.y+unit,bounds.width,bounds.height*.39f);
-            Vector2 from=Node(routeArea,RegionNumber(departure));
+            Vector2 from=Node(routeArea,RegionNumber(journeyOrigin));
             Vector2 to=Node(routeArea,RegionNumber(State.region));
             MapInk.Route(from,to);
             for(int i=0;i<6;i++)
@@ -52,7 +52,7 @@ namespace Skycraft
             }
             MapInk.Plane(Vector2.Lerp(from,to,t),unit*.19f,Paint.Gold);
             HudLabel(new Rect(bounds.x,bounds.y,bounds.width,unit),
-                PlaceName(departure)+" → "+PlaceName(State.region)+" · "+Catalog.Vehicles[serviceUsed]+
+                PlaceName(journeyOrigin)+" → "+PlaceName(State.region)+" · "+Catalog.Vehicles[serviceUsed]+
                 " · "+Number(paidFare)+" SC",style);
 
             Vector2 centre=new Vector2(Mathf.Lerp(bounds.x+.27f*bounds.width,bounds.xMax-.27f*bounds.width,t),

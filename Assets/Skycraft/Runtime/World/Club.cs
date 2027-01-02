@@ -49,6 +49,7 @@ namespace Skycraft
         {
             movement=Vector2.zero;
             if(awaitingLaunch) return;
+            if(departure==0) WorldSound(WorldSynth.Event.Door);
             departure=Option("reduce")?1:Mathf.Min(1,departure+dt/3);
             float opening=Mathf.SmoothStep(0,1,departure*3);
             leftDoor.localPosition=new Vector3(-3-6*opening,1,4);
