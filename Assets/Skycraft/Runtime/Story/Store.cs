@@ -10,19 +10,7 @@ namespace Skycraft
         int pendingSlot;
         long pendingRevision;
 
-        // Each row selects one of the gallery's two sample properties for cards 01–06.
-        // A dedicated lesson always uses the sample taught by that lesson.
-        static readonly string[] VoucherSamples={
-            "010100", "111001", "010111", "111100",
-            "000011", "000001", "000010", "011011"
-        };
-
-        static int StoreSample(string part)
-        {
-            if(Cards.TryGetValue(part,out var lesson)) return lesson.Second?1:0;
-            if(part=="H04") return 0;
-            return VoucherSamples[part[0]-'A'][part[2]-'1']-'0';
-        }
+        static int StoreSample(string part)=>Cards[part].Second?1:0;
 
         void SelectStock(string id)
         {

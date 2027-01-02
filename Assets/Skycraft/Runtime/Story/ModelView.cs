@@ -22,12 +22,6 @@ namespace Skycraft
             int segments=lightCase?10:18;
             void Beam(float x,float y,float z,float a,float b,float c) =>
                 Bar(root,Paint.Sky,x,y,z,a,b,c);
-            void Hub(float x,float y,float radius)
-            {
-                Disc(root,Paint.Slate,x,y,0,radius,.36f);
-                Disc(root,Paint.Gold,x,y,-.19f,radius*.46f,.06f);
-                Disc(root,Paint.Gold,x,y,.19f,radius*.46f,.06f);
-            }
             void Dial(float x,float y,float radius)
             {
                 Disc(root,Paint.Ink,x,y,-.18f,radius,.08f);
@@ -893,9 +887,26 @@ namespace Skycraft
                     break;
                 }
                 case "H06":
-                    Beam(0,-.6f,0,2.16f,.25f,1.06f);
-                    for(int i=-1;i<=1;i++) { Beam(i*.68f,-.17f,0,.16f,.72f,.16f); Hub(i*.68f,.24f,.26f); }
+                {
+                    if(!wasFitted)
+                    {
+                        Bar(root,Paint.Sea,0,-.766f,0,2.35f,.19f,1.02f);
+                        Ellipsoid(root,Paint.Slate,0,-.91f,0,1.18f,.02f,.61f);
+                    }
+                    Frame(0,0,2.06f,1.19f);
+                    movingPart=DisplayNode(root,"Protective edge and small caps",Vector3.zero);
+                    for(int i=-1;i<=1;i+=2)
+                    {
+                        Bar(movingPart,Paint.Gold,0,i*.594f,0,1.93f,.12f,.19f);
+                        for(int j=-1;j<=1;j+=2)
+                        {
+                            Disc(movingPart,Paint.Cream,i*.946f,j*.535f,-.074f,.192f,.19f);
+                            Bar(movingPart,Paint.Sea,i*.946f,j*.535f,-.185f,.152f,.152f,.066f,45);
+                            if(!lightCase) Disc(movingPart,Paint.Gold,i*.946f,j*.535f,-.225f,.04f,.045f);
+                        }
+                    }
                     break;
+                }
             }
         }
     }

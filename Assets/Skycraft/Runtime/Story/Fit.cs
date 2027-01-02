@@ -27,30 +27,6 @@ namespace Skycraft
                 }
             }
         }
-        LessonCard ReviewCard(int group)
-        {
-            string id=((char)('A'+group))+"01";
-            if(Cards.TryGetValue(id,out var card)) return card;
-            LessonCard Question(string prompt,string right,string wrong,string why,string example)=>
-                new LessonCard(Sites[WorkshopSite(id)],StoreSample(id)==1,prompt,right,wrong,why,example);
-            return group switch {
-                0=>Question("What does the body frame provide?","Support","Decoration",
-                    "The frame holds the body in shape. Paint changes its appearance.","Think about the ribs of an umbrella."),
-                1=>Question("Face forward in the pilot's seat. Where is B01?","On your left","On your right",
-                    "Left is measured from the pilot's view, even when the plane faces you.","Imagine looking out over the nose."),
-                2=>Question("Which tail surface helps steady nose-up and nose-down motion?","Horizontal tail","Vertical fin",
-                    "The horizontal surface helps steady pitch. The upright fin helps with direction.","Look for the level pair at the tail."),
-                4=>Question("What change does the sealed engine model show?","Energy becomes rotation","Rotation becomes a stored message",
-                    "The model turns energy into motion that spins the propeller.","Watch the turning hub."),
-                5=>Question("Which symbol describes a tank?","Stored reserve","Message display",
-                    "A tank holds a reserve for later use. A display reports information.","Picture a full water bottle."),
-                6=>Question("Which picture pairs the pilot's control with a bank?","Tilted stick and tilted wings","Tilted stick and brighter lights",
-                    "Banking tilts the wings. A light changes visibility.","Picture one wing rising as the other lowers."),
-                _=>Question("Which window sample keeps the view clear?","Transparent glazing","Opaque cloth",
-                    "Light passes through clear glazing so you can see outside.","Compare a window with its curtain.")
-            };
-        }
-
         int reviewGroup=-1;
         string FirstPending(int group,bool fitting)
         {
@@ -92,7 +68,7 @@ namespace Skycraft
                 if(ActionButton(title,s)) reviewGroup=g;
                 if(reviewGroup!=g) continue;
                 Readout(JournalIndex[id],s);
-                CardQuiz(id,ReviewCard(g),s,stamp);
+                CardQuiz(id,Cards[id],s,stamp);
             }
             Readout(Say("دہرائیاں","Reviews")+" · "+Number(reviews)+"/8",s);
             string page=Say("ڈائری کا صفحہ","Recover the journal page");

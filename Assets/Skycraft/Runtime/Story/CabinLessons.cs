@@ -93,6 +93,8 @@ namespace Skycraft
                 if(choice==2) Arrow(-7,3,-7,-3);
                 if(choice==3) { Arrow(-1,1,3,1); Arrow(3,-1,-1,-1); }
             }
+
+            public void Supplies()=>DrawCabin("H06",t,centre,scale);
         }
     }
 }

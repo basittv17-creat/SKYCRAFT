@@ -308,6 +308,14 @@ namespace Skycraft
                 "Fresh air crosses the grille into the cabin. Air moving around inside alone does not bring in a fresh supply.",
                 "Start on the left of the grille. Choose the arrow that ends inside the large rectangle.",
                 "Across the outside wall","Around inside the cabin only",board=>board.Vent(),true),
+            ["H06"]=new LessonCard("Mehr · Supply Depot",true,
+                "Sort the three labels from the blue chest. Put the remaining diamond packet in the tray for small accessories.",
+                "Small hardware and finishing tray","Large parts bay",
+                "The diamond packet represents the small approved fasteners and protective finishing supplies. The large triangle and clear pane have their own spaces.",
+                "Watch the little diamond travel from the chest. Match the large triangle and the window first.",
+                "Glazing stand","Message board",board=>board.Supplies(),
+                sorting:new SortingSet(new[]{"△ Large parts bay","□ Glazing stand","◇ Small accessories"},
+                    new[]{"△ Large panel","□ Clear pane","◇ Hardware and finishing packet","○ Wheel crate","★ Star message"})),
         };
 
         static readonly string[,] Materials={

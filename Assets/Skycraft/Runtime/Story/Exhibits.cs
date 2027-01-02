@@ -4,7 +4,6 @@ namespace Skycraft
     public sealed partial class SkySession
     {
         static readonly string[] Sites={"North Metal Works","Aero Factory","Wind balcony","Gear & Wheel Works","Powerplant Museum","Circuit Center","Avionics Lab","Cabin and supplies"};
-        static readonly string[] Samples={"Light metal","Airflow","Moving surface","Rubber","Energy conversion","Energy storage","Instrument signals","Glazing and fabric"};
         static readonly string[] Demonstrations={
             "A folded sheet resists bending better than a flat strip.",
             "Observe the air above and below a wing.",
@@ -14,56 +13,6 @@ namespace Skycraft
             "Energy tokens power a lamp. A sensor reports the change in light.",
             "A direction message travels from a dial to a display.",
             "Clear glazing lets light through. Woven fabric bends around a seat."
-        };
-        static readonly string[] Notes={
-            "Metal Works: identify structural versus cosmetic sample cards",
-            "Metal Works: match cross-section silhouettes",
-            "Metal Works: pattern completion on a toy structural model",
-            "Materials Lab: compare general properties of aluminum, steel and composite sample icons",
-            "Workshop supply depot: distribute fictional cargo weights on a training diagram",
-            "Metal Works: match a labeled frame to shape silhouettes",
-            "Aero Factory: identify left/right model silhouettes",
-            "Aero Factory: mirrored pattern logic",
-            "Aero Factory: identify the highlighted member by function",
-            "Aero Factory: sequence abstract shape cards",
-            "Materials Lab: visual surface-quality comparison",
-            "Metal Works: match support icons to annotated toy model",
-            "Aero Factory: recognize the horizontal tail surface",
-            "Learning Lab: associate pitch with a short toy-plane animation",
-            "Aero Factory: match vertical-tail silhouette",
-            "Learning Lab: arrow-direction matching with a toy plane",
-            "Learning Lab: identify roll versus pitch versus yaw",
-            "Wind exhibit: compare simplified before/after airflow visualization",
-            "Gear Works: identify load-support icon",
-            "Gear Works: match front/side silhouette",
-            "Wheel Works: shape/symmetry classification",
-            "Wheel Works: crate label reasoning",
-            "Learning Lab: friction concept matching with toy wheels",
-            "Polymer Works: match flexibility and grip sample cards",
-            "Powerplant Museum: energy-conversion concept quiz, sealed approved game kit",
-            "Wind exhibit: match thrust arrow to a toy propeller animation",
-            "Powerplant supplier: recognize mounting function on an abstract 3D model",
-            "Powerplant supplier: compare exterior shape cards",
-            "Training lab: compare heat-transfer sample animations",
-            "Powerplant Museum: arrange labeled input/output concept icons, no real routing or fitting",
-            "Systems Lab: label a sealed inert model tank",
-            "Systems Lab: general supply-to-consumer concept animation, no actual configuration",
-            "Powerplant Museum: identify an energy-conversion concept card",
-            "Circuit Center: identify energy storage icon",
-            "Circuit Center: compare consumption and replenishment using virtual tokens",
-            "Circuit Center: connect abstract matching symbols in a puzzle, no real wiring diagram",
-            "Aviation Learning Center: match input to virtual pitch/roll animation",
-            "Training exhibit: recognize left/right motion",
-            "Learning Center: connect abstract same-color puzzle tiles",
-            "Simulator exhibit: distinguish purpose of controls on clearly fictional UI",
-            "Avionics Lab: match instrument names to purpose",
-            "Avionics Lab: fictional map-direction and message recognition",
-            "Glass & Polymer Lab: compare transparency samples",
-            "Cabin Works: fit a seat silhouette into the cabin illustration",
-            "Cabin Works: identify seat belts and safety labels",
-            "Circuit Center: match visual purpose cards rather than real wiring",
-            "Cabin Works: general airflow illustration challenge",
-            "Supply Depot: sort symbolic labels to their purpose (no actual installation parameters)",
         };
         static readonly string[] Functions={
             "Supports the aircraft's body",
@@ -117,25 +66,7 @@ namespace Skycraft
         };
         void Exhibit(string part,GUIStyle s)
         {
-            if(!SampleStage(part,s)) return;
-            if(Cards.TryGetValue(part,out var card)) { PartLesson(part,card,s); return; }
-            int g=WorkshopSite(part);
-            if(g>=Sites.Length) return;
-            string overview=g==7?CabinObservation(part):Demonstrations[g];
-            Readout((g==7?CabinSite(part):Sites[g])+" · "+Samples[g],s);
-            Readout(overview,s);
-            int pos=IndexOfPart(part);
-            Readout(Notes[pos],s);
-            if(State.lessons.Contains(part)) { Readout(Functions[pos],s); return; }
-            Readout("What does "+JournalIndex[part]+" do?",s);
-            for(int j=0;j<3;j++)
-            {
-                int answer=(pos+(j+pos)%3*7)%48;
-                if(!ActionButton(Functions[answer],s)) continue;
-                if(answer==pos) RecordChange(()=>State.lessons.Add(part));
-                else Caption(Functions[pos],4);
-                return;
-            }
+            if(Cards.TryGetValue(part,out var card) && SampleStage(part,s)) PartLesson(part,card,s);
         }
     }
 }

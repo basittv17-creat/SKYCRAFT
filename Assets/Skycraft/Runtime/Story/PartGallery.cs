@@ -255,6 +255,11 @@ namespace Skycraft
                         movingPart.GetChild(i).localRotation=Quaternion.Euler(26*Mathf.Sin(phase),0,0);
                     break;
                 }
+                case "H06":
+                {
+                    movingPart.localPosition=Vector3.back*(.24f*(1-Mathf.Cos(phase)));
+                    break;
+                }
                 case "D01":
                     float load=.5f-.5f*Mathf.Cos(phase);
                     movingPart.localScale=new Vector3(1,1-.1f*load,1);
@@ -535,23 +540,16 @@ namespace Skycraft
                     exhibit.localScale=Vector3.one*.163f;
                     break;
                 }
+                case "H06":
+                {
+                    exhibit.localPosition=new Vector3(.249f,.028f,.07f);
+                    exhibit.localRotation=Quaternion.Euler(0,-90,0);
+                    exhibit.localScale=new Vector3(.216f,.238f,.216f);
+                    break;
+                }
                 case "D01":
                     exhibit.localPosition=new Vector3(0,-.44f,.04f);
                     exhibit.localScale=Vector3.one*.37f;
-                    break;
-                default:
-                    // Broad teaching zones on the toy trainer, shared by each family.
-                    exhibit.localScale=Vector3.one*.29f;
-                    exhibit.localPosition=id[0] switch {
-                        'A'=>new Vector3(.29f,0,.12f),
-                        'B'=>new Vector3(.77f,.45f,-.15f),
-                        'C'=>new Vector3(0,.41f,.95f),
-                        'D'=>new Vector3(0,-.49f,-.18f),
-                        'E'=>new Vector3(0,0,-1.23f),
-                        'F'=>new Vector3(-.42f,.12f,-.46f),
-                        'G'=>new Vector3(0,.54f,-.39f),
-                        _=>new Vector3(.36f,.17f,.27f)
-                    };
                     break;
             }
         }
