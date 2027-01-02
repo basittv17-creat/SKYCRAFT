@@ -178,6 +178,91 @@ namespace Skycraft
                 words["Learning Lab · Rudder"]="Lernlabor · Seitenruder";
             }
 
+
+            void GermanWords160()
+            {
+                words["Learning Lab · Ailerons"]="Lernlabor · Querruder";
+                words["Wind exhibit · Aero Factory"]="Wind-Ausstellung · Flugzeugfabrik";
+                words["Bilal · Gear Works"]="Bilal · Fahrwerkswerkstatt";
+                words["Bilal · Wheel Works"]="Bilal · Räderwerkstatt";
+                words["Learning Lab · Friction"]="Lernlabor · Reibung";
+                words["Polymer Works"]="Polymerwerk";
+                words["Rahim · Powerplant Museum"]="Rahim · Triebwerksmuseum";
+                words["Wind exhibit · Propeller"]="Wind-Ausstellung · Propeller";
+                words["Powerplant supplier · Model gallery"]="Triebwerkslieferant · Modellgalerie";
+                words["Powerplant supplier · Exterior shapes"]="Triebwerkslieferant · Außenformen";
+                words["Training Lab · Cooling"]="Trainingslabor · Kühlung";
+                words["Powerplant Museum · Flow cards"]="Triebwerksmuseum · Strömungskarten";
+                words["Systems Lab · Sealed model"]="Systemlabor · Versiegeltes Modell";
+                words["Systems Lab · Supply game"]="Systemlabor · Versorgungsspiel";
+                words["Powerplant Museum · Ignition"]="Triebwerksmuseum · Zündung";
+                words["Hina · Circuit Center"]="Hina · Schaltungszentrum";
+                words["Zara · Aviation Learning Center"]="Zara · Lernzentrum für Luftfahrt";
+                words["Training exhibit · Direction game"]="Trainingsausstellung · Richtungsspiel";
+                words["Learning Center · Motion relay"]="Lernzentrum · Bewegungsübertragung";
+                words["Simulator exhibit · Power game"]="Simulator-Ausstellung · Leistungsspiel";
+                words["Zara · Avionics Lab"]="Zara · Avioniklabor";
+                words["Mehr · Glass & Polymer Lab"]="Mehr · Glas- und Polymerlabor";
+                words["Mehr · Cabin Works"]="Mehr · Kabinenwerkstatt";
+                words["Mehr · Supply Depot"]="Mehr · Versorgungslager";
+                words["The main body of an aircraft."]="Der Hauptkörper eines Flugzeugs.";
+                words["Longeron"]="Längsstringer";
+                words["A support running along the body."]="Ein Stützelement, das längs am Rumpf verläuft.";
+                words["Lift"]="Auftrieb";
+                words["The component of aerodynamic force perpendicular to the airflow."]="Der Anteil der aerodynamischen Kraft, der senkrecht zur Luftströmung wirkt.";
+                words["Spar"]="Flügelholm";
+                words["A major support running along a wing."]="Ein tragendes Bauteil, das längs durch einen Flügel verläuft.";
+                words["Pitch"]="Nickbewegung";
+                words["The nose tilting up or down."]="Die Flugzeugnase neigt sich nach oben oder unten.";
+                words["Yaw"]="Gierbewegung";
+                words["The nose turning left or right."]="Die Flugzeugnase dreht sich nach links oder rechts.";
+                words["Roll"]="Rollbewegung";
+                words["One wing rising as the other lowers."]="Ein Flügel hebt sich, während der andere sinkt.";
+                words["Drag"]="Luftwiderstand";
+                words["Air resistance opposing motion through the air."]="Luftwiderstand, der der Bewegung durch die Luft entgegenwirkt.";
+                words["Friction"]="Reibung";
+                words["A force resisting sliding between surfaces."]="Eine Kraft, die das Gleiten zwischen Oberflächen hemmt.";
+                words["Tread"]="Reifenprofil";
+                words["The outer surface of a tire that meets the ground."]="Die äußere Reifenfläche, die den Boden berührt.";
+                words["Thrust"]="Schub";
+                words["A push produced by moving air backward."]="Eine Vortriebskraft, die durch das Zurückdrücken von Luft entsteht.";
+                words["Cowling"]="Motorverkleidung";
+                words["A cover around the engine."]="Eine Verkleidung, die den Motor umgibt.";
+                words["Charge"]="Batterieladung";
+                words["A battery's available stored capacity in everyday language."]="Die im Alltag gemeinte gespeicherte verfügbare Energie einer Batterie.";
+                words["Altimeter"]="Höhenmesser";
+                words["An instrument that indicates altitude."]="Ein Instrument, das die Flughöhe anzeigt.";
+                words["Heading"]="Kurs";
+                words["The direction the aircraft's nose points."]="Die Richtung, in die die Flugzeugnase zeigt.";
+                words["Transparency"]="Transparenz";
+                words["The ability to see through a material."]="Die Eigenschaft eines Materials, Licht durchzulassen und hindurchsehen zu können.";
+                words["Air enters"]="Luft strömt ein";
+                words["Gases leave"]="Gase strömen aus";
+                words["Air leaves"]="Luft strömt aus";
+                words["Gases enter"]="Gase strömen ein";
+                words["★ Star destination"]="★ Stern-Ziel";
+                words["☾ Moon destination"]="☾ Mond-Ziel";
+                words["★ Star token"]="★ Stern-Plättchen";
+                words["☾ Moon token"]="☾ Mond-Plättchen";
+                words["☀ Sun token"]="☀ Sonnen-Plättchen";
+                words["□ Square token"]="□ Quadrat-Plättchen";
+                words["Send · Gold |"]="Senden · Gold |";
+                words["Send · Blue ||"]="Senden · Blau ||";
+                words["Send · White |||"]="Senden · Weiß |||";
+                words["Receive · Gold |"]="Empfangen · Gold |";
+                words["Receive · Blue ||"]="Empfangen · Blau ||";
+                words["Receive · White |||"]="Empfangen · Weiß |||";
+                words["Receive · Gold ||"]="Empfangen · Gold ||";
+                words["Receive · Blue |"]="Empfangen · Blau |";
+                words["△ Large parts bay"]="△ Fach für große Bauteile";
+                words["□ Glazing stand"]="□ Verglasungsständer";
+                words["◇ Small accessories"]="◇ Kleinteile";
+                words["△ Large panel"]="△ Große Verkleidung";
+                words["□ Clear pane"]="□ Klare Scheibe";
+                words["◇ Hardware and finishing packet"]="◇ Befestigungs- und Fertigungspaket";
+                words["○ Wheel crate"]="○ Radkiste";
+            }
+
         }
     }
 }
