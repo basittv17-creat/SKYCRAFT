@@ -15,6 +15,10 @@ namespace Skycraft
                 RussianWords480();
                 RussianWords560();
                 RussianWords640();
+                RussianWords800();
+                RussianWords880();
+                RussianWords960();
+                RussianWords1040();
             }
 
             void RussianWords0()
@@ -778,6 +782,194 @@ namespace Skycraft
                 words["Read the hint and try again."]="Прочитай подсказку и попробуй ещё раз.";
                 words["Why?"]="Почему?";
                 words["Predict"]="Предсказать";
+            }
+
+
+            void RussianWords800()
+            {
+                words["At the tail"]="У хвоста";
+                words["It widens"]="Расширяется";
+                words["Flat sheet"]="Плоский лист";
+                words["Skin with a gap"]="Обшивка с зазором";
+                words["Wheel rotation"]="Вращение колеса";
+                words["North"]="Север";
+                words["Model pivot"]="Ось вращения модели";
+                words["Metal hub"]="Металлическая ступица";
+                words["Review the final frame."]="Проверь последний кадр.";
+                words["Rahim’s grant"]="Грант Рахима";
+                words["Postal run"]="Почтовый рейс";
+                words["Order"]="Заказ";
+                words["Group"]="Группа";
+                words["Activity"]="Активность";
+                words["Freight"]="Грузоперевозка";
+                words["Van trade-in"]="Обмен фургона";
+                words["Van purchase"]="Покупка фургона";
+                words["Opening balance"]="Начальный баланс";
+                words["Newer receipts"]="Новые квитанции";
+                words["Older receipts"]="Старые квитанции";
+                words["Legacy receipts and stamps"]="Архивные квитанции и печати";
+                words["Peak"]="Вершина";
+                words["Kite"]="Воздушный змей";
+                words["Clock"]="Часы";
+                words["Bridge"]="Мост";
+                words["Basket"]="Корзина";
+                words["Flag"]="Флаг";
+                words["Arch"]="Арка";
+                words["Buoy"]="Буй";
+                words["Beacon"]="Маяк";
+                words["Receipts"]="Квитанции";
+                words["Trust"]="Доверие";
+                words["Three regions · Blue paint in the club studio"]="Три региона · Синяя краска в мастерской клуба";
+                words["Six regions · Commemorative scarf"]="Шесть регионов · Памятный шарф";
+                words["Regional stickers"]="Региональные наклейки";
+                words["Lifetime activity rewards"]="Награды за всю активность";
+                words["Camera sensitivity"]="Чувствительность камеры";
+                words["Hide direction arrow"]="Скрыть стрелку направления";
+                words["Choose an open path."]="Выбери свободный маршрут.";
+                words["Photograph the peak"]="Сфотографировать вершину";
+                words["Kite pattern"]="Узор воздушного змея";
+                words["Dock markings"]="Разметка причала";
+                words["Market search"]="Поиск на рынке";
+                words["Bridge reflection"]="Отражение моста";
+                words["Basket delivery"]="Доставка корзины";
+                words["Desert circuit"]="Пустынный маршрут";
+                words["Star chart"]="Карта звёзд";
+                words["Photograph the arch"]="Сфотографировать арку";
+                words["Buoy trail"]="Маршрут по буям";
+                words["Photograph the aurora"]="Сфотографировать полярное сияние";
+                words["Ice pairs"]="Пары льдин";
+                words["Tasks"]="Задания";
+                words["Bridge + roof + peak"]="Мост + крыша + вершина";
+                words["Two cliffs + arch"]="Две скалы + арка";
+                words["Lamp + northern lights at night"]="Фонарь + северное сияние ночью";
+                words["Match both boat markings to the dock."]="Сопоставь обе метки на лодке с разметкой причала.";
+                words["The star comes first."]="Сначала идёт звезда.";
+                words["Look for a wave in second place."]="Ищи волну на втором месте.";
+                words["Which sign is right of the first one?"]="Какой знак находится справа от первого?";
+                words["Explore the market by sight."]="Осмотри рынок визуально.";
+                words["Gold bell"]="Золотой колокольчик";
+                words["Blue roof"]="Синяя крыша";
+                words["Look here"]="Посмотри здесь";
+                words["Look along the front of the stalls."]="Посмотри вдоль передней стороны прилавков.";
+                words[" · Blue plane"]=" · Синий самолёт";
+                words[" · Club scarf"]=" · Шарф клуба";
+                words["Choose night"]="Выбрать ночь";
+                words["Free angle"]="Свободный угол";
+                words["Auto frame"]="Автокадрирование";
+                words["Map → Night"]="Карта → Ночь";
+                words["Move back and rotate the camera"]="Отойди назад и поверни камеру.";
+                words["Match the ice to its reflection."]="Сопоставь лёд с его отражением.";
+                words["Count the peaks and compare their heights."]="Посчитай вершины и сравни их высоту.";
+                words["Plan a course through three buoys."]="Проложи маршрут через три буя.";
+                words["Board the boat"]="Сесть в лодку";
+                words["Leave the ride to board a boat."]="Выйди из аттракциона, чтобы сесть в лодку.";
+                words["Check in"]="Зарегистрироваться";
+                words["Sail a little closer."]="Подплыви немного ближе.";
+                words["Replace"]="Заменить";
+                words["Album"]="Альбом";
+            }
+
+            void RussianWords880()
+            {
+                words["Save"]="Сохранить";
+                words["Rain"]="Дождь";
+                words["Clear"]="Ясно";
+                words["Companion"]="Спутник";
+                words["Zara’s hint"]="Подсказка Зары";
+                words["Match each rack card to its zone."]="Сопоставь каждую карточку на стеллаже с её зоной.";
+                words["Deliver a group of six to the rack for a clue."]="Доставь на стеллаж группу из шести деталей, чтобы получить подсказку.";
+                words["Look for a wing, three dots and a blue chest."]="Ищи крыло, три точки и синий ящик.";
+                words["Pin a place on the map or take a club plane."]="Отметь место на карте или воспользуйся самолётом клуба.";
+                words["Pass three flags in either direction."]="Пролетай мимо трёх флагов в любом направлении.";
+                words["Three postal stamps"]="Три почтовые печати";
+                words["Last turn"]="Последний поворот";
+                words["Leave track"]="Покинуть трассу";
+                words["Turn the four stars to match the left chart."]="Поверни четыре звезды так, чтобы они совпали с левой схемой.";
+                words["Compare the longest segment."]="Сравни самый длинный отрезок.";
+                words["Inspect journal"]="Осмотреть дневник";
+                words["Virtual bench"]="Виртуальный верстак";
+                words["Cargo rack"]="Стеллаж для груза";
+                words["Pick a clear spot nearby."]="Выбери поблизости свободное место.";
+                words["Lake"]="Озеро";
+                words["Turn back"]="Развернуться";
+                words["Guided retry · hold steady"]="Повторная попытка с подсказкой · держи ровно";
+                words["Missed the ring · turn back"]="Не попал в кольцо · развернись";
+                words["Team · Welcome back, Ayan!"]="Команда · С возвращением, Аян!";
+                words["With Ustad Rahim"]="С устадом Рахимом";
+                words["Shape"]="Форма";
+                words["Blue"]="Синий";
+                words["Paint"]="Краска";
+                words["Stripe"]="Полоса";
+                words["Emblem"]="Эмблема";
+                words["Camera"]="Камера";
+                words["Match each kite to the tag on its string."]="Сопоставь каждый воздушный змей с биркой на его нити.";
+                words["Couldn't open area"]="Не удалось открыть область";
+                words["Retry"]="Повторить";
+                words["Stay here"]="Остаться здесь";
+                words["Back to club"]="Вернуться в клуб";
+                words["Mehr · Stall"]="Мехр · Прилавок";
+                words["Mehr · Café"]="Мехр · Кафе";
+                words["Find Mehr"]="Найти Мехр";
+                words["Supplies and receipts"]="Принадлежности и квитанции";
+                words["Services · Mehr is at the café"]="Сервисы · Мехр находится в кафе";
+                words["The shuttle is free. Choose a place on your map."]="Шаттл бесплатный. Выбери место на карте.";
+                words["Look for both the symbol and the dots on a receipt."]="Ищи на квитанции и символ, и точки.";
+                words["Watch the wheel. Where will it stop sooner?"]="Следи за колесом. Где оно остановится раньше?";
+                words["Find one useful property in each sample."]="Найди полезное свойство в каждом образце.";
+                words["Remember the kite sign."]="Запомни знак воздушного змея.";
+                words["The journal has clues for us."]="В дневнике есть подсказки для нас.";
+                words["Safe dock"]="Безопасный причал";
+                words["Return"]="Вернуться";
+                words["Hangar preparation"]="Подготовка ангара";
+                words["Start"]="Начать";
+                words["30s medal"]="Медаль за 30 секунд";
+                words["Chase"]="Погоня";
+                words["Manual"]="Ручной";
+                words["Auto level"]="Автовыравнивание";
+                words["Guide"]="Руководство";
+                words["Checkpoint"]="Контрольная точка";
+                words["Fly"]="Лететь";
+                words["Design"]="Дизайн";
+                words["Horizon"]="Горизонт";
+                words["Glass floor"]="Стеклянный пол";
+                words["Dock"]="Причал";
+                words["Walk"]="Идти";
+                words["Stop"]="Стоп";
+                words["Go"]="Вперёд";
+                words["Reset"]="Сбросить";
+                words["Best"]="Лучший результат";
+                words["s"]="с";
+                words["Group complete"]="Группа завершена";
+                words["Repeat the action to try again."]="Повтори действие, чтобы попробовать снова.";
+                words["Trade in"]="Сдать в обмен";
+                words["Buy van"]="Купить фургон";
+                words["boxes"]="ящики";
+                words["Rack before sale"]="Стеллаж перед продажей";
+                words["Free shuttle"]="Бесплатный шаттл";
+                words["Dispatch cargo"]="Отправить груз";
+                words["min"]="мин";
+                words["trips"]="поездки";
+                words["Complete the bridge reflected in the water."]="Заверши мост, отражённый в воде.";
+                words["Which way does the next reflected span go?"]="В каком направлении проходит следующий отражённый пролёт?";
+            }
+
+            void RussianWords960()
+            {
+                words["Water swaps up and down. Left stays left."]="Вода меняет местами верх и низ. Левая сторона остаётся слева.";
+                words["Deliver flowers and tea in just two stops."]="Доставь цветы и чай всего за две остановки.";
+                words["Farm · Take both baskets together."]="Ферма · Забери обе корзины вместе.";
+                words["Flowers and tea · Deliver to the station."]="Цветы и чай · Доставь их на станцию.";
+                words["Unload both"]="Выгрузить оба";
+                words["Flowers"]="Цветы";
+                words["Tea"]="Чай";
+                words["Flowers + tea"]="Цветы + чай";
+                words["A second pickup would need a third stop."]="Для второго забора понадобилась бы третья остановка.";
+            }
+
+            void RussianWords1040()
+            {
+                words["Free roam"]="Свободное исследование";
+                words["Story"]="История";
             }
 
         }
