@@ -10,6 +10,7 @@ namespace Skycraft
                 GermanWords80();
                 GermanWords160();
                 GermanWords240();
+                GermanWords320();
             }
 
             void GermanWords0()
@@ -347,6 +348,91 @@ namespace Skycraft
                 words["Low"]="Niedrig";
                 words["Balanced"]="Ausgewogen";
                 words["High"]="Hoch";
+            }
+
+
+            void GermanWords320()
+            {
+                words["Ultra"]="Ultra";
+                words["Active graphics"]="Aktive Grafik";
+                words["FPS target"]="FPS-Ziel";
+                words["Quality cap"]="Qualitätsgrenze";
+                words["FPS cap"]="FPS-Begrenzung";
+                words["Recalibrate automatic graphics"]="Automatische Grafikeinstellungen neu kalibrieren";
+                words["Retry saving current progress"]="Aktuellen Fortschritt erneut speichern";
+                words["Current progress saved."]="Aktueller Fortschritt wurde gespeichert.";
+                words["Storage is low. Free up space on this device. Your existing progress is kept."]="Der Speicherplatz ist knapp. Gib auf diesem Gerät Speicherplatz frei. Dein bisheriger Fortschritt bleibt erhalten.";
+                words["Recovered progress from the last intact copy."]="Der Fortschritt wurde aus der letzten intakten Kopie wiederhergestellt.";
+                words["Progress saved. Using Lite graphics while memory is low."]="Fortschritt gespeichert. Bei wenig Arbeitsspeicher werden die Lite-Grafikeinstellungen verwendet.";
+                words["Memory protection"]="Speicherschutz";
+                words["Cooling down"]="Abkühlen";
+                words["Power saving"]="Energiesparen";
+                words["Adjusted for frame pacing"]="Für eine gleichmäßige Bildausgabe angepasst";
+                words["Recent play"]="Zuletzt gespielt";
+                words["FPS"]="FPS";
+                words["slow frames"]="verzögerte Bilder";
+                words["Explorer"]="Entdecker";
+                words["Engineer"]="Ingenieur";
+                words["Expert"]="Experte";
+                words["Examples and two choices"]="Beispiele und zwei Auswahlmöglichkeiten";
+                words["Three choices with a clue"]="Drei Auswahlmöglichkeiten mit einem Hinweis";
+                words["Two conditions and four choices"]="Zwei Bedingungen und vier Auswahlmöglichkeiten";
+                words["Begin journey"]="Reise beginnen";
+                words["Settings"]="Einstellungen";
+                words["Parents · Optional updates"]="Eltern · Optionale Updates";
+                words["All play is offline. A parent can check the Play Store for optional free updates."]="Das Spiel läuft vollständig offline. Eltern können im Play Store nach optionalen kostenlosen Updates suchen.";
+                words["Lost? Return to the club"]="Verloren? Zum Club zurückkehren";
+                words["Club"]="Club";
+                words["Walk to pin"]="Zum Markierungspunkt gehen";
+                words["Learning counters"]="Lernzähler";
+                words["Leave your ride first."]="Steige zuerst aus deinem Fahrzeug.";
+                words["Pause"]="Pause";
+                words["Paused"]="Pausiert";
+                words["Journal and paused jobs"]="Tagebuch und pausierte Aufträge";
+                words["Save and return to menu"]="Speichern und zum Menü zurückkehren";
+                words["High contrast"]="Hoher Kontrast";
+                words["Text size"]="Textgröße";
+                words["Scene brightness"]="Szenenhelligkeit";
+                words["Restore reading defaults"]="Lesestandardeinstellungen wiederherstellen";
+                words["m"]="m";
+                words["Music"]="Musik";
+                words["Ambience and movement"]="Umgebung und Bewegung";
+                words["Cues and buttons"]="Signale und Schaltflächen";
+                words["Offline speech"]="Offline-Sprachausgabe";
+                words["Checking installed voices"]="Installierte Stimmen werden überprüft";
+                words["Offline voice unavailable. All cues are also shown on screen."]="Offline-Stimme nicht verfügbar. Alle Hinweise werden auch auf dem Bildschirm angezeigt.";
+                words["Read aloud"]="Vorlesen";
+                words["Both windows face the mountain. Only the clear sample reveals its peak."]="Beide Fenster zeigen zum Berg. Nur das klare Muster gibt seinen Gipfel frei.";
+                words["The fabric bends over the seat. Compare its edge with the gold mould."]="Der Stoff legt sich über den Sitz. Vergleiche seine Kante mit der goldenen Form.";
+                words["Follow the bands on the toy seat. Both lead to the safety badge."]="Folge den Gurten am Spielzeugsitz. Beide führen zum Sicherheitssymbol.";
+                words["The fresh air arrows travel through the grille into the cabin."]="Die Frischluftpfeile führen durch das Gitter in die Kabine.";
+                words["Follow the small label from the blue chest to the bin with the matching shape."]="Folge dem kleinen Etikett von der blauen Kiste zum Behälter mit der passenden Form.";
+                words["Which sample reveals the peak?"]="Welches Muster gibt den Gipfel frei?";
+                words["Which sample bends around the seat?"]="Welches Muster passt sich dem Sitz an?";
+                words["What symbol appears between the bands?"]="Welches Symbol erscheint zwischen den Gurten?";
+                words["Where do the airflow arrows lead?"]="Wohin führen die Luftstrompfeile?";
+                words["Which bin matches the small label?"]="Welcher Behälter passt zum kleinen Etikett?";
+                words["Clear window"]="Klares Fenster";
+                words["Covered window"]="Verdecktes Fenster";
+                words["Fabric"]="Stoff";
+                words["Glass"]="Glas";
+                words["Check mark"]="Häkchen";
+                words["Star"]="Stern";
+                words["Into the cabin"]="In die Kabine";
+                words["Out of the cabin"]="Aus der Kabine";
+                words["Diamond · small supplies"]="Raute · Kleinteile";
+                words["Triangle · large items"]="Dreieck · große Teile";
+                words["Zara · A wing, three dots and a blue chest. The envelope has the same stamp!"]="Zara · Ein Flügel, drei Punkte und eine blaue Kiste. Der Umschlag trägt denselben Stempel!";
+                words["Rahim · How much will you have left after the fare?"]="Rahim · Wie viel bleibt dir nach der Fahrkarte übrig?";
+                words["Open Rahim’s envelope"]="Rahims Umschlag öffnen";
+                words["Zara · Walk across the square to Mehr or open her counter here."]="Zara · Geh über den Platz zu Mehr oder öffne hier ihren Schalter.";
+                words["Counter"]="Schalter";
+                words["Mehr · Two receipts for one blue chest. Check more than the colour."]="Mehr · Zwei Belege für eine blaue Kiste. Prüfe mehr als nur die Farbe.";
+                words["Blue wing"]="Blauer Flügel";
+                words["Blue bird"]="Blauer Vogel";
+                words["Check both shape and count."]="Prüfe sowohl Form als auch Anzahl.";
+                words["Next clue · North Metal Works"]="Nächster Hinweis · Metallwerk Nord";
+                words["Ayaan · Which route could carry two boxes together?"]="Ayaan · Welche Route könnte zwei Kisten gemeinsam transportieren?";
             }
 
         }
