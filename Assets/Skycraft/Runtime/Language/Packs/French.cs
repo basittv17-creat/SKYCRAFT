@@ -1036,6 +1036,111 @@ namespace Skycraft
                 words["A second pickup would need a third stop."]="Un deuxième ramassage nécessiterait un troisième arrêt.";
             }
 
+
+            void FrenchLessonsA()
+            {
+                Lesson("A01",
+                    "Hina retire la bande colorée de l'avion-jouet. Qu'est-ce qui continue à soutenir le fuselage ?",
+                    "Les anneaux reliés par des longerons",
+                    "La bande décorative",
+                    "Les longerons répartissent la charge entre les anneaux. La bande ne change que l'apparence.",
+                    "Retirer la décoration du bord d'un parapluie ne le fait pas se refermer.",
+                    "La peinture décore et la structure porte les charges.",
+                    "Les baleines maintiennent la forme du parapluie.");
+                Lesson("A02",
+                    "Quelle cloison suit tout le contour doré ?",
+                    "Section circulaire",
+                    "Section carrée",
+                    "Le bord arrondi s'adapte à tout le cercle. La cloison sépare les espaces et maintient la forme du fuselage.",
+                    "Pensez au couvercle d'une boîte ronde.",
+                    "Une cloison divise l'espace et sert aussi de renfort.",
+                    "Les séparateurs d'une boîte l'empêchent de s'écraser.");
+                Lesson("A03",
+                    "Regardez les longerons de haut en bas. Long, court, long… lequel vient ensuite ?",
+                    "Longeron court",
+                    "Longeron long",
+                    "Une paire de longerons se répète : un long et un court. Les raidisseurs longitudinaux limitent la flexion du fuselage.",
+                    "Suivez les deux longs côtés d'une échelle.",
+                    "Les raidisseurs parcourent le fuselage dans sa longueur, tandis que les cadres le traversent.",
+                    "Les longs montants maintiennent l'échelle droite.");
+                Lesson("A04",
+                    "Les échantillons ont le même volume. Lequel a la masse la plus faible ?",
+                    "Aluminium",
+                    "Acier",
+                    "L'aluminium est moins dense que l'acier et, à volume égal, sa masse est plus faible. Les couches d'un panneau composite se partagent les charges.",
+                    "Sur une balance à plateaux égaux, l'échantillon le plus léger monte.",
+                    "Les panneaux minces couvrent les ouvertures et peuvent aussi supporter des charges.",
+                    "Le papier plié rigidifie une lanterne.");
+                Lesson("A05",
+                    "Déplacez les trois caisses pour que les deux côtés du plancher supportent le même nombre d'unités de poids.",
+                    "3 = 2 + 1",
+                    "3 + 1 ≠ 2",
+                    "Le plancher supporte la charge de la cabine. En répartissant six unités également, on obtient trois unités de chaque côté.",
+                    "Placez la grande caisse d'un côté et les deux petites de l'autre.",
+                    "La moquette recouvre le plancher. La structure située dessous soutient les personnes.",
+                    "Les lattes d'un plancher répartissent le poids d'une chaise.");
+                Lesson("A06",
+                    "Quel cadre s'insère dans la porte sans être tourné ?",
+                    "Rectangle vertical",
+                    "Rectangle horizontal",
+                    "Le cadre vertical correspond aux quatre côtés et renforce les bords de l'ouverture.",
+                    "Cherchez un cadre qui suit tout le bord de la photo.",
+                    "Le verre permet de voir et le cadre le soutient.",
+                    "Le cadre maintient les bords d'une photo en place.");
+            }
+
+            void FrenchLessonsB()
+            {
+                Lesson("B01",
+                    "La flèche indique le nez. Quelle image montre le support de l'aile gauche ?",
+                    "Aile à droite de l'écran",
+                    "Aile à gauche de l'écran",
+                    "L'avion est vu de face. La gauche du pilote se trouve à votre droite. Le support maintient cette aile.",
+                    "Placez-vous face à une autre personne et repérez sa main gauche.",
+                    "La gauche de l'avion est toujours celle du pilote.",
+                    "Votre gant gauche reste le gant gauche lorsque vous tournez.");
+                Lesson("B02",
+                    "Quelle aile droite correspond à l'aile gauche lorsque l'on plie le long de la ligne centrale ?",
+                    "Une bande près du fuselage et deux à l'extrémité",
+                    "Deux près du fuselage et une à l'extrémité",
+                    "Le reflet conserve la même distance par rapport au centre. Les deux supports ont deux bandes à leur extrémité.",
+                    "Imaginez que vous pliez l'avion en papier pour rapprocher ses extrémités.",
+                    "Votre droite peut correspondre à la gauche du pilote.",
+                    "Face à un ami, comparez vos mains droites.");
+                Lesson("B03",
+                    "Quelle pièce la flèche indique-t-elle et à quoi sert-elle ?",
+                    "Longeron · Supporte les charges sur l'envergure de l'aile",
+                    "Nervure · Donne à l'aile son profil d'avant en arrière",
+                    "Le longeron parcourt l'aile et résiste à la flexion. Les courtes nervures donnent sa forme au profil.",
+                    "Pensez à la poutre qui soutient une étagère chargée de livres.",
+                    "Le longeron supporte les charges le long de l'aile. Le revêtement la recouvre.",
+                    "Une poutre empêche l'étagère de plier sous le poids des livres.");
+                Lesson("B04",
+                    "Classez les trois cartes de nervures de la plus courte à la plus longue.",
+                    "B → C → A",
+                    "A → C → B",
+                    "B se termine d'abord, puis C et enfin A. Les nervures soutiennent le revêtement et lui donnent sa courbure.",
+                    "Comparez les extrémités droites comme si les règles étaient alignées sur le zéro.",
+                    "Les nervures donnent à l'aile son profil d'avant en arrière.",
+                    "Les arceaux d'une tente donnent sa forme à la toile.");
+                Lesson("B05",
+                    "Quel panneau bleu correspond d'une extrémité à l'autre à l'échantillon doré ?",
+                    "Courbe continue",
+                    "Bosse",
+                    "Le revêtement recouvre les nervures. La courbe continue suit l'échantillon sans bosse, creux ni espace.",
+                    "Suivez la ligne dorée et comparez le milieu de chaque ligne bleue.",
+                    "La surface influence l'apparence et l'écoulement de l'air.",
+                    "L'air ne circule pas de la même façon sur du papier lisse et du papier froissé.");
+                Lesson("B06",
+                    "Quel symbole relie les mêmes points que les haubans dorés ?",
+                    "Ils montent vers l'extérieur",
+                    "Ils restent horizontaux",
+                    "De chaque côté, le hauban monte du bas du fuselage jusqu'à l'aile et la soutient comme une équerre.",
+                    "Suivez chaque ligne depuis les points intérieurs jusqu'aux points extérieurs sous l'aile bleue.",
+                    "Les haubans soutiennent l'aile. Le pilote utilise d'autres commandes pour tourner.",
+                    "Une équerre diagonale soutient une étagère.");
+            }
+
         }
     }
 }
