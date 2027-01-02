@@ -936,7 +936,7 @@ flowchart LR
 | L07 | زبان | es Español | مکمل | Assets/Skycraft/Runtime/Language/Translation.cs, Assets/Skycraft/Runtime/Language/NativeText.cs, Assets/Skycraft/Runtime/Language/Packs/Spanish.cs | SKY-L07-r01 | — |
 | L08 | زبان | pt-BR Português (Brasil) | مکمل | Assets/Skycraft/Runtime/Language/Packs/PortugueseBrazil.cs, Assets/Skycraft/Runtime/Language/Translation.cs, Assets/Skycraft/Runtime/Language/NativeText.cs | SKY-L08-p14 | — |
 | L09 | زبان | fr Français | مکمل | Assets/Skycraft/Runtime/Language/Packs/French.cs, Assets/Skycraft/Runtime/Language/Translation.cs, Assets/Skycraft/Runtime/Language/NativeText.cs, Assets/Skycraft/Runtime/Language/LanguagePicker.cs, Assets/Skycraft/Runtime/Language/Strings.cs | SKY-L09-r01 | 971 منفرد مشترکہ لغوی کلیدیں؛ 48/48 lessons؛ French pack/runtime/Android glyph اور UI/save fallback مربوط؛ source coverage audit مکمل، duplicate registrations ختم |
-| L10 | زبان | de Deutsch | ادھورا | Assets/Skycraft/Runtime/Language/Packs/German.cs | SKY-L10-p11 | 800/969 جرمن لغوی کلیدیں شامل؛ باقی 169 کلیدیں، 48 تعلیمی lessons، runtime/Android integration اور UI coverage باقی |
+| L10 | زبان | de Deutsch | ادھورا | Assets/Skycraft/Runtime/Language/Packs/German.cs | SKY-L10-p12 | 971 مشترکہ لغوی کلیدیں مکمل؛ باقی 48 تعلیمی lessons، German runtime/Android integration اور مکمل UI coverage audit |
 | L11 | زبان | ru Русский | باقی | — | — | مکمل قطار |
 | L12 | زبان | ja 日本語 | باقی | — | — | مکمل قطار |
 | L13 | زبان | ko 한국어 | باقی | — | — | مکمل قطار |

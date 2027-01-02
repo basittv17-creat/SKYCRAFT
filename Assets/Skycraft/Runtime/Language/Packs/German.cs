@@ -16,6 +16,10 @@ namespace Skycraft
                 GermanWords560();
                 GermanWords640();
                 GermanWords720();
+                GermanWords800();
+                GermanWords880();
+                GermanWords960();
+                GermanWords1040();
             }
 
             void GermanWords0()
@@ -863,6 +867,194 @@ namespace Skycraft
                 words["Near the centre line"]="Nahe der Mittellinie";
                 words["From the leading to the trailing edge"]="Von der Vorderkante zur Hinterkante";
                 words["At the bottom"]="Unten";
+            }
+
+
+            void GermanWords800()
+            {
+                words["At the tail"]="Am Heck";
+                words["It widens"]="Es wird breiter";
+                words["Flat sheet"]="Flaches Blech";
+                words["Skin with a gap"]="Außenhaut mit Spalt";
+                words["Wheel rotation"]="Raddrehung";
+                words["North"]="Norden";
+                words["Model pivot"]="Drehpunkt des Modells";
+                words["Metal hub"]="Metallnabe";
+                words["Review the final frame."]="Überprüfe den letzten Rahmen.";
+                words["Rahim’s grant"]="Rahims Zuschuss";
+                words["Postal run"]="Postfahrt";
+                words["Order"]="Bestellung";
+                words["Group"]="Gruppe";
+                words["Activity"]="Aktivität";
+                words["Freight"]="Fracht";
+                words["Van trade-in"]="Transporter-Inzahlungnahme";
+                words["Van purchase"]="Transporterkauf";
+                words["Opening balance"]="Anfangsbestand";
+                words["Newer receipts"]="Neuere Belege";
+                words["Older receipts"]="Ältere Belege";
+                words["Legacy receipts and stamps"]="Alte Belege und Stempel";
+                words["Peak"]="Gipfel";
+                words["Kite"]="Drachen";
+                words["Clock"]="Uhr";
+                words["Bridge"]="Brücke";
+                words["Basket"]="Korb";
+                words["Flag"]="Flagge";
+                words["Arch"]="Bogen";
+                words["Buoy"]="Boje";
+                words["Beacon"]="Leuchtfeuer";
+                words["Receipts"]="Belege";
+                words["Trust"]="Vertrauen";
+                words["Three regions · Blue paint in the club studio"]="Drei Regionen · Blaue Farbe im Clubatelier";
+                words["Six regions · Commemorative scarf"]="Sechs Regionen · Gedenkschal";
+                words["Regional stickers"]="Regionsaufkleber";
+                words["Lifetime activity rewards"]="Belohnungen für alle bisherigen Aktivitäten";
+                words["Camera sensitivity"]="Kameraempfindlichkeit";
+                words["Hide direction arrow"]="Richtungspfeil ausblenden";
+                words["Choose an open path."]="Wähle einen freien Weg.";
+                words["Photograph the peak"]="Den Gipfel fotografieren";
+                words["Kite pattern"]="Drachenmuster";
+                words["Dock markings"]="Anlegemarkierungen";
+                words["Market search"]="Marktsuche";
+                words["Bridge reflection"]="Brückenspiegelung";
+                words["Basket delivery"]="Korblieferung";
+                words["Desert circuit"]="Wüstenkurs";
+                words["Star chart"]="Sternkarte";
+                words["Photograph the arch"]="Den Bogen fotografieren";
+                words["Buoy trail"]="Bojenroute";
+                words["Photograph the aurora"]="Das Polarlicht fotografieren";
+                words["Ice pairs"]="Eispaare";
+                words["Tasks"]="Aufgaben";
+                words["Bridge + roof + peak"]="Brücke + Dach + Gipfel";
+                words["Two cliffs + arch"]="Zwei Klippen + Bogen";
+                words["Lamp + northern lights at night"]="Lampe + Polarlicht bei Nacht";
+                words["Match both boat markings to the dock."]="Ordne beide Bootsmarkierungen dem Anleger zu.";
+                words["The star comes first."]="Der Stern kommt zuerst.";
+                words["Look for a wave in second place."]="Suche an zweiter Stelle nach einer Welle.";
+                words["Which sign is right of the first one?"]="Welches Zeichen befindet sich rechts vom ersten?";
+                words["Explore the market by sight."]="Erkunde den Markt mit den Augen.";
+                words["Gold bell"]="Goldene Glocke";
+                words["Blue roof"]="Blaues Dach";
+                words["Look here"]="Hier ansehen";
+                words["Look along the front of the stalls."]="Sieh entlang der Vorderseite der Marktstände.";
+                words[" · Blue plane"]=" · Blaues Flugzeug";
+                words[" · Club scarf"]=" · Vereinsschal";
+                words["Choose night"]="Nacht auswählen";
+                words["Free angle"]="Freier Winkel";
+                words["Auto frame"]="Automatischer Bildausschnitt";
+                words["Map → Night"]="Karte → Nacht";
+                words["Move back and rotate the camera"]="Geh zurück und drehe die Kamera.";
+                words["Match the ice to its reflection."]="Ordne das Eis seinem Spiegelbild zu.";
+                words["Count the peaks and compare their heights."]="Zähle die Gipfel und vergleiche ihre Höhen.";
+                words["Plan a course through three buoys."]="Plane einen Kurs durch drei Bojen.";
+                words["Board the boat"]="Boot besteigen";
+                words["Leave the ride to board a boat."]="Verlasse das Fahrgeschäft, um ein Boot zu besteigen.";
+                words["Check in"]="Einchecken";
+                words["Sail a little closer."]="Fahre ein Stück näher.";
+                words["Replace"]="Ersetzen";
+                words["Album"]="Album";
+            }
+
+            void GermanWords880()
+            {
+                words["Save"]="Speichern";
+                words["Rain"]="Regen";
+                words["Clear"]="Klar";
+                words["Companion"]="Begleiter";
+                words["Zara’s hint"]="Zaras Hinweis";
+                words["Match each rack card to its zone."]="Ordne jede Regal-Karte ihrem Bereich zu.";
+                words["Deliver a group of six to the rack for a clue."]="Liefere eine Gruppe von sechs zum Regal, um einen Hinweis zu erhalten.";
+                words["Look for a wing, three dots and a blue chest."]="Suche nach einem Flügel, drei Punkten und einer blauen Kiste.";
+                words["Pin a place on the map or take a club plane."]="Markiere einen Ort auf der Karte oder nimm ein Clubflugzeug.";
+                words["Pass three flags in either direction."]="Fliege in beliebiger Richtung an drei Flaggen vorbei.";
+                words["Three postal stamps"]="Drei Poststempel";
+                words["Last turn"]="Letzte Kurve";
+                words["Leave track"]="Strecke verlassen";
+                words["Turn the four stars to match the left chart."]="Drehe die vier Sterne so, dass sie dem linken Diagramm entsprechen.";
+                words["Compare the longest segment."]="Vergleiche das längste Segment.";
+                words["Inspect journal"]="Tagebuch untersuchen";
+                words["Virtual bench"]="Virtuelle Werkbank";
+                words["Cargo rack"]="Frachtregal";
+                words["Pick a clear spot nearby."]="Wähle in der Nähe eine freie Stelle.";
+                words["Lake"]="See";
+                words["Turn back"]="Umkehren";
+                words["Guided retry · hold steady"]="Geführter neuer Versuch · ruhig halten";
+                words["Missed the ring · turn back"]="Ring verfehlt · umkehren";
+                words["Team · Welcome back, Ayan!"]="Team · Willkommen zurück, Ayan!";
+                words["With Ustad Rahim"]="Mit Ustad Rahim";
+                words["Shape"]="Form";
+                words["Blue"]="Blau";
+                words["Paint"]="Farbe";
+                words["Stripe"]="Streifen";
+                words["Emblem"]="Emblem";
+                words["Camera"]="Kamera";
+                words["Match each kite to the tag on its string."]="Ordne jeden Drachen dem Anhänger an seiner Schnur zu.";
+                words["Couldn't open area"]="Bereich konnte nicht geöffnet werden";
+                words["Retry"]="Erneut versuchen";
+                words["Stay here"]="Hier bleiben";
+                words["Back to club"]="Zurück zum Club";
+                words["Mehr · Stall"]="Mehr · Marktstand";
+                words["Mehr · Café"]="Mehr · Café";
+                words["Find Mehr"]="Mehr finden";
+                words["Supplies and receipts"]="Vorräte und Belege";
+                words["Services · Mehr is at the café"]="Dienste · Mehr ist im Café";
+                words["The shuttle is free. Choose a place on your map."]="Der Shuttle ist kostenlos. Wähle einen Ort auf deiner Karte.";
+                words["Look for both the symbol and the dots on a receipt."]="Achte auf das Symbol und die Punkte auf dem Beleg.";
+                words["Watch the wheel. Where will it stop sooner?"]="Beobachte das Rad. Wo kommt es früher zum Stillstand?";
+                words["Find one useful property in each sample."]="Finde in jeder Probe eine nützliche Eigenschaft.";
+                words["Remember the kite sign."]="Merke dir das Drachensymbol.";
+                words["The journal has clues for us."]="Das Tagebuch enthält Hinweise für uns.";
+                words["Safe dock"]="Sicherer Anleger";
+                words["Return"]="Zurückkehren";
+                words["Hangar preparation"]="Hangarvorbereitung";
+                words["Start"]="Starten";
+                words["30s medal"]="30-Sekunden-Medaille";
+                words["Chase"]="Verfolgung";
+                words["Manual"]="Manuell";
+                words["Auto level"]="Automatischer Horizontausgleich";
+                words["Guide"]="Anleitung";
+                words["Checkpoint"]="Kontrollpunkt";
+                words["Fly"]="Fliegen";
+                words["Design"]="Entwurf";
+                words["Horizon"]="Horizont";
+                words["Glass floor"]="Glasboden";
+                words["Dock"]="Anleger";
+                words["Walk"]="Gehen";
+                words["Stop"]="Anhalten";
+                words["Go"]="Los";
+                words["Reset"]="Zurücksetzen";
+                words["Best"]="Bestleistung";
+                words["s"]="s";
+                words["Group complete"]="Gruppe abgeschlossen";
+                words["Repeat the action to try again."]="Wiederhole die Aktion, um es erneut zu versuchen.";
+                words["Trade in"]="In Zahlung geben";
+                words["Buy van"]="Transporter kaufen";
+                words["boxes"]="Kisten";
+                words["Rack before sale"]="Regal vor dem Verkauf";
+                words["Free shuttle"]="Kostenloser Shuttle";
+                words["Dispatch cargo"]="Fracht versenden";
+                words["min"]="Min.";
+                words["trips"]="Fahrten";
+                words["Complete the bridge reflected in the water."]="Vervollständige die im Wasser gespiegelte Brücke.";
+                words["Which way does the next reflected span go?"]="In welche Richtung verläuft der nächste gespiegelte Brückenabschnitt?";
+            }
+
+            void GermanWords960()
+            {
+                words["Water swaps up and down. Left stays left."]="Im Wasser werden oben und unten vertauscht. Links bleibt links.";
+                words["Deliver flowers and tea in just two stops."]="Liefere Blumen und Tee mit nur zwei Stopps.";
+                words["Farm · Take both baskets together."]="Bauernhof · Nimm beide Körbe zusammen.";
+                words["Flowers and tea · Deliver to the station."]="Blumen und Tee · Liefere sie zum Bahnhof.";
+                words["Unload both"]="Beides ausladen";
+                words["Flowers"]="Blumen";
+                words["Tea"]="Tee";
+                words["Flowers + tea"]="Blumen + Tee";
+                words["A second pickup would need a third stop."]="Eine zweite Abholung würde einen dritten Stopp erfordern.";
+            }
+
+            void GermanWords1040()
+            {
+                words["Free roam"]="Freies Spiel";
+                words["Story"]="Geschichte";
             }
 
         }
