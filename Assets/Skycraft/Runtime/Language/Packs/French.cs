@@ -90,6 +90,93 @@ namespace Skycraft
             }
 
 
+
+            void FrenchWords240()
+            {
+                words["★ Star message"]="★ Message étoile";
+                words["Language"]="Langue";
+                words["Map"]="Carte";
+                words["List"]="Liste";
+                words["Clear pin"]="Effacer le repère";
+                words["Tap map to pin"]="Touchez la carte pour placer un repère";
+                words["Swap controls"]="Inverser les commandes";
+                words["Tap to walk"]="Touchez le sol pour marcher";
+                words["Reduce motion"]="Réduire les animations";
+                words["This save needs a newer version."]="Cette sauvegarde nécessite une version plus récente.";
+                words["Unable to read this profile."]="Impossible de lire ce profil.";
+                words["Not enough storage. The change was not saved. Free some space and retry."]="Espace de stockage insuffisant. La modification n'a pas été enregistrée. Libérez de l'espace et réessayez.";
+                words["Could not save. Free some space and retry."]="Enregistrement impossible. Libérez de l'espace et réessayez.";
+                words["Karakoram"]="Karakoram";
+                words["Harbour"]="Port";
+                words["Green Valley"]="Vallée Verte";
+                words["Sun Dunes"]="Dunes du Soleil";
+                words["Coral Lagoon"]="Lagune de corail";
+                words["Northern Fjord"]="Fjord du Nord";
+                words["Ayaan"]="Ayaan";
+                words["Zara"]="Zara";
+                words["Ustad Rahim"]="Maître Rahim";
+                words["Mehr"]="Mehr";
+                words["Bilal"]="Bilal";
+                words["Dr Hina"]="Dre Hina";
+                words["Sameer"]="Sameer";
+                words["Bicycle"]="Vélo";
+                words["Buggy"]="Buggie";
+                words["Boat"]="Bateau";
+                words["Ferry"]="Ferry";
+                words["Van"]="Fourgon";
+                words["Train"]="Train";
+                words["Bus"]="Bus";
+                words["Pickup"]="Pick-up";
+                words["Shuttle"]="Navette";
+                words["Club plane"]="Avion du club";
+                words["Personal plane"]="Avion personnel";
+                words["Workshop"]="Atelier";
+                words["Cedar bridge"]="Pont des cèdres";
+                words["Village"]="Village";
+                words["Airfield"]="Aérodrome";
+                words["Science fair"]="Foire scientifique";
+                words["Desk"]="Bureau";
+                words["Bench"]="Établi";
+                words["Rack"]="Étagère";
+                words["Pier"]="Quai";
+                words["Warehouse"]="Entrepôt";
+                words["Market"]="Marché";
+                words["Farm"]="Ferme";
+                words["Station"]="Gare";
+                words["Mirror bridge"]="Pont miroir";
+                words["Observatory"]="Observatoire";
+                words["West track"]="Piste ouest";
+                words["South turn"]="Virage sud";
+                words["East track"]="Piste est";
+                words["Boathouse"]="Hangar à bateaux";
+                words["Rock arch"]="Arche rocheuse";
+                words["Jetty"]="Jetée";
+                words["Lighthouse"]="Phare";
+                words["Ice"]="Glace";
+                words["Fjord club"]="Club du fjord";
+                words["A–D · Workshop · Metal · Wind · Wheels"]="A–D · Atelier · Métal · Vent · Roues";
+                words["E–H · Museum · Circuits · Avionics · Cabin"]="E–H · Musée · Circuits · Avionique · Cabine";
+                words["Rail · Farm · Baskets"]="Train · Ferme · Paniers";
+                words["Buggy park · Stars"]="Parc de buggies · Étoiles";
+                words["Boat · Buoys · Reefs"]="Bateau · Bouées · Récifs";
+                words["Lighthouse · Ice · Aurora"]="Phare · Glace · Aurore";
+                words["Study"]="Étude";
+                words["Delivery"]="Livraison";
+                words["Vault of patterns"]="Coffre des motifs";
+                words["Morning"]="Matin";
+                words["Noon"]="Midi";
+                words["Sunset"]="Coucher du soleil";
+                words["Night"]="Nuit";
+                words["Battery saver"]="Économie de batterie";
+                words["Auto"]="Automatique";
+                words["Lite"]="Léger";
+                words["Low"]="Faible";
+                words["Balanced"]="Équilibré";
+                words["High"]="Élevé";
+                words["Free roam"]="Exploration libre";
+                words["Story"]="Histoire";
+            }
+
             void FrenchWords160()
             {
                 words["Learning Lab · Ailerons"]="Laboratoire pédagogique · Ailerons";
