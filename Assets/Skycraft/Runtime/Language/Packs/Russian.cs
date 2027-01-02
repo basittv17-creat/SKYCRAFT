@@ -11,6 +11,7 @@ namespace Skycraft
                 RussianWords160();
                 RussianWords240();
                 RussianWords320();
+                RussianWords400();
             }
 
             void RussianWords0()
@@ -434,6 +435,91 @@ namespace Skycraft
                 words["Check both shape and count."]="Проверь и форму, и количество.";
                 words["Next clue · North Metal Works"]="Следующая подсказка · Металлообрабатывающий завод «Север»";
                 words["Ayaan · Which route could carry two boxes together?"]="Аян · По какому маршруту можно перевезти две коробки вместе?";
+            }
+
+
+            void RussianWords400()
+            {
+                words["Compare four offers"]="Сравнить четыре предложения";
+                words["Mentor shuttle · Metal Works"]="Шаттл наставника · Металлообрабатывающий завод";
+                words["Zara · The blue chest appears inside the frame too."]="Зара · Синий ящик тоже виден внутри рамки.";
+                words["Deliver to rack"]="Доставить на стеллаж";
+                words["Match the body zone"]="Выбрать соответствующую зону фюзеляжа";
+                words["Hina · Frame or decoration?"]="Хина · Каркас или украшение?";
+                words["Whole aircraft"]="Весь самолёт";
+                words["Close view"]="Крупный план";
+                words["Before fitting"]="До установки";
+                words["After fitting"]="После установки";
+                words["Before"]="До";
+                words["After"]="После";
+                words["Part only"]="Только деталь";
+                words["View on aircraft"]="Показать на самолёте";
+                words["Received"]="Получено";
+                words["Fitted"]="Установлено";
+                words["Missing, received, fitted"]="Отсутствует, получено, установлено";
+                words["Rahim’s virtual inspection"]="Виртуальная проверка Рахима";
+                words["Review"]="Проверка";
+                words["Reviews"]="Проверки";
+                words["Recover the journal page"]="Восстановить страницу дневника";
+                words["Rahim’s virtual badge"]="Виртуальный значок Рахима";
+                words["Training field"]="Учебная площадка";
+                words["Correct the journal label ‘Wheels generate lift in flight.’ Which part should replace wheels?"]="Исправь запись в дневнике: «Колёса создают подъёмную силу в полёте». Какая деталь должна заменить колёса?";
+                words["Wheels"]="Колёса";
+                words["Wings"]="Крылья";
+                words["The body gives the aircraft its shape."]="Фюзеляж придаёт самолёту его форму.";
+                words["Wings create lift as air moves past."]="Крылья создают подъёмную силу, когда воздух обтекает их.";
+                words["The tail and moving surfaces help balance and steer."]="Хвостовое оперение и подвижные поверхности помогают сохранять равновесие и управлять самолётом.";
+                words["Landing gear supports the plane on the ground."]="Шасси поддерживает самолёт на земле.";
+                words["The engine and propeller move the plane forward."]="Двигатель и воздушный винт движут самолёт вперёд.";
+                words["Energy systems store and supply energy."]="Энергетические системы накапливают и подают энергию.";
+                words["Pilots read instruments and use controls here."]="Здесь пилоты считывают показания приборов и используют органы управления.";
+                words["The cabin group includes seats, windows and accessories."]="К оборудованию кабины относятся сиденья, окна и принадлежности.";
+                words["Match the gold symbol above the plane or choose a zone by name."]="Сопоставь золотой символ над самолётом или выбери зону по названию.";
+                words["Back to journal"]="Вернуться к дневнику";
+                words["Back to inspection"]="Вернуться к проверке";
+                words["Journal"]="Дневник";
+                words["Knowledge journal and glossary"]="Учебный дневник и словарь";
+                words["Virtual inspection"]="Виртуальная проверка";
+                words["Resume free"]="Продолжить свободный режим";
+                words["Job board"]="Доска заданий";
+                words["First flight album"]="Альбом первого полёта";
+                words["First flight badge"]="Значок первого полёта";
+                words["Skip to results"]="Перейти к результатам";
+                words["Team · Welcome back, Ayaan!"]="Команда · С возвращением, Аян!";
+                words["Slide to compare the old photograph with today's valley."]="Передвигай ползунок, чтобы сравнить старую фотографию с сегодняшней долиной.";
+                words["Ayaan · There’s still room on this page!"]="Аян · На этой странице ещё есть место!";
+                words["Turn the page"]="Перевернуть страницу";
+                words["Zara · Shall we fly to this island next?"]="Зара · Полетим к этому острову следующим?";
+                words["Results"]="Результаты";
+                words["Karakoram Flight Club · Team"]="Лётный клуб Каракорума · Команда";
+                words["Pilot"]="Пилот";
+                words["Maps"]="Карты";
+                words["Mentoring"]="Наставничество";
+                words["Science"]="Наука";
+                words["Journal rescue"]="Восстановление дневника";
+                words["Lessons"]="Уроки";
+                words["First flight"]="Первый полёт";
+                words["30s flight medal"]="Медаль за 30-секундный полёт";
+                words["Replay course"]="Повторить маршрут";
+                words["Free flight in my plane"]="Свободный полёт на моём самолёте";
+                words["Free world"]="Свободный мир";
+                words["Credits"]="Авторы";
+                words["Replay album"]="Повторно открыть альбом";
+                words["Journey"]="Путешествие";
+                words["No hint recorded."]="Подсказка не записана.";
+                words["Last lesson with a hint"]="Последний урок с подсказкой";
+                words["The missing page"]="Пропавшая страница";
+                words["Inspect the journal on the desk."]="Осмотри дневник на столе.";
+                words["Propeller"]="Воздушный винт";
+                words["Which helps create lift?"]="Что помогает создавать подъёмную силу?";
+                words["Which pushes air backwards?"]="Что отбрасывает воздух назад?";
+                words["Which supports weight on the ground?"]="Что поддерживает вес на земле?";
+                words["Zara: A page is missing. Three symbols remain."]="Зара: Одна страница пропала. Осталось три символа.";
+                words["Hint"]="Подсказка";
+                words["Back to summary"]="Вернуться к сводке";
+                words["Index"]="Указатель";
+                words["Parts"]="Детали";
+                words["Glossary"]="Словарь";
             }
 
         }
