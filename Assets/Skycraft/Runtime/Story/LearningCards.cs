@@ -64,6 +64,11 @@ namespace Skycraft
                 "One band near the body and two near the tip","Two near the body and one near the tip",
                 "Reflection keeps each band the same distance from the centre. Both carriers have a pair at the outer tip.",
                 "Imagine folding a paper plane down the middle so the two tips touch."),
+            ["B03"]=new LessonCard("Zara · Aero Factory",true,
+                "Which part is the arrow pointing to, and what does it do?",
+                "Spar · carries loads along the wing","Rib · shapes the wing from front to back",
+                "The spar runs along the span and resists bending. The shorter ribs give the wing its cross-sectional shape.",
+                "Think of the long beam supporting a shelf full of books."),
             ["D01"]=new LessonCard("Gear Works",true,
                 "Bilal lowers the model onto two pads. Which symbol carries its weight?",
                 "↓  ╱ ╲  ━   Ground support","→  ≋   Air thrust",
@@ -200,6 +205,11 @@ namespace Skycraft
                 OpeningTile(0,Art.Paint.Gold,96);
             }
             else if(id=="B01" || id=="B02") Readout(Properties[g,StoreSample(id)],s);
+            else if(id=="B03")
+            {
+                Readout(Properties[g,StoreSample(id)],s);
+                DrawWorkshop(id,g,.5f);
+            }
             else Readout(Demonstrations[g],s);
             CardQuiz(id,card,s,id);
         }
@@ -309,6 +319,12 @@ namespace Skycraft
                     if(option==2) answer=Say("دونوں جگہ ایک ایک پٹی","Single bands at both ends");
                     if(option==3) answer=Say("دونوں جگہ دو دو پٹیاں","Pairs at both ends");
                     CarrierMirror(option,1,114);
+                    chosen=ActionButton(answer,s);
+                }
+                else if(id=="B03")
+                {
+                    if(option==2) answer=Say("بیرونی تہہ جو پر کو ڈھانپتی ہے","Skin · covers the wing");
+                    if(option==3) answer=Say("ترچھا سہارا جو پر کو جسم سے ملاتا ہے","Strut · braces the wing against the body");
                     chosen=ActionButton(answer,s);
                 }
                 else chosen=ActionButton(answer,s);

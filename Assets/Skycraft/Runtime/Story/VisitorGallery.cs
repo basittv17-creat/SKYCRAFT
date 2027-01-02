@@ -29,6 +29,9 @@ namespace Skycraft
             _=>site==7?CabinSite(id):VisitorTitle(site)
         };
 
+        string SparObservation()=>Say("تیر کے ساتھ لمبے سنہری سہارے کو دیکھیں۔ یہ کئی چھوٹی پسلیوں کے پار جاتا ہے۔",
+            "Follow the arrow along the gold beam. It passes several short ribs across the wing.");
+
         string RightCarrierObservation()=>Say("درمیانی لکیر کے دونوں طرف پٹیوں کا فاصلہ دیکھیں۔ دائیں پر بائیں پر کا عکس ہے۔",
             "Compare the bands on either side of the centre line. The right carrier mirrors the left.");
 
@@ -201,6 +204,7 @@ namespace Skycraft
             }
             Readout(part=="A02" ? BulkheadObservation() : part=="A01" ? Say("سفید وزن کو دیکھیں۔ نیلی پٹی ہٹنے پر بھی سنہری ڈھانچہ اسے سہارا دیتا ہے۔",
                 "Watch the white weight. The gold frame supports it even when the blue trim slides away.") : site switch {
+                1 when part=="B03"=>SparObservation(),
                 1 when part=="B02"=>RightCarrierObservation(),
                 1 when part=="B01"=>LeftCarrierObservation(),
                 0 when part=="A06"=>OpeningObservation(),
@@ -228,6 +232,7 @@ namespace Skycraft
                 0 when part=="A06"=>Say("سنہری فریم کس کے گرد لگا؟","Which opening did the gold frame surround?"),
                 1 when part=="B01"=>Say("جہاز گھومنے کے بعد نشان پائلٹ کی کس طرف ہے؟","After the turn, which side of the pilot has the stripe?"),
                 1 when part=="B02"=>Say("دونوں پروں پر دو پٹیاں کہاں ہیں؟","Where are the paired bands on both wings?"),
+                1 when part=="B03"=>Say("تیر نے کس کا راستہ دکھایا؟","Which path did the arrow trace?"),
                 7=>CabinQuestion(part),
                 0=>Say("کون سی شکل سنہری لکیر سے ملتی ہے؟","Which outline matches the gold guide?"),
                 1=>Say("کون سی تہہ سانچے سے ملتی ہے؟","Which skin follows the form?"),
@@ -245,6 +250,7 @@ namespace Skycraft
                 0 when part=="A06"=>Say("دروازہ","Door"),
                 1 when part=="B01"=>Say("بائیں","Left"),
                 1 when part=="B02"=>Say("بیرونی سروں پر","Near the tips"),
+                1 when part=="B03"=>Say("پر کی جڑ سے سرے تک","From wing root toward the tip"),
                 7=>CabinChoice(part,true),
                 0=>Say("مڑی ہوئی شیٹ","Folded sheet"),1=>Say("ہموار خم","Smooth curve"),
                 4=>Say("حرارت","Heat"),5=>Number(4),6=>Say("مشرق","East"),
@@ -257,6 +263,7 @@ namespace Skycraft
                 0 when part=="A06"=>Say("کھڑکی","Window"),
                 1 when part=="B01"=>Say("دائیں","Right"),
                 1 when part=="B02"=>Say("درمیانی لکیر کے پاس","Near the centre line"),
+                1 when part=="B03"=>Say("اگلے کنارے سے پچھلے کنارے تک","From the leading to the trailing edge"),
                 7=>CabinChoice(part,false),
                 0=>Say("سیدھی شیٹ","Flat sheet"),1=>Say("خلا والی تہہ","Skin with a gap"),
                 4=>Say("پہیے کی گردش","Wheel rotation"),5=>Number(3),6=>Say("شمال","North"),
@@ -336,6 +343,23 @@ namespace Skycraft
             Vector2 P(float x,float y)=>r.center+new Vector2(x,y)*scale;
             void Line(float x,float y,float u,float v,Paint ink,float width=.18f)=>
                 MapInk.Line(P(x,y),P(u,v),Mathf.Max(1,width*scale),ink);
+            if(part=="B03")
+            {
+                Line(-9,-3.6f,-9,3.6f,Paint.Cream,.8f);
+                for(int n=0;n<=6;n++)
+                {
+                    float x=-8+2.75f*n;
+                    float half=3-.22f*n;
+                    Line(x,-half,x,half,Paint.Sky,.32f);
+                }
+                Line(-9,1,8.5f,1,Paint.Sea,.43f);
+                Line(-9,-1,8.5f,-1,Paint.Gold,.64f);
+                float cursor=Mathf.SmoothStep(-8.5f,8.5f,t);
+                Line(cursor,-4,cursor,-1.55f,Paint.Snow,.26f);
+                for(int side=-1;side<=1;side+=2)
+                    Line(cursor,-1.55f,cursor+side*.72f,-2.45f,Paint.Snow,.26f);
+                return;
+            }
             if(part=="A06")
             {
                 TraceOpening(P(0,0),1.8f*scale,3.6f*scale,Paint.Snow,.56f*scale);
