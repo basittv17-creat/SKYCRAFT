@@ -9,6 +9,7 @@ namespace Skycraft
                 RussianWords0();
                 RussianWords80();
                 RussianWords160();
+                RussianWords240();
             }
 
             void RussianWords0()
@@ -262,6 +263,91 @@ namespace Skycraft
                 words["□ Clear pane"]="□ Прозрачное стекло";
                 words["◇ Hardware and finishing packet"]="◇ Комплект крепежа и отделки";
                 words["○ Wheel crate"]="○ Ящик для колеса";
+            }
+
+
+            void RussianWords240()
+            {
+                words["★ Star message"]="★ Сообщение-звезда";
+                words["Language"]="Язык";
+                words["Map"]="Карта";
+                words["List"]="Список";
+                words["Clear pin"]="Убрать метку";
+                words["Tap map to pin"]="Коснись карты, чтобы поставить метку";
+                words["Swap controls"]="Поменять управление местами";
+                words["Tap to walk"]="Коснись, чтобы идти";
+                words["Reduce motion"]="Уменьшить движение";
+                words["This save needs a newer version."]="Для этого сохранения нужна более новая версия.";
+                words["Unable to read this profile."]="Не удалось прочитать этот профиль.";
+                words["Not enough storage. The change was not saved. Free some space and retry."]="Недостаточно места. Изменение не сохранено. Освободи место на устройстве и попробуй снова.";
+                words["Could not save. Free some space and retry."]="Не удалось сохранить. Освободи место и попробуй снова.";
+                words["Karakoram"]="Каракорум";
+                words["Harbour"]="Гавань";
+                words["Green Valley"]="Зелёная долина";
+                words["Sun Dunes"]="Солнечные дюны";
+                words["Coral Lagoon"]="Коралловая лагуна";
+                words["Northern Fjord"]="Северный фьорд";
+                words["Ayaan"]="Аян";
+                words["Zara"]="Зара";
+                words["Ustad Rahim"]="Устад Рахим";
+                words["Mehr"]="Мехр";
+                words["Bilal"]="Билал";
+                words["Dr Hina"]="Доктор Хина";
+                words["Sameer"]="Самир";
+                words["Bicycle"]="Велосипед";
+                words["Buggy"]="Багги";
+                words["Boat"]="Лодка";
+                words["Ferry"]="Паром";
+                words["Van"]="Фургон";
+                words["Train"]="Поезд";
+                words["Bus"]="Автобус";
+                words["Pickup"]="Пикап";
+                words["Shuttle"]="Шаттл";
+                words["Club plane"]="Самолёт клуба";
+                words["Personal plane"]="Личный самолёт";
+                words["Workshop"]="Мастерская";
+                words["Cedar bridge"]="Кедровый мост";
+                words["Village"]="Деревня";
+                words["Airfield"]="Аэродром";
+                words["Science fair"]="Научная ярмарка";
+                words["Desk"]="Письменный стол";
+                words["Bench"]="Верстак";
+                words["Rack"]="Стеллаж";
+                words["Pier"]="Пирс";
+                words["Warehouse"]="Склад";
+                words["Market"]="Рынок";
+                words["Farm"]="Ферма";
+                words["Station"]="Станция";
+                words["Mirror bridge"]="Зеркальный мост";
+                words["Observatory"]="Обсерватория";
+                words["West track"]="Западная тропа";
+                words["South turn"]="Южный поворот";
+                words["East track"]="Восточная тропа";
+                words["Boathouse"]="Лодочный сарай";
+                words["Rock arch"]="Каменная арка";
+                words["Jetty"]="Причал";
+                words["Lighthouse"]="Маяк";
+                words["Ice"]="Лёд";
+                words["Fjord club"]="Фьорд-клуб";
+                words["A–D · Workshop · Metal · Wind · Wheels"]="A–D · Мастерская · Металл · Ветер · Колёса";
+                words["E–H · Museum · Circuits · Avionics · Cabin"]="E–H · Музей · Цепи · Авионика · Кабина";
+                words["Rail · Farm · Baskets"]="Железная дорога · Ферма · Корзины";
+                words["Buggy park · Stars"]="Парк багги · Звёзды";
+                words["Boat · Buoys · Reefs"]="Лодка · Буи · Рифы";
+                words["Lighthouse · Ice · Aurora"]="Маяк · Лёд · Полярное сияние";
+                words["Study"]="Учёба";
+                words["Delivery"]="Доставка";
+                words["Vault of patterns"]="Хранилище узоров";
+                words["Morning"]="Утро";
+                words["Noon"]="Полдень";
+                words["Sunset"]="Закат";
+                words["Night"]="Ночь";
+                words["Battery saver"]="Экономия заряда";
+                words["Auto"]="Авто";
+                words["Lite"]="Облегчённый";
+                words["Low"]="Низкий";
+                words["Balanced"]="Сбалансированный";
+                words["High"]="Высокий";
             }
 
         }
