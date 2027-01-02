@@ -586,9 +586,24 @@ namespace Skycraft
                     break;
                 }
                 case "E05":
-                    Frame(0,0,2,1.5f);
-                    for(int i=-4;i<=4;i++) Beam(i*.21f,0,0,.1f,1.35f,.43f);
+                {
+                    Frame(0,0,1.66f,1.34f);
+                    for(int i=-4;i<=4;i+=lightCase?2:1)
+                        Bar(root,Paint.Cream,i*.18f,0,0,.083f,1.3f,.41f);
+                    for(int i=-1;i<=1;i+=2) Bar(root,Paint.Sea,0,.66f*i,0,1.91f,.146f,.45f);
+                    if(!wasFitted)
+                    {
+                        movingPart=DisplayNode(root,"Heat leaving both sides",Vector3.zero);
+                        for(int i=-1;i<=1;i+=2)
+                        {
+                            Bar(movingPart,Paint.Copper,i*.93f,0,-.26f,.34f,.071f,.071f);
+                            for(int j=-1;j<=1;j+=2)
+                                Bar(movingPart,Paint.Copper,i*1.03f,.068f*j,-.26f,.19f,.064f,.073f,-i*j*44);
+                        }
+                        Ellipsoid(root,Paint.Slate,0,-.79f,0,.93f,.019f,.32f);
+                    }
                     break;
+                }
                 case "E06":
                     for(int i=-1;i<=1;i+=2)
                     {

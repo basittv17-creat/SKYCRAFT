@@ -13,7 +13,7 @@
 
 ## کوڈنگ کا حتمی طریقۂ کار • 2.2
 
-**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 96/144 یعنی 66.67% • آخری P-E04 • اگلا P-E05 • [رجسٹر](#ledger)
+**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 97/144 یعنی 67.36% • آخری P-E05 • اگلا P-E06 • [رجسٹر](#ledger)
 
 ### ہر نشست کا اصول
 
@@ -793,7 +793,7 @@ flowchart LR
 
 ## مرکزی رجسٹر • main
 
-**مکمل 96 | ادھورے 0 | باقی 48 | کل نامکمل 48 | اگلا P-E05**
+**مکمل 97 | ادھورے 0 | باقی 47 | کل نامکمل 47 | اگلا P-E06**
 
 ہر قطار کا درجہ باقی، ادھورا یا مکمل ہوگا۔ مکمل کام کے ثبوت کے لیے اصل سورس کا راستہ اور main کی منفرد کمیٹ کلید لازم ہیں۔
 
@@ -907,7 +907,7 @@ flowchart LR
 | P-E02 | پرزہ | Propeller unit • E02 | مکمل | Assets/Skycraft/Runtime/Story/LearningCards.cs, Assets/Skycraft/Runtime/Story/ModelView.cs, Assets/Skycraft/Runtime/Story/PartGallery.cs, Assets/Skycraft/Runtime/Story/DisplayCase.cs, Assets/Skycraft/Runtime/Story/PowerLessons.cs | SKY-P-E02-r01 | — |
 | P-E03 | پرزہ | Engine mount module • E03 | مکمل | Assets/Skycraft/Runtime/Story/LearningCards.cs, Assets/Skycraft/Runtime/Story/ModelView.cs, Assets/Skycraft/Runtime/Story/PartGallery.cs, Assets/Skycraft/Runtime/Story/DisplayCase.cs, Assets/Skycraft/Runtime/Story/PowerLessons.cs | SKY-P-E03-r01 | — |
 | P-E04 | پرزہ | Cowling module • E04 | مکمل | Assets/Skycraft/Runtime/Story/LearningCards.cs, Assets/Skycraft/Runtime/Story/ModelView.cs, Assets/Skycraft/Runtime/Story/PartGallery.cs, Assets/Skycraft/Runtime/Story/DisplayCase.cs, Assets/Skycraft/Runtime/Story/PowerLessons.cs | SKY-P-E04-r01 | — |
-| P-E05 | پرزہ | Cooling module • E05 | باقی | — | — | مکمل قطار |
+| P-E05 | پرزہ | Cooling module • E05 | مکمل | Assets/Skycraft/Runtime/Story/LearningCards.cs, Assets/Skycraft/Runtime/Story/ModelView.cs, Assets/Skycraft/Runtime/Story/PartGallery.cs, Assets/Skycraft/Runtime/Story/DisplayCase.cs, Assets/Skycraft/Runtime/Story/PowerLessons.cs | SKY-P-E05-r01 | — |
 | P-E06 | پرزہ | Intake/exhaust educational module • E06 | باقی | — | — | مکمل قطار |
 | P-F01 | پرزہ | Fuel tank set • F01 | باقی | — | — | مکمل قطار |
 | P-F02 | پرزہ | Fuel delivery module • F02 | باقی | — | — | مکمل قطار |
@@ -1019,3 +1019,4 @@ flowchart LR
 - P-E02 · `SKY-P-E02-r01` · Propeller unit • E02 · 94/144 (65.28%) · نامکمل 50 · اگلا P-E03 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
 - P-E03 · `SKY-P-E03-r01` · Engine mount module • E03 · 95/144 (65.97%) · نامکمل 49 · اگلا P-E04 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
 - P-E04 · `SKY-P-E04-r01` · Cowling module • E04 · 96/144 (66.67%) · نامکمل 48 · اگلا P-E05 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
+- P-E05 · `SKY-P-E05-r01` · Cooling module • E05 · 97/144 (67.36%) · نامکمل 47 · اگلا P-E06 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔

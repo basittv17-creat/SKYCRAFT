@@ -80,6 +80,24 @@ namespace Skycraft
                     if(choice<0) Arrow(9,0,6.45f,0);
                 }
             }
+
+            public void Cooling()
+            {
+                Stroke(0,-4,0,4,Paint.Slate);
+                for(int panel=0;panel<2;panel++)
+                {
+                    float x=panel==0?-5:5;
+                    float f=choice<0?t*(panel==0?1:.47f):.8f;
+                    bool inward=choice==1 || choice==panel+2;
+                    Box(x,0,3,5,Paint.Sky);
+                    Stroke(x,1.48f,x,-1.36f+2*f,Paint.Copper,1.14f);
+                    for(int i=-1;i<=1;i+=2)
+                    {
+                        float a=x+i*1.86f,b=x+i*(3.19f+1.05f*f);
+                        Arrow(inward?b:a,0,inward?a:b,0,Paint.Copper);
+                    }
+                }
+            }
         }
     }
 }

@@ -186,6 +186,12 @@ namespace Skycraft
                 "The cowling forms the curved outside of the engine area. A small cap covers only the centre and the frame supports the model.",
                 "Look for the continuous curved edge around the whole model, like the shell of a lunch box.",
                 "Square support frame","Flat wing panel",board=>board.Cover(),true),
+            ["E05"]=new LessonCard("Training Lab · Cooling",true,
+                "Compare the warm samples in both panels. Where do the copper heat arrows point?",
+                "Out from both samples","Into both samples",
+                "Both warm objects transfer heat to cooler surroundings. The heat leaves the objects at different rates. It does not disappear.",
+                "Imagine two warm cups cooling on a table. Start at each copper centre and follow the arrowheads.",
+                "Out only on the left","Out only on the right",board=>board.Cooling(),true),
         };
 
         static readonly string[,] Materials={
