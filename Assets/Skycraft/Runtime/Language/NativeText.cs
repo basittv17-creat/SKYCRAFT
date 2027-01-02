@@ -25,6 +25,7 @@ namespace Skycraft
                 "ar"=>"أإآؤئيةى٠١٢٣٤٥٦٧٨٩",
                 "fa"=>"پچژگکی۰۱۲۳۴۵۶۷۸۹",
                 "bn"=>"অআইঈউঊঋএঐওঔকখগঘঙচছজঝটঠডঢণতথদধনপফবভমযরলশষসহ০১২৩৪৫৬৭৮৯",
+                "zh-Hans"=>"飞行员机翼控制舱导航仪表零件制造装配记录路线图",
                 _=>""
             });
             try { supported=TextEngine.CallStatic<bool>("readable",code,sample); }

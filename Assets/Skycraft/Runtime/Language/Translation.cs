@@ -18,6 +18,7 @@ namespace Skycraft
                 "ar"=>new Translation(pack=>pack.Arabic()),
                 "hi"=>new Translation(pack=>pack.Hindi()),
                 "bn"=>new Translation(pack=>pack.Bengali()),
+                "zh-Hans"=>new Translation(pack=>pack.Chinese()),
                 _=>null
             };
             translationCode=code;
