@@ -33,6 +33,7 @@ namespace Skycraft
                 "ja"=>"あいうえおアイウエオ飛行機操縦翼日誌方向部品",
                 "ko"=>"가나다라마바사아자차카타파하비행기날개조종학습",
                 "id"=>"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz",
+                "tr"=>"ÇĞİÖŞÜçğıöşüâîû",
                 "zh-Hans"=>"飞行员机翼控制舱导航仪表零件制造装配记录路线图",
                 _=>""
             });

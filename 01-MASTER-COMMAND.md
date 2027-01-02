@@ -13,7 +13,7 @@
 
 ## کوڈنگ کا حتمی طریقۂ کار • 2.2
 
-**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 138/144 یعنی 95.83% • آخری L14 • اگلا L15 • [رجسٹر](#ledger)
+**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 139/144 یعنی 96.53% • آخری L15 • اگلا L16 • [رجسٹر](#ledger)
 
 ### ہر نشست کا اصول
 
@@ -793,7 +793,7 @@ flowchart LR
 
 ## مرکزی رجسٹر • main
 
-**مکمل 138 | ادھورے 0 | باقی 6 | کل نامکمل 6 | اگلا L15**
+**مکمل 139 | ادھورے 0 | باقی 5 | کل نامکمل 5 | اگلا L16**
 
 ہر قطار کا درجہ باقی، ادھورا یا مکمل ہوگا۔ مکمل کام کے ثبوت کے لیے اصل سورس کا راستہ اور main کی منفرد کمیٹ کلید لازم ہیں۔
 
@@ -941,7 +941,7 @@ flowchart LR
 | L12 | زبان | ja 日本語 | مکمل | Assets/Skycraft/Runtime/Language/Translation.cs, Assets/Skycraft/Runtime/Language/NativeText.cs, Assets/Skycraft/Runtime/Language/Packs/Japanese.cs | SKY-L12-r01 | — |
 | L13 | زبان | ko 한국어 | مکمل | Assets/Skycraft/Runtime/Language/Translation.cs, Assets/Skycraft/Runtime/Language/NativeText.cs, Assets/Skycraft/Runtime/Language/Packs/Korean.cs | SKY-L13-r01 | — |
 | L14 | زبان | id Bahasa Indonesia | مکمل | Assets/Skycraft/Runtime/Language/Translation.cs, Assets/Skycraft/Runtime/Language/NativeText.cs, Assets/Skycraft/Runtime/Language/Packs/Indonesian.cs | SKY-L14-r01 | — |
-| L15 | زبان | tr Türkçe | باقی | — | — | مکمل قطار |
+| L15 | زبان | tr Türkçe | مکمل | Assets/Skycraft/Runtime/Language/Translation.cs, Assets/Skycraft/Runtime/Language/NativeText.cs, Assets/Skycraft/Runtime/Language/Packs/Turkish.cs | SKY-L15-r01 | — |
 | L16 | زبان | fa فارسی | باقی | — | — | مکمل قطار |
 
 ### سورس کی تبدیلیاں • فائلیں متعلقہ قطار میں درج ہیں
@@ -1071,3 +1071,4 @@ flowchart LR
 - L12 · `SKY-L12-r01` · جاپانی مینو، مکالمے، نقشے، سرگرمیاں، کنٹرول، پیغامات، ڈائری اور 48 پرزوں کے اسباق · 136/144 (94.44%) · نامکمل 8 · اگلا L13 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
 - L13 · `SKY-L13-r01` · کوریائی مینو، مکالمے، نقشے، سرگرمیاں، کنٹرول، پیغامات، ڈائری اور 48 پرزوں کے اسباق · 137/144 (95.14%) · نامکمل 7 · اگلا L14 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
 - L14 · `SKY-L14-r01` · انڈونیشیائی مینو، مکالمے، نقشے، سرگرمیاں، کنٹرول، پیغامات، ڈائری اور 48 پرزوں کے اسباق · 138/144 (95.83%) · نامکمل 6 · اگلا L15 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
+- L15 · `SKY-L15-r01` · ترکی مینو، مکالمے، نقشے، سرگرمیاں، کنٹرول، پیغامات، ڈائری اور 48 پرزوں کے اسباق · 139/144 (96.53%) · نامکمل 5 · اگلا L16 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
