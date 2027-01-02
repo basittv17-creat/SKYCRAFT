@@ -812,8 +812,19 @@ namespace Skycraft
                     break;
                 }
                 case "H01":
-                    for(int i=-1;i<=1;i+=2) { Frame(i*.58f,0,1.09f,1.37f); Line3(i*.38f,-.36f,0,i*.72f,.36f,0); }
+                {
+                    movingPart=DisplayNode(root,"Glazing reflections",Vector3.zero);
+                    for(int i=-1;i<=1;i+=2)
+                    {
+                        Frame(i*.574f,0,1.097f,1.38f);
+                        Bar(root,Paint.Sea,.571f*i,-.65f,0,1.08f,.095f,.17f);
+                        Bar(movingPart,Paint.Snow,i*.56f,0,-.073f,.034f,.89f,.043f,-24);
+                        if(!lightCase) Bar(movingPart,Paint.Sky,i*.56f+.16f,.17f,-.073f,.028f,.47f,.038f,-24);
+                    }
+                    Bar(root,Paint.Gold,0,0,0,.076f,1.48f,.15f);
+                    if(!wasFitted) Ellipsoid(root,Paint.Slate,0,-.81f,0,1.14f,.02f,.28f);
                     break;
+                }
                 case "H02":
                     Beam(0,-.38f,0,1.34f,.28f,1.25f); Beam(0,.36f,.52f,1.34f,1.46f,.25f);
                     for(int i=-1;i<=1;i+=2) Beam(i*.48f,-.76f,0,.16f,.57f,.74f);

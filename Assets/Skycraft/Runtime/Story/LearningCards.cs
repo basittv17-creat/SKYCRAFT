@@ -278,6 +278,12 @@ namespace Skycraft
                 "On a north-up map, east is to the right. The radio carries a message and the navigation display shows its direction.",
                 "Follow the gold arrow as it turns a quarter turn clockwise from the marker at the top.",
                 "Up · north","Down · south",board=>board.DirectionMessage(),true),
+            ["H01"]=new LessonCard("Mehr · Glass & Polymer Lab",false,
+                "Which sample gives an unobstructed view of the entire snowy peak through the windshield?",
+                "Transparent glazing","Opaque cover",
+                "Light passes through clear glazing, so both mountain slopes and the summit remain visible. A shiny reflection alone cannot show the scene behind a surface.",
+                "Find the white cap and follow both slopes all the way down to the base.",
+                "Half-covered pane","Reflective screen",board=>board.View(),true),
         };
 
         static readonly string[,] Materials={

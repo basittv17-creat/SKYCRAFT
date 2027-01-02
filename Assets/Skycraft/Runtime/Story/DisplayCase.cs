@@ -201,6 +201,7 @@ namespace Skycraft
                 if(id=="G04") { modelTurn=wasFitted?-142:19; elevation=wasFitted?37:12; }
                 if(id=="G05") { modelTurn=wasFitted?163:12; elevation=wasFitted?26:8; }
                 if(id=="G06") { modelTurn=wasFitted?158:17; elevation=wasFitted?27:11; }
+                if(id=="H01") { modelTurn=wasFitted?25:14; elevation=wasFitted?26:6; }
                 if(id=="A06") modelTurn=wasFitted?70:24;
                 caseZoom=false;
                 var set=studySet=DisplayNode(turntable,"Study",Vector3.zero);
@@ -270,7 +271,7 @@ namespace Skycraft
 
         void Trainer(Transform t)
         {
-            bool cockpit=displayId[0]=='G';
+            bool cockpit=displayId[0]=='G' || displayId=="H01";
             if(cockpit || displayId=="A05")
             {
                 // Keep the cabin open in both previews so the deck is visible.
@@ -282,6 +283,7 @@ namespace Skycraft
             else Ellipsoid(t,Paint.Cream,0,0,0,.26f,.28f,1.2f);
             if(cockpit)
             {
+                if(displayId=="H01") Bar(t,Paint.Cream,0,.047f,-.555f,.47f,.147f,.287f);
                 Bar(t,Paint.Slate,0,-.171f,0,.42f,.052f,1.21f);
                 for(int side=-1;side<=1;side+=2)
                     Ellipsoid(t,Paint.Sky,.86f*side,.36f,-.15f,.58f,.055f,.34f);

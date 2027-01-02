@@ -40,7 +40,7 @@ namespace Skycraft
             _=>correct?Say("ہیرا • چھوٹے لوازمات","Diamond · small supplies"):Say("مثلث • بڑی اشیا","Triangle · large items")
         };
 
-        void DrawCabin(string part,float t,Vector2 origin,float scale)
+        static void DrawCabin(string part,float t,Vector2 origin,float scale)
         {
             Vector2 P(float x,float y)=>origin+new Vector2(x,y)*scale;
             void Line(float x,float y,float u,float v,Paint ink,float width=.2f)=>
