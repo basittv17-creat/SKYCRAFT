@@ -413,9 +413,23 @@ namespace Skycraft
                     break;
                 }
                 case "D02":
-                    Beam(0,.46f,0,.22f,1.15f,.24f);
-                    for(int i=-1;i<=1;i+=2) Beam(0,-.2f,i*.26f,.15f,.9f,.09f);
-                    Hub(0,-.65f,.44f); break;
+                {
+                    Bar(root,Paint.Cream,0,.6f,0,.22f,.92f,.24f);
+                    Bar(root,Paint.Gold,0,.23f,0,.34f,.23f,.34f);
+                    movingPart=DisplayNode(root,"Steerable nose fork",Vector3.zero);
+                    Bar(movingPart,Paint.Sea,0,.085f,0,.62f,.18f,.2f);
+                    for(int side=-1;side<=1;side+=2)
+                    {
+                        Bar(movingPart,Paint.Sky,side*.25f,-.26f,0,.12f,.78f,.14f);
+                        if(!lightCase) Bar(movingPart,Paint.Snow,side*.25f,-.33f,0,.15f,.1f,.16f);
+                    }
+                    var axle=DisplayNode(movingPart,"Single roller",new Vector3(0,-.63f,0));
+                    axle.localRotation=Quaternion.Euler(0,90,0);
+                    Disc(axle,Paint.Slate,0,0,0,.44f,.36f);
+                    Disc(axle,Paint.Gold,0,0,0,.12f,.7f);
+                    if(!wasFitted) Ellipsoid(root,Paint.Slate,0,-1.09f,0,.45f,.02f,.57f);
+                    break;
+                }
                 case "D03":
                     Beam(0,0,0,1.55f,.15f,.14f);
                     Hub(-.76f,0,.57f); Hub(.76f,0,.57f); break;

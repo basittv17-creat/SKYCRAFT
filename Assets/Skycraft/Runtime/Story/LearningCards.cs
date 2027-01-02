@@ -132,6 +132,12 @@ namespace Skycraft
                 "The lowered flap changes the wing’s curve and turns more air downward in this sketch. A flap can increase both lift and drag.",
                 "Compare the arrows to the right of the two gold edges. Follow each one from left to right.",
                 "Bends up","Reverses toward the nose",board=>board.Flow(),true),
+            ["D02"]=new LessonCard("Bilal · Gear Works",true,
+                "The gold guide shows the nose gear seen from the front. Which silhouette follows both sides of its fork?",
+                "Single narrow wheel between two arms","Round hub seen from the side",
+                "The fork surrounds a single wheel. From the front you see a narrow tread. The same wheel looks round from the side.",
+                "Look at the front wheel of a toy tricycle. Count the supports alongside it.",
+                "Two wheels set far apart","Solid post without a fork",board=>board.Fork(),true),
         };
 
         static readonly string[,] Materials={
