@@ -202,6 +202,12 @@ namespace Skycraft
                 "Both move in","Both move out",board=>board.Exchange(),
                 sorting:new SortingSet(new[]{"○  →  ▣","▣  →  □"},
                     new[]{"Air enters","Gases leave","Air leaves","Gases enter"})),
+            ["F01"]=new LessonCard("Systems Lab · Sealed model",false,
+                "Gold counters stay inside the sealed tank while the outside marker moves. Which symbol belongs on the tank?",
+                "A stored reserve","A spinning shaft",
+                "The tank holds a supply for later use. The moving marker shows how much is inside. It does not create more fuel.",
+                "Think of a closed water bottle waiting in a bag. Look for counters held inside a border.",
+                "A message arrow","A light sensor",board=>board.Reserve(),true),
         };
 
         static readonly string[,] Materials={

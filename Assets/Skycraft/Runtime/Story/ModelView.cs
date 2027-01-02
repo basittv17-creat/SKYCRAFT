@@ -624,8 +624,25 @@ namespace Skycraft
                     break;
                 }
                 case "F01":
-                    for(int i=-1;i<=1;i+=2) Ellipsoid(root,Paint.Sea,i*.59f,0,0,.52f,.45f,1);
+                {
+                    for(int side=-1;side<=1;side+=2)
+                    {
+                        Ellipsoid(root,Paint.Sea,side*.77f,0,0,.498f,.39f,.93f);
+                        Bar(root,Paint.Gold,side*.77f,0,0,.95f,.796f,.17f);
+                        if(!lightCase)
+                            for(int i=-1;i<=1;i+=2) Bar(root,Paint.Cream,side*.77f,0,i*.39f,.9f,.71f,.063f);
+                    }
+                    if(!wasFitted)
+                    {
+                        movingPart=DisplayNode(root,"Reserve indicators",Vector3.zero);
+                        for(int side=-1;side<=1;side+=2)
+                        {
+                            Bar(movingPart,Paint.Gold,side*.77f,0,-.93f,.14f,.067f,.094f);
+                            Ellipsoid(root,Paint.Slate,.77f*side,-.46f,0,.48f,.021f,.92f);
+                        }
+                    }
                     break;
+                }
                 case "F02":
                     Beam(0,0,0,1.9f,.26f,.33f); Hub(0,0,.55f);
                     Line3(-1,0,0,-1,.63f,0); Line3(1,0,0,1,-.63f,0); break;
