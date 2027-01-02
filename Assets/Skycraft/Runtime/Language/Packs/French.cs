@@ -1141,6 +1141,133 @@ namespace Skycraft
                     "Une équerre diagonale soutient une étagère.");
             }
 
+
+            void FrenchLessonsC()
+            {
+                Lesson("C01",
+                    "Quel dessin indique en doré le stabilisateur horizontal ?",
+                    "Petite barre horizontale à l'arrière",
+                    "Ailette verticale",
+                    "Les surfaces horizontales arrière aident à stabiliser le tangage. L'ailette verticale stabilise le cap.",
+                    "Cherchez la barre la plus courte derrière l'aile principale.",
+                    "Aile principale longue",
+                    "Ligne centrale du fuselage",
+                    "La queue horizontale stabilise le tangage et la queue verticale stabilise le cap.",
+                    "Le nez d'un planeur en papier peut osciller de haut en bas.");
+                Lesson("C02",
+                    "Comparez le nez à la ligne pointillée de l'horizon. Quel mouvement la gouverne de profondeur commande-t-elle ?",
+                    "Tangage · Nez vers le haut ou vers le bas",
+                    "Lacet · Nez vers la gauche ou vers la droite",
+                    "Quand la queue descend, le nez monte ; quand la queue monte, le nez descend. Vu de côté, ce mouvement est le tangage.",
+                    "Imaginez une balançoire avec le nez blanc et la queue dorée à ses extrémités.",
+                    "Roulis · Une aile monte",
+                    "Avancée sans rotation",
+                    "La gouverne de profondeur modifie l'inclinaison du nez. Elle ne fait pas monter l'avion verticalement.",
+                    "Quand une extrémité de la balançoire monte, l'autre descend.");
+                Lesson("C03",
+                    "Repérez le contour de l'ailette dorée sur la queue sans la tourner ni l'inverser.",
+                    "Ailette verticale inclinée vers l'avant",
+                    "Queue horizontale",
+                    "L'ailette dépasse au-dessus du fuselage et son bord haut se trouve à l'arrière. L'air qui passe à côté stabilise le cap.",
+                    "Cherchez le bord qui monte tout droit depuis l'extrémité droite.",
+                    "Ailette sous le fuselage",
+                    "Ailette verticale inclinée vers l'arrière",
+                    "L'ailette maintient le cap sans tourner comme une roue.",
+                    "Une girouette s'aligne avec le vent.");
+                Lesson("C04",
+                    "Regardez depuis le dessus. Dans quelle direction le nez blanc tourne-t-il par rapport à la ligne centrale ?",
+                    "À droite",
+                    "À gauche",
+                    "Le nez tourne à droite de la ligne et la queue à gauche. La gouverne de direction commande ce lacet.",
+                    "Suivez le nez blanc depuis le dessus de la ligne. La bande dorée se trouve à l'autre extrémité.",
+                    "Tout droit vers l'avant",
+                    "Vers la queue",
+                    "Le lacet fait tourner le nez sur le côté. Le roulis incline les ailes.",
+                    "Un bateau-jouet change de cap lorsqu'il tourne.");
+                Lesson("C05",
+                    "Regardez de face. Quel mouvement les deux surfaces dorées produisent-elles ?",
+                    "Roulis · Les ailes s'inclinent",
+                    "Tangage · Le nez monte ou descend",
+                    "Les extrémités se déplacent en sens opposés autour de l'axe allant du nez à la queue. C'est le roulis.",
+                    "Tendez les bras devant vous, puis levez-en un et baissez l'autre.",
+                    "Lacet · Le nez tourne sur le côté",
+                    "Montée avec les ailes à l'horizontale",
+                    "Les ailerons se déplacent en sens opposés pour incliner les ailes.",
+                    "Inclinez un plateau pour lever un bord et abaisser l'autre.");
+                Lesson("C06",
+                    "L'aile du haut montre la forme initiale. Quelle flèche représente l'écoulement après le déplacement du volet doré de l'aile du bas ?",
+                    "Il se courbe vers le bas derrière le volet",
+                    "Il reste droit",
+                    "En abaissant le volet, on modifie la courbure et l'air est davantage dévié vers le bas. La portance et la traînée peuvent augmenter.",
+                    "Suivez les flèches de gauche à droite derrière les deux bords dorés.",
+                    "Il se courbe vers le haut",
+                    "Il revient vers le nez",
+                    "Les volets peuvent augmenter à la fois la traînée et la portance.",
+                    "Un parapluie ouvert capte plus d'air qu'un parapluie fermé.");
+            }
+
+            void FrenchLessonsD()
+            {
+                Lesson("D01",
+                    "Bilal pose la maquette sur deux supports. Quel symbole montre ce qui porte son poids ?",
+                    "↓  ╱ ╲  ━   Appui au sol",
+                    "→  ≋   Poussée de l'air",
+                    "Les jambes transmettent le poids aux roues au sol. La poussée fait avancer l'avion.",
+                    "Une table repose sur ses pieds même lorsqu'elle est immobile.",
+                    "Les jambes supportent le poids au sol et ne produisent pas de poussée.",
+                    "Les pieds d'une table soutiennent son plateau.");
+                Lesson("D02",
+                    "Le guide doré montre le train avant de face. Quelle silhouette suit les deux côtés de la fourche ?",
+                    "Une roue étroite entre deux bras",
+                    "Un moyeu rond vu de côté",
+                    "La fourche entoure une roue. De face, on voit une bande étroite ; de côté, une roue ronde.",
+                    "Comptez les supports près de la roue avant d'un tricycle.",
+                    "Deux roues très espacées",
+                    "Un poteau plein sans fourche",
+                    "Le train avant partage la charge avec le train principal.",
+                    "Un tricycle possède des appuis à l'avant et à l'arrière.");
+                Lesson("D03",
+                    "Quelles roues remplissent les deux grands cercles et restent symétriques par rapport au séparateur ?",
+                    "Deux grandes roues identiques",
+                    "Une grande roue et une petite roue",
+                    "Les deux roues doivent s'insérer dans les grands guides à égale distance du centre. Les moyeux tournent pendant le roulage.",
+                    "Pliez l'image le long du centre. Les cercles doivent se superposer.",
+                    "Deux petites roues identiques",
+                    "Deux grandes roues à des distances différentes du centre",
+                    "Le roulement réduit la résistance sans supprimer le frottement.",
+                    "Une valise à roulettes avance plus facilement en roulant qu'en étant traînée.");
+                Lesson("D04",
+                    "Un cercle représente une roue et un carré représente une caisse. Quel reçu ne compte que la roue avant dans la caisse ?",
+                    "Un cercle",
+                    "Deux cercles",
+                    "La maquette possède une roue avant et deux roues principales. Le carré représente l'emballage.",
+                    "Comptez uniquement ce qui roule dans la caisse ouverte.",
+                    "Un carré",
+                    "Un cercle et un carré",
+                    "La roue avant roule au sol. L'hélice déplace l'air.",
+                    "Un chariot de courses avance grâce à ses petites roues.");
+                Lesson("D05",
+                    "Les roues démarrent en même temps et à la même vitesse. Laquelle s'arrête en premier ?",
+                    "Celle du bas sur le tapis rugueux",
+                    "Celle du haut sur le tapis lisse",
+                    "Dans cet exemple, la surface rugueuse oppose davantage de résistance. Le frein utilise le frottement pour transformer une partie de l'énergie du mouvement en chaleur.",
+                    "Faites glisser jusqu'à ce qu'un rayon doré s'arrête tandis que l'autre continue de bouger.",
+                    "Elles s'arrêtent ensemble",
+                    "Elles roulent toutes les deux pour toujours",
+                    "Les freins ralentissent la rotation des roues. Ils n'arrêtent pas la maquette dans les airs.",
+                    "Le frottement des freins ralentit un vélo.");
+                Lesson("D06",
+                    "L'échantillon doré épouse les bosses et reste en place. Quelle carte possède cette souplesse et cette adhérence ?",
+                    "Bande de caoutchouc · Souple et adhérente",
+                    "Métal poli · Rigide et glissant",
+                    "Le caoutchouc s'adapte aux irrégularités et améliore le contact. Le métal conserve sa forme.",
+                    "Comparez une semelle en caoutchouc sur un sol irrégulier à une plaque de métal lisse.",
+                    "Ruban lâche · Souple et glissant",
+                    "Bloc dentelé · Rigide et adhérent",
+                    "Le pneu adhère au sol et le moyeu soutient le centre de la roue.",
+                    "Une semelle en caoutchouc adhère au sol différemment d'une chaussette.");
+            }
+
         }
     }
 }

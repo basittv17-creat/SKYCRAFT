@@ -935,7 +935,7 @@ flowchart LR
 | L06 | زبان | zh-Hans 简体中文 | مکمل | Assets/Skycraft/Runtime/Language/Translation.cs, Assets/Skycraft/Runtime/Language/NativeText.cs, Assets/Skycraft/Runtime/Language/Packs/Chinese.cs | SKY-L06-r01 | — |
 | L07 | زبان | es Español | مکمل | Assets/Skycraft/Runtime/Language/Translation.cs, Assets/Skycraft/Runtime/Language/NativeText.cs, Assets/Skycraft/Runtime/Language/Packs/Spanish.cs | SKY-L07-r01 | — |
 | L08 | زبان | pt-BR Português (Brasil) | مکمل | Assets/Skycraft/Runtime/Language/Packs/PortugueseBrazil.cs, Assets/Skycraft/Runtime/Language/Translation.cs, Assets/Skycraft/Runtime/Language/NativeText.cs | SKY-L08-p14 | — |
-| L09 | زبان | fr Français | ادھورا | Assets/Skycraft/Runtime/Language/Packs/French.cs | SKY-L09-p12 | 969/969 لغوی کلیدیں اور ابتدائی 12/48 تعلیمی lesson cards فرانسیسی میں شامل؛ باقی 36 lessons اور Translation/Android رسم الخط integration و UI fallback جائزہ |
+| L09 | زبان | fr Français | ادھورا | Assets/Skycraft/Runtime/Language/Packs/French.cs | SKY-L09-p13 | 969/969 لغوی کلیدیں اور 24/48 تعلیمی lesson cards فرانسیسی میں شامل؛ باقی 24 lessons اور Translation/Android رسم الخط integration و UI fallback جائزہ |
 | L10 | زبان | de Deutsch | باقی | — | — | مکمل قطار |
 | L11 | زبان | ru Русский | باقی | — | — | مکمل قطار |
 | L12 | زبان | ja 日本語 | باقی | — | — | مکمل قطار |
