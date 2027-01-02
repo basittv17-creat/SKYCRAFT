@@ -1526,6 +1526,49 @@ namespace Skycraft
                     "Un livre possède une couverture et une reliure.");
             }
 
+
+            void FrenchWords1040()
+            {
+                words["Language"]="Langue";
+                words["Map"]="Carte";
+                words["List"]="Liste";
+                words["Clear pin"]="Effacer le repère";
+                words["Tap map to pin"]="Touchez la carte pour placer un repère";
+                words["Swap controls"]="Inverser les commandes";
+                words["Tap to walk"]="Touchez pour marcher";
+                words["Reduce motion"]="Réduire les animations";
+                words["This save needs a newer version."]="Cette sauvegarde nécessite une version plus récente.";
+                words["Unable to read this profile."]="Impossible de lire ce profil.";
+                words["Not enough storage. The change was not saved. Free some space and retry."]="Espace de stockage insuffisant. La modification n'a pas été enregistrée. Libérez de l'espace puis réessayez.";
+                words["Could not save. Free some space and retry."]="Impossible d'enregistrer. Libérez de l'espace puis réessayez.";
+            }
+
+            internal void French()
+            {
+                FrenchWords0();
+                FrenchWords80();
+                FrenchWords160();
+                FrenchWords240();
+                FrenchWords320();
+                FrenchWords400();
+                FrenchWords480();
+                FrenchWords560();
+                FrenchWords640();
+                FrenchWords720();
+                FrenchWords800();
+                FrenchWords880();
+                FrenchWords960();
+                FrenchWords1040();
+                FrenchLessonsA();
+                FrenchLessonsB();
+                FrenchLessonsC();
+                FrenchLessonsD();
+                FrenchLessonsE();
+                FrenchLessonsF();
+                FrenchLessonsG();
+                FrenchLessonsH();
+            }
+
         }
     }
 }
