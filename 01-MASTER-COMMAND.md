@@ -13,7 +13,7 @@
 
 ## کوڈنگ کا حتمی طریقۂ کار • 2.2
 
-**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 130/144 یعنی 90.28% • آخری L06 • اگلا L07 • [رجسٹر](#ledger)
+**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 131/144 یعنی 90.97% • آخری L07 • اگلا L08 • [رجسٹر](#ledger)
 
 ### ہر نشست کا اصول
 
@@ -793,7 +793,7 @@ flowchart LR
 
 ## مرکزی رجسٹر • main
 
-**مکمل 130 | ادھورے 0 | باقی 14 | کل نامکمل 14 | اگلا L07**
+**مکمل 131 | ادھورے 0 | باقی 13 | کل نامکمل 13 | اگلا L08**
 
 ہر قطار کا درجہ باقی، ادھورا یا مکمل ہوگا۔ مکمل کام کے ثبوت کے لیے اصل سورس کا راستہ اور main کی منفرد کمیٹ کلید لازم ہیں۔
 
@@ -933,7 +933,7 @@ flowchart LR
 | L04 | زبان | hi हिन्दी | مکمل | Assets/Skycraft/Runtime/Language/Translation.cs, Assets/Skycraft/Runtime/Language/NativeText.cs, Assets/Skycraft/Runtime/Language/Packs/Hindi.cs, Assets/Skycraft/Runtime/Language/Packs/Arabic.cs | SKY-L04-r01 | — |
 | L05 | زبان | bn বাংলা | مکمل | Assets/Skycraft/Runtime/Language/Translation.cs, Assets/Skycraft/Runtime/Language/NativeText.cs, Assets/Skycraft/Runtime/Language/Packs/Bengali.cs | SKY-L05-r01 | — |
 | L06 | زبان | zh-Hans 简体中文 | مکمل | Assets/Skycraft/Runtime/Language/Translation.cs, Assets/Skycraft/Runtime/Language/NativeText.cs, Assets/Skycraft/Runtime/Language/Packs/Chinese.cs | SKY-L06-r01 | — |
-| L07 | زبان | es Español | باقی | — | — | مکمل قطار |
+| L07 | زبان | es Español | مکمل | Assets/Skycraft/Runtime/Language/Translation.cs, Assets/Skycraft/Runtime/Language/NativeText.cs, Assets/Skycraft/Runtime/Language/Packs/Spanish.cs | SKY-L07-r01 | — |
 | L08 | زبان | pt-BR Português (Brasil) | باقی | — | — | مکمل قطار |
 | L09 | زبان | fr Français | باقی | — | — | مکمل قطار |
 | L10 | زبان | de Deutsch | باقی | — | — | مکمل قطار |
@@ -1056,3 +1056,4 @@ flowchart LR
 - L04 · `SKY-L04-r01` · hi हिन्दी · 128/144 (88.89%) · نامکمل 16 · اگلا L05 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
 - L05 · `SKY-L05-r01` · bn বাংলা · 129/144 (89.58%) · نامکمل 15 · اگلا L06 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
 - L06 · `SKY-L06-r01` · zh-Hans 简体中文 · 130/144 (90.28%) · نامکمل 14 · اگلا L07 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
+- L07 · `SKY-L07-r01` · ہسپانوی مینو، مکالمے، نقشے، سرگرمیاں، کنٹرول، پیغامات، ڈائری اور 48 پرزوں کے اسباق · 131/144 (90.97%) · نامکمل 13 · اگلا L08 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
