@@ -793,7 +793,7 @@ flowchart LR
 
 ## مرکزی رجسٹر • main
 
-**مکمل 133 | ادھورے 1 | باقی 11 | کل نامکمل 11 | اگلا L10**
+**مکمل 134 | ادھورے 0 | باقی 10 | کل نامکمل 10 | اگلا L11**
 
 ہر قطار کا درجہ باقی، ادھورا یا مکمل ہوگا۔ مکمل کام کے ثبوت کے لیے اصل سورس کا راستہ اور main کی منفرد کمیٹ کلید لازم ہیں۔
 
@@ -936,7 +936,7 @@ flowchart LR
 | L07 | زبان | es Español | مکمل | Assets/Skycraft/Runtime/Language/Translation.cs, Assets/Skycraft/Runtime/Language/NativeText.cs, Assets/Skycraft/Runtime/Language/Packs/Spanish.cs | SKY-L07-r01 | — |
 | L08 | زبان | pt-BR Português (Brasil) | مکمل | Assets/Skycraft/Runtime/Language/Packs/PortugueseBrazil.cs, Assets/Skycraft/Runtime/Language/Translation.cs, Assets/Skycraft/Runtime/Language/NativeText.cs | SKY-L08-p14 | — |
 | L09 | زبان | fr Français | مکمل | Assets/Skycraft/Runtime/Language/Packs/French.cs, Assets/Skycraft/Runtime/Language/Translation.cs, Assets/Skycraft/Runtime/Language/NativeText.cs, Assets/Skycraft/Runtime/Language/LanguagePicker.cs, Assets/Skycraft/Runtime/Language/Strings.cs | SKY-L09-r01 | 971 منفرد مشترکہ لغوی کلیدیں؛ 48/48 lessons؛ French pack/runtime/Android glyph اور UI/save fallback مربوط؛ source coverage audit مکمل، duplicate registrations ختم |
-| L10 | زبان | de Deutsch | ادھورا | Assets/Skycraft/Runtime/Language/Packs/German.cs, Assets/Skycraft/Runtime/Language/Translation.cs, Assets/Skycraft/Runtime/Language/NativeText.cs, Assets/Skycraft/Runtime/Language/LanguagePicker.cs, Assets/Skycraft/Runtime/Language/Strings.cs | SKY-L10-p17 | 971 مشترکہ لغوی کلیدیں، 48/48 lessons، German pack entry point، runtime locale mapping، Android umlaut glyph check اور UI/save fallback مربوط؛ آخری source coverage audit باقی |
+| L10 | زبان | de Deutsch | مکمل | Assets/Skycraft/Runtime/Language/Packs/German.cs, Assets/Skycraft/Runtime/Language/Translation.cs, Assets/Skycraft/Runtime/Language/NativeText.cs, Assets/Skycraft/Runtime/Language/LanguagePicker.cs, Assets/Skycraft/Runtime/Language/Strings.cs | SKY-L10-r01 | 971 منفرد مشترکہ لغوی کلیدیں؛ 48/48 lessons؛ German pack/runtime/Android glyph اور UI/save fallback مربوط؛ source coverage audit میں duplicate یا خالی ترجمہ نہیں، تمام lesson IDs اور entry point درست |
 | L11 | زبان | ru Русский | باقی | — | — | مکمل قطار |
 | L12 | زبان | ja 日本語 | باقی | — | — | مکمل قطار |
 | L13 | زبان | ko 한국어 | باقی | — | — | مکمل قطار |
