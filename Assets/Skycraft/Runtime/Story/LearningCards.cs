@@ -102,6 +102,12 @@ namespace Skycraft
                 "The level pair at the rear helps steady the nose after a pitch disturbance. The upright fin helps steady direction.",
                 "Compare the two crossbars on a toy plane. The shorter one sits behind the wing.",
                 "Long main wing","Body centre line",board=>board.HorizontalTail(),true),
+            ["C02"]=new LessonCard("Learning Lab · Elevator",false,
+                "Compare the toy’s nose with the dotted horizon. Which motion does the elevator help control?",
+                "Pitch · nose up and down","Yaw · nose left and right",
+                "The nose rises as the tail drops, then the nose drops as the tail rises. This rotation viewed from the side is pitch.",
+                "Imagine two ends of a seesaw. The white end is the nose and the gold end is the tail.",
+                "Roll · one wing rises","Forward travel without turning",board=>board.Pitch()),
         };
 
         static readonly string[,] Materials={
