@@ -731,8 +731,18 @@ namespace Skycraft
                     break;
                 }
                 case "G02":
-                    for(int i=-1;i<=1;i+=2) { Beam(i*.53f,0,0,.72f,1.29f,.17f); Beam(i*.53f,-.6f,-.18f,.75f,.1f,.4f); }
+                {
+                    movingPart=DisplayNode(root,"Pedal pair",Vector3.zero);
+                    for(int i=-1;i<=1;i+=2)
+                    {
+                        var pedal=DisplayNode(movingPart,"Foot plate",new Vector3(.54f*i,0,0));
+                        Bar(pedal,i<0?Paint.Gold:Paint.Sea,0,0,0,.76f,1.24f,.158f);
+                        Bar(pedal,Paint.Slate,0,-.59f,-.138f,.794f,.115f,.448f);
+                        for(int j=-1;j<=1;j+=lightCase?2:1) Bar(pedal,Paint.Cream,0,.095f+.28f*j,-.09f,.62f,.054f,.051f);
+                        if(!wasFitted) Ellipsoid(root,Paint.Slate,.54f*i,-.72f,0,.43f,.017f,.6f);
+                    }
                     break;
+                }
                 case "G03":
                     for(int i=-1;i<=1;i+=2) { Hub(i,.42f,.18f); Line3(i,.42f,0,0,-.42f,0); }
                     Hub(0,-.42f,.23f); break;

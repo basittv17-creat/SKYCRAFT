@@ -28,6 +28,22 @@ namespace Skycraft
                 else if(choice==2) ToyAbove(5,0,.84f,.86f);
                 else Burst(5,0,3.13f,Paint.Gold);
             }
+
+            public void Pedals()
+            {
+                int moving=choice==1 || choice==3?1:-1;
+                int direction=choice==1 || choice==2?1:-1;
+                float slide=choice<0?Mathf.SmoothStep(0,1,t*1.5f):1;
+                Stroke(0,-1,0,4.1f,Paint.Slate);
+                for(int side=-1;side<=1;side+=2)
+                {
+                    bool selected=moving==side;
+                    float h=2.2f-(selected?slide*1.41f:0);
+                    Box(side*3,h,3,3,selected?Paint.Gold:Paint.Sky,.46f);
+                    Stroke(side*3-.91f,h+.65f,side*3+.91f,h+.65f);
+                }
+                Arrow(0,-3,direction*(2+4*slide),-3);
+            }
         }
     }
 }

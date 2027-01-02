@@ -246,6 +246,12 @@ namespace Skycraft
                 "The virtual yoke sends an input. Here it requests roll, shown by one wing rising as the other drops. Pitch would tip the nose up or down.",
                 "Compare the slopes of the gold handle and the two wings, as if they were the hands of two clocks.",
                 "Tilted yoke and turning nose","Tilted yoke and brighter lamp",board=>board.Yoke(),true),
+            ["G02"]=new LessonCard("Training exhibit · Direction game",false,
+                "You are looking forward with the toy. Which picture repeats the direction shown by the gold pedal and arrow?",
+                "Left pedal and left arrow","Right pedal and right arrow",
+                "The left tile moves and the arrow points left in the same view. The pedals send directional input to the toy.",
+                "Use the vertical divider as a guide. Compare the side of the moving tile with the tip of the arrow.",
+                "Left pedal and right arrow","Right pedal and left arrow",board=>board.Pedals(),true),
         };
 
         static readonly string[,] Materials={
