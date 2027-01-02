@@ -70,6 +70,11 @@ namespace Skycraft
                 }
                 return;
             }
+            bool received=State.received.Contains("A01");
+            bool fitted=State.fitted.Contains("A01");
+            bool cargo=State.cargo.Contains("A01");
+            bool ordered=AwaitingCollection("A01");
+            Readout("A01 · "+JournalIndex["A01"]+" · "+(fitted?"✓ ✓":received?"✓":cargo?"▣":ordered?"→":"◇"),s);
             if(!State.discoveries.Contains("contract.route"))
             {
                 Readout(Say("ایان • دو صندوق ساتھ لے جانے کے لیے کیا انتخاب کریں؟",
@@ -81,20 +86,18 @@ namespace Skycraft
                     if(RecordChange(()=>
                     {
                         State.discoveries.Add("contract.route");
-                        State.checkpoint="A01";
-                    })) FocusCard("A01");
+                        State.checkpoint=fitted?"blue.chest":"A01";
+                    }) && !fitted && !cargo) FocusCard("A01");
                 }
                 return;
             }
-            bool received=State.received.Contains("A01");
-            bool fitted=State.fitted.Contains("A01");
-            bool cargo=State.cargo.Contains("A01");
-            Readout("A01 · "+JournalIndex["A01"]+" · "+(fitted?"✓ ✓":received?"✓":cargo?"▣":"◇"),s);
             if(fitted)
             {
                 ChestImage();
                 Readout(Say("زارا • ڈھانچے کے اندر بھی نیلا صندوق ہے۔",
                     "Zara · The blue chest appears inside the frame too."),s);
+                string next=FirstPending(-1,true);
+                if(next!=null && ActionButton("→ "+next+" · "+JournalIndex[next],s)) FocusCard(next);
             }
             else if(cargo)
             {
@@ -104,6 +107,7 @@ namespace Skycraft
                     else RideTo(Catalog.Home,0);
                 }
             }
+            else if(ordered) CollectOrder("A01",s);
             else if(ActionButton(received?Say("باڈی کی جگہ ملائیں","Match the body zone"):
                 Say("حنا • ڈھانچہ یا سجاوٹ؟","Hina · Frame or decoration?"),s)) FocusCard("A01");
         }

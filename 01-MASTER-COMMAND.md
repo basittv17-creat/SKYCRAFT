@@ -13,7 +13,7 @@
 
 ## کوڈنگ کا حتمی طریقۂ کار • 2.2
 
-**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 141/144 یعنی 97.92% • آخری S077 • اگلا S078 • [رجسٹر](#ledger)
+**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 142/144 یعنی 98.61% • آخری S078 • اگلا S079 • [رجسٹر](#ledger)
 
 ### ہر نشست کا اصول
 
@@ -793,7 +793,7 @@ flowchart LR
 
 ## مرکزی رجسٹر • main
 
-**مکمل 141 | ادھورے 0 | باقی 3 | کل نامکمل 3 | اگلا S078**
+**مکمل 142 | ادھورے 0 | باقی 2 | کل نامکمل 2 | اگلا S079**
 
 ہر قطار کا درجہ باقی، ادھورا یا مکمل ہوگا۔ مکمل کام کے ثبوت کے لیے اصل سورس کا راستہ اور main کی منفرد کمیٹ کلید لازم ہیں۔
 
@@ -876,7 +876,7 @@ flowchart LR
 | S075 | موبائل | حرارت اور فریم وقت کے مطابق منظر کی تبدیلی | مکمل | Assets/Skycraft/Runtime/Core/Pacing.cs, Assets/Skycraft/Runtime/Core/DeviceProfile.cs, Assets/Skycraft/Runtime/Core/Memory.cs, Assets/Skycraft/Runtime/Actors/Acting.cs, Assets/Skycraft/Runtime/Art/ScenicForm.cs, Assets/Skycraft/Runtime/Sound/Soundscape.cs, Assets/Skycraft/Runtime/World/Residents.cs, Assets/Skycraft/Runtime/World/Walking.cs, Assets/Skycraft/Runtime/Interface/Pause.cs, Assets/Plugins/Android/SkyDevice.java | SKY-S075-r01 | — |
 | S076 | موبائل | ایپ پس منظر، کم جگہ اور محفوظ واپسی | مکمل | Assets/Skycraft/Runtime/Core/Lifecycle.cs, Assets/Skycraft/Runtime/Core/Profiles.cs, Assets/Skycraft/Runtime/Core/Progress.cs, Assets/Skycraft/Runtime/Interface/Home.cs, Assets/Skycraft/Runtime/Interface/Pause.cs, Assets/Skycraft/Runtime/Language/Strings.cs, Assets/Skycraft/Runtime/World/Walking.cs, Assets/Skycraft/Runtime/World/Follow.cs, Assets/Skycraft/Runtime/World/Tickets.cs, Assets/Skycraft/Runtime/World/Club.cs, Assets/Skycraft/Runtime/World/Gates.cs | SKY-S076-r01 | — |
 | S077 | مکمل ربط | آغاز سے ہر علاقے تک براہ راست ربط | مکمل | Assets/Skycraft/Runtime/World/Tickets.cs, Assets/Skycraft/Runtime/Interface/TravelMap.cs, Assets/Skycraft/Runtime/Interface/Home.cs, Assets/Skycraft/Runtime/Interface/Pause.cs, Assets/Skycraft/Runtime/World/Passage.cs, Assets/Skycraft/Runtime/Interface/LocalGuide.cs | SKY-S077-r01 | — |
-| S078 | مکمل ربط | کسی بھی ترتیب میں پہلے حاصل شدہ پرزوں کی مطابقت | باقی | — | — | مکمل قطار |
+| S078 | مکمل ربط | کسی بھی ترتیب میں پہلے حاصل شدہ پرزوں کی مطابقت | مکمل | Assets/Skycraft/Runtime/Core/Progress.cs, Assets/Skycraft/Runtime/Story/Store.cs, Assets/Skycraft/Runtime/Story/Contract.cs | SKY-S078-r01 | — |
 | S079 | مکمل ربط | آزاد سفر اور کہانی کے درمیان مشترک پیش رفت | باقی | — | — | مکمل قطار |
 | S080 | مکمل ربط | اختتام کے بعد مستقل دنیا، آف لائن مدد اور تمام مینو کا ربط | باقی | — | — | مکمل قطار |
 | P-A01 | پرزہ | Body frame • A01 | مکمل | Assets/Skycraft/Runtime/Story/ModelView.cs, Assets/Skycraft/Runtime/Story/PartGallery.cs, Assets/Skycraft/Runtime/Story/LearningCards.cs, Assets/Skycraft/Runtime/Story/VisitorGallery.cs | SKY-P-A01-r02 | — |
@@ -1074,3 +1074,4 @@ flowchart LR
 - L15 · `SKY-L15-r01` · ترکی مینو، مکالمے، نقشے، سرگرمیاں، کنٹرول، پیغامات، ڈائری اور 48 پرزوں کے اسباق · 139/144 (96.53%) · نامکمل 5 · اگلا L16 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
 - L16 · `SKY-L16-r01` · فارسی مینو، مکالمے، نقشے، سرگرمیاں، کنٹرول، پیغامات، ڈائری اور 48 پرزوں کے اسباق · 140/144 (97.22%) · نامکمل 4 · اگلا S077 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
 - S077 · `SKY-S077-r01` · پہلی بار نقشے یا فہرست سے چھوں علاقوں میں بلا کرایہ براہ راست داخلہ، بعد کے سفر کی تصدیق اور نقشے پر محفوظ واپسی · 141/144 (97.92%) · نامکمل 3 · اگلا S078 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
+- S078 · `SKY-S078-r01` · کسی بھی ترتیب کی رسید، ریک، سامان اور نصب حالت محفوظ، گم شدہ ادا شدہ آرڈر کی بلا کٹوتی وصولی، پہلے سے نصب A01 کے بعد اگلا پرزہ · 142/144 (98.61%) · نامکمل 2 · اگلا S079 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔

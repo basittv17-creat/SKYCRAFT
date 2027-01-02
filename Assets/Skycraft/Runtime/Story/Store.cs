@@ -20,6 +20,31 @@ namespace Skycraft
             shelf=id[0]-'A';
         }
 
+        bool AwaitingCollection(string id)=>State.receipts.Contains("order."+id) &&
+            !State.received.Contains(id) && !State.cargo.Contains(id);
+
+        // Recover an already paid order without replaying the sale, charging
+        // a second time, or silently exceeding the six-crate carrying limit.
+        void CollectOrder(string id,GUIStyle style)
+        {
+            bool home=State.region==Catalog.Home;
+            if(!home && State.cargo.Count>=6)
+            {
+                Readout(Say("پہلے سامان ریک پر بھیجیں۔","Deliver cargo to the rack first."),style);
+                return;
+            }
+            string target=home?Say("ریک","Rack"):Say("سامان","Cargo");
+            if(ActionButton("✓ "+id+" → "+target+" · 0 SC",style) && AwaitingCollection(id))
+                RecordChange(()=>PlaceOrder(id,home));
+        }
+
+        void PlaceOrder(string id,bool home)
+        {
+            if(!home) { State.cargo.Add(id); return; }
+            State.received.Add(id);
+            if(!State.receipts.Contains("rack."+id)) State.receipts.Add("rack."+id);
+        }
+
         void WorkshopStore(GUIStyle s)
         {
             if(ActionButton(Say("پرزوں کی دکان","Parts store")+" · "+Number(State.cargo.Count)+"/6",s))
@@ -51,7 +76,7 @@ namespace Skycraft
             {
                 string id=((char)('A'+shelf))+"0"+i;
                 string status=State.fitted.Contains(id)?" ✓✓":State.received.Contains(id)?" ✓":
-                    State.cargo.Contains(id)?" ▣":State.receipts.Contains("voucher."+id)?" · 0 SC":"";
+                    State.cargo.Contains(id)?" ▣":AwaitingCollection(id)?" → 0 SC":State.receipts.Contains("voucher."+id)?" · 0 SC":"";
                 if(ActionButton(id+" "+JournalIndex[id]+status,s)) SelectStock(id);
             }
             string part=selectedPart;
@@ -70,6 +95,7 @@ namespace Skycraft
                 Readout(Say("صندوق میں ہے۔ ریک پر پہنچائیں۔","In cargo. Deliver to the rack to fit it."),s);
                 return;
             }
+            if(AwaitingCollection(part)) { CollectOrder(part,s); return; }
             if(!State.lessons.Contains(part))
             {
                 Readout("→ "+Say("پہلے تعلیمی کارڈ مکمل کریں۔","Complete the learning card first."),s);
@@ -125,14 +151,7 @@ namespace Skycraft
             if(ActionButton(Say("واپس","Cancel order"),s)) { pendingPart=null; return; }
             if(!ActionButton(Say("تصدیق","Confirm")+" · "+part+" · "+Number(fee)+" SC",s)) return;
             pendingPart=null;
-            if(WalletChange("order."+part,-fee,()=>{
-                if(home)
-                {
-                    State.received.Add(part);
-                    if(!State.receipts.Contains("rack."+part)) State.receipts.Add("rack."+part);
-                }
-                else State.cargo.Add(part);
-            }) && !completesGroup) Caption("✓ "+part+" → "+destination,3);
+            if(WalletChange("order."+part,-fee,()=>PlaceOrder(part,home)) && !completesGroup) Caption("✓ "+part+" → "+destination,3);
         }
     }
 }

@@ -158,9 +158,17 @@ namespace Skycraft
             var knownReceipts=new HashSet<string>(receipts,StringComparer.Ordinal);
             foreach(var entry in transactions)
                 if(knownReceipts.Add(entry.id)) receipts.Add(entry.id);
+            // A delivered crate can outlive a legacy inventory snapshot. A paid
+            // order alone is not proof of delivery or of a completed lesson.
+            foreach(var id in Catalog.Parts.Keys)
+                if(knownReceipts.Contains("rack."+id) && !received.Contains(id))
+                    received.Add(id);
+            cargo.RemoveAll(received.Contains);
             lessons = Unique(lessons);
             pausedJobs = Unique(pausedJobs);
             discoveries = Unique(discoveries);
+            if(fitted.Contains("A01") && !discoveries.Contains("blue.chest"))
+                discoveries.Add("blue.chest");
             pausedJobs.Remove(activeJob);
             jobBriefings = Unique(jobBriefings);
             jobBriefings.RemoveAll(id=>id!=activeJob && !pausedJobs.Contains(id));
