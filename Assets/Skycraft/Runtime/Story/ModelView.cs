@@ -775,9 +775,26 @@ namespace Skycraft
                     break;
                 }
                 case "G05":
-                    Beam(0,0,0,2.45f,1.52f,.29f);
-                    for(int i=-1;i<=1;i++) { Dial(i*.74f,.35f,.3f); Dial(i*.74f,-.35f,.27f); }
+                {
+                    Beam(0,0,0,2.4f,1.41f,.27f);
+                    for(int i=-1;i<=1;i+=2)
+                    {
+                        Dial(i*.78f,.319f,.27f);
+                        if(!lightCase) Dial(i*.78f,-.319f,.237f);
+                    }
+                    Disc(root,Paint.Gold,0,0,-.179f,.478f,.108f);
+                    Disc(root,Paint.Ink,0,0,-.244f,.41f,.049f);
+                    for(int j=-3;j<=3;j++)
+                    {
+                        float a=j*.61f;
+                        Disc(root,Paint.Snow,.34f*Mathf.Sin(a),.34f*Mathf.Cos(a),-.28f,.029f,.028f);
+                    }
+                    movingPart=DisplayNode(root,"Altimeter pointer",Vector3.zero);
+                    Bar(movingPart,Paint.Gold,0,.139f,-.316f,.044f,.3f,.04f);
+                    Disc(root,Paint.Snow,0,0,-.35f,.057f,.067f);
+                    if(!wasFitted) Ellipsoid(root,Paint.Slate,0,-.77f,0,1.17f,.024f,.34f);
                     break;
+                }
                 case "G06":
                     Beam(0,0,0,2.2f,.94f,.62f); Bar(root,Paint.Ink,0,0,-.33f,1.25f,.58f,.08f);
                     for(int i=-1;i<=1;i+=2) Disc(root,Paint.Gold,i*.86f,0,-.4f,.16f,.2f);

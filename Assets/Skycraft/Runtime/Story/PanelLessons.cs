@@ -75,6 +75,25 @@ namespace Skycraft
                     Stroke(-5.82f,2.12f-1.37f*i,-2.56f,2.12f-1.37f*i,t*4>=i?Paint.Gold:Paint.Slate,.73f);
                 Spokes(5,0,3.23f,t*(1+12*t),Paint.Sky);
             }
+
+            public void Altitude()
+            {
+                float rise=Mathf.SmoothStep(0,1,t);
+                float y=1.98f-4.3f*rise;
+                Stroke(-9,3.65f,-1,3.65f,Paint.Sky,.36f);
+                Arrow(-8.57f,3.36f,-8.57f,y);
+                Stroke(-6.3f,y,-2.1f,y,Paint.Snow,.77f);
+                Stroke(-6.27f,y,-6.56f,y-1.29f,Paint.Cream,.43f);
+                Stroke(-4.86f,y,-3.62f,y-.67f,Paint.Sea,.57f);
+                Circle(5,0,3.72f,Paint.Gold,.43f);
+                for(int i=-4;i<=4;i++)
+                {
+                    float a=i*.51f;
+                    Stroke(5+2.94f*Mathf.Sin(a),-2.94f*Mathf.Cos(a),5+3.51f*Mathf.Sin(a),-3.51f*Mathf.Cos(a));
+                }
+                float angle=(rise-.5f)*4.08f;
+                Arrow(5,0,5+2.59f*Mathf.Sin(angle),-2.59f*Mathf.Cos(angle));
+            }
         }
     }
 }

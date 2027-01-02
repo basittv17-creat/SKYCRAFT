@@ -266,6 +266,12 @@ namespace Skycraft
                 "The control sends a power request. More bars mean more power in this game. The spinning output changes while the direction stays the same.",
                 "Think about a desk fan with several speed settings. Watch the bars beside the moving tile.",
                 "A change in cabin light","A change in message volume",board=>board.PowerRequest()),
+            ["G05"]=new LessonCard("Zara · Avionics Lab",true,
+                "The toy rises above the blue reference line. Which instrument and reading belong to the gold dial?",
+                "Altimeter · altitude","Airspeed indicator · airspeed",
+                "The altimeter indicates altitude relative to a reference level. In this animation the toy rises straight up and the gold pointer follows its height.",
+                "Trace the vertical gap between the toy and the blue line, as if you were watching an elevator floor display.",
+                "Compass · direction","Clock · time",board=>board.Altitude()),
         };
 
         static readonly string[,] Materials={
