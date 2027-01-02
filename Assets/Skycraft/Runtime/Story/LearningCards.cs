@@ -174,6 +174,12 @@ namespace Skycraft
                 "The spinning propeller pushes air backward. The air pushes the toy forward in return. That forward force is thrust.",
                 "Look at the gold hub on the nose. Compare its travel with the blue air streaks behind it.",
                 "Both forward","Both backward",board=>board.Thrust(),true),
+            ["E03"]=new LessonCard("Powerplant supplier · Model gallery",false,
+                "The sealed blue model settles into a gold cradle. Which symbol describes what the mount does?",
+                "Braced cradle · supports the engine","Spinning disc · makes motion",
+                "The frame carries the model’s weight and keeps it supported as the marker turns. Power comes from the engine.",
+                "A desk fan has a stand. Watch which part stays still while the blue model rests on it.",
+                "Closed shell · covers the outside","Arrows · releases heat",board=>board.Cradle(),true),
         };
 
         static readonly string[,] Materials={

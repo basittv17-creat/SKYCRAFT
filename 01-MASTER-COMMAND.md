@@ -13,7 +13,7 @@
 
 ## کوڈنگ کا حتمی طریقۂ کار • 2.2
 
-**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 94/144 یعنی 65.28% • آخری P-E02 • اگلا P-E03 • [رجسٹر](#ledger)
+**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 95/144 یعنی 65.97% • آخری P-E03 • اگلا P-E04 • [رجسٹر](#ledger)
 
 ### ہر نشست کا اصول
 
@@ -793,7 +793,7 @@ flowchart LR
 
 ## مرکزی رجسٹر • main
 
-**مکمل 94 | ادھورے 0 | باقی 50 | کل نامکمل 50 | اگلا P-E03**
+**مکمل 95 | ادھورے 0 | باقی 49 | کل نامکمل 49 | اگلا P-E04**
 
 ہر قطار کا درجہ باقی، ادھورا یا مکمل ہوگا۔ مکمل کام کے ثبوت کے لیے اصل سورس کا راستہ اور main کی منفرد کمیٹ کلید لازم ہیں۔
 
@@ -905,7 +905,7 @@ flowchart LR
 | P-D06 | پرزہ | Tire set • D06 | مکمل | Assets/Skycraft/Runtime/Story/LearningCards.cs, Assets/Skycraft/Runtime/Story/ModelView.cs, Assets/Skycraft/Runtime/Story/PartGallery.cs, Assets/Skycraft/Runtime/Story/DisplayCase.cs, Assets/Skycraft/Runtime/Story/WheelsLessons.cs | SKY-P-D06-r01 | — |
 | P-E01 | پرزہ | Sealed piston engine unit • E01 | مکمل | Assets/Skycraft/Runtime/Story/LearningCards.cs, Assets/Skycraft/Runtime/Story/ModelView.cs, Assets/Skycraft/Runtime/Story/PartGallery.cs, Assets/Skycraft/Runtime/Story/DisplayCase.cs, Assets/Skycraft/Runtime/Story/PowerLessons.cs | SKY-P-E01-r01 | — |
 | P-E02 | پرزہ | Propeller unit • E02 | مکمل | Assets/Skycraft/Runtime/Story/LearningCards.cs, Assets/Skycraft/Runtime/Story/ModelView.cs, Assets/Skycraft/Runtime/Story/PartGallery.cs, Assets/Skycraft/Runtime/Story/DisplayCase.cs, Assets/Skycraft/Runtime/Story/PowerLessons.cs | SKY-P-E02-r01 | — |
-| P-E03 | پرزہ | Engine mount module • E03 | باقی | — | — | مکمل قطار |
+| P-E03 | پرزہ | Engine mount module • E03 | مکمل | Assets/Skycraft/Runtime/Story/LearningCards.cs, Assets/Skycraft/Runtime/Story/ModelView.cs, Assets/Skycraft/Runtime/Story/PartGallery.cs, Assets/Skycraft/Runtime/Story/DisplayCase.cs, Assets/Skycraft/Runtime/Story/PowerLessons.cs | SKY-P-E03-r01 | — |
 | P-E04 | پرزہ | Cowling module • E04 | باقی | — | — | مکمل قطار |
 | P-E05 | پرزہ | Cooling module • E05 | باقی | — | — | مکمل قطار |
 | P-E06 | پرزہ | Intake/exhaust educational module • E06 | باقی | — | — | مکمل قطار |
@@ -1017,3 +1017,4 @@ flowchart LR
 - P-D06 · `SKY-P-D06-r01` · Tire set • D06 · 92/144 (63.89%) · نامکمل 52 · اگلا P-E01 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
 - P-E01 · `SKY-P-E01-r01` · Sealed piston engine unit • E01 · 93/144 (64.58%) · نامکمل 51 · اگلا P-E02 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
 - P-E02 · `SKY-P-E02-r01` · Propeller unit • E02 · 94/144 (65.28%) · نامکمل 50 · اگلا P-E03 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
+- P-E03 · `SKY-P-E03-r01` · Engine mount module • E03 · 95/144 (65.97%) · نامکمل 49 · اگلا P-E04 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔

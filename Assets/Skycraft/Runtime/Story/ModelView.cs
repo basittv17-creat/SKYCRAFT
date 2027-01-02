@@ -550,9 +550,24 @@ namespace Skycraft
                     break;
                 }
                 case "E03":
-                    Frame(0,0,1.85f,1.42f);
-                    for(int i=-1;i<=1;i+=2) Line3(i*.92f,.7f,0,0,0,-.8f);
-                    Ring(0,0,-.8f,.33f,.33f); break;
+                {
+                    Frame(0,0,1.84f,1.43f);
+                    for(int x=-1;x<=1;x+=2)
+                        for(int y=-1;y<=1;y+=2)
+                        {
+                            Line3(x*.92f,y*.71f,0,x*.33f,y*.25f,-.83f);
+                            if(!lightCase) Disc(root,Paint.Sea,x*.92f,y*.71f,0,.087f,.15f);
+                        }
+                    Ring(0,0,-.83f,.43f,.39f);
+                    if(!wasFitted)
+                    {
+                        movingPart=DisplayNode(root,"Sealed sample",Vector3.zero);
+                        Bar(movingPart,Paint.Sea,0,0,-.438f,.86f,.75f,.66f);
+                        Disc(movingPart,Paint.Snow,0,0,-.8f,.21f,.19f);
+                        Ellipsoid(root,Paint.Slate,0,-.86f,-.4f,.92f,.017f,.55f);
+                    }
+                    break;
+                }
                 case "E04":
                     Ellipsoid(root,Paint.Sea,0,0,0,1,.84f,.82f);
                     Disc(root,Paint.Ink,0,0,-.73f,.52f,.16f); break;
