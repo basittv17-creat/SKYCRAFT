@@ -8,6 +8,7 @@ namespace Skycraft
             {
                 RussianWords0();
                 RussianWords80();
+                RussianWords160();
             }
 
             void RussianWords0()
@@ -176,6 +177,91 @@ namespace Skycraft
                 words["Rahim · Aero Factory"]="Рахим · Авиационный завод";
                 words["Learning Lab · Elevator"]="Учебная лаборатория · Руль высоты";
                 words["Learning Lab · Rudder"]="Учебная лаборатория · Руль направления";
+            }
+
+
+            void RussianWords160()
+            {
+                words["Learning Lab · Ailerons"]="Учебная лаборатория · Элероны";
+                words["Wind exhibit · Aero Factory"]="Выставка ветра · Авиационный завод";
+                words["Bilal · Gear Works"]="Билал · Мастерская шасси";
+                words["Bilal · Wheel Works"]="Билал · Мастерская колёс";
+                words["Learning Lab · Friction"]="Учебная лаборатория · Трение";
+                words["Polymer Works"]="Завод полимеров";
+                words["Rahim · Powerplant Museum"]="Рахим · Музей силовых установок";
+                words["Wind exhibit · Propeller"]="Выставка ветра · Воздушный винт";
+                words["Powerplant supplier · Model gallery"]="Поставщик силовых установок · Галерея моделей";
+                words["Powerplant supplier · Exterior shapes"]="Поставщик силовых установок · Внешние формы";
+                words["Training Lab · Cooling"]="Учебная лаборатория · Охлаждение";
+                words["Powerplant Museum · Flow cards"]="Музей силовых установок · Карточки потоков";
+                words["Systems Lab · Sealed model"]="Лаборатория систем · Герметичная модель";
+                words["Systems Lab · Supply game"]="Лаборатория систем · Игра снабжения";
+                words["Powerplant Museum · Ignition"]="Музей силовых установок · Зажигание";
+                words["Hina · Circuit Center"]="Хина · Центр электрических цепей";
+                words["Zara · Aviation Learning Center"]="Зара · Учебный авиационный центр";
+                words["Training exhibit · Direction game"]="Учебная экспозиция · Игра с направлениями";
+                words["Learning Center · Motion relay"]="Учебный центр · Передача движения";
+                words["Simulator exhibit · Power game"]="Экспозиция симулятора · Игра мощности";
+                words["Zara · Avionics Lab"]="Зара · Лаборатория авионики";
+                words["Mehr · Glass & Polymer Lab"]="Мехр · Лаборатория стекла и полимеров";
+                words["Mehr · Cabin Works"]="Мехр · Кабинная мастерская";
+                words["Mehr · Supply Depot"]="Мехр · Склад снабжения";
+                words["The main body of an aircraft."]="Основная часть самолёта.";
+                words["Longeron"]="Стрингер";
+                words["A support running along the body."]="Опорный элемент, проходящий вдоль фюзеляжа.";
+                words["Lift"]="Подъёмная сила";
+                words["The component of aerodynamic force perpendicular to the airflow."]="Составляющая аэродинамической силы, перпендикулярная воздушному потоку.";
+                words["Spar"]="Лонжерон";
+                words["A major support running along a wing."]="Основной несущий элемент, проходящий вдоль крыла.";
+                words["Pitch"]="Тангаж";
+                words["The nose tilting up or down."]="Наклон носа вверх или вниз.";
+                words["Yaw"]="Рыскание";
+                words["The nose turning left or right."]="Поворот носа влево или вправо.";
+                words["Roll"]="Крен";
+                words["One wing rising as the other lowers."]="Одно крыло поднимается, а другое опускается.";
+                words["Drag"]="Аэродинамическое сопротивление";
+                words["Air resistance opposing motion through the air."]="Сопротивление воздуха, препятствующее движению в воздушной среде.";
+                words["Friction"]="Трение";
+                words["A force resisting sliding between surfaces."]="Сила, препятствующая скольжению между поверхностями.";
+                words["Tread"]="Протектор";
+                words["The outer surface of a tire that meets the ground."]="Наружная поверхность шины, соприкасающаяся с землёй.";
+                words["Thrust"]="Тяга";
+                words["A push produced by moving air backward."]="Сила, возникающая при отбрасывании воздуха назад.";
+                words["Cowling"]="Капот двигателя";
+                words["A cover around the engine."]="Обтекатель, закрывающий двигатель.";
+                words["Charge"]="Заряд аккумулятора";
+                words["A battery's available stored capacity in everyday language."]="Доступный запас энергии аккумулятора в повседневном понимании.";
+                words["Altimeter"]="Высотомер";
+                words["An instrument that indicates altitude."]="Прибор, показывающий высоту.";
+                words["Heading"]="Курс";
+                words["The direction the aircraft's nose points."]="Направление, в котором обращён нос самолёта.";
+                words["Transparency"]="Прозрачность";
+                words["The ability to see through a material."]="Способность материала пропускать свет и позволять видеть сквозь него.";
+                words["Air enters"]="Воздух поступает";
+                words["Gases leave"]="Газы выходят";
+                words["Air leaves"]="Воздух выходит";
+                words["Gases enter"]="Газы поступают";
+                words["★ Star destination"]="★ Цель «Звезда»";
+                words["☾ Moon destination"]="☾ Цель «Луна»";
+                words["★ Star token"]="★ Жетон-звезда";
+                words["☾ Moon token"]="☾ Жетон-луна";
+                words["☀ Sun token"]="☀ Жетон-солнце";
+                words["□ Square token"]="□ Квадратный жетон";
+                words["Send · Gold |"]="Отправить · Золото |";
+                words["Send · Blue ||"]="Отправить · Синий ||";
+                words["Send · White |||"]="Отправить · Белый |||";
+                words["Receive · Gold |"]="Получить · Золото |";
+                words["Receive · Blue ||"]="Получить · Синий ||";
+                words["Receive · White |||"]="Получить · Белый |||";
+                words["Receive · Gold ||"]="Получить · Золото ||";
+                words["Receive · Blue |"]="Получить · Синий |";
+                words["△ Large parts bay"]="△ Отсек крупных деталей";
+                words["□ Glazing stand"]="□ Стенд остекления";
+                words["◇ Small accessories"]="◇ Мелкие принадлежности";
+                words["△ Large panel"]="△ Большая панель";
+                words["□ Clear pane"]="□ Прозрачное стекло";
+                words["◇ Hardware and finishing packet"]="◇ Комплект крепежа и отделки";
+                words["○ Wheel crate"]="○ Ящик для колеса";
             }
 
         }
