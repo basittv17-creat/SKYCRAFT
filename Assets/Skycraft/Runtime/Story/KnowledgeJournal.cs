@@ -172,7 +172,8 @@ namespace Skycraft
         void StudyEntry(string id,GUIStyle s)
         {
             int pos=IndexOfPart(id),site=WorkshopSite(id);
-            var note=StudyNotes[id];
+            var note=UrduPartsSelected && UrduStudy.Notes.TryGetValue(id,out var translated)
+                ? translated : StudyNotes[id];
             string star="study.star."+id;
             bool saved=State.discoveries.Contains(star);
             if(ActionButton((saved?"★ ":"☆ ")+id+" · "+JournalIndex[id],s))
@@ -234,22 +235,38 @@ namespace Skycraft
                 Readout(name+" · "+meaning,s);
                 if(ActionButton("→ "+id+" · "+JournalIndex[id],s)) OpenStudy(id);
             }
-            Term("A01","Fuselage","The main body of an aircraft.");
-            Term("A03","Longeron","A support running along the body.");
-            Term("B01","Lift","The component of aerodynamic force perpendicular to the airflow.");
-            Term("B03","Spar","A major support running along a wing.");
-            Term("C02","Pitch","The nose tilting up or down.");
-            Term("C04","Yaw","The nose turning left or right.");
-            Term("C05","Roll","One wing rising as the other lowers.");
-            Term("C06","Drag","Air resistance opposing motion through the air.");
-            Term("D05","Friction","A force resisting sliding between surfaces.");
-            Term("D06","Tread","The outer surface of a tire that meets the ground.");
-            Term("E02","Thrust","A push produced by moving air backward.");
-            Term("E04","Cowling","A cover around the engine.");
-            Term("F04","Charge","A battery's available stored capacity in everyday language.");
-            Term("G05","Altimeter","An instrument that indicates altitude.");
-            Term("G06","Heading","The direction the aircraft's nose points.");
-            Term("H01","Transparency","The ability to see through a material.");
+            Term("A01",Say("دھڑ","Fuselage"),
+                Say("جہاز کا مرکزی جسم۔","The main body of an aircraft."));
+            Term("A03",Say("طولی سہارا","Longeron"),
+                Say("دھڑ کی لمبائی کے رخ لگا سہارا۔","A support running along the body."));
+            Term("B01",Say("اٹھان","Lift"),
+                Say("ہوا سے پیدا ہونے والی قوت کا وہ حصہ جو ہوا کے بہاؤ سے قائمہ زاویہ بناتا ہے۔","The component of aerodynamic force perpendicular to the airflow."));
+            Term("B03",Say("شہتیر","Spar"),
+                Say("پر کی جڑ سے سرے تک جانے والا مرکزی سہارا۔","A major support running along a wing."));
+            Term("C02",Say("پچ","Pitch"),
+                Say("جہاز کی ناک کا اوپر یا نیچے جھکنا۔","The nose tilting up or down."));
+            Term("C04",Say("یاو","Yaw"),
+                Say("جہاز کی ناک کا بائیں یا دائیں مڑنا۔","The nose turning left or right."));
+            Term("C05",Say("رول","Roll"),
+                Say("ایک پر کا اوپر اٹھنا اور دوسرے کا نیچے جھکنا۔","One wing rising as the other lowers."));
+            Term("C06",Say("ہوا کی مزاحمت","Drag"),
+                Say("وہ قوت جو ہوا میں حرکت کی مخالفت کرتی ہے۔","Air resistance opposing motion through the air."));
+            Term("D05",Say("رگڑ","Friction"),
+                Say("وہ قوت جو دو سطحوں کو ایک دوسرے پر پھسلنے سے روکتی ہے۔","A force resisting sliding between surfaces."));
+            Term("D06",Say("ٹائر کی چلنے والی سطح","Tread"),
+                Say("ٹائر کا بیرونی حصہ جو زمین کو چھوتا ہے۔","The outer surface of a tire that meets the ground."));
+            Term("E02",Say("آگے کی قوت","Thrust"),
+                Say("ہوا کو پیچھے دھکیلنے سے آگے کی طرف ملنے والا دھکا۔","A push produced by moving air backward."));
+            Term("E04",Say("انجن کا غلاف","Cowling"),
+                Say("انجن کے گرد حفاظتی ڈھکنا۔","A cover around the engine."));
+            Term("F04",Say("چارج","Charge"),
+                Say("عام بول چال میں بیٹری میں باقی توانائی کی مقدار۔","A battery's available stored capacity in everyday language."));
+            Term("G05",Say("بلندی پیما","Altimeter"),
+                Say("وہ آلہ جو بلندی دکھاتا ہے۔","An instrument that indicates altitude."));
+            Term("G06",Say("ناک کا رخ","Heading"),
+                Say("وہ سمت جس طرف جہاز کی ناک ہے۔","The direction the aircraft's nose points."));
+            Term("H01",Say("شفافیت","Transparency"),
+                Say("کسی چیز کی وہ خاصیت جس سے اس کے پار دکھائی دے۔","The ability to see through a material."));
         }
     }
 }
