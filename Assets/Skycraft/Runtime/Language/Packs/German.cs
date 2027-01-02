@@ -26,6 +26,8 @@ namespace Skycraft
                 GermanLessonsD();
                 GermanLessonsE();
                 GermanLessonsF();
+                GermanLessonsG();
+                GermanLessonsH();
             }
 
             void GermanWords0()
@@ -1422,6 +1424,135 @@ namespace Skycraft
                     "Mond zu Quadrat",
                     "Die Verteilung leitet Strom an mehrere Geräte weiter, ohne ihn zu erzeugen.",
                     "Eine Mehrfachsteckdose verteilt Strom auf mehrere Lampen.");
+            }
+
+
+            void GermanLessonsG()
+            {
+                Lesson("G01",
+                    "Der Simulator verbindet den goldenen Steuerknüppel mit den Flügeln. Welche Bilder gehören zusammen?",
+                    "Geneigter Steuerknüppel und geneigte Flügel",
+                    "Geneigter Steuerknüppel und angehobene Nase",
+                    "Der Steuerknüppel überträgt einen Rollbefehl. Ein Flügel hebt sich und der andere senkt sich. Beim Nicken würde sich die Nase nach oben oder unten bewegen.",
+                    "Vergleiche die Neigung des Steuerknüppels und der Flügel wie die Zeiger einer Uhr.",
+                    "Geneigter Steuerknüppel und drehende Nase",
+                    "Geneigter Steuerknüppel und hellere Lampe",
+                    "Der Steuerknüppel überträgt Befehle, ohne Schub zu erzeugen.",
+                    "Ein Videospiel-Controller sendet einen Bewegungsbefehl.");
+                Lesson("G02",
+                    "Du schaust wie der Pilot nach vorn. Welches Bild zeigt dieselbe Richtung des goldenen Pedals und des Pfeils?",
+                    "Linkes Pedal und linker Pfeil",
+                    "Rechtes Pedal und rechter Pfeil",
+                    "Das linke Teil bewegt sich und der Pfeil zeigt nach links. Die Pedale übertragen Richtungsbefehle.",
+                    "Nutze die senkrechte Trennlinie, um die Seite des beweglichen Teils mit der Pfeilspitze zu vergleichen.",
+                    "Linkes Pedal und rechter Pfeil",
+                    "Rechtes Pedal und linker Pfeil",
+                    "Die Pedale steuern die Richtung. Sie treiben das Flugzeug nicht wie ein Fahrrad an.",
+                    "Ein Fußschalter sendet einen Befehl.");
+                Lesson("G03",
+                    "Bilde drei Paare. Jeder Empfänger muss dasselbe Muster und dieselbe Farbe wie der Sender haben.",
+                    "Ein, zwei und drei Streifen mit ihren passenden Gegenstücken",
+                    "Ein Streifen mit zwei Streifen",
+                    "Das Muster kommt unverändert am anderen Ende an. Die Steuerungsübertragung transportiert einen Befehl, so wie das Spiel ein Muster überträgt.",
+                    "Zähle die Streifen, wenn die Farben ähnlich aussehen. Suche zu jeder Zeichnung links das passende Paar.",
+                    "Zwei Streifen mit drei Streifen",
+                    "Ein Streifen mit drei Streifen",
+                    "Der Mechanismus überträgt die Bewegung, die der Pilot auswählt.",
+                    "Ein Bremshebel überträgt die Bewegung über ein Kabel.");
+                Lesson("G04",
+                    "Wenn die Steuerung bewegt wird, ändern sich die Balken und der Ventilator beschleunigt. Was fordert die Steuerung an?",
+                    "Leistung ändern",
+                    "Kurs auf der Karte ändern",
+                    "In diesem Spiel fordern mehr Balken mehr Leistung an. Die Drehgeschwindigkeit ändert sich, die Richtung bleibt gleich.",
+                    "Denke an die Geschwindigkeitsstufen eines Ventilators und beobachte die Balken neben der Steuerung.",
+                    "Kabinenlicht ändern",
+                    "Lautstärke der Nachricht ändern",
+                    "Die Steuerung fordert eine Änderung an. Die Energie stammt aus einer anderen Quelle.",
+                    "Der Regler eines Ventilators stellt die Geschwindigkeit der Rotorblätter ein.");
+                Lesson("G05",
+                    "Das Flugzeug steigt über die blaue Linie. Welches Instrument und welche Messgröße passen zur goldenen Anzeige?",
+                    "Höhenmesser · Höhe",
+                    "Anemometer · Luftgeschwindigkeit",
+                    "Der Höhenmesser zeigt die Höhe relativ zu einem Bezugspunkt an. Hier steigt das Flugzeug senkrecht und die Nadel folgt seiner Höhe.",
+                    "Beobachte den senkrechten Abstand zur blauen Linie, als würdest du auf die Anzeige eines Aufzugs schauen.",
+                    "Kompass · Richtung",
+                    "Uhr · Zeit",
+                    "Die Anzeige informiert über die Bewegung, ohne das Flugzeug zu bewegen.",
+                    "Der Tachometer zeigt die Geschwindigkeit eines Autos.");
+                Lesson("G06",
+                    "Norden liegt oben auf der Karte. Die Nachricht OST kommt an. Welcher Pfeil sollte auf dem Empfänger erscheinen?",
+                    "Rechts · Osten",
+                    "Links · Westen",
+                    "Wenn Norden oben liegt, befindet sich Osten rechts. Das Funkgerät überträgt die Nachricht und die Anzeige zeigt die Richtung.",
+                    "Folge dem goldenen Pfeil von oben aus eine Vierteldrehung im Uhrzeigersinn.",
+                    "Oben · Norden",
+                    "Unten · Süden",
+                    "Eine Kursnachricht hilft bei der Orientierung, ohne das Flugzeug zu drehen.",
+                    "Die Karte zeigt eine Route und du entscheidest, wohin du gehst.");
+            }
+
+            void GermanLessonsH()
+            {
+                Lesson("H01",
+                    "Welche Probe ermöglicht es, den gesamten schneebedeckten Gipfel durch die Windschutzscheibe zu sehen?",
+                    "Klares Glas",
+                    "Undurchsichtige Abdeckung",
+                    "Das klare Glas lässt Licht hindurch und ermöglicht den Blick auf beide Hänge und den Gipfel. Eine helle Spiegelung reicht nicht aus, um dahinter zu sehen.",
+                    "Suche den weißen Gipfel und folge beiden Hängen bis zum Fuß.",
+                    "Halb bedecktes Glas",
+                    "Reflektierender Bildschirm",
+                    "Helligkeit und Transparenz sind unterschiedliche Eigenschaften.",
+                    "Vergleiche den Blick durch ein Fenster mit dem Blick in einen Spiegel.");
+                Lesson("H02",
+                    "Wo passt der goldene Sitz hinein, ohne ihn zu drehen? Vergleiche Rückenlehne, Sitzfläche und beide Beine.",
+                    "Nach links geneigte Rückenlehne und lange Basis",
+                    "Nach rechts geneigte Rückenlehne",
+                    "Die Rückenlehne neigt sich nach links, beide Beine reichen bis zum Boden und die Sitzfläche füllt die Führung. Der Bezug passt sich dem Sitz an.",
+                    "Beginne am hohen Ende der goldenen Kontur. Achte darauf, wo jedes Bein den Boden berührt.",
+                    "Senkrechte Rückenlehne und kurze Basis",
+                    "Niedrige Bank ohne Rückenlehne",
+                    "Der Sitz stützt die Person und der Gurt hält sie an ihrem Platz.",
+                    "Ein Stuhl trägt dein Gewicht.");
+                Lesson("H03",
+                    "Vergleiche das Sicherheitsetikett am Sitz. Welches Symbol zeigt die Rückhaltevorrichtung und ihre Funktion?",
+                    "Zwei Gurte und ein Häkchen · Begrenzen die Bewegung",
+                    "Sitzpolster · Trägt das Gewicht",
+                    "Die Gurte treffen sich am Abzeichen und halten die Person zurück. Das Polster dient als Stütze.",
+                    "Folge den beiden Gurten bis zur weißen Markierung dazwischen.",
+                    "Zwei Pfeile · Bewegen Luft",
+                    "Stern · Markiert einen Favoriten",
+                    "Der Sicherheitsgurt begrenzt die Bewegung. Das Polster dämpft.",
+                    "Der Riemen eines Rucksacks hält ihn an deiner Schulter.");
+                Lesson("H04",
+                    "Der Sensor erkennt drei helle Punkte auf einem dunklen Modell. Wozu dienen die Lichter?",
+                    "Das Flugzeug bei wenig Licht sichtbar machen",
+                    "Eine Funknachricht hören",
+                    "Die hellen Punkte helfen, das Flugzeug vor dunklem Hintergrund zu erkennen und zu identifizieren. Die Strahlen stehen für seine Sichtbarkeit.",
+                    "Denke an ein Fahrrad in der Dämmerung. Suche die hellen Punkte und das Auge.",
+                    "Ein Rad abbremsen",
+                    "Kraftstoff speichern",
+                    "Lichter beleuchten die Umgebung und machen das Flugzeug für andere sichtbar.",
+                    "Ein Fahrradlicht hilft, den Radfahrer zu sehen.");
+                Lesson("H05",
+                    "Das große Rechteck ist die Kabine. Welcher Pfeil zeigt die Frischluft, die durch das Gitter zu den Passagieren gelangt?",
+                    "Von außen in die Kabine",
+                    "Von innen nach außen",
+                    "Frischluft strömt durch das Gitter hinein. Nur die Innenluft umzuwälzen bringt keine neue Luft.",
+                    "Beginne links vom Gitter und suche den Pfeil, der im großen Rechteck endet.",
+                    "Entlang der Außenwand",
+                    "Nur in Kreisen innerhalb der Kabine",
+                    "Bewegte Luft ist nicht immer kälter.",
+                    "Ein Ventilator bewegt Luft über deine Haut.");
+                Lesson("H06",
+                    "Ordne die drei Etiketten aus der blauen Kiste zu. Lege das Paket mit der Raute in die Ablage für kleines Zubehör.",
+                    "Ablage für Befestigung und Endbearbeitung",
+                    "Bereich für große Bauteile",
+                    "Die Raute steht für kleine zugelassene Befestigungsteile und Schutzmaterial. Das große Dreieck und das Glas haben eigene Plätze.",
+                    "Folge der Raute aus der Kiste. Ordne zuerst das Dreieck und das Fenster zu.",
+                    "Glashalterung",
+                    "Schwarzes Brett",
+                    "Glatte Oberflächenbearbeitung und Befestigungsteile haben unterschiedliche Aufgaben.",
+                    "Ein Buch hat einen Einband und eine Bindung.");
             }
 
         }
