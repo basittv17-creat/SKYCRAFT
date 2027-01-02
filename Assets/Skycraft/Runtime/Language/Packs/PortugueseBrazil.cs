@@ -16,6 +16,7 @@ namespace Skycraft
                 PortugueseWords640();
                 PortugueseWords720();
                 PortugueseWords800();
+                PortugueseWords880();
                 PortugueseWords80();
                 PortugueseLessonsA(); PortugueseLessonsB(); PortugueseLessonsC(); PortugueseLessonsD();
                 PortugueseLessonsE(); PortugueseLessonsF(); PortugueseLessonsG(); PortugueseLessonsH();
@@ -833,6 +834,91 @@ namespace Skycraft
                 words["Sail a little closer."]="Navegue um pouco mais perto.";
                 words["Replace"]="Substituir";
                 words["Album"]="Álbum";
+            }
+
+
+            void PortugueseWords880()
+            {
+                words["Save"]="Salvar";
+                words["Rain"]="Chuva";
+                words["Clear"]="Céu limpo";
+                words["Companion"]="Companheiro";
+                words["Zara’s hint"]="Dica de Zara";
+                words["Match each rack card to its zone."]="Associe cada cartão da prateleira à sua área.";
+                words["Deliver a group of six to the rack for a clue."]="Entregue um grupo de seis peças na prateleira para receber uma pista.";
+                words["Look for a wing, three dots and a blue chest."]="Procure uma asa, três pontos e um baú azul.";
+                words["Pin a place on the map or take a club plane."]="Marque um local no mapa ou pegue um avião do clube.";
+                words["Pass three flags in either direction."]="Passe por três bandeiras em qualquer direção.";
+                words["Three postal stamps"]="Três carimbos postais";
+                words["Last turn"]="Última curva";
+                words["Leave track"]="Sair da pista";
+                words["Turn the four stars to match the left chart."]="Gire as quatro estrelas para corresponder ao diagrama à esquerda.";
+                words["Compare the longest segment."]="Compare o segmento mais longo.";
+                words["Inspect journal"]="Examinar diário";
+                words["Virtual bench"]="Bancada virtual";
+                words["Cargo rack"]="Prateleira de carga";
+                words["Pick a clear spot nearby."]="Escolha um local livre nas proximidades.";
+                words["Lake"]="Lago";
+                words["Turn back"]="Voltar";
+                words["Guided retry · hold steady"]="Nova tentativa guiada · mantenha estável";
+                words["Missed the ring · turn back"]="Você perdeu o anel · volte";
+                words["Team · Welcome back, Ayan!"]="Equipe · Bem-vindo de volta, Ayan!";
+                words["With Ustad Rahim"]="Com o mestre Rahim";
+                words["Shape"]="Formato";
+                words["Blue"]="Azul";
+                words["Paint"]="Tinta";
+                words["Stripe"]="Faixa";
+                words["Emblem"]="Emblema";
+                words["Camera"]="Câmera";
+                words["Match each kite to the tag on its string."]="Associe cada pipa à etiqueta em seu fio.";
+                words["Couldn't open area"]="Não foi possível abrir a área";
+                words["Retry"]="Tentar novamente";
+                words["Stay here"]="Ficar aqui";
+                words["Back to club"]="Voltar ao clube";
+                words["Mehr · Stall"]="Mehr · Barraca";
+                words["Mehr · Café"]="Mehr · Café";
+                words["Find Mehr"]="Encontrar Mehr";
+                words["Supplies and receipts"]="Suprimentos e recibos";
+                words["Services · Mehr is at the café"]="Serviços · Mehr está no café";
+                words["The shuttle is free. Choose a place on your map."]="O transporte é gratuito. Escolha um local no mapa.";
+                words["Look for both the symbol and the dots on a receipt."]="Procure tanto o símbolo quanto os pontos em um recibo.";
+                words["Watch the wheel. Where will it stop sooner?"]="Observe a roda. Onde ela vai parar primeiro?";
+                words["Find one useful property in each sample."]="Encontre uma propriedade útil em cada amostra.";
+                words["Remember the kite sign."]="Lembre-se do símbolo da pipa.";
+                words["The journal has clues for us."]="O diário tem pistas para nós.";
+                words["Safe dock"]="Cais seguro";
+                words["Return"]="Retornar";
+                words["Hangar preparation"]="Preparação do hangar";
+                words["Start"]="Iniciar";
+                words["30s medal"]="Medalha de 30 s";
+                words["Chase"]="Perseguição";
+                words["Manual"]="Manual";
+                words["Auto level"]="Nivelamento automático";
+                words["Guide"]="Guia";
+                words["Checkpoint"]="Ponto de controle";
+                words["Fly"]="Voar";
+                words["Design"]="Design";
+                words["Horizon"]="Horizonte";
+                words["Glass floor"]="Piso de vidro";
+                words["Dock"]="Cais";
+                words["Walk"]="Caminhar";
+                words["Stop"]="Parar";
+                words["Go"]="Avançar";
+                words["Reset"]="Reiniciar";
+                words["Best"]="Melhor";
+                words["s"]="s";
+                words["Group complete"]="Grupo concluído";
+                words["Repeat the action to try again."]="Repita a ação para tentar novamente.";
+                words["Trade in"]="Dar como entrada";
+                words["Buy van"]="Comprar van";
+                words["boxes"]="caixas";
+                words["Rack before sale"]="Prateleira antes da venda";
+                words["Free shuttle"]="Transporte gratuito";
+                words["Dispatch cargo"]="Despachar carga";
+                words["min"]="min";
+                words["trips"]="viagens";
+                words["Complete the bridge reflected in the water."]="Complete a ponte refletida na água.";
+                words["Which way does the next reflected span go?"]="Em que direção segue o próximo trecho refletido?";
             }
 
             void PortugueseLessonsA()

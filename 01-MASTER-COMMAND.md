@@ -934,7 +934,7 @@ flowchart LR
 | L05 | زبان | bn বাংলা | مکمل | Assets/Skycraft/Runtime/Language/Translation.cs, Assets/Skycraft/Runtime/Language/NativeText.cs, Assets/Skycraft/Runtime/Language/Packs/Bengali.cs | SKY-L05-r01 | — |
 | L06 | زبان | zh-Hans 简体中文 | مکمل | Assets/Skycraft/Runtime/Language/Translation.cs, Assets/Skycraft/Runtime/Language/NativeText.cs, Assets/Skycraft/Runtime/Language/Packs/Chinese.cs | SKY-L06-r01 | — |
 | L07 | زبان | es Español | مکمل | Assets/Skycraft/Runtime/Language/Translation.cs, Assets/Skycraft/Runtime/Language/NativeText.cs, Assets/Skycraft/Runtime/Language/Packs/Spanish.cs | SKY-L07-r01 | — |
-| L08 | زبان | pt-BR Português (Brasil) | ادھورا | Assets/Skycraft/Runtime/Language/Packs/PortugueseBrazil.cs, Assets/Skycraft/Runtime/Language/Translation.cs, Assets/Skycraft/Runtime/Language/NativeText.cs | SKY-L08-p11 | خطوں، عالمی سرگرمیوں، فوٹو موڈ، سفر اور معیشت کے مزید ترجمے شامل؛ باقی کنٹرول/رہنمائی، آخری کہانی، باقی UI کلیدیں اور متن کے راستوں کا جائزہ |
+| L08 | زبان | pt-BR Português (Brasil) | ادھورا | Assets/Skycraft/Runtime/Language/Packs/PortugueseBrazil.cs, Assets/Skycraft/Runtime/Language/Translation.cs, Assets/Skycraft/Runtime/Language/NativeText.cs | SKY-L08-p12 | موسم، ساتھی، رہنمائی، کنٹرول، ٹرانسپورٹ، کارگو اور سیٹنگز کے مزید ترجمے شامل؛ آخری عالمی سرگرمیوں، باقی 9 کلیدوں اور تمام source text routes کی جانچ باقی |
 | L09 | زبان | fr Français | باقی | — | — | مکمل قطار |
 | L10 | زبان | de Deutsch | باقی | — | — | مکمل قطار |
 | L11 | زبان | ru Русский | باقی | — | — | مکمل قطار |
