@@ -15,6 +15,7 @@ namespace Skycraft
                 PortugueseWords560();
                 PortugueseWords640();
                 PortugueseWords720();
+                PortugueseWords800();
                 PortugueseWords80();
                 PortugueseLessonsA(); PortugueseLessonsB(); PortugueseLessonsC(); PortugueseLessonsD();
                 PortugueseLessonsE(); PortugueseLessonsF(); PortugueseLessonsG(); PortugueseLessonsH();
@@ -747,6 +748,91 @@ namespace Skycraft
                 words["Near the centre line"]="Perto da linha central";
                 words["From the leading to the trailing edge"]="Da borda de ataque à borda de fuga";
                 words["At the bottom"]="Na parte inferior";
+            }
+
+
+            void PortugueseWords800()
+            {
+                words["At the tail"]="Na cauda";
+                words["It widens"]="Ele se alarga";
+                words["Flat sheet"]="Chapa plana";
+                words["Skin with a gap"]="Revestimento com espaço";
+                words["Wheel rotation"]="Rotação da roda";
+                words["North"]="Norte";
+                words["Model pivot"]="Eixo de rotação do modelo";
+                words["Metal hub"]="Cubo de metal";
+                words["Review the final frame."]="Revise o quadro final.";
+                words["Rahim’s grant"]="Bolsa de Rahim";
+                words["Postal run"]="Rota postal";
+                words["Order"]="Pedido";
+                words["Group"]="Grupo";
+                words["Activity"]="Atividade";
+                words["Freight"]="Frete";
+                words["Van trade-in"]="Troca da van";
+                words["Van purchase"]="Compra da van";
+                words["Opening balance"]="Saldo inicial";
+                words["Newer receipts"]="Recibos mais recentes";
+                words["Older receipts"]="Recibos mais antigos";
+                words["Legacy receipts and stamps"]="Recibos e carimbos antigos";
+                words["Peak"]="Pico";
+                words["Kite"]="Pipa";
+                words["Clock"]="Relógio";
+                words["Bridge"]="Ponte";
+                words["Basket"]="Cesta";
+                words["Flag"]="Bandeira";
+                words["Arch"]="Arco";
+                words["Buoy"]="Boia";
+                words["Beacon"]="Farol luminoso";
+                words["Receipts"]="Recibos";
+                words["Trust"]="Confiança";
+                words["Three regions · Blue paint in the club studio"]="Três regiões · Tinta azul no estúdio do clube";
+                words["Six regions · Commemorative scarf"]="Seis regiões · Cachecol comemorativo";
+                words["Regional stickers"]="Adesivos regionais";
+                words["Lifetime activity rewards"]="Recompensas permanentes por atividades";
+                words["Camera sensitivity"]="Sensibilidade da câmera";
+                words["Hide direction arrow"]="Ocultar seta de direção";
+                words["Choose an open path."]="Escolha um caminho livre.";
+                words["Photograph the peak"]="Fotografar o pico";
+                words["Kite pattern"]="Padrão da pipa";
+                words["Dock markings"]="Marcações do cais";
+                words["Market search"]="Busca no mercado";
+                words["Bridge reflection"]="Reflexo da ponte";
+                words["Basket delivery"]="Entrega de cestas";
+                words["Desert circuit"]="Circuito do deserto";
+                words["Star chart"]="Mapa de estrelas";
+                words["Photograph the arch"]="Fotografar o arco";
+                words["Buoy trail"]="Percurso das boias";
+                words["Photograph the aurora"]="Fotografar a aurora";
+                words["Ice pairs"]="Pares de gelo";
+                words["Tasks"]="Tarefas";
+                words["Bridge + roof + peak"]="Ponte + telhado + pico";
+                words["Two cliffs + arch"]="Dois penhascos + arco";
+                words["Lamp + northern lights at night"]="Lâmpada + aurora boreal à noite";
+                words["Match both boat markings to the dock."]="Associe as duas marcações do barco ao cais.";
+                words["The star comes first."]="A estrela vem primeiro.";
+                words["Look for a wave in second place."]="Procure uma onda na segunda posição.";
+                words["Which sign is right of the first one?"]="Qual símbolo está à direita do primeiro?";
+                words["Explore the market by sight."]="Explore o mercado observando os arredores.";
+                words["Gold bell"]="Sino dourado";
+                words["Blue roof"]="Telhado azul";
+                words["Look here"]="Olhe aqui";
+                words["Look along the front of the stalls."]="Observe a parte da frente das barracas.";
+                words[" · Blue plane"]=" · Avião azul";
+                words[" · Club scarf"]=" · Cachecol do clube";
+                words["Choose night"]="Escolher noite";
+                words["Free angle"]="Ângulo livre";
+                words["Auto frame"]="Enquadramento automático";
+                words["Map → Night"]="Mapa → Noite";
+                words["Move back and rotate the camera"]="Afaste-se e gire a câmera";
+                words["Match the ice to its reflection."]="Associe o gelo ao seu reflexo.";
+                words["Count the peaks and compare their heights."]="Conte os picos e compare suas alturas.";
+                words["Plan a course through three buoys."]="Planeje um percurso passando por três boias.";
+                words["Board the boat"]="Embarcar no barco";
+                words["Leave the ride to board a boat."]="Saia do veículo para embarcar no barco.";
+                words["Check in"]="Registrar chegada";
+                words["Sail a little closer."]="Navegue um pouco mais perto.";
+                words["Replace"]="Substituir";
+                words["Album"]="Álbum";
             }
 
             void PortugueseLessonsA()
