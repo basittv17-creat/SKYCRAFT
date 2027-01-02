@@ -29,6 +29,40 @@ namespace Skycraft
             _=>site==7?CabinSite(id):VisitorTitle(site)
         };
 
+        string RibObservation()=>Say("تین پسلیوں کے اگلے کنارے ایک لکیر پر ہیں۔ ان کی لمبائی کا موازنہ کریں۔",
+            "The three ribs start at the same line. Compare how far each reaches.");
+
+        void RibDiagram(float progress,bool puzzle)
+        {
+            Rect board=GUILayoutUtility.GetRect(100,Mathf.Clamp(Screen.height*.36f,136,320),GUILayout.ExpandWidth(true));
+            if(Event.current.type!=EventType.Repaint) return;
+            Fill(board,Paint.Ink);
+            float scale=Mathf.Min(board.width/20,board.height/12);
+            Vector2 start=board.center-new Vector2(6,0)*scale;
+            MapInk.Line(start-Vector2.up*5*scale,start+Vector2.up*5*scale,2,Paint.Slate);
+            for(int row=0;row<3;row++)
+            {
+                int rank=puzzle?(row+2)%3:row;
+                float length=(6+4*rank)*scale;
+                Vector2 origin=start+Vector2.up*((row-1)*3.75f+.5f)*scale;
+                if(puzzle) GUI.Label(new Rect(origin.x-3*scale,origin.y-12,28,24),((char)('A'+row)).ToString());
+                Vector2 Point(float u,float side)=>origin+new Vector2(u,Mathf.Sqrt(u)*(1-u)*side)*length;
+                for(int i=0;i<18;i++)
+                {
+                    float a=i/18f,b=(i+1)/18f;
+                    MapInk.Line(Point(a,-.36f),Point(b,-.36f),2,Paint.Gold);
+                    MapInk.Line(Point(a,.12f),Point(b,.12f),2,Paint.Sky);
+                }
+                if(!puzzle && progress*3>=row)
+                {
+                    float reach=length*Mathf.SmoothStep(0,1,progress*3-row);
+                    Vector2 baseline=origin+Vector2.up*.99f*scale;
+                    MapInk.Line(baseline,baseline+Vector2.right*reach,3,Paint.Cream);
+                }
+            }
+            MapInk.Frame(board);
+        }
+
         string SparObservation()=>Say("تیر کے ساتھ لمبے سنہری سہارے کو دیکھیں۔ یہ کئی چھوٹی پسلیوں کے پار جاتا ہے۔",
             "Follow the arrow along the gold beam. It passes several short ribs across the wing.");
 
@@ -204,6 +238,7 @@ namespace Skycraft
             }
             Readout(part=="A02" ? BulkheadObservation() : part=="A01" ? Say("سفید وزن کو دیکھیں۔ نیلی پٹی ہٹنے پر بھی سنہری ڈھانچہ اسے سہارا دیتا ہے۔",
                 "Watch the white weight. The gold frame supports it even when the blue trim slides away.") : site switch {
+                1 when part=="B04"=>RibObservation(),
                 1 when part=="B03"=>SparObservation(),
                 1 when part=="B02"=>RightCarrierObservation(),
                 1 when part=="B01"=>LeftCarrierObservation(),
@@ -233,6 +268,7 @@ namespace Skycraft
                 1 when part=="B01"=>Say("جہاز گھومنے کے بعد نشان پائلٹ کی کس طرف ہے؟","After the turn, which side of the pilot has the stripe?"),
                 1 when part=="B02"=>Say("دونوں پروں پر دو پٹیاں کہاں ہیں؟","Where are the paired bands on both wings?"),
                 1 when part=="B03"=>Say("تیر نے کس کا راستہ دکھایا؟","Which path did the arrow trace?"),
+                1 when part=="B04"=>Say("سب سے چھوٹی پسلی کہاں ہے؟","Where is the shortest rib?"),
                 7=>CabinQuestion(part),
                 0=>Say("کون سی شکل سنہری لکیر سے ملتی ہے؟","Which outline matches the gold guide?"),
                 1=>Say("کون سی تہہ سانچے سے ملتی ہے؟","Which skin follows the form?"),
@@ -251,6 +287,7 @@ namespace Skycraft
                 1 when part=="B01"=>Say("بائیں","Left"),
                 1 when part=="B02"=>Say("بیرونی سروں پر","Near the tips"),
                 1 when part=="B03"=>Say("پر کی جڑ سے سرے تک","From wing root toward the tip"),
+                1 when part=="B04"=>Say("اوپر","At the top"),
                 7=>CabinChoice(part,true),
                 0=>Say("مڑی ہوئی شیٹ","Folded sheet"),1=>Say("ہموار خم","Smooth curve"),
                 4=>Say("حرارت","Heat"),5=>Number(4),6=>Say("مشرق","East"),
@@ -264,6 +301,7 @@ namespace Skycraft
                 1 when part=="B01"=>Say("دائیں","Right"),
                 1 when part=="B02"=>Say("درمیانی لکیر کے پاس","Near the centre line"),
                 1 when part=="B03"=>Say("اگلے کنارے سے پچھلے کنارے تک","From the leading to the trailing edge"),
+                1 when part=="B04"=>Say("نیچے","At the bottom"),
                 7=>CabinChoice(part,false),
                 0=>Say("سیدھی شیٹ","Flat sheet"),1=>Say("خلا والی تہہ","Skin with a gap"),
                 4=>Say("پہیے کی گردش","Wheel rotation"),5=>Number(3),6=>Say("شمال","North"),
@@ -325,6 +363,7 @@ namespace Skycraft
 
         void DrawWorkshop(string part,int site,float t,int floorMask=-1)
         {
+            if(part=="B04") { RibDiagram(t,false); return; }
             if(part=="B02")
             {
                 CarrierMirror(0,t,Mathf.Clamp(Screen.height*.32f,112,310));

@@ -69,6 +69,11 @@ namespace Skycraft
                 "Spar · carries loads along the wing","Rib · shapes the wing from front to back",
                 "The spar runs along the span and resists bending. The shorter ribs give the wing its cross-sectional shape.",
                 "Think of the long beam supporting a shelf full of books."),
+            ["B04"]=new LessonCard("Zara · Aero Factory",false,
+                "Choose the three rib cards in order from shortest to longest.",
+                "B → C → A","A → C → B",
+                "B ends first, then C, then A. Ribs support the wing covering and give it a curved shape.",
+                "Compare the right ends of the three outlines, just as you would compare rulers lined up at zero."),
             ["D01"]=new LessonCard("Gear Works",true,
                 "Bilal lowers the model onto two pads. Which symbol carries its weight?",
                 "↓  ╱ ╲  ━   Ground support","→  ≋   Air thrust",
@@ -210,6 +215,12 @@ namespace Skycraft
                 Readout(Properties[g,StoreSample(id)],s);
                 DrawWorkshop(id,g,.5f);
             }
+            else if(id=="B04")
+            {
+                Readout(Properties[g,StoreSample(id)],s);
+                Readout(RibObservation(),s);
+                RibDiagram(1,true);
+            }
             else Readout(Demonstrations[g],s);
             CardQuiz(id,card,s,id);
         }
@@ -325,6 +336,12 @@ namespace Skycraft
                 {
                     if(option==2) answer=Say("بیرونی تہہ جو پر کو ڈھانپتی ہے","Skin · covers the wing");
                     if(option==3) answer=Say("ترچھا سہارا جو پر کو جسم سے ملاتا ہے","Strut · braces the wing against the body");
+                    chosen=ActionButton(answer,s);
+                }
+                else if(id=="B04")
+                {
+                    if(option==2) answer="C → B → A";
+                    if(option==3) answer="B → A → C";
                     chosen=ActionButton(answer,s);
                 }
                 else chosen=ActionButton(answer,s);

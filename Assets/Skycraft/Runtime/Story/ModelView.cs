@@ -252,7 +252,36 @@ namespace Skycraft
                     }
                     break;
                 }
-                case "B04": { for(int i=-1;i<=1;i++) Ring(0,0,i*.55f,1.13f,.28f); break; }
+                case "B04":
+                {
+                    int steps=lightCase?5:10;
+                    for(int rib=0;rib<3;rib++)
+                    {
+                        float x=(rib-1)*.77f;
+                        float chord=1.94f-rib*.37f;
+                        Vector3 Profile(float u,float side)
+                        {
+                            float curve=Mathf.Sqrt(u)*(1-u);
+                            return new Vector3(x,chord*curve*side,chord*(u-.5f));
+                        }
+                        for(int i=0;i<steps;i++)
+                        {
+                            float a=(float)i/steps,b=(float)(i+1)/steps;
+                            Draw(Profile(a,.36f),Profile(b,.36f),Paint.Gold);
+                            Draw(Profile(a,-.12f),Profile(b,-.12f),Paint.Sky);
+                        }
+                        if(!lightCase)
+                            Draw(Profile(.34f,.36f),Profile(.34f,-.12f),Paint.Cream);
+                    }
+                    if(!wasFitted)
+                    {
+                        Ellipsoid(root,Paint.Slate,0,-.2f,0,1.08f,.016f,.95f);
+                        movingPart=DisplayNode(root,"Rib size marker",Vector3.zero);
+                        for(int side=-1;side<=1;side+=2)
+                            Bar(movingPart,Paint.Snow,side*.08f,.52f,0,.05f,.24f,.06f,-side*40);
+                    }
+                    break;
+                }
                 case "B05": { for(int i=-2;i<=2;i++) Beam(i*.5f,0,0,.49f,.065f,1.2f-.09f*i*i); break; }
                 case "B06": { Line3(-1,-.6f,0,1,.6f,0);Line3(-1,-.5f,0,1,.7f,0);Ring(-1,-.55f,0,.1f,.1f);Ring(1,.65f,0,.1f,.1f); break; }
                 case "C01": { Wing(1);Wing(-1); break; }
