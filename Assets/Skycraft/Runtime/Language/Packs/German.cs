@@ -12,6 +12,7 @@ namespace Skycraft
                 GermanWords240();
                 GermanWords320();
                 GermanWords400();
+                GermanWords480();
             }
 
             void GermanWords0()
@@ -519,6 +520,91 @@ namespace Skycraft
                 words["Index"]="Index";
                 words["Parts"]="Bauteile";
                 words["Glossary"]="Glossar";
+            }
+
+
+            void GermanWords480()
+            {
+                words["Reminder"]="Erinnerung";
+                words["Studied"]="Gelernt";
+                words["All groups"]="Alle Gruppen";
+                words["Bookmarks"]="Lesezeichen";
+                words["Compare"]="Vergleichen";
+                words["Optional practice"]="Optionale Übung";
+                words["Open a page and tap its star to save it."]="Öffne eine Seite und tippe auf den Stern, um sie zu speichern.";
+                words["Group comparison"]="Gruppenvergleich";
+                words["Play"]="Spielen";
+                words["Common mix-up"]="Häufige Verwechslung";
+                words["Everyday example"]="Alltagsbeispiel";
+                words["What did you observe?"]="Was hast du beobachtet?";
+                words["Why did it happen?"]="Warum ist das passiert?";
+                words["Where else could you use this idea?"]="Wo könntest du diese Idee noch anwenden?";
+                words["Seen"]="Gesehen";
+                words["Mark as seen"]="Als gesehen markieren";
+                words["Free voucher · Which sample has this property?"]="Kostenloser Gutschein · Welche Probe hat diese Eigenschaft?";
+                words["Voucher earned"]="Gutschein erhalten";
+                words["Lesson stamp"]="Lektionsstempel";
+                words["Collect and compare both samples"]="Sammle und vergleiche beide Proben";
+                words["Place the matching sample on the card"]="Lege die passende Probe auf die Karte";
+                words["Watch exhibit"]="Ausstellung ansehen";
+                words["Skip to puzzle"]="Zum Rätsel springen";
+                words["Doorway outline"]="Türumriss";
+                words["Move left"]="Nach links bewegen";
+                words["Move right"]="Nach rechts bewegen";
+                words["Left"]="Links";
+                words["Right"]="Rechts";
+                words["Solve with Zara"]="Mit Zara lösen";
+                words["Check both bays"]="Beide Fächer prüfen";
+                words["Painted letters"]="Gemalte Buchstaben";
+                words["Flag sticker"]="Flaggenaufkleber";
+                words["Light signal"]="Lichtsignal";
+                words["Radio message"]="Funknachricht";
+                words["Oval section"]="Ovaler Abschnitt";
+                words["Triangular section"]="Dreieckiger Abschnitt";
+                words["Medium rail"]="Mittlere Schiene";
+                words["Two long rails"]="Zwei lange Schienen";
+                words["Both have equal mass"]="Beide haben die gleiche Masse";
+                words["The balance shows no difference"]="Die Waage zeigt keinen Unterschied";
+                words["Round frame"]="Runder Rahmen";
+                words["Square frame"]="Quadratischer Rahmen";
+                words["Tail"]="Heck";
+                words["Nose"]="Nase";
+                words["Single bands at both ends"]="Einzelne Streifen an beiden Enden";
+                words["Pairs at both ends"]="Paare an beiden Enden";
+                words["Skin · covers the wing"]="Außenhaut · bedeckt den Flügel";
+                words["Strut · braces the wing against the body"]="Strebe · stützt den Flügel am Rumpf ab";
+                words["Dent"]="Delle";
+                words["Gap in the middle"]="Lücke in der Mitte";
+                words["Straight up"]="Senkrecht nach oben";
+                words["Slope down outward"]="Nach außen abfallende Schräge";
+                words["Next frame"]="Nächster Rahmen";
+                words["Replay"]="Wiederholen";
+                words["Resume"]="Fortsetzen";
+                words["Sameer’s name appears under Hina’s receipt."]="Sameers Name steht unter Hinas Beleg.";
+                words["Zara found half a kite stamp. Check the wind balcony."]="Zara hat die Hälfte eines Drachenstempels gefunden. Sieh auf dem Windbalkon nach.";
+                words["Rahim’s port register shows a chest."]="Rahims Hafenregister zeigt eine Kiste.";
+                words["Mehr’s second receipt maps another route to the harbour."]="Mehrs zweiter Beleg zeigt eine weitere Route zum Hafen.";
+                words["Rain recording · Sameer calls out, ‘Save the paper!’"]="Regenaufnahme · Sameer ruft: „Rette das Papier!“";
+                words["The lit photograph shows the kite on the chest. Visit the instrument lab."]="Das beleuchtete Foto zeigt den Drachen auf der Kiste. Besuche das Instrumentenlabor.";
+                words["The photo and warehouse slip both point to locker 3."]="Das Foto und der Lagerschein weisen beide auf Schließfach 3 hin.";
+                words["Deposit receipt · Blue chest, wing and three dots."]="Einzahlungsbeleg · Blaue Kiste, Flügel und drei Punkte.";
+                words["Return to workshop"]="Zurück zur Werkstatt";
+                words["Seals"]="Siegel";
+                words["Harbour shuttle"]="Hafen-Shuttle";
+                words["Meet Mehr at locker 3"]="Triff Mehr an Schließfach 3";
+                words["Invite Sameer to sign first"]="Bitte Sameer, zuerst zu unterschreiben";
+                words["I’ll sign first"]="Ich unterschreibe zuerst";
+                words["The whole team signed the page."]="Das ganze Team hat die Seite unterschrieben.";
+                words["Thunder rolls. Mehr · Lay the journal stamp over each receipt."]="Donner grollt. Mehr · Lege den Tagebuchstempel auf jeden Beleg.";
+                words["Bird"]="Vogel";
+                words["One dot is missing."]="Ein Punkt fehlt.";
+                words["The bird does not match the aircraft wing."]="Der Vogel passt nicht zum Flugzeugflügel.";
+                words["Ask Mehr to open the chest"]="Bitte Mehr, die Kiste zu öffnen";
+                words["Chest opened"]="Kiste geöffnet";
+                words["Ayaan · Your name was on the receipt. I thought you took the page."]="Ayaan · Dein Name stand auf dem Beleg. Ich dachte, du hättest die Seite genommen.";
+                words["Sameer · The roof leaked. I left the page to dry in the fair chest. It shipped that day. I should have told you."]="Sameer · Das Dach war undicht. Ich ließ die Seite in der Kiste der Messe trocknen. Sie wurde noch am selben Tag verschickt. Ich hätte es dir sagen sollen.";
+                words["Zara · Did you send the envelope?"]="Zara · Hast du den Umschlag abgeschickt?";
+                words["Sameer · Yes. All I had was a copy of the receipt."]="Sameer · Ja. Ich hatte nur eine Kopie des Belegs.";
             }
 
         }
