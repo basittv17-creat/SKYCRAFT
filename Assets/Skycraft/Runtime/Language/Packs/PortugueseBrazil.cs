@@ -12,6 +12,7 @@ namespace Skycraft
                 PortugueseWords320();
                 PortugueseWords400();
                 PortugueseWords480();
+                PortugueseWords560();
                 PortugueseWords80();
                 PortugueseLessonsA(); PortugueseLessonsB(); PortugueseLessonsC(); PortugueseLessonsD();
                 PortugueseLessonsE(); PortugueseLessonsF(); PortugueseLessonsG(); PortugueseLessonsH();
@@ -489,6 +490,91 @@ namespace Skycraft
                 words["Sameer · The roof leaked. I left the page to dry in the fair chest. It shipped that day. I should have told you."]="Sameer · O telhado estava vazando. Deixei a página secando no baú da feira. Ele foi enviado naquele dia. Eu deveria ter avisado.";
                 words["Zara · Did you send the envelope?"]="Zara · Você enviou o envelope?";
                 words["Sameer · Yes. All I had was a copy of the receipt."]="Sameer · Sim. Eu só tinha uma cópia do recibo.";
+            }
+
+
+            void PortugueseWords560()
+            {
+                words["Rahim · Turn the paper over."]="Rahim · Vire o papel.";
+                words["Our first flight · The old valley"]="Nosso primeiro voo · O vale antigo";
+                words["Soft rain and thunder at the harbour"]="Chuva leve e trovões no porto";
+                words[" · Extra challenge"]=" · Desafio extra";
+                words["Rahim · Match three functions in sequence."]="Rahim · Associe três funções na sequência.";
+                words["Mehr · Compare two shipping plans for the same receipts."]="Mehr · Compare dois planos de transporte para os mesmos recibos.";
+                words["Zara · Reflect three symbols including an arrow."]="Zara · Reflita três símbolos, incluindo uma seta.";
+                words["Ayaan · Find the next two symbols in the fair puzzle."]="Ayaan · Encontre os próximos dois símbolos no desafio da feira.";
+                words["Rahim · Match the wing, wheel and propeller to their jobs."]="Rahim · Associe a asa, a roda e a hélice às suas funções.";
+                words["Mehr · Send one box plus two more in a single trip."]="Mehr · Envie uma caixa e mais duas em uma única viagem.";
+                words["Zara · Find two identical reflections in the vertical mirror."]="Zara · Encontre duas imagens refletidas idênticas no espelho vertical.";
+                words["Ayaan · The fair host invites you to the pretend vault. Complete the pattern."]="Ayaan · O anfitrião da feira convida você para o cofre fictício. Complete o padrão.";
+                words["Mehr · Look around before deciding."]="Mehr · Observe ao redor antes de decidir.";
+                words["Preview"]="Prévia";
+                words["About one minute · 0 SC · Choose another offer or explore freely."]="Cerca de um minuto · 0 SC · Escolha outra oferta ou explore livremente.";
+                words["Accepting pauses your current job."]="Ao aceitar, sua tarefa atual ficará pausada.";
+                words["Accept"]="Aceitar";
+                words["Not now"]="Agora não";
+                words["Got it · Show challenge"]="Entendi · Mostrar desafio";
+                words["Compare other offers"]="Comparar outras ofertas";
+                words["Explore freely"]="Explorar livremente";
+                words["Cancel and reset steps"]="Cancelar e reiniciar etapas";
+                words[" · Star only, 0 SC"]=" · Apenas estrela, 0 SC";
+                words["Ask Zara"]="Perguntar a Zara";
+                words["Wheel"]="Roda";
+                words["Seat"]="Assento";
+                words["Match in order: rolling on the ground, pushing air back, generating lift."]="Associe na ordem: rolar no solo, empurrar o ar para trás e gerar sustentação.";
+                words["Start with wheels and end with wings."]="Comece com as rodas e termine com as asas.";
+                words["Which surface produces lift?"]="Qual superfície produz sustentação?";
+                words["Follow the airflow around the wing."]="Siga o fluxo de ar ao redor da asa.";
+                words["Which part rolls along the runway?"]="Qual peça rola pela pista?";
+                words["The round wheel touches the ground."]="A roda redonda toca o solo.";
+                words["Which part spins to push air backward?"]="Qual peça gira para empurrar o ar para trás?";
+                words["The propeller blades spin."]="As pás da hélice giram.";
+                words["Slip A · 1 crate     Slip B · 2 crates"]="Comprovante A · 1 caixa     Comprovante B · 2 caixas";
+                words["Estimate only · Train 40 SC per trip plus 15 per crate. Combined cost and saving over two trips?"]="Apenas estimativa · Trem: 40 SC por viagem mais 15 por caixa. Qual o custo combinado e a economia em relação a duas viagens?";
+                words["Both plans pay for three crates. Combining saves one fare."]="Os dois planos transportam três caixas. A combinação economiza uma passagem.";
+                words["How many crates are on both slips together?"]="Quantas caixas há nos dois comprovantes juntos?";
+                words["Add one and two."]="Some um e dois.";
+                words["Mehr covers the fare. Dispatch all three in the smallest service that fits."]="Mehr paga a passagem. Envie as três caixas no menor serviço que comporte a carga.";
+                words["The bus takes two and the train takes four."]="O ônibus leva duas e o trem leva quatro.";
+                words["Choose the pair of identical mirror images."]="Escolha o par de imagens espelhadas idênticas.";
+                words["Reverse both the order and the arrow direction."]="Inverta tanto a ordem quanto a direção da seta.";
+                words["Repeat the four-symbol group."]="Repita o grupo de quatro símbolos.";
+                words["One circle, two triangles."]="Um círculo, dois triângulos.";
+                words["Every invention starts with a question. You two can finish this story."]="Toda invenção começa com uma pergunta. Vocês dois podem terminar esta história.";
+                words["But where do we start?"]="Mas por onde começamos?";
+                words["Whose old journal is this?"]="De quem é este diário antigo?";
+                words["My teacher's. It tells us about the parts of a plane."]="É do meu professor. Ele nos conta sobre as peças de um avião.";
+                words["Wait, a page is missing!"]="Espere, está faltando uma página!";
+                words["Maybe the other pages hold a clue."]="Talvez as outras páginas tenham uma pista.";
+                words["Look at these three symbols first. Think together."]="Olhem primeiro para estes três símbolos. Pensem juntos.";
+                words["Walk to the desk and inspect the journal."]="Vá até a mesa e examine o diário.";
+                words["Skip"]="Pular";
+                words["Air flowing around a wing helps generate lift."]="O ar que flui ao redor da asa ajuda a gerar sustentação.";
+                words["The propeller moves air backward for forward thrust."]="A hélice empurra o ar para trás e produz empuxo para a frente.";
+                words["The wheels support the plane on the ground."]="As rodas sustentam o avião no solo.";
+                words["Spaces"]="Espaços";
+                words["Circle moving toward the box"]="Círculo movendo-se em direção à caixa";
+                words["Square moving away from the box"]="Quadrado afastando-se da caixa";
+                words["Available cards"]="Cartões disponíveis";
+                words["Select a space, then a card. Tap a filled space to lift its card."]="Selecione um espaço e depois um cartão. Toque em um espaço preenchido para retirar o cartão.";
+                words["Reset cards"]="Reiniciar cartões";
+                words["Check matches"]="Verificar associações";
+                words["Parts store"]="Loja de peças";
+                words["Cargo"]="Carga";
+                words["On the rack"]="Na prateleira";
+                words["In cargo. Deliver to the rack to fit it."]="Na carga. Entregue na prateleira para instalar.";
+                words["Complete the learning card first."]="Conclua primeiro o cartão de aprendizagem.";
+                words["Voucher for this part only"]="Vale válido somente para esta peça";
+                words["Deliver cargo to the rack first."]="Entregue primeiro a carga na prateleira.";
+                words["Use the free voucher question above."]="Use a pergunta do vale gratuito acima.";
+                words["Group reward"]="Recompensa do grupo";
+                words["Review order"]="Revisar pedido";
+                words["Cancel order"]="Cancelar pedido";
+                words["Confirm"]="Confirmar";
+                words["Support and bending"]="Suporte e flexão";
+                words["Wingspan"]="Envergadura";
+                words["Roll and yaw"]="Rolagem e guinada";
+                words["Wheels and friction"]="Rodas e atrito";
             }
 
             void PortugueseLessonsA()
