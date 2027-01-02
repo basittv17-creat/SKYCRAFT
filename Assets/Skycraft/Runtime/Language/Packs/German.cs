@@ -22,6 +22,8 @@ namespace Skycraft
                 GermanWords1040();
                 GermanLessonsA();
                 GermanLessonsB();
+                GermanLessonsC();
+                GermanLessonsD();
             }
 
             void GermanWords0()
@@ -1162,6 +1164,133 @@ namespace Skycraft
                     "Folge jeder Linie von den inneren zu den äußeren Punkten unter dem blauen Flügel.",
                     "Die Streben stützen den Flügel. Der Pilot verwendet andere Steuerungen zum Drehen.",
                     "Ein diagonaler Winkel stützt ein Regal.");
+            }
+
+
+            void GermanLessonsC()
+            {
+                Lesson("C01",
+                    "Welche Zeichnung markiert das Höhenleitwerk in Gold?",
+                    "Kurzer waagerechter Abschnitt am Heck",
+                    "Senkrechte Seitenflosse",
+                    "Die hinteren waagerechten Flächen stabilisieren die Nickbewegung. Die senkrechte Seitenflosse stabilisiert den Kurs.",
+                    "Suche den kürzesten Balken hinter dem Hauptflügel.",
+                    "Langer Hauptflügel",
+                    "Mittellinie des Rumpfes",
+                    "Das waagerechte Leitwerk stabilisiert die Nickbewegung, das senkrechte Leitwerk den Kurs.",
+                    "Die Nase eines Papiergleiters kann auf und ab schwingen.");
+                Lesson("C02",
+                    "Vergleiche die Nase mit der gepunkteten Horizontlinie. Welche Bewegung steuert das Höhenruder?",
+                    "Nickbewegung · Nase nach oben oder unten",
+                    "Gierbewegung · Nase nach links oder rechts",
+                    "Wenn das Heck sinkt, steigt die Nase. Wenn das Heck steigt, sinkt die Nase. Diese seitlich betrachtete Drehung heißt Nickbewegung.",
+                    "Stell dir eine Wippe vor, an deren Enden die weiße Nase und das goldene Heck liegen.",
+                    "Rollbewegung · Ein Flügel steigt",
+                    "Vorwärtsbewegung ohne Drehung",
+                    "Das Höhenruder verändert die Neigung der Nase. Es hebt das Flugzeug nicht senkrecht an.",
+                    "Wenn ein Ende der Wippe steigt, sinkt das andere.");
+                Lesson("C03",
+                    "Suche die Kontur der goldenen Seitenflosse am Heck, ohne sie zu drehen oder zu spiegeln.",
+                    "Nach vorn geneigte Seitenflosse",
+                    "Waagerechtes Leitwerk",
+                    "Die Seitenflosse ragt über den Rumpf hinaus; ihre hohe Kante liegt hinten. Die seitlich vorbeiströmende Luft stabilisiert den Kurs.",
+                    "Suche die Kante, die vom rechten Ende gerade nach oben verläuft.",
+                    "Seitenflosse unter dem Rumpf",
+                    "Nach hinten geneigte Seitenflosse",
+                    "Die Seitenflosse hält den Kurs, ohne sich wie ein Rad zu drehen.",
+                    "Eine Windfahne richtet sich nach dem Wind aus.");
+                Lesson("C04",
+                    "Sieh von oben. In welche Richtung dreht sich die weiße Nase von der Mittellinie aus?",
+                    "Rechts",
+                    "Links",
+                    "Die Nase dreht sich rechts von der Linie und das Heck nach links. Das Seitenruder steuert diese Gierbewegung.",
+                    "Folge der weißen Nase von oben entlang der Linie. Der goldene Streifen liegt am anderen Ende.",
+                    "Geradeaus nach vorn",
+                    "Zum Heck hin",
+                    "Die Gierbewegung dreht die Nase zur Seite. Die Rollbewegung neigt die Flügel.",
+                    "Ein Spielzeugboot ändert beim Drehen seinen Kurs.");
+                Lesson("C05",
+                    "Sieh von vorn. Welche Bewegung erzeugen die beiden goldenen Flächen?",
+                    "Rollbewegung · Die Flügel neigen sich",
+                    "Nickbewegung · Die Nase steigt oder sinkt",
+                    "Die Flügelspitzen bewegen sich entgegengesetzt um die Achse von der Nase zum Heck. Das ist die Rollbewegung.",
+                    "Strecke die Arme nach vorn aus und hebe einen, während du den anderen senkst.",
+                    "Gierbewegung · Die Nase dreht sich zur Seite",
+                    "Steigflug mit waagerechten Flügeln",
+                    "Die Querruder bewegen sich entgegengesetzt, um die Flügel zu neigen.",
+                    "Neige ein Tablett so, dass eine Kante steigt und die andere sinkt.");
+                Lesson("C06",
+                    "Der obere Flügel zeigt die Ausgangsform. Welcher Pfeil stellt die Strömung dar, nachdem die goldene Klappe am unteren Flügel bewegt wurde?",
+                    "Sie biegt sich hinter der Klappe nach unten",
+                    "Sie verläuft gerade weiter",
+                    "Beim Absenken der Klappe ändert sich die Wölbung und mehr Luft wird nach unten abgelenkt. Auftrieb und Widerstand können zunehmen.",
+                    "Folge den Pfeilen von links nach rechts hinter beiden goldenen Kanten.",
+                    "Sie biegt sich nach oben",
+                    "Sie kehrt zur Nase zurück",
+                    "Landeklappen können sowohl den Widerstand als auch den Auftrieb erhöhen.",
+                    "Ein geöffneter Regenschirm fängt mehr Luft als ein geschlossener.");
+            }
+
+            void GermanLessonsD()
+            {
+                Lesson("D01",
+                    "Bilal setzt das Modell auf zwei Stützen. Welches Symbol zeigt, was sein Gewicht trägt?",
+                    "↓  ╱ ╲  ━   Bodenstütze",
+                    "→  ≋   Luftschub",
+                    "Die Fahrwerksbeine übertragen das Gewicht auf die Räder am Boden. Der Schub bewegt das Flugzeug nach vorn.",
+                    "Ein Tisch steht auf seinen Beinen, auch wenn er stillsteht.",
+                    "Die Fahrwerksbeine tragen das Gewicht am Boden und erzeugen keinen Schub.",
+                    "Die Tischbeine tragen die Tischplatte.");
+                Lesson("D02",
+                    "Die goldene Führung zeigt das Bugfahrwerk von vorn. Welche Silhouette folgt beiden Seiten der Gabel?",
+                    "Ein schmales Rad zwischen zwei Armen",
+                    "Eine runde Nabe in Seitenansicht",
+                    "Die Gabel umfasst ein Rad. Von vorn sieht man einen schmalen Streifen, von der Seite ein rundes Rad.",
+                    "Zähle die Stützen neben dem Vorderrad eines Dreirads.",
+                    "Zwei weit auseinanderliegende Räder",
+                    "Ein massiver Pfosten ohne Gabel",
+                    "Das Bugfahrwerk teilt die Last mit dem Hauptfahrwerk.",
+                    "Ein Dreirad hat Stützen vorn und hinten.");
+                Lesson("D03",
+                    "Welche Räder füllen die beiden großen Ringe und liegen symmetrisch zur Trennlinie?",
+                    "Zwei gleich große Räder",
+                    "Ein großes und ein kleines Rad",
+                    "Beide Räder müssen in die großen Führungen passen und gleich weit von der Mitte entfernt sein. Die Naben drehen sich beim Rollen.",
+                    "Falte das Bild entlang der Mitte. Die Ringe sollten sich decken.",
+                    "Zwei gleich große kleine Räder",
+                    "Zwei große Räder mit unterschiedlichem Abstand zur Mitte",
+                    "Rollen verringert den Widerstand, ohne die Reibung zu beseitigen.",
+                    "Ein Koffer mit Rollen lässt sich leichter rollen als ziehen.");
+                Lesson("D04",
+                    "Ein Kreis steht für ein Rad und ein Quadrat für eine Kiste. Welcher Beleg zählt nur das Bugrad in der Kiste?",
+                    "Ein Kreis",
+                    "Zwei Kreise",
+                    "Das Modell hat ein Vorderrad und zwei Haupträder. Das Quadrat stellt die Verpackung dar.",
+                    "Zähle nur das, was in die offene Kiste hineinrollt.",
+                    "Ein Quadrat",
+                    "Ein Kreis und ein Quadrat",
+                    "Das Vorderrad rollt am Boden. Der Propeller bewegt Luft.",
+                    "Ein Einkaufswagen fährt auf kleinen Rädern.");
+                Lesson("D05",
+                    "Die Räder starten gleichzeitig und mit derselben Geschwindigkeit. Welches kommt zuerst zum Stillstand?",
+                    "Das untere Rad auf der rauen Matte",
+                    "Das obere Rad auf der glatten Matte",
+                    "Die raue Oberfläche bietet in diesem Beispiel mehr Widerstand. Die Bremse nutzt Reibung, um einen Teil der Bewegungsenergie in Wärme umzuwandeln.",
+                    "Schiebe weiter, bis ein goldener Speichenstrahl stillsteht und der andere sich noch bewegt.",
+                    "Beide kommen gleichzeitig zum Stillstand",
+                    "Beide rollen für immer weiter",
+                    "Bremsen verlangsamen die Drehung der Räder. Sie halten das Modell nicht in der Luft an.",
+                    "Die Reibung der Bremsen verlangsamt ein Fahrrad.");
+                Lesson("D06",
+                    "Die goldene Probe passt sich den Unebenheiten an und bleibt an Ort und Stelle. Welche Karte zeigt diese Flexibilität und Haftung?",
+                    "Gummiprofil · Flexibel und griffig",
+                    "Poliertes Metall · Steif und rutschig",
+                    "Gummi passt sich Unebenheiten an und verbessert den Kontakt. Metall behält seine Form.",
+                    "Vergleiche eine Gummisohle auf unebenem Boden mit einer glatten Metallplatte.",
+                    "Lockeres Band · Flexibel und rutschig",
+                    "Gezahnter Block · Steif und griffig",
+                    "Der Reifen haftet am Boden und die Nabe stützt die Mitte des Rades.",
+                    "Eine Gummisohle haftet anders am Boden als eine Socke.");
             }
 
         }
