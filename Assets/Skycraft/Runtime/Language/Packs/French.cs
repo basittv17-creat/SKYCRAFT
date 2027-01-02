@@ -89,6 +89,91 @@ namespace Skycraft
                 words["Learning Lab · Rudder"]="Laboratoire pédagogique · Gouverne de direction";
             }
 
+
+            void FrenchWords160()
+            {
+                words["Learning Lab · Ailerons"]="Laboratoire pédagogique · Ailerons";
+                words["Wind exhibit · Aero Factory"]="Exposition sur le vent · Usine aéronautique";
+                words["Bilal · Gear Works"]="Bilal · Atelier des trains d'atterrissage";
+                words["Bilal · Wheel Works"]="Bilal · Atelier des roues";
+                words["Learning Lab · Friction"]="Laboratoire pédagogique · Frottement";
+                words["Polymer Works"]="Atelier des polymères";
+                words["Rahim · Powerplant Museum"]="Rahim · Musée des moteurs";
+                words["Wind exhibit · Propeller"]="Exposition sur le vent · Hélice";
+                words["Powerplant supplier · Model gallery"]="Fournisseur de moteurs · Galerie de modèles";
+                words["Powerplant supplier · Exterior shapes"]="Fournisseur de moteurs · Formes extérieures";
+                words["Training Lab · Cooling"]="Laboratoire de formation · Refroidissement";
+                words["Powerplant Museum · Flow cards"]="Musée des moteurs · Cartes de circulation";
+                words["Systems Lab · Sealed model"]="Laboratoire des systèmes · Modèle scellé";
+                words["Systems Lab · Supply game"]="Laboratoire des systèmes · Jeu d'approvisionnement";
+                words["Powerplant Museum · Ignition"]="Musée des moteurs · Allumage";
+                words["Hina · Circuit Center"]="Hina · Centre des circuits";
+                words["Zara · Aviation Learning Center"]="Zara · Centre de formation aéronautique";
+                words["Training exhibit · Direction game"]="Démonstration pédagogique · Jeu de direction";
+                words["Learning Center · Motion relay"]="Centre de formation · Transmission du mouvement";
+                words["Simulator exhibit · Power game"]="Démonstration du simulateur · Jeu de puissance";
+                words["Zara · Avionics Lab"]="Zara · Laboratoire d'avionique";
+                words["Mehr · Glass & Polymer Lab"]="Mehr · Laboratoire du verre et des polymères";
+                words["Mehr · Cabin Works"]="Mehr · Atelier des cabines";
+                words["Mehr · Supply Depot"]="Mehr · Dépôt de fournitures";
+                words["The main body of an aircraft."]="La partie principale du corps d'un aéronef.";
+                words["Longeron"]="Longeron";
+                words["A support running along the body."]="Un renfort qui parcourt le fuselage dans le sens de la longueur.";
+                words["Lift"]="Portance";
+                words["The component of aerodynamic force perpendicular to the airflow."]="La composante de la force aérodynamique perpendiculaire au flux d'air.";
+                words["Spar"]="Longeron d'aile";
+                words["A major support running along a wing."]="Un élément porteur principal qui parcourt une aile.";
+                words["Pitch"]="Tangage";
+                words["The nose tilting up or down."]="Inclinaison du nez vers le haut ou vers le bas.";
+                words["Yaw"]="Lacet";
+                words["The nose turning left or right."]="Rotation du nez vers la gauche ou vers la droite.";
+                words["Roll"]="Roulis";
+                words["One wing rising as the other lowers."]="Une aile monte tandis que l'autre descend.";
+                words["Drag"]="Traînée";
+                words["Air resistance opposing motion through the air."]="Résistance de l'air qui s'oppose au déplacement dans l'air.";
+                words["Friction"]="Frottement";
+                words["A force resisting sliding between surfaces."]="Une force qui s'oppose au glissement entre deux surfaces.";
+                words["Tread"]="Bande de roulement";
+                words["The outer surface of a tire that meets the ground."]="La surface extérieure du pneu qui touche le sol.";
+                words["Thrust"]="Poussée";
+                words["A push produced by moving air backward."]="Une force produite en propulsant l'air vers l'arrière.";
+                words["Cowling"]="Capot moteur";
+                words["A cover around the engine."]="Un carénage qui recouvre le moteur.";
+                words["Charge"]="Charge";
+                words["A battery's available stored capacity in everyday language."]="La quantité d'énergie stockée disponible dans une batterie, en langage courant.";
+                words["Altimeter"]="Altimètre";
+                words["An instrument that indicates altitude."]="Un instrument qui indique l'altitude.";
+                words["Heading"]="Cap";
+                words["The direction the aircraft's nose points."]="La direction vers laquelle pointe le nez de l'aéronef.";
+                words["Transparency"]="Transparence";
+                words["The ability to see through a material."]="La propriété d'un matériau qui permet de voir à travers.";
+                words["Air enters"]="L'air entre";
+                words["Gases leave"]="Les gaz sortent";
+                words["Air leaves"]="L'air sort";
+                words["Gases enter"]="Les gaz entrent";
+                words["★ Star destination"]="★ Destination de l'étoile";
+                words["☾ Moon destination"]="☾ Destination de la lune";
+                words["★ Star token"]="★ Jeton étoile";
+                words["☾ Moon token"]="☾ Jeton lune";
+                words["☀ Sun token"]="☀ Jeton soleil";
+                words["□ Square token"]="□ Jeton carré";
+                words["Send · Gold |"]="Envoyer · Doré |";
+                words["Send · Blue ||"]="Envoyer · Bleu ||";
+                words["Send · White |||"]="Envoyer · Blanc |||";
+                words["Receive · Gold |"]="Recevoir · Doré |";
+                words["Receive · Blue ||"]="Recevoir · Bleu ||";
+                words["Receive · White |||"]="Recevoir · Blanc |||";
+                words["Receive · Gold ||"]="Recevoir · Doré ||";
+                words["Receive · Blue |"]="Recevoir · Bleu |";
+                words["△ Large parts bay"]="△ Zone des grandes pièces";
+                words["□ Glazing stand"]="□ Support de vitrage";
+                words["◇ Small accessories"]="◇ Petits accessoires";
+                words["△ Large panel"]="△ Grand panneau";
+                words["□ Clear pane"]="□ Panneau transparent";
+                words["◇ Hardware and finishing packet"]="◇ Sachet de fixations et de finition";
+                words["○ Wheel crate"]="○ Caisse de roues";
+            }
+
             void FrenchWords0()
             {
                 words["Body frame"]="Structure du fuselage";
