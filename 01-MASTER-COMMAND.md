@@ -13,7 +13,7 @@
 
 ## کوڈنگ کا حتمی طریقۂ کار • 2.2
 
-**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 128/144 یعنی 88.89% • آخری L04 • اگلا L05 • [رجسٹر](#ledger)
+**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 129/144 یعنی 89.58% • آخری L05 • اگلا L06 • [رجسٹر](#ledger)
 
 ### ہر نشست کا اصول
 
@@ -793,7 +793,7 @@ flowchart LR
 
 ## مرکزی رجسٹر • main
 
-**مکمل 128 | ادھورے 0 | باقی 16 | کل نامکمل 16 | اگلا L05**
+**مکمل 129 | ادھورے 0 | باقی 15 | کل نامکمل 15 | اگلا L06**
 
 ہر قطار کا درجہ باقی، ادھورا یا مکمل ہوگا۔ مکمل کام کے ثبوت کے لیے اصل سورس کا راستہ اور main کی منفرد کمیٹ کلید لازم ہیں۔
 
@@ -931,7 +931,7 @@ flowchart LR
 | L02 | زبان | en English | مکمل | Assets/Skycraft/Runtime/Language/LanguagePicker.cs, Assets/Skycraft/Runtime/Language/Strings.cs, Assets/Skycraft/Runtime/Language/Typesetting.cs, Assets/Skycraft/Runtime/Story/Exhibits.cs, Assets/Skycraft/Runtime/Story/KnowledgeJournal.cs, Assets/Skycraft/Runtime/Story/LearningCards.cs, Assets/Skycraft/Runtime/Story/SortingTable.cs, Assets/Skycraft/Runtime/World/Activities.cs | SKY-L02-r01 | — |
 | L03 | زبان | ar العربية | مکمل | Assets/Skycraft/Runtime/Language/Packs/Arabic.cs, Assets/Skycraft/Runtime/Language/Translation.cs, Assets/Skycraft/Runtime/Language/Strings.cs, Assets/Skycraft/Runtime/Language/Typesetting.cs, Assets/Skycraft/Runtime/Language/UrduLessons.cs, Assets/Skycraft/Runtime/Language/UrduParts.cs, Assets/Skycraft/Runtime/Core/Catalog.cs, Assets/Skycraft/Runtime/Story/Journal.cs, Assets/Skycraft/Runtime/Story/KnowledgeJournal.cs, Assets/Skycraft/Runtime/Story/Wallet.cs | SKY-L03-r01 | — |
 | L04 | زبان | hi हिन्दी | مکمل | Assets/Skycraft/Runtime/Language/Translation.cs, Assets/Skycraft/Runtime/Language/NativeText.cs, Assets/Skycraft/Runtime/Language/Packs/Hindi.cs, Assets/Skycraft/Runtime/Language/Packs/Arabic.cs | SKY-L04-r01 | — |
-| L05 | زبان | bn বাংলা | باقی | — | — | مکمل قطار |
+| L05 | زبان | bn বাংলা | مکمل | Assets/Skycraft/Runtime/Language/Translation.cs, Assets/Skycraft/Runtime/Language/NativeText.cs, Assets/Skycraft/Runtime/Language/Packs/Bengali.cs | SKY-L05-r01 | — |
 | L06 | زبان | zh-Hans 简体中文 | باقی | — | — | مکمل قطار |
 | L07 | زبان | es Español | باقی | — | — | مکمل قطار |
 | L08 | زبان | pt-BR Português (Brasil) | باقی | — | — | مکمل قطار |
@@ -1054,3 +1054,4 @@ flowchart LR
 - L02 · `SKY-L02-r01` · en English · 126/144 (87.50%) · نامکمل 18 · اگلا L03 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
 - L03 · `SKY-L03-r01` · ar العربية · 127/144 (88.19%) · نامکمل 17 · اگلا L04 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
 - L04 · `SKY-L04-r01` · hi हिन्दी · 128/144 (88.89%) · نامکمل 16 · اگلا L05 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
+- L05 · `SKY-L05-r01` · bn বাংলা · 129/144 (89.58%) · نامکمل 15 · اگلا L06 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
