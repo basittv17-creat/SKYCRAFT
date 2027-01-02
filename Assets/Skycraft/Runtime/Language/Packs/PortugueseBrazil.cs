@@ -11,6 +11,7 @@ namespace Skycraft
                 PortugueseWords240();
                 PortugueseWords320();
                 PortugueseWords400();
+                PortugueseWords480();
                 PortugueseWords80();
                 PortugueseLessonsA(); PortugueseLessonsB(); PortugueseLessonsC(); PortugueseLessonsD();
                 PortugueseLessonsE(); PortugueseLessonsF(); PortugueseLessonsG(); PortugueseLessonsH();
@@ -403,6 +404,91 @@ namespace Skycraft
                 words["Index"]="Índice";
                 words["Parts"]="Peças";
                 words["Glossary"]="Glossário";
+            }
+
+
+            void PortugueseWords480()
+            {
+                words["Reminder"]="Lembrete";
+                words["Studied"]="Estudado";
+                words["All groups"]="Todos os grupos";
+                words["Bookmarks"]="Favoritos";
+                words["Compare"]="Comparar";
+                words["Optional practice"]="Prática opcional";
+                words["Open a page and tap its star to save it."]="Abra uma página e toque na estrela para salvá-la.";
+                words["Group comparison"]="Comparação de grupos";
+                words["Play"]="Jogar";
+                words["Common mix-up"]="Confusão comum";
+                words["Everyday example"]="Exemplo do dia a dia";
+                words["What did you observe?"]="O que você observou?";
+                words["Why did it happen?"]="Por que isso aconteceu?";
+                words["Where else could you use this idea?"]="Onde mais você poderia usar essa ideia?";
+                words["Seen"]="Visto";
+                words["Mark as seen"]="Marcar como visto";
+                words["Free voucher · Which sample has this property?"]="Vale gratuito · Qual amostra tem esta propriedade?";
+                words["Voucher earned"]="Vale recebido";
+                words["Lesson stamp"]="Selo da lição";
+                words["Collect and compare both samples"]="Colete e compare as duas amostras";
+                words["Place the matching sample on the card"]="Coloque a amostra correspondente no cartão";
+                words["Watch exhibit"]="Assistir à demonstração";
+                words["Skip to puzzle"]="Ir diretamente ao desafio";
+                words["Doorway outline"]="Contorno da porta";
+                words["Move left"]="Mover para a esquerda";
+                words["Move right"]="Mover para a direita";
+                words["Left"]="Esquerda";
+                words["Right"]="Direita";
+                words["Solve with Zara"]="Resolver com Zara";
+                words["Check both bays"]="Verificar os dois compartimentos";
+                words["Painted letters"]="Letras pintadas";
+                words["Flag sticker"]="Adesivo de bandeira";
+                words["Light signal"]="Sinal luminoso";
+                words["Radio message"]="Mensagem de rádio";
+                words["Oval section"]="Seção oval";
+                words["Triangular section"]="Seção triangular";
+                words["Medium rail"]="Longarina média";
+                words["Two long rails"]="Duas longarinas longas";
+                words["Both have equal mass"]="Ambas têm a mesma massa";
+                words["The balance shows no difference"]="A balança não mostra diferença";
+                words["Round frame"]="Moldura redonda";
+                words["Square frame"]="Moldura quadrada";
+                words["Tail"]="Cauda";
+                words["Nose"]="Nariz";
+                words["Single bands at both ends"]="Uma faixa em cada extremidade";
+                words["Pairs at both ends"]="Pares nas duas extremidades";
+                words["Skin · covers the wing"]="Revestimento · cobre a asa";
+                words["Strut · braces the wing against the body"]="Montante · reforça a ligação da asa à fuselagem";
+                words["Dent"]="Amassado";
+                words["Gap in the middle"]="Espaço no meio";
+                words["Straight up"]="Vertical";
+                words["Slope down outward"]="Inclinação para baixo em direção à ponta";
+                words["Next frame"]="Próximo quadro";
+                words["Replay"]="Repetir";
+                words["Resume"]="Continuar";
+                words["Sameer’s name appears under Hina’s receipt."]="O nome de Sameer aparece abaixo do recibo de Hina.";
+                words["Zara found half a kite stamp. Check the wind balcony."]="Zara encontrou metade de um carimbo de pipa. Verifique a varanda do vento.";
+                words["Rahim’s port register shows a chest."]="O registro do porto de Rahim mostra um baú.";
+                words["Mehr’s second receipt maps another route to the harbour."]="O segundo recibo de Mehr indica outra rota até o porto.";
+                words["Rain recording · Sameer calls out, ‘Save the paper!’"]="Gravação da chuva · Sameer grita: ‘Salve o papel!’";
+                words["The lit photograph shows the kite on the chest. Visit the instrument lab."]="A fotografia iluminada mostra a pipa sobre o baú. Visite o laboratório de instrumentos.";
+                words["The photo and warehouse slip both point to locker 3."]="A fotografia e o comprovante do armazém indicam o armário 3.";
+                words["Deposit receipt · Blue chest, wing and three dots."]="Recibo de depósito · Baú azul, asa e três pontos.";
+                words["Return to workshop"]="Voltar à oficina";
+                words["Seals"]="Lacres";
+                words["Harbour shuttle"]="Transporte do porto";
+                words["Meet Mehr at locker 3"]="Encontre Mehr no armário 3";
+                words["Invite Sameer to sign first"]="Convide Sameer a assinar primeiro";
+                words["I’ll sign first"]="Vou assinar primeiro";
+                words["The whole team signed the page."]="Toda a equipe assinou a página.";
+                words["Thunder rolls. Mehr · Lay the journal stamp over each receipt."]="O trovão ressoa. Mehr · Coloque o carimbo do diário sobre cada recibo.";
+                words["Bird"]="Pássaro";
+                words["One dot is missing."]="Falta um ponto.";
+                words["The bird does not match the aircraft wing."]="O pássaro não corresponde à asa da aeronave.";
+                words["Ask Mehr to open the chest"]="Peça a Mehr para abrir o baú";
+                words["Chest opened"]="Baú aberto";
+                words["Ayaan · Your name was on the receipt. I thought you took the page."]="Ayaan · Seu nome estava no recibo. Pensei que você tivesse levado a página.";
+                words["Sameer · The roof leaked. I left the page to dry in the fair chest. It shipped that day. I should have told you."]="Sameer · O telhado estava vazando. Deixei a página secando no baú da feira. Ele foi enviado naquele dia. Eu deveria ter avisado.";
+                words["Zara · Did you send the envelope?"]="Zara · Você enviou o envelope?";
+                words["Sameer · Yes. All I had was a copy of the receipt."]="Sameer · Sim. Eu só tinha uma cópia do recibo.";
             }
 
             void PortugueseLessonsA()

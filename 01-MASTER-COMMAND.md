@@ -934,7 +934,7 @@ flowchart LR
 | L05 | زبان | bn বাংলা | مکمل | Assets/Skycraft/Runtime/Language/Translation.cs, Assets/Skycraft/Runtime/Language/NativeText.cs, Assets/Skycraft/Runtime/Language/Packs/Bengali.cs | SKY-L05-r01 | — |
 | L06 | زبان | zh-Hans 简体中文 | مکمل | Assets/Skycraft/Runtime/Language/Translation.cs, Assets/Skycraft/Runtime/Language/NativeText.cs, Assets/Skycraft/Runtime/Language/Packs/Chinese.cs | SKY-L06-r01 | — |
 | L07 | زبان | es Español | مکمل | Assets/Skycraft/Runtime/Language/Translation.cs, Assets/Skycraft/Runtime/Language/NativeText.cs, Assets/Skycraft/Runtime/Language/Packs/Spanish.cs | SKY-L07-r01 | — |
-| L08 | زبان | pt-BR Português (Brasil) | ادھورا | Assets/Skycraft/Runtime/Language/Packs/PortugueseBrazil.cs, Assets/Skycraft/Runtime/Language/Translation.cs, Assets/Skycraft/Runtime/Language/NativeText.cs | SKY-L08-p06 | ڈائری، انوینٹری/معائنہ، پرزوں کی شناخت اور پہلے پرواز کے خلاصے کے مزید UI و مکالماتی ترجمے شامل؛ باقی مشقیں، عالمی سرگرمیاں، رہنمائی اور لغوی کوریج جاری |
+| L08 | زبان | pt-BR Português (Brasil) | ادھورا | Assets/Skycraft/Runtime/Language/Packs/PortugueseBrazil.cs, Assets/Skycraft/Runtime/Language/Translation.cs, Assets/Skycraft/Runtime/Language/NativeText.cs | SKY-L08-p07 | مطالعہ ڈائری، مشق، نمونہ لیبل، معما اور بندرگاہی کہانی کے مکالمے شامل؛ باقی کہانی/آفرز، سائنس مشقیں، عالمی سفر اور تمام UI متن کی تکمیل |
 | L09 | زبان | fr Français | باقی | — | — | مکمل قطار |
 | L10 | زبان | de Deutsch | باقی | — | — | مکمل قطار |
 | L11 | زبان | ru Русский | باقی | — | — | مکمل قطار |
