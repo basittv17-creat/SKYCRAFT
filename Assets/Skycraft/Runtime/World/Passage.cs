@@ -41,7 +41,7 @@ namespace Skycraft
             {
                 loadFailed=false;
                 if(framing) LeaveCamera();
-                View=Page.Destinations;
+                BrowseRegions();
             }
         }
 
@@ -110,7 +110,7 @@ namespace Skycraft
                 edgePrompt=false;
                 listMode=false;
                 if(framing) LeaveCamera();
-                View=Page.Destinations;
+                BrowseRegions();
             }
             if(ActionButton(Say("کلب واپس","Back to club"),s)) BackToClub();
             GUILayout.EndArea();

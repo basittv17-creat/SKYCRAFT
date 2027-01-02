@@ -229,6 +229,7 @@ namespace Skycraft
                     else View=Page.Destinations;
                 }
                 else if(View==Page.Destinations && listMode) listMode=false;
+                else if(View==Page.Destinations) LeaveRegions();
                 else if(View!=Page.Home) Home();
                 else titleShown=true;
                 return;

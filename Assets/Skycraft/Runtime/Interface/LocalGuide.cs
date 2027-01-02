@@ -70,9 +70,7 @@ namespace Skycraft
             localScroll=GUILayout.BeginScrollView(localScroll);
             if(ActionButton(TextFor("roam"),style))
             {
-                localMap=false;
-                listMode=false;
-                View=Page.Destinations;
+                BrowseRegions();
             }
             if(ActionButton(Say("راستہ بھول گیا • کلب","Lost? Return to the club")+" · 0 SC",style))
                 BackToClub();

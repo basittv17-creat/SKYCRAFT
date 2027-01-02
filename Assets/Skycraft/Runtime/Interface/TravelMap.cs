@@ -6,6 +6,28 @@ namespace Skycraft
     public sealed partial class SkySession
     {
         bool localMap, listMode;
+        Page mapOrigin=Page.Home;
+        void BrowseRegions()
+        {
+            mapOrigin=InWorld && !DistrictBusy?View:Page.Home;
+            localMap=listMode=false;
+            menuScroll=movement=lookInput=Vector2.zero;
+            walkingTo=touchPending=false;
+            View=Page.Destinations;
+        }
+
+        void LeaveRegions()
+        {
+            listMode=false;
+            if(mapOrigin==Page.Home || !yard || owner!=Slot || currentPlace!=State.region)
+                Home();
+            else
+            {
+                View=mapOrigin;
+                localMap=true;
+            }
+        }
+
         static readonly string[] RegionOrder={"W1","W2","W3","W4","W5","W6"};
         static readonly string[] UrduPlaces={"قراقرم","ساحلی شہر","سبز وادی","صحرا","مرجان جھیل","شمالی خلیج"};
         static readonly int[] Circuit={0,1,2,5,4,3,0};
@@ -26,7 +48,7 @@ namespace Skycraft
             var bounds=new Rect(safe.x+6,Screen.height-safe.yMax+6,safe.width-12,safe.height-12);
             Fill(bounds,Paint.Ink);
             MapInk.Frame(bounds);
-            if(HudButton(new Rect(Rtl?bounds.xMax-u:bounds.x,bounds.y,u,u),"←",style)) { Home(); return; }
+            if(HudButton(new Rect(Rtl?bounds.xMax-u:bounds.x,bounds.y,u,u),"←",style)) { LeaveRegions(); return; }
             if(HudButton(new Rect(Rtl?bounds.x:bounds.xMax-3*u,bounds.y,3*u,u),TextFor("list"),style))
                 listMode=true;
             var field=new Rect(bounds.x,bounds.y+u,bounds.width,bounds.height-u);

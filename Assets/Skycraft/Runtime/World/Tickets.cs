@@ -9,7 +9,17 @@ namespace Skycraft
         readonly int[] fares={0,20,40,70,0}, capacities={1,2,4,6,6};
         void ChooseTravel(string id)
         {
-            if(id==State.region) { Enter(id,Page.Explore); return; }
+            if(!Catalog.Regions.ContainsKey(id??"")) return;
+            // A new pilot is choosing a starting point, not buying a trip from W1.
+            // The map and its accessible list share this decision.
+            bool firstLanding=!State.storyStarted && State.arrivals.Count==0 &&
+                !State.discoveries.Contains("exploring") && State.cargo.Count==0 &&
+                State.received.Count==0 && State.receipts.Count==0;
+            if(firstLanding || id==State.region)
+            {
+                Enter(id,Page.Explore);
+                return;
+            }
             offerIndex=-1;
             destination=id;
             menuScroll=Vector2.zero;

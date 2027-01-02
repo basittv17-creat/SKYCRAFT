@@ -20,7 +20,7 @@ namespace Skycraft
             if(page==Page.Story) State.storyStarted=true;
             bool firstVisit=!State.discoveries.Contains("exploring");
             if(firstVisit) State.discoveries.Add("exploring");
-            if(Save()) { View=page; journal=page==Page.Story; }
+            if(Save()) { View=page; journal=page==Page.Story; localMap=listMode=false; }
             else
             {
                 if(firstVisit) State.discoveries.Remove("exploring");
@@ -88,7 +88,7 @@ namespace Skycraft
             {
                 case Page.Home:
                     SaveStatus(style);
-                    if(Button(TextFor("roam"))) { listMode=false; View=Page.Destinations; }
+                    if(Button(TextFor("roam"))) BrowseRegions();
                     if(Button(TextFor("story"))) { preferredHelp=Difficulty; View=Page.DifficultyChoice; menuScroll=Vector2.zero; }
                     if((State.storyStarted || State.arrivals.Count>0 || State.receipts.Count>0 || State.discoveries.Contains("exploring"))
                         && Button(TextFor("continue"))) ContinueSession();
@@ -113,8 +113,8 @@ namespace Skycraft
                     ControlsPanel(style,u);
                     break;
                 case Page.Destinations:
-                    if(Button("←")) Home();
-                    if(Button(TextFor("map"))) listMode=false;
+                    if(Button("←")) LeaveRegions();
+                    else if(Button(TextFor("map"))) listMode=false;
                     foreach(var place in Destinations)
                         if(Button(place.Key+"   "+PlaceName(place.Key)+" · "+RegionGuide(RegionNumber(place.Key)))) ChooseTravel(place.Key);
                     break;

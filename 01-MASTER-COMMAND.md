@@ -13,7 +13,7 @@
 
 ## کوڈنگ کا حتمی طریقۂ کار • 2.2
 
-**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 140/144 یعنی 97.22% • آخری L16 • اگلا S077 • [رجسٹر](#ledger)
+**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 141/144 یعنی 97.92% • آخری S077 • اگلا S078 • [رجسٹر](#ledger)
 
 ### ہر نشست کا اصول
 
@@ -793,7 +793,7 @@ flowchart LR
 
 ## مرکزی رجسٹر • main
 
-**مکمل 140 | ادھورے 0 | باقی 4 | کل نامکمل 4 | اگلا S077**
+**مکمل 141 | ادھورے 0 | باقی 3 | کل نامکمل 3 | اگلا S078**
 
 ہر قطار کا درجہ باقی، ادھورا یا مکمل ہوگا۔ مکمل کام کے ثبوت کے لیے اصل سورس کا راستہ اور main کی منفرد کمیٹ کلید لازم ہیں۔
 
@@ -875,7 +875,7 @@ flowchart LR
 | S074 | موبائل | کم میموری، محدود ذخیرہ اور اشیا کا دوبارہ استعمال | مکمل | Assets/Skycraft/Runtime/Core/Memory.cs, Assets/Skycraft/Runtime/Core/DeviceProfile.cs, Assets/Skycraft/Runtime/Core/SkySession.cs, Assets/Skycraft/Runtime/Actors/ActorRig.cs, Assets/Skycraft/Runtime/Actors/RigResources.cs, Assets/Skycraft/Runtime/Art/ScenicForm.cs, Assets/Skycraft/Runtime/Interface/FrontPorch.cs, Assets/Skycraft/Runtime/Language/NativeText.cs, Assets/Skycraft/Runtime/Story/DisplayCase.cs, Assets/Skycraft/Runtime/World/Gates.cs, Assets/Skycraft/Runtime/World/Landscape.cs | SKY-S074-r01 | — |
 | S075 | موبائل | حرارت اور فریم وقت کے مطابق منظر کی تبدیلی | مکمل | Assets/Skycraft/Runtime/Core/Pacing.cs, Assets/Skycraft/Runtime/Core/DeviceProfile.cs, Assets/Skycraft/Runtime/Core/Memory.cs, Assets/Skycraft/Runtime/Actors/Acting.cs, Assets/Skycraft/Runtime/Art/ScenicForm.cs, Assets/Skycraft/Runtime/Sound/Soundscape.cs, Assets/Skycraft/Runtime/World/Residents.cs, Assets/Skycraft/Runtime/World/Walking.cs, Assets/Skycraft/Runtime/Interface/Pause.cs, Assets/Plugins/Android/SkyDevice.java | SKY-S075-r01 | — |
 | S076 | موبائل | ایپ پس منظر، کم جگہ اور محفوظ واپسی | مکمل | Assets/Skycraft/Runtime/Core/Lifecycle.cs, Assets/Skycraft/Runtime/Core/Profiles.cs, Assets/Skycraft/Runtime/Core/Progress.cs, Assets/Skycraft/Runtime/Interface/Home.cs, Assets/Skycraft/Runtime/Interface/Pause.cs, Assets/Skycraft/Runtime/Language/Strings.cs, Assets/Skycraft/Runtime/World/Walking.cs, Assets/Skycraft/Runtime/World/Follow.cs, Assets/Skycraft/Runtime/World/Tickets.cs, Assets/Skycraft/Runtime/World/Club.cs, Assets/Skycraft/Runtime/World/Gates.cs | SKY-S076-r01 | — |
-| S077 | مکمل ربط | آغاز سے ہر علاقے تک براہ راست ربط | باقی | — | — | مکمل قطار |
+| S077 | مکمل ربط | آغاز سے ہر علاقے تک براہ راست ربط | مکمل | Assets/Skycraft/Runtime/World/Tickets.cs, Assets/Skycraft/Runtime/Interface/TravelMap.cs, Assets/Skycraft/Runtime/Interface/Home.cs, Assets/Skycraft/Runtime/Interface/Pause.cs, Assets/Skycraft/Runtime/World/Passage.cs, Assets/Skycraft/Runtime/Interface/LocalGuide.cs | SKY-S077-r01 | — |
 | S078 | مکمل ربط | کسی بھی ترتیب میں پہلے حاصل شدہ پرزوں کی مطابقت | باقی | — | — | مکمل قطار |
 | S079 | مکمل ربط | آزاد سفر اور کہانی کے درمیان مشترک پیش رفت | باقی | — | — | مکمل قطار |
 | S080 | مکمل ربط | اختتام کے بعد مستقل دنیا، آف لائن مدد اور تمام مینو کا ربط | باقی | — | — | مکمل قطار |
@@ -1073,3 +1073,4 @@ flowchart LR
 - L14 · `SKY-L14-r01` · انڈونیشیائی مینو، مکالمے، نقشے، سرگرمیاں، کنٹرول، پیغامات، ڈائری اور 48 پرزوں کے اسباق · 138/144 (95.83%) · نامکمل 6 · اگلا L15 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
 - L15 · `SKY-L15-r01` · ترکی مینو، مکالمے، نقشے، سرگرمیاں، کنٹرول، پیغامات، ڈائری اور 48 پرزوں کے اسباق · 139/144 (96.53%) · نامکمل 5 · اگلا L16 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
 - L16 · `SKY-L16-r01` · فارسی مینو، مکالمے، نقشے، سرگرمیاں، کنٹرول، پیغامات، ڈائری اور 48 پرزوں کے اسباق · 140/144 (97.22%) · نامکمل 4 · اگلا S077 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
+- S077 · `SKY-S077-r01` · پہلی بار نقشے یا فہرست سے چھوں علاقوں میں بلا کرایہ براہ راست داخلہ، بعد کے سفر کی تصدیق اور نقشے پر محفوظ واپسی · 141/144 (97.92%) · نامکمل 3 · اگلا S078 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
