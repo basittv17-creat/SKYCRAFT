@@ -1397,6 +1397,135 @@ namespace Skycraft
                     "Une multiprise distribue l'alimentation à plusieurs lampes.");
             }
 
+
+            void FrenchLessonsG()
+            {
+                Lesson("G01",
+                    "Le simulateur relie le manche doré aux ailes. Quelles images vont ensemble ?",
+                    "Manche incliné et ailes inclinées",
+                    "Manche incliné et nez relevé",
+                    "Le manche transmet une commande de roulis. Une aile monte et l'autre descend. En tangage, le nez monterait ou descendrait.",
+                    "Comparez l'inclinaison du manche et celle des ailes comme les aiguilles d'une horloge.",
+                    "Manche incliné et nez qui tourne",
+                    "Manche incliné et lampe plus brillante",
+                    "Le manche transmet des commandes sans produire de poussée.",
+                    "Une manette de jeu vidéo envoie une commande de mouvement.");
+                Lesson("G02",
+                    "Vous regardez vers l'avant comme le pilote. Quelle image reproduit la direction de la pédale dorée et de la flèche ?",
+                    "Pédale gauche et flèche gauche",
+                    "Pédale droite et flèche droite",
+                    "La pièce gauche bouge et la flèche pointe vers la gauche. Les pédales transmettent des commandes de direction.",
+                    "Utilisez la séparation verticale pour comparer le côté de la pièce mobile à la pointe de la flèche.",
+                    "Pédale gauche et flèche droite",
+                    "Pédale droite et flèche gauche",
+                    "Les pédales commandent la direction. Elles ne propulsent pas l'avion comme un vélo.",
+                    "Un interrupteur au pied envoie une commande.");
+                Lesson("G03",
+                    "Formez trois paires. Chaque récepteur doit avoir le même motif et la même couleur que l'émetteur.",
+                    "Une, deux et trois bandes avec leurs correspondances",
+                    "Une bande avec deux bandes",
+                    "Le motif arrive intact à l'autre extrémité. La transmission des commandes transporte un ordre, comme le jeu transmet un motif.",
+                    "Comptez les bandes si les couleurs se ressemblent. Cherchez la paire correspondant à chaque dessin de gauche.",
+                    "Deux bandes avec trois bandes",
+                    "Une bande avec trois bandes",
+                    "Le mécanisme transmet le mouvement choisi par le pilote.",
+                    "Une poignée de frein transmet le mouvement par un câble.");
+                Lesson("G04",
+                    "Lorsque la commande bouge, les barres changent et le ventilateur accélère. Que demande la commande ?",
+                    "Modifier la puissance",
+                    "Modifier le cap sur la carte",
+                    "Dans ce jeu, davantage de barres demandent plus de puissance. La vitesse de rotation change, mais la direction reste la même.",
+                    "Pensez aux vitesses d'un ventilateur et observez les barres près de la commande.",
+                    "Modifier l'éclairage de la cabine",
+                    "Modifier le volume du message",
+                    "La commande demande un changement. L'énergie provient d'une autre source.",
+                    "Le sélecteur d'un ventilateur règle la vitesse des pales.");
+                Lesson("G05",
+                    "L'avion monte au-dessus de la ligne bleue. Quel instrument et quelle mesure correspondent à l'indicateur doré ?",
+                    "Altimètre · Altitude",
+                    "Anémomètre · Vitesse de l'air",
+                    "L'altimètre indique l'altitude par rapport à une référence. Ici, l'avion monte verticalement et l'aiguille suit sa hauteur.",
+                    "Observez la distance verticale par rapport à la ligne bleue comme si vous regardiez l'indicateur d'un ascenseur.",
+                    "Boussole · Direction",
+                    "Horloge · Heure",
+                    "L'indicateur renseigne sur le mouvement sans déplacer l'avion.",
+                    "Le compteur de vitesse indique la vitesse d'une voiture.");
+                Lesson("G06",
+                    "Le nord se trouve en haut de la carte. Le message EST arrive. Quelle flèche doit apparaître sur le récepteur ?",
+                    "Droite · Est",
+                    "Gauche · Ouest",
+                    "Si le nord est en haut, l'est se trouve à droite. La radio transmet le message et l'écran affiche la direction.",
+                    "Suivez la flèche dorée depuis le haut en effectuant un quart de tour dans le sens horaire.",
+                    "Haut · Nord",
+                    "Bas · Sud",
+                    "Un message de cap aide à s'orienter sans faire tourner l'avion.",
+                    "La carte montre un itinéraire et vous choisissez où marcher.");
+            }
+
+            void FrenchLessonsH()
+            {
+                Lesson("H01",
+                    "Quel échantillon permet de voir tout le sommet enneigé à travers le pare-brise ?",
+                    "Verre transparent",
+                    "Panneau opaque",
+                    "Le verre transparent laisse passer la lumière et permet de voir les deux versants et le sommet. Un reflet brillant ne suffit pas pour voir à travers.",
+                    "Cherchez le sommet blanc et suivez les deux pentes jusqu'à leur base.",
+                    "Verre à moitié couvert",
+                    "Écran réfléchissant",
+                    "La brillance et la transparence sont deux propriétés différentes.",
+                    "Comparez le fait de regarder par une fenêtre et de vous regarder dans un miroir.");
+                Lesson("H02",
+                    "Où le siège doré s'insère-t-il sans être tourné ? Comparez le dossier, le coussin et les deux pieds.",
+                    "Dossier incliné vers la gauche et base longue",
+                    "Dossier incliné vers la droite",
+                    "Le dossier s'incline vers la gauche, les deux pieds touchent le sol et le coussin remplit le guide. La housse épouse la forme du siège.",
+                    "Commencez par l'extrémité haute du contour doré. Regardez où chaque pied touche le sol.",
+                    "Dossier vertical et base courte",
+                    "Banc bas sans dossier",
+                    "Le siège soutient la personne et la ceinture la maintient en place.",
+                    "Une chaise supporte votre poids.");
+                Lesson("H03",
+                    "Comparez l'étiquette de sécurité du siège. Quel symbole montre le dispositif de retenue et sa fonction ?",
+                    "Deux sangles et une coche · Limitent les mouvements",
+                    "Coussin · Supporte le poids",
+                    "Les sangles se rejoignent sur l'insigne et retiennent la personne. Le coussin sert de support.",
+                    "Suivez les deux sangles jusqu'à la marque blanche située entre elles.",
+                    "Deux flèches · Déplacent l'air",
+                    "Étoile · Marque un favori",
+                    "La ceinture limite les mouvements. Le coussin amortit.",
+                    "La sangle d'un sac à dos le maintient contre votre épaule.");
+                Lesson("H04",
+                    "Le capteur détecte trois points lumineux sur une maquette sombre. À quoi servent les feux ?",
+                    "Rendre l'avion visible lorsque la lumière est faible",
+                    "Entendre un message radio",
+                    "Les points lumineux aident à distinguer et à identifier l'avion sur un fond sombre. Les rayons représentent sa visibilité.",
+                    "Pensez à un vélo au crépuscule. Cherchez les points lumineux et l'œil.",
+                    "Freiner une roue",
+                    "Stocker du carburant",
+                    "Les feux éclairent l'environnement et permettent aux autres de voir l'avion.",
+                    "Un feu de vélo aide à voir le cycliste.");
+                Lesson("H05",
+                    "Le grand rectangle représente la cabine. Quelle flèche montre l'air frais qui traverse la grille et atteint les passagers ?",
+                    "De l'extérieur vers la cabine",
+                    "De l'intérieur vers l'extérieur",
+                    "L'air frais entre par la grille. Faire recirculer uniquement l'air intérieur n'apporte pas d'air neuf.",
+                    "Commencez à gauche de la grille et cherchez la flèche qui se termine dans le grand rectangle.",
+                    "Le long du mur extérieur",
+                    "Uniquement en cercles dans la cabine",
+                    "L'air en mouvement n'est pas toujours plus froid.",
+                    "Un ventilateur fait circuler l'air sur votre peau.");
+                Lesson("H06",
+                    "Classez les trois étiquettes du coffre bleu. Placez le paquet portant un losange dans le plateau des petits accessoires.",
+                    "Plateau de fixation et de finition",
+                    "Zone des grandes pièces",
+                    "Le losange représente de petites fixations approuvées et des matériaux de protection. Le grand triangle et le verre ont leurs propres emplacements.",
+                    "Suivez le losange qui sort du coffre. Associez d'abord le triangle et la fenêtre.",
+                    "Support pour vitrages",
+                    "Tableau d'affichage",
+                    "La finition lisse et les fixations ont des fonctions différentes.",
+                    "Un livre possède une couverture et une reliure.");
+            }
+
         }
     }
 }
