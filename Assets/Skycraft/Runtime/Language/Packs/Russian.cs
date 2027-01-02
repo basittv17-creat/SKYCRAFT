@@ -15,6 +15,7 @@ namespace Skycraft
                 RussianWords480();
                 RussianWords560();
                 RussianWords640();
+                RussianWords720();
                 RussianWords800();
                 RussianWords880();
                 RussianWords960();
@@ -970,6 +971,91 @@ namespace Skycraft
             {
                 words["Free roam"]="Свободное исследование";
                 words["Story"]="История";
+            }
+
+
+            void RussianWords720()
+            {
+                words["Level 1 study summary"]="Сводка обучения · Уровень 1";
+                words["Back to album"]="Назад к альбому";
+                words["Remaining lessons"]="Оставшиеся уроки";
+                words["All lessons"]="Все уроки";
+                words["Only remaining lessons"]="Только оставшиеся уроки";
+                words["All lessons complete. Choose All lessons to revisit any topic."]="Все уроки завершены. Выбери «Все уроки», чтобы повторить любую тему.";
+                words["Short practice"]="Короткая тренировка";
+                words["Free study"]="Свободное обучение";
+                words["Lesson and exhibit"]="Урок и экспозиция";
+                words["Rahim · Wind balcony"]="Рахим · Ветровая площадка";
+                words["Bilal · Gear & Wheel Works"]="Билал · Мастерская шасси и колёс";
+                words["Follow both gold braces from the lower body to the underside of the wing."]="Следуй по обеим золотым распоркам от нижней части фюзеляжа к нижней стороне крыла.";
+                words["Watch the gap between the blue skin and the gold form as the skin settles onto the curve."]="Следи за зазором между синей обшивкой и золотой формой, когда обшивка ложится по изгибу.";
+                words["The three ribs start at the same line. Compare how far each reaches."]="Все три нервюры начинаются на одной линии. Сравни, насколько далеко доходит каждая.";
+                words["Follow the arrow along the gold beam. It passes several short ribs across the wing."]="Следуй за стрелкой вдоль золотой балки. Она проходит через несколько коротких нервюр поперёк крыла.";
+                words["Compare the bands on either side of the centre line. The right carrier mirrors the left."]="Сравни полосы по обе стороны центральной линии. Правый несущий элемент зеркально повторяет левый.";
+                words["The arrow points toward the nose. Follow the marked left wing as the plane turns."]="Стрелка указывает на нос. Следи за отмеченным левым крылом, пока самолёт поворачивается.";
+                words["Watch all four corners of the gold frame meet the doorway. The smaller window has its own frame."]="Следи, как все четыре угла золотой рамы входят в дверной проём. У маленького окна своя рама.";
+                words["Each square is one pretend weight unit. Count the units on each side of the cabin floor."]="Каждый квадрат обозначает одну условную единицу веса. Посчитай единицы с каждой стороны пола кабины.";
+                words["Equal volumes of aluminum (left) and steel (right) sit on the balance. Below, the separate composite sample has layers that share loads."]="Одинаковые объёмы алюминия (слева) и стали (справа) лежат на весах. Ниже находится отдельный образец композита со слоями, распределяющими нагрузку.";
+                words["The rails run along the body. Compare their lengths from top to bottom."]="Направляющие проходят вдоль фюзеляжа. Сравни их длину сверху вниз.";
+                words["Watch the blue partition slide into the gold circular guide."]="Следи, как синяя перегородка входит в золотую круглую направляющую.";
+                words["Visit exhibit"]="Посетить экспозицию";
+                words["Skip exhibit"]="Пропустить экспозицию";
+                words["Reserve"]="Запас";
+                words["Direction changing"]="Изменение направления";
+                words["Message in transit"]="Сообщение передаётся";
+                words["Message received"]="Сообщение получено";
+                words["Step through exhibit"]="Пройти экспозицию";
+                words["Watch the white weight. The gold frame supports it even when the blue trim slides away."]="Следи за белым грузом. Золотая рама удерживает его, даже когда синяя накладка сдвигается.";
+                words["A sheet takes a fold. Compare its outline with the gold guide."]="Лист можно согнуть. Сравни его контур с золотой направляющей.";
+                words["A light skin settles on the form. The gold marker checks for gaps."]="Лёгкая обшивка ложится на форму. Золотая метка помогает проверить зазоры.";
+                words["Follow the ribbon and airflow arrows as the model turns."]="Следи за лентой и стрелками воздушного потока, пока модель поворачивается.";
+                words["Energy turns the wheel inside the sealed model. Copper arrows show heat moving out."]="Энергия вращает колесо внутри герметичной модели. Медные стрелки показывают, как тепло выходит наружу.";
+                words["Two of five tokens power the lamp. The sensor shows the change. One token returns."]="Два из пяти жетонов питают лампу. Датчик показывает изменение. Один жетон возвращается.";
+                words["North is up. Follow the direction message from the dial to the screen, then compare the arrows."]="Север находится сверху. Проследи за сообщением о направлении от переключателя к экрану, затем сравни стрелки.";
+                words["The mould opens and the toy wheel rolls. The rubber flattens at contact while the metal hub stays round."]="Форма открывается, и игрушечное колесо катится. Резина сплющивается в месте контакта, а металлическая ступица остаётся круглой.";
+                words["Inspection recorded"]="Проверка записана";
+                words["Where did the blue section stop?"]="Где остановился синий участок?";
+                words["What moved away at the end?"]="Что отодвинулось в конце?";
+                words["Which way do the rails run?"]="В каком направлении идут направляющие?";
+                words["What can you see in the sample below the balance?"]="Что ты видишь в образце под весами?";
+                words["How many units finish on each side?"]="Сколько единиц в итоге оказалось с каждой стороны?";
+                words["Which opening did the gold frame surround?"]="Какой проём обрамляла золотая рама?";
+                words["After the turn, which side of the pilot has the stripe?"]="После поворота: с какой стороны от пилота находится полоса?";
+                words["Where are the paired bands on both wings?"]="Где расположены пары полос на обоих крыльях?";
+                words["Which path did the arrow trace?"]="По какому пути прошла стрелка?";
+                words["Where is the shortest rib?"]="Где находится самая короткая нервюра?";
+                words["Where do the gold braces end?"]="Где заканчиваются золотые распорки?";
+                words["What happens to the gap at the end?"]="Что происходит с зазором в конце?";
+                words["Which outline matches the gold guide?"]="Какой контур совпадает с золотой направляющей?";
+                words["Which skin follows the form?"]="Какая обшивка повторяет форму?";
+                words["What shows the flow beyond the ribbon?"]="Что показывает поток за лентой?";
+                words["What do the outward arrows represent?"]="Что обозначают стрелки, направленные наружу?";
+                words["How many tokens remain at the end?"]="Сколько жетонов осталось в конце?";
+                words["Which direction does the final message show?"]="Какое направление показывает последнее сообщение?";
+                words["Which part compresses against the ground?"]="Какая деталь сжимается при контакте с землёй?";
+                words["Inside the guide"]="Внутри направляющей";
+                words["Blue decorative strip"]="Синяя декоративная полоса";
+                words["Lengthwise"]="Вдоль";
+                words["Several layers"]="Несколько слоёв";
+                words["Door"]="Дверь";
+                words["Near the tips"]="У концов крыла";
+                words["From wing root toward the tip"]="От корня крыла к законцовке";
+                words["At the top"]="Вверху";
+                words["Under the wing"]="Под крылом";
+                words["It closes"]="Она закрывается";
+                words["Folded sheet"]="Согнутый лист";
+                words["Smooth curve"]="Плавный изгиб";
+                words["East"]="Восток";
+                words["Arrows"]="Стрелки";
+                words["Rubber tread"]="Резиновый протектор";
+                words["Outside the guide"]="За пределами направляющей";
+                words["Gold frame"]="Золотая рама";
+                words["Crosswise"]="Поперёк";
+                words["One solid block"]="Один цельный блок";
+                words["Window"]="Окно";
+                words["Near the centre line"]="Рядом с центральной линией";
+                words["From the leading to the trailing edge"]="От передней кромки к задней";
+                words["At the bottom"]="Внизу";
             }
 
         }
