@@ -49,14 +49,14 @@ namespace Skycraft
         void TicketPanel(GUIStyle style,float u)
         {
             if(ActionButton("←",style)) { View=Page.Destinations; return; }
-            Readout(Interests[RegionNumber(destination)],style);
+            Readout(RegionGuide(RegionNumber(destination)),style);
             Readout(PlaceName(destination)+" · "+Number(State.credits)+" SC",style);
             int boxes=State.cargo.Count;
-            Readout("Cargo "+Number(boxes)+" / 6");
+            Readout(Say("سامان","Cargo")+" "+Number(boxes)+" / 6");
             foreach(string id in State.cargo) Readout("▣ "+id+" · "+JournalIndex[id],style);
             bool sale=State.ownsVan;
             int change=sale?240:-480;
-            if(ActionButton(sale?"Trade in  +240 SC":"Buy van  −480 SC",style))
+            if(ActionButton(sale?Say("وین فروخت کریں","Trade in")+"  +240 SC":Say("وین خریدیں","Buy van")+"  −480 SC",style))
                 offerIndex=offerIndex==-2?-1:-2;
             if(offerIndex==-2)
             {
@@ -85,7 +85,7 @@ namespace Skycraft
                 }
             }
             int freightRate=15*boxes;
-            if(boxes>0 && ActionButton("Freight → W1  −"+Number(freightRate)+" SC",style))
+            if(boxes>0 && ActionButton(Say("سامان کی ترسیل","Freight")+" → W1  −"+Number(freightRate)+" SC",style))
                 offerIndex=offerIndex==-3?-1:-3;
             if(boxes>0 && offerIndex==-3)
             {
@@ -93,7 +93,7 @@ namespace Skycraft
                     Number(State.credits-freightRate)+" SC",style);
                 if(ActionButton(Say("سامان بھیجیں","Dispatch cargo"),style))
                 {
-                    if(State.credits<freightRate) Caption("Free shuttle → W1",3);
+                    if(State.credits<freightRate) Caption(Say("مفت شٹل","Free shuttle")+" → W1",3);
                     else
                     {
                         string freight="freight."+State.revision+"."+freightRate+"."+string.Join(",",State.cargo);
@@ -110,7 +110,9 @@ namespace Skycraft
                 int trips=i==0?Mathf.Max(1,boxes):1;
                 int minutes=(Mathf.Abs(RegionNumber(destination)-RegionNumber(State.region))+1)
                     *new[]{8,6,4,5,5}[i]*trips;
-                string info=Number(minutes)+" min · "+(i==0 && boxes>1?Number(boxes)+" trips · ":"")+Catalog.Vehicles[services[i]]+" · "+Number(capacities[i])+" boxes · "
+                string info=Number(minutes)+" "+Say("منٹ","min")+" · "
+                    +(i==0 && boxes>1?Number(boxes)+" "+Say("چکر","trips")+" · ":"")
+                    +RideName(services[i])+" · "+Number(capacities[i])+" "+Say("صندوق","boxes")+" · "
                     + Number(fare)+" SC → "+Number(State.credits-fare);
                 GUI.enabled=State.credits>=fare;
                 if(ActionButton(info,style,GUILayout.MinHeight(u))) offerIndex=i;

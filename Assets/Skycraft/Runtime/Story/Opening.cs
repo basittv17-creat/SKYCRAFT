@@ -101,7 +101,7 @@ namespace Skycraft
             var area=new Rect(safe.x,top+safe.height-2.4f*unit,safe.width,2.4f*unit);
             Fill(area,Paint.Ink);
             HudLabel(new Rect(area.x+12,area.y,area.width-3.1f*unit,area.height),
-                Catalog.People[introVoices[line]]+" · "+Introduction(line),style);
+                PersonName(introVoices[line])+" · "+Introduction(line),style);
             if(HudButton(new Rect(safe.xMax-2.5f*unit,top,2.5f*unit,unit),Say("چھوڑیں","Skip"),style))
             {
                 FinishOpening();

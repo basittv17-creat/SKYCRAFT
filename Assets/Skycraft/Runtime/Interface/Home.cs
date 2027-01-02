@@ -116,7 +116,7 @@ namespace Skycraft
                     if(Button("←")) Home();
                     if(Button(TextFor("map"))) listMode=false;
                     foreach(var place in Destinations)
-                        if(Button(place.Key+"   "+PlaceName(place.Key)+" · "+Interests[RegionNumber(place.Key)])) ChooseTravel(place.Key);
+                        if(Button(place.Key+"   "+PlaceName(place.Key)+" · "+RegionGuide(RegionNumber(place.Key)))) ChooseTravel(place.Key);
                     break;
                 case Page.Transit:
                     TicketPanel(style,u);

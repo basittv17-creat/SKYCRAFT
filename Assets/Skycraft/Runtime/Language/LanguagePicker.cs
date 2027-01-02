@@ -73,7 +73,13 @@ namespace Skycraft
             else
             {
                 Art.MapInk.Plane(new Vector2(unit*.65f,unit*.4f),unit*.31f,Art.Paint.Gold);
-                GUILayout.Label("SKYCRAFT   /   Language",button,GUILayout.Height(unit*.8f));
+                string selected=Codes[choice];
+                string heading="SKYCRAFT   /   "+TextFor("language",selected);
+                var titleBox=GUILayoutUtility.GetRect(0,unit*.88f,GUILayout.ExpandWidth(true));
+                var ink=Glyphs(RightToLeft(selected)?IsolateRuns(heading):heading,selected,
+                    button.fontSize,(int)(titleBox.width-2*unit));
+                if(ink) DrawInk(titleBox,ink);
+                else GUI.Label(titleBox,heading,button);
                 float space=safe.width-64;
                 scroll = GUILayout.BeginScrollView(scroll);
                 int columns = safe.width > unit * 13 ? 3 : 2;

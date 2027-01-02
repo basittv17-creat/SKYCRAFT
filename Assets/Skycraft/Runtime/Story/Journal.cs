@@ -43,7 +43,7 @@ namespace Skycraft
             menuScroll=Vector2.zero;
         }
         Vector2 bookScroll;
-        string Say(string ur,string en)=>State.locale=="ur-PK"?ur:en;
+        string Say(string ur,string en)=>UrduPartsSelected?ur:en;
         bool Book(Rect safe,float u,GUIStyle style)
         {
             if(localMap || framing || riding!="") return false;
@@ -173,7 +173,7 @@ namespace Skycraft
                         "hina"=>Say("سائنس","Science"), "mehr"=>Say("بندرگاہ","Harbour"),
                         _=>Say("ڈائری کی حفاظت","Journal rescue")
                     };
-                    Readout(person.Value+" · "+role,s);
+                    Readout(PersonName(person.Key)+" · "+role,s);
                 }
                 if(ActionButton(Say("نتیجہ","Results"),s)) Turn(2);
                 return;
@@ -224,7 +224,7 @@ namespace Skycraft
                 var fields=receipt.Split('.');
                 if(fields.Length==7 && Catalog.Regions.ContainsKey(fields[2]) && Catalog.Regions.ContainsKey(fields[3])
                     && Catalog.Vehicles.TryGetValue(fields[4],out var vehicle))
-                    trip=PlaceName(fields[2])+" → "+PlaceName(fields[3])+" · "+vehicle;
+                    trip=PlaceName(fields[2])+" → "+PlaceName(fields[3])+" · "+WorldLabel(vehicle);
             }
             Readout(Say("سفر","Journey")+" · "+(trip??(GateName(0)+" → "+GateName(1)+" → "+GateName(2))),s);
             string concept=null;
@@ -260,7 +260,7 @@ namespace Skycraft
             if(ActionButton(Say("گم شدہ صفحہ","The missing page"),s)) showHistory=!showHistory;
             if(showHistory)
                 for(int line=0;line<introVoices.Length;line++)
-                    Readout(Catalog.People[introVoices[line]]+" · "+Introduction(line),s);
+                    Readout(PersonName(introVoices[line])+" · "+Introduction(line),s);
             if(!State.discoveries.Contains("desk") && !State.lessons.Contains("intro.0"))
             {
                 if(ActionButton(Say("میز پر ڈائری دیکھیں۔","Inspect the journal on the desk."),s))

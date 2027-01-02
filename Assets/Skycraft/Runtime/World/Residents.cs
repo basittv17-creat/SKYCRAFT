@@ -75,7 +75,7 @@ namespace Skycraft
             listener.Pose=listener.Identity=="ayaan"?ActorRig.Gesture.Reflect:ActorRig.Gesture.Inspect;
             listener.Focus=from.transform;
             Narrate(line);
-            Caption(Catalog.People[from.Identity]+" · "+line,4);
+            Caption(PersonName(from.Identity)+" · "+line,4);
             speechEnds=expires;
         }
 
@@ -95,7 +95,7 @@ namespace Skycraft
                 }
                 return;
             }
-            if(!closest || !HudButton(area,Catalog.People[closest.Identity],style)) return;
+            if(!closest || !HudButton(area,PersonName(closest.Identity),style)) return;
             if(closest.Identity=="mehr")
             {
                 journal=atCounter=true;

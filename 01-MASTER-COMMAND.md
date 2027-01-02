@@ -13,7 +13,7 @@
 
 ## کوڈنگ کا حتمی طریقۂ کار • 2.2
 
-**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 124/144 یعنی 86.11% • آخری مکمل S076 • زیرِ تکمیل L01 (اردو اسباق A تا D) • [رجسٹر](#ledger)
+**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 125/144 یعنی 86.81% • آخری L01 • اگلا L02 • [رجسٹر](#ledger)
 
 ### ہر نشست کا اصول
 
@@ -793,7 +793,7 @@ flowchart LR
 
 ## مرکزی رجسٹر • main
 
-**مکمل 124 | ادھورے 1 | باقی 19 | کل نامکمل 20 | اگلا L01**
+**مکمل 125 | ادھورے 0 | باقی 19 | کل نامکمل 19 | اگلا L02**
 
 ہر قطار کا درجہ باقی، ادھورا یا مکمل ہوگا۔ مکمل کام کے ثبوت کے لیے اصل سورس کا راستہ اور main کی منفرد کمیٹ کلید لازم ہیں۔
 
@@ -927,7 +927,7 @@ flowchart LR
 | P-H04 | پرزہ | Aircraft light set • H04 | مکمل | Assets/Skycraft/Runtime/Story/LearningCards.cs, Assets/Skycraft/Runtime/Story/ModelView.cs, Assets/Skycraft/Runtime/Story/PartGallery.cs, Assets/Skycraft/Runtime/Story/DisplayCase.cs, Assets/Skycraft/Runtime/Story/CabinLessons.cs | SKY-P-H04-r01 | — |
 | P-H05 | پرزہ | Cabin ventilation module • H05 | مکمل | Assets/Skycraft/Runtime/Story/LearningCards.cs, Assets/Skycraft/Runtime/Story/ModelView.cs, Assets/Skycraft/Runtime/Story/PartGallery.cs, Assets/Skycraft/Runtime/Story/DisplayCase.cs, Assets/Skycraft/Runtime/Story/CabinLessons.cs | SKY-P-H05-r01 | — |
 | P-H06 | پرزہ | Hardware and finishing kit • H06 | مکمل | Assets/Skycraft/Runtime/Story/LearningCards.cs, Assets/Skycraft/Runtime/Story/ModelView.cs, Assets/Skycraft/Runtime/Story/PartGallery.cs, Assets/Skycraft/Runtime/Story/DisplayCase.cs, Assets/Skycraft/Runtime/Story/CabinLessons.cs, Assets/Skycraft/Runtime/Story/Exhibits.cs, Assets/Skycraft/Runtime/Story/Fit.cs, Assets/Skycraft/Runtime/Story/Store.cs | SKY-P-H06-r01 | — |
-| L01 | زبان | ur-PK اردو | ادھورا | Assets/Skycraft/Runtime/Language/UrduParts.cs, Assets/Skycraft/Runtime/Core/Catalog.cs, Assets/Skycraft/Runtime/Story/Exhibits.cs, Assets/Skycraft/Runtime/Story/Fit.cs, Assets/Skycraft/Runtime/Story/LearningCards.cs, Assets/Skycraft/Runtime/Story/KnowledgeJournal.cs, Assets/Skycraft/Runtime/Language/UrduStudy.cs, Assets/Skycraft/Runtime/Language/UrduLessons.cs, Assets/Skycraft/Runtime/Story/Store.cs | SKY-L01-r03 | E تا H کے اسباق، چھانٹی، مکالمے، مینو، نقشے، کنٹرول، پیغامات اور باقی اردو متن کا جائزہ |
+| L01 | زبان | ur-PK اردو | مکمل | Assets/Skycraft/Runtime/Language/UrduParts.cs, Assets/Skycraft/Runtime/Core/Catalog.cs, Assets/Skycraft/Runtime/Story/Exhibits.cs, Assets/Skycraft/Runtime/Story/Fit.cs, Assets/Skycraft/Runtime/Story/LearningCards.cs, Assets/Skycraft/Runtime/Story/KnowledgeJournal.cs, Assets/Skycraft/Runtime/Language/UrduStudy.cs, Assets/Skycraft/Runtime/Language/UrduLessons.cs, Assets/Skycraft/Runtime/Story/Store.cs, Assets/Skycraft/Runtime/Language/WorldLabels.cs, Assets/Skycraft/Runtime/Language/LanguagePicker.cs, Assets/Skycraft/Runtime/Language/Strings.cs, Assets/Skycraft/Runtime/Language/Typesetting.cs, Assets/Skycraft/Runtime/Language/NativeText.cs, Assets/Skycraft/Runtime/Core/Pacing.cs, Assets/Plugins/Android/SkyText.java, Assets/Skycraft/Runtime/Story/Contract.cs, Assets/Skycraft/Runtime/Story/Journal.cs, Assets/Skycraft/Runtime/Story/Mystery.cs, Assets/Skycraft/Runtime/Story/Opening.cs, Assets/Skycraft/Runtime/Story/Wallet.cs, Assets/Skycraft/Runtime/Interface/Home.cs, Assets/Skycraft/Runtime/Interface/LocalGuide.cs, Assets/Skycraft/Runtime/Interface/TravelMap.cs, Assets/Skycraft/Runtime/World/Activities.cs, Assets/Skycraft/Runtime/World/Climate.cs, Assets/Skycraft/Runtime/World/ClubMembers.cs, Assets/Skycraft/Runtime/World/Journey.cs, Assets/Skycraft/Runtime/World/Residents.cs, Assets/Skycraft/Runtime/World/Rides.cs, Assets/Skycraft/Runtime/World/Routes.cs, Assets/Skycraft/Runtime/World/Tickets.cs, Assets/Skycraft/Runtime/World/Walking.cs | SKY-L01-r04 | — |
 | L02 | زبان | en English | باقی | — | — | مکمل قطار |
 | L03 | زبان | ar العربية | باقی | — | — | مکمل قطار |
 | L04 | زبان | hi हिन्दी | باقی | — | — | مکمل قطار |
@@ -1050,3 +1050,4 @@ flowchart LR
 - L01 · `SKY-L01-r01` · 48 پرزوں کے اردو نام اور کام، آٹھ حصے، نمونے، خواص، نمائشیں اور سبق کے مقامات۔ قطار ابھی ادھوری ہے۔ 124/144 (86.11%) · نامکمل 20 · اگلا L01 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
 - L01 · `SKY-L01-r02` · ڈائری میں 48 پرزوں کی وضاحتیں، روزمرہ مثالیں اور 16 فنی اصطلاحات اردو میں۔ `Assets/Skycraft/Runtime/Language/UrduStudy.cs` اور `Assets/Skycraft/Runtime/Story/KnowledgeJournal.cs`۔ قطار ادھوری ہے۔ 124/144 (86.11%) · نامکمل 20 · اگلا L01 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
 - L01 · `SKY-L01-r03` · A01 تا D06 کے 24 اسباق کے سوال، جوابات، وجوہات اور اشارے اردو میں۔ Assets/Skycraft/Runtime/Language/UrduLessons.cs, Assets/Skycraft/Runtime/Story/LearningCards.cs, Assets/Skycraft/Runtime/Story/Store.cs · قطار ادھوری ہے۔ 124/144 (86.11%) · نامکمل 20 · اگلا L01 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
+- L01 · `SKY-L01-r04` · ur-PK اردو · 125/144 (86.81%) · نامکمل 19 · اگلا L02 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔

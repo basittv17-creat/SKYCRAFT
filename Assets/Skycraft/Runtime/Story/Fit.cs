@@ -228,7 +228,7 @@ namespace Skycraft
             }
             if(missedZone>=0)
             {
-                Readout("Zara · "+Zones[missedZone]+" · "+ZonePurpose(missedZone),s);
+                Readout(PersonName("zara")+" · "+Zones[missedZone]+" · "+ZonePurpose(missedZone),s);
                 Readout(part+" · "+Functions[IndexOfPart(part)]+" → "+ZonePurpose(target),s);
             }
             for(int i=0;i<Zones.Length;i++)
@@ -237,7 +237,7 @@ namespace Skycraft
             if(choice!=target)
             {
                 missedZone=choice;
-                Caption("Zara · "+ZonePurpose(choice),4);
+                Caption(PersonName("zara")+" · "+ZonePurpose(choice),4);
                 return;
             }
             if(RecordChange(()=>

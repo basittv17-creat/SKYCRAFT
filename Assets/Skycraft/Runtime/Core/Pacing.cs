@@ -150,7 +150,7 @@ namespace Skycraft
             if(!string.IsNullOrEmpty(Adjustment)) Readout("◈ "+Adjustment,s);
             if(measuredRate>0)
                 Readout(Say("حالیہ کھیل","Recent play")+" · "+Number(Mathf.RoundToInt(measuredRate))+
-                    " FPS · "+Number(Mathf.RoundToInt(slowFraction*100))+"% "+Say("سست فریم","slow frames"),s);
+                    " "+Say("فریم فی سیکنڈ","FPS")+" · "+Number(Mathf.RoundToInt(slowFraction*100))+"% "+Say("سست فریم","slow frames"),s);
         }
     }
 }

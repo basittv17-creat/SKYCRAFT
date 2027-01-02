@@ -8,6 +8,7 @@ namespace Skycraft
     {
         static readonly Dictionary<string,string[]> Words = new Dictionary<string,string[]>
         {
+            ["language"] = new [] { "زبان","Language" },
             ["map"] = new [] { "نقشہ", "Map" },
             ["list"] = new [] { "فہرست", "List" },
             ["clearPin"] = new [] { "نشان ہٹائیں", "Clear pin" },

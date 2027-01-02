@@ -38,7 +38,7 @@ namespace Skycraft
         };
         Vector2 localScroll;
         static int RegionNumber(string id)=>System.Array.IndexOf(RegionOrder,id);
-        string PlaceName(string id)=>State.locale=="ur-PK"?UrduPlaces[RegionNumber(id)]:Destinations[id];
+        string PlaceName(string id)=>Say(UrduPlaces[RegionNumber(id)],Destinations[id]);
 
         void Pin(Vector3 point)
         {
@@ -82,7 +82,7 @@ namespace Skycraft
             var stops=Highlights[RegionNumber(currentPlace)];
             for(int i=0;i<stops.Length;i++)
             {
-                if(ActionButton(Number(i+1)+" · "+stops[i].Name,style)) Pin(stops[i].Point);
+                if(ActionButton(Number(i+1)+" · "+WorldLabel(stops[i].Name),style)) Pin(stops[i].Point);
             }
             if(ReadPin(out var goalPoint) && Option("tap") && !Flying && !OnWater &&
                 ActionButton(Say("نشان تک چلیں","Walk to pin"),style))

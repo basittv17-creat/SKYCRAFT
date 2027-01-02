@@ -21,7 +21,7 @@ namespace Skycraft
             float w=area.width*.25f;
             Rect r=new Rect(area.x,area.yMax-h,w,h);
             bool Key(string label) { bool b=HudButton(r,label); r.x+=w; return b; }
-            if(Key("+ "+route.nodes.Count+"/6") && !racing && route.nodes.Count<6 && ReadPin(out var p))
+            if(Key("+ "+Number(route.nodes.Count)+"/6") && !racing && route.nodes.Count<6 && ReadPin(out var p))
             {
                 if(route.nodes.TrueForAll(x=>Vector3.Distance(x,p)>1.5f))
                 {
@@ -31,20 +31,25 @@ namespace Skycraft
                 }
             }
             if(Key(new[]{"★","▲","◆"}[route.symbol])) { route.symbol=(route.symbol+1)%3; KeepRoute(); }
-            if(Key(racing?"Stop":"Go") && route.nodes.Count>=3)
+            if(Key(racing?Say("رکیں","Stop"):Say("چلیں","Go")) && route.nodes.Count>=3)
             {
                 racing=!racing;
                 targetNode=0; elapsed=0;
                 if(racing) localMap=false;
             }
-            if(Key("Reset")) { racing=false; route=new CircuitData(); KeepRoute(); }
+            if(Key(Say("مٹائیں","Reset"))) { racing=false; route=new CircuitData(); KeepRoute(); }
             for(int i=0;i<route.nodes.Count;i++)
             {
                 var q=Project(area,route.nodes[i]);
                 if(i>0) Art.MapInk.Route(Project(area,route.nodes[i-1]),q);
                 HudLabel(new Rect(q.x-12,q.y-12,48,28),new[]{"★","▲","◆"}[route.symbol]+Number(i+1));
             }
-            HudLabel(new Rect(area.x+8,area.y+4,160,32),"Best "+route.best.ToString("0.0")+" s");
+            HudLabel(new Rect(area.x+8,area.y+4,160,32),Say("بہترین وقت","Best")+" "+RaceSeconds(route.best));
+        }
+        string RaceSeconds(float time)
+        {
+            long tenths=(long)Mathf.Round(time*10);
+            return Number(tenths/10)+"."+Number(tenths%10)+" "+Say("سیکنڈ","s");
         }
         void KeepRoute()=>PlayerPrefs.SetString(routeKey,JsonUtility.ToJson(route));
         void LoadRoute()
@@ -63,7 +68,7 @@ namespace Skycraft
             if(++targetNode<route.nodes.Count) return;
             racing=false;
             if(route.best<=0 || elapsed<route.best) { route.best=elapsed; KeepRoute(); }
-            Caption("★ "+elapsed.ToString("0.0")+" s",4);
+            Caption("★ "+RaceSeconds(elapsed),4);
         }
     }
 }

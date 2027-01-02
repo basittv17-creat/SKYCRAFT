@@ -18,7 +18,14 @@ namespace Skycraft
             if(scriptSupport.TryGetValue(code,out bool supported)) return supported;
             supported=true;
 #if UNITY_ANDROID && !UNITY_EDITOR
-            try { supported=TextEngine.CallStatic<bool>("readable",code,Names[index]+TextFor("continue",code)); }
+            string sample=Names[index]+TextFor("continue",code)+(code switch
+            {
+                "ur-PK"=>"پچڈڑژگںھہےٹکی۰۱۲۳۴۵۶۷۸۹",
+                "ar"=>"أإآؤئيةى٠١٢٣٤٥٦٧٨٩",
+                "fa"=>"پچژگکی۰۱۲۳۴۵۶۷۸۹",
+                _=>""
+            });
+            try { supported=TextEngine.CallStatic<bool>("readable",code,sample); }
             catch(AndroidJavaException) { supported=code=="en"; }
 #endif
             scriptSupport.Add(code,supported);
@@ -98,7 +105,7 @@ namespace Skycraft
 
         bool LanguageButton(string text,string code,GUIStyle style,float width,float height)
         {
-            var ink=Glyphs(text,code,style.fontSize,(int)width-24);
+            var ink=Glyphs(RightToLeft(code)?IsolateRuns(text):text,code,style.fontSize,(int)width-24);
             if(ink) height=Mathf.Max(height,ink.height+12);
             var rect=GUILayoutUtility.GetRect(width,height,GUILayout.Width(width),GUILayout.Height(height));
             bool hit=GUI.Button(rect,ink?"":text,style);

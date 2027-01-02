@@ -8,16 +8,16 @@ namespace Skycraft
         bool members;
         void Membership(GUIStyle style)
         {
-            string who=Catalog.People[State.actor];
+            string who=PersonName(State.actor);
             string other=State.actor=="ayaan"?"zara":"ayaan";
             if(ActionButton(Say("کلب","Club")+" · "+who,style)) members=!members;
             if(!members) return;
-            if(ActionButton("↔ "+Catalog.People[other],style))
+            if(ActionButton("↔ "+PersonName(other),style))
             {
                 if(RecordChange(()=>State.actor=other)) ChangeMembers(true);
                 return;
             }
-            if(ActionButton((State.companion?"✓ ":"○ ")+Say("ساتھی","Companion")+" · "+Catalog.People[other],style))
+            if(ActionButton((State.companion?"✓ ":"○ ")+Say("ساتھی","Companion")+" · "+PersonName(other),style))
             {
                 if(RecordChange(()=>State.companion=!State.companion)) ChangeMembers(false);
                 return;
@@ -35,7 +35,7 @@ namespace Skycraft
                     clue=Say("ہر چھ صندوق ریک پر پہنچنے سے نیا سراغ ملے گا۔","Deliver a group of six to the rack for a clue.");
                 else if(State.storyStarted) clue=Say("پر، تین نقطے اور نیلا صندوق دیکھو۔","Look for a wing, three dots and a blue chest.");
                 else clue=Say("نقشے پر نشان لگاؤ یا کلب کا جہاز لے لو۔","Pin a place on the map or take a club plane.");
-                Caption(Catalog.People["zara"]+" · "+clue,4);
+                Caption(PersonName("zara")+" · "+clue,4);
             }
         }
 

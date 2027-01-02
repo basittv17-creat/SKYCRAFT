@@ -43,7 +43,7 @@ namespace Skycraft
                 if(id==State.region) MapInk.Plane(p+Vector2.right*size*2,size,Paint.Gold);
                 string title=PlaceName(id);
                 var box=new Rect(p.x-width/2,p.y+4,width,field.height*.23f);
-                if(HudButton(box,id+" · "+title+"\n"+Interests[i],label)) { ChooseTravel(id); return; }
+                if(HudButton(box,id+" · "+title+"\n"+RegionGuide(i),label)) { ChooseTravel(id); return; }
             }
         }
 
@@ -120,7 +120,7 @@ namespace Skycraft
                 MapInk.Line(tip,tip-direction*u*.17f+wing,4,Paint.Gold);
                 MapInk.Line(tip,tip-direction*u*.17f-wing,4,Paint.Gold);
             }
-            HudLabel(new Rect(origin.x+u*.5f,origin.y-12,110,32),Number(Mathf.RoundToInt(flat.magnitude))+" m");
+            HudLabel(new Rect(origin.x+u*.5f,origin.y-12,110,32),Number(Mathf.RoundToInt(flat.magnitude))+" "+Say("میٹر","m"));
         }
     }
 }

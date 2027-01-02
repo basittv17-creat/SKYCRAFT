@@ -87,10 +87,10 @@ namespace Skycraft
             ResetActivities();
             LoadRoute();
             yield return null;
-            loadStep=Interests[RegionNumber(currentPlace)];
+            loadStep=RegionGuide(RegionNumber(currentPlace));
             BuildDistrict();
             yield return null;
-            loadStep=Catalog.People[State.actor];
+            loadStep=PersonName(State.actor);
             CreateWalker();
             RestoreArrival();
             yield return null;

@@ -40,9 +40,9 @@ namespace Skycraft
                 string first=null;
                 foreach(var person in Catalog.People)
                     if(State.discoveries.Contains("signed.first."+person.Key)) first=person.Key;
-                if(first!=null) Readout("★ "+Catalog.People[first],s);
+                if(first!=null) Readout("★ "+PersonName(first),s);
                 foreach(var person in Catalog.People)
-                    if(person.Key!=first) Readout("✓ "+person.Value,s);
+                    if(person.Key!=first) Readout("✓ "+PersonName(person.Key),s);
                 if(State.region!=Catalog.Home && ActionButton(Say("ورکشاپ واپسی","Return to workshop")+" · 0 SC",s))
                     RideTo(Catalog.Home,0);
                 return;

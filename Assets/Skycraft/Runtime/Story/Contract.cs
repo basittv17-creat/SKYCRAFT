@@ -47,7 +47,7 @@ namespace Skycraft
                 {
                     Readout(Say("زارا • چوک سے مہر تک چلیں یا ان کا کاؤنٹر کھولیں۔",
                         "Zara · Walk across the square to Mehr or open her counter here."),s);
-                    if(ActionButton("◎ "+Catalog.People["mehr"],s))
+                    if(ActionButton("◎ "+PersonName("mehr"),s))
                     {
                         if(currentPlace=="W1") { Pin(MehrPoint); journal=false; }
                         else RideTo(Catalog.Home,0);

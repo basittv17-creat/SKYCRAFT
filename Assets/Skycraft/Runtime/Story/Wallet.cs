@@ -194,7 +194,7 @@ namespace Skycraft
                 for(int g=0;g<8;g++)
                     Readout(((char)('A'+g))+" · "+Number(GroupCount(g,State.received))+"/6"+
                         (State.receipts.Contains("group."+g)?" ✓ +200 SC":""),s);
-            if(State.region!="W1" && ActionButton("Shuttle → W1 · 0 SC",s))
+            if(State.region!="W1" && ActionButton(RideName("shuttle")+" → W1 · 0 SC",s))
             {
                 RideTo("W1",0);
                 return;

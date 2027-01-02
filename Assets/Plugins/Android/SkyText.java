@@ -28,7 +28,7 @@ public final class SkyText {
         for(int i=0; i<sample.length();) {
             int cp = sample.codePointAt(i);
             int end = i + Character.charCount(cp);
-            if(Character.isLetter(cp) && !p.hasGlyph(sample.substring(i,end))) return false;
+            if(Character.isLetterOrDigit(cp) && !p.hasGlyph(sample.substring(i,end))) return false;
             i = end;
         }
         return true;

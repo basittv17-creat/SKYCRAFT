@@ -13,7 +13,7 @@ namespace Skycraft
         {
             if(!walker || !follow || currentPlace!=State.region || owner!=Slot) return;
             var button=new Rect(safe.xMax-2.5f*u,Screen.height-safe.yMax+5,2.45f*u,u*.8f);
-            if(HudButton(button,showTasks?"×":(State.locale=="ur-PK"?"سرگرمیاں":"Tasks"),style))
+            if(HudButton(button,showTasks?"×":Say("سرگرمیاں","Tasks"),style))
                 showTasks=!showTasks;
             if(!showTasks) { ReleaseFraming(); return; }
             Reticle();
@@ -41,7 +41,7 @@ namespace Skycraft
             switch(currentPlace)
             {
                 case "W1":
-                    if(a) PhotoTask("Bridge + roof + peak",false);
+                    if(a) PhotoTask(Say("پل + چھت + چوٹی","Bridge + roof + peak"),false);
                     else KiteTable();
                     break;
                 case "W2":
@@ -57,11 +57,11 @@ namespace Skycraft
                     else Constellation();
                     break;
                 case "W5":
-                    if(a) PhotoTask("Two cliffs + arch",false);
+                    if(a) PhotoTask(Say("دو چٹانیں + محراب","Two cliffs + arch"),false);
                     else BuoyRoute();
                     break;
                 case "W6":
-                    if(a) PhotoTask("Lamp + northern lights at night",true);
+                    if(a) PhotoTask(Say("رات میں چراغ + شمالی روشنیاں","Lamp + northern lights at night"),true);
                     else IcePairs();
                     break;
             }
@@ -165,7 +165,7 @@ namespace Skycraft
                         JsonUtility.ToJson(new Shot{position=follow.transform.position,rotation=follow.transform.rotation,period=DayPeriod}));
                     Award();
                 }
-                else Caption(night && DayPeriod!=3?"Map → Night":"Move back and rotate the camera",3);
+                else Caption(night && DayPeriod!=3?Say("نقشہ → رات","Map → Night"):Say("پیچھے ہٹیں اور کیمرا گھمائیں","Move back and rotate the camera"),3);
             }
         }
         [System.Serializable] sealed class Shot { public Vector3 position; public Quaternion rotation; public int period; }
@@ -238,7 +238,7 @@ namespace Skycraft
             {
                 int index=courseBuoys[stage];
                 float d=Vector3.Distance(walker.transform.position,flags[index]);
-                Readout(BuoySymbols[index]+" · "+Number(Mathf.RoundToInt(d))+" m");
+                Readout(BuoySymbols[index]+" · "+Number(Mathf.RoundToInt(d))+" "+Say("میٹر","m"));
                 if(ActionButton(Say("نشان لیں","Check in")))
                 {
                     if(d>3) Caption(Say("کچھ اور قریب جائیں۔","Sail a little closer."),2);

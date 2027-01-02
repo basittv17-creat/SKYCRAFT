@@ -199,7 +199,7 @@ namespace Skycraft
             if(riding=="")
             {
                 var launch=new Rect(safe.x+u*.15f,Screen.height-safe.yMax+u*1.2f,u*2,.75f*u);
-                if(HudButton(launch,"Fly")) { LaunchClub(); return; }
+                if(HudButton(launch,Say("پرواز","Fly"))) { LaunchClub(); return; }
                 launch.x+=launch.width;
                 if(HudButton(launch,Say("ڈیزائن","Design"))) OpenSalon();
             }
@@ -207,19 +207,19 @@ namespace Skycraft
             {
                 if(riding=="boat" && currentPlace=="W5" && HudButton(new Rect(r.x,r.y+u,r.width,r.height),
                     glassView?Say("افق","Horizon"):Say("شفاف تہہ","Glass floor"))) glassView=!glassView;
-                if(HudButton(r,OnWater?"Dock":"Walk")) { if(OnWater) Sail(""); else Mount(""); }
+                if(HudButton(r,OnWater?Say("گھاٹ پر اتریں","Dock"):Say("پیدل","Walk"))) { if(OnWater) Sail(""); else Mount(""); }
                 return;
             }
-            if(HudButton(r,"Cycle")) Mount("cycle");
+            if(HudButton(r,RideName("cycle"))) Mount("cycle");
             r.y+=u*.75f;
             if(currentPlace=="W2" || currentPlace=="W5" || currentPlace=="W6")
             {
-                if(HudButton(r,"Boat")) Sail("boat");
+                if(HudButton(r,RideName("boat"))) Sail("boat");
                 r.y+=u*.75f;
-                if(HudButton(r,"Ferry")) Sail("ferry");
+                if(HudButton(r,RideName("ferry"))) Sail("ferry");
             }
             if(currentPlace=="W3" && HudButton(r,Say("ریل","Train"))) BoardTrain();
-            if(currentPlace=="W4" && HudButton(r,"Buggy")) BeginDrive(1);
+            if(currentPlace=="W4" && HudButton(r,RideName("buggy"))) BeginDrive(1);
         }
         void AnimateRide(float dt)
         {

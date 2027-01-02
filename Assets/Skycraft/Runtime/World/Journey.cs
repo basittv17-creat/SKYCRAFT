@@ -52,7 +52,7 @@ namespace Skycraft
             }
             MapInk.Plane(Vector2.Lerp(from,to,t),unit*.19f,Paint.Gold);
             HudLabel(new Rect(bounds.x,bounds.y,bounds.width,unit),
-                PlaceName(journeyOrigin)+" → "+PlaceName(State.region)+" · "+Catalog.Vehicles[serviceUsed]+
+                PlaceName(journeyOrigin)+" → "+PlaceName(State.region)+" · "+RideName(serviceUsed)+
                 " · "+Number(paidFare)+" SC",style);
 
             Vector2 centre=new Vector2(Mathf.Lerp(bounds.x+.27f*bounds.width,bounds.xMax-.27f*bounds.width,t),
