@@ -14,6 +14,7 @@ namespace Skycraft
                 RussianWords400();
                 RussianWords480();
                 RussianWords560();
+                RussianWords640();
             }
 
             void RussianWords0()
@@ -692,6 +693,91 @@ namespace Skycraft
                 words["Wingspan"]="Размах крыла";
                 words["Roll and yaw"]="Крен и рыскание";
                 words["Wheels and friction"]="Колёса и трение";
+            }
+
+
+            void RussianWords640()
+            {
+                words["Fan and airflow"]="Вентилятор и воздушный поток";
+                words["Heading indicator"]="Индикатор курса";
+                words["Light and glazing"]="Свет и остекление";
+                words["Delivery budget"]="Бюджет доставки";
+                words["The middle support shares the same load and shortens the unsupported span. The board bends less."]="Средняя опора принимает на себя часть той же нагрузки и сокращает неподдерживаемый пролёт. Доска прогибается меньше.";
+                words["Each tile has the same area. Adding tiles extends the span and increases the area of this rectangular wing."]="Каждый сегмент имеет одинаковую площадь. Добавление сегментов увеличивает размах и площадь этого прямоугольного крыла.";
+                words["Roll tilts the wings about the nose-to-tail axis. Yaw swings the nose sideways about the vertical axis."]="Крен наклоняет крылья вокруг продольной оси. Рыскание поворачивает нос вбок вокруг вертикальной оси.";
+                words["Both runs start at the same speed. The carpet deforms under the wheels. Greater rolling resistance dissipates the toy’s energy sooner. This differs from the grip that prevents slipping."]="Оба заезда начинаются с одинаковой скорости. Ковёр деформируется под колёсами. Более высокое сопротивление качению быстрее рассеивает энергию игрушки. Это отличается от сцепления, которое предотвращает скольжение.";
+                words["The spinning blades push air. The moving air bends the loose ribbons."]="Вращающиеся лопасти толкают воздух. Поток воздуха изгибает свободные ленты.";
+                words["Both start with five tokens. One lamp uses two tokens in this interval. Two identical lamps use four, leaving one."]="Оба начинают с пяти жетонов. Одна лампа расходует два жетона за этот интервал. Две одинаковые лампы расходуют четыре, оставляя один.";
+                words["North stays at the top of this dial. Turning east moves the pointer right. The instrument reports the turn."]="На этом циферблате север находится сверху. При повороте на восток стрелка смещается вправо. Прибор показывает поворот.";
+                words["Light from the scene passes through clear glass. An opaque curtain blocks that light and hides the view."]="Свет проходит через прозрачное стекло. Непрозрачная штора блокирует свет и скрывает обзор.";
+                words["Both plans carry the same three crates. A shared trip removes one fixed fare while the per-crate cost stays the same."]="Оба плана перевозят одни и те же три ящика. Совместная поездка убирает одну фиксированную плату, а стоимость за ящик остаётся прежней.";
+                words["Back"]="Назад";
+                words["Two supports   |   Three supports"]="Две опоры   |   Три опоры";
+                words["Four tiles   |   Six tiles"]="Четыре сегмента   |   Шесть сегментов";
+                words["Roll from front   |   Yaw from above"]="Крен спереди   |   Рыскание сверху";
+                words["Smooth floor   |   Soft carpet"]="Гладкий пол   |   Мягкий ковёр";
+                words["Fan off   |   Fan on"]="Вентилятор выключен   |   Вентилятор включён";
+                words["One lamp   |   Two lamps"]="Одна лампа   |   Две лампы";
+                words["North   |   Turning east"]="Север   |   Поворот на восток";
+                words["Glass   |   Curtain"]="Стекло   |   Штора";
+                words["Two trips   |   Shared trip"]="Две поездки   |   Совместная поездка";
+                words["Step"]="Шаг";
+                words["Estimate only · 15 SC per crate. No credits spent."]="Только оценка · 15 SC за ящик. Кредиты не тратятся.";
+                words["Saving"]="Экономия";
+                words["Why did this happen?"]="Почему это произошло?";
+                words["Practise with a new example"]="Потренируйся на новом примере";
+                words["Remove the middle support of a loaded shelf. What changes?"]="Убери среднюю опору нагруженной полки. Что изменится?";
+                words["More bending"]="Больше прогиб";
+                words["Less bending"]="Меньше прогиб";
+                words["The unsupported span grew"]="Пролёт без опоры увеличился";
+                words["The books became heavier"]="Книги стали тяжелее";
+                words["Trim one tile from each tip of an eight-tile wing. How many remain?"]="Убери по одному сегменту с каждого конца крыла из восьми сегментов. Сколько останется?";
+                words["Six"]="Шесть";
+                words["Seven"]="Семь";
+                words["The two tips lost two tiles in total"]="С обоих концов убрали в общей сложности два сегмента";
+                words["Only one tip counts"]="Учитывается только один конец";
+                words["The wings stay level as the nose swings left. Which motion is this?"]="Крылья остаются горизонтальными, а нос поворачивает влево. Какое это движение?";
+                words["The model turned about its vertical axis"]="Модель повернулась вокруг вертикальной оси";
+                words["One wing rose"]="Одно крыло поднялось";
+                words["Start the same toy at the same speed on sand with greater rolling resistance than carpet. Where will it stop?"]="Запусти ту же игрушку с той же скоростью по песку, где сопротивление качению выше, чем на ковре. Где она остановится?";
+                words["Shorter distance than on carpet"]="На меньшем расстоянии, чем на ковре";
+                words["Farther than on carpet"]="Дальше, чем на ковре";
+                words["More energy is lost per metre"]="На каждый метр теряется больше энергии";
+                words["The wheels generate energy"]="Колёса вырабатывают энергию";
+                words["Aim the fan away from a paper strip in still air. What happens after it settles?"]="Направь вентилятор в сторону от бумажной полоски в неподвижном воздухе. Что произойдёт после того, как она успокоится?";
+                words["It hangs straight down"]="Она свисает прямо вниз";
+                words["It bends farther"]="Она изгибается сильнее";
+                words["The air stream misses the strip"]="Поток воздуха не достигает полоски";
+                words["The fan blows equally in every direction"]="Вентилятор дует одинаково во всех направлениях";
+                words["Three lights use two units each from a store of ten. How many remain?"]="Три лампы расходуют по две единицы из запаса в десять. Сколько останется?";
+                words["Four"]="Четыре";
+                words["Eight"]="Восемь";
+                words["Three lights use six units together"]="Три лампы вместе расходуют шесть единиц";
+                words["Only the first light uses energy"]="Только первая лампа использует энергию";
+                words["North is up. Turn a quarter turn right from east. Where will the pointer point?"]="Север сверху. Поверни на четверть оборота вправо от востока. Куда укажет стрелка?";
+                words["Down"]="Вниз";
+                words["Up"]="Вверх";
+                words["The new heading is south"]="Новый курс — юг";
+                words["The new heading is north"]="Новый курс — север";
+                words["Frosted glass scatters light passing through it. How will a distant tree appear?"]="Матированное стекло рассеивает проходящий через него свет. Как будет выглядеть далёкое дерево?";
+                words["Blurred"]="Размытое";
+                words["Sharper"]="Более чёткое";
+                words["Light spreads in many directions"]="Свет распространяется во многих направлениях";
+                words["All light is blocked"]="Весь свет блокируется";
+                words["Each trip costs 20 SC plus 5 SC per crate. Send four crates in one trip instead of two. How much do you save?"]="Каждая поездка стоит 20 SC плюс 5 SC за ящик. Сколько ты сэкономишь, отправив четыре ящика за одну поездку вместо двух?";
+                words["20 SC"]="20 SC";
+                words["40 SC"]="40 SC";
+                words["Only one trip fee disappears"]="Исчезает только плата за одну поездку";
+                words["The crate charges disappear too"]="Исчезают и сборы за ящики";
+                words["Remove reminder"]="Удалить напоминание";
+                words["Remind me in the journal"]="Напомнить в дневнике";
+                words["Understood with help"]="Понял с помощью";
+                words["Explained independently"]="Объяснил самостоятельно";
+                words["Unsaved · Retry save"]="Не сохранено · Повторить сохранение";
+                words["Practise again"]="Повторить упражнение";
+                words["Read the hint and try again."]="Прочитай подсказку и попробуй ещё раз.";
+                words["Why?"]="Почему?";
+                words["Predict"]="Предсказать";
             }
 
         }
