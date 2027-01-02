@@ -7,8 +7,10 @@ namespace Skycraft
     {
         bool localMap, listMode;
         Page mapOrigin=Page.Home;
-        void BrowseRegions()
+        bool browseFree;
+        void BrowseRegions(bool free=false)
         {
+            browseFree=free || View!=Page.Story;
             mapOrigin=InWorld && !DistrictBusy?View:Page.Home;
             localMap=listMode=false;
             menuScroll=movement=lookInput=Vector2.zero;

@@ -29,7 +29,7 @@ namespace Skycraft
             }
             if(checklist) Inspection(s);
             else if(inspectionPage==InspectionPage.Stock) WorkshopStore(s);
-            else if(!State.storyStarted || OpeningDue) BeginJournalStory(s);
+            else if(View!=Page.Story || !State.storyStarted || OpeningDue) BeginJournalStory(s);
             else if(!State.receipts.Contains("mehr")) StoryPage(s);
             else Mystery(s);
         }
@@ -117,9 +117,9 @@ namespace Skycraft
             if(atCounter) Counter(style);
             if(State.firstFlight && ActionButton("★ "+Say("پہلی پرواز کا البم","First flight album"),style))
                 OpenFlightAlbum();
-            if(!State.storyStarted || OpeningDue) BeginJournalStory(style);
+            if(View!=Page.Story || !State.storyStarted || OpeningDue) BeginJournalStory(style);
             else StoryPage(style);
-            if(State.storyStarted && State.receipts.Contains("mehr")) Mystery(style);
+            if(View==Page.Story && State.storyStarted && State.receipts.Contains("mehr")) Mystery(style);
             WorkshopStore(style);
             if(storeOpen) Inspection(style);
             Wallet(style);

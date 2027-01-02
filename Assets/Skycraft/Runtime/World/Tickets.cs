@@ -17,7 +17,9 @@ namespace Skycraft
                 State.received.Count==0 && State.receipts.Count==0;
             if(firstLanding || id==State.region)
             {
-                Enter(id,Page.Explore);
+                if(!browseFree && mapOrigin==Page.Story && !firstLanding)
+                    LeaveRegions();
+                else Enter(id,Page.Explore);
                 return;
             }
             offerIndex=-1;

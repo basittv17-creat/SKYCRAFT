@@ -11,6 +11,7 @@ namespace Skycraft
         int offerIndex=-1;
         void RideTo(string place,int service)
         {
+            bool exploring=View==Page.Transit?browseFree:View!=Page.Story;
             int cost=fares[service];
             int crates=State.cargo.Count;
             if(State.credits<cost || (service!=0 && crates>capacities[service]) ||
@@ -19,12 +20,14 @@ namespace Skycraft
             string ticket="fare."+State.revision+"."+origin+"."+place+"."+vehicle+"."+cost+"."+crates;
             if(!WalletChange(ticket,-cost,()=>
             {
+                State.freeRoam=exploring;
                 State.region=place;
                 State.vehicle=vehicle=="pickup"?"":vehicle;
                 if(!State.discoveries.Contains("exploring")) State.discoveries.Add("exploring");
                 if(place==Catalog.Home) Unload();
             })) return;
 
+            DiscardParkedView();
             journeyOrigin=origin;
             serviceUsed=vehicle;
             paidFare=cost;
@@ -32,7 +35,7 @@ namespace Skycraft
             journal=localMap=atCounter=false;
             ClearYard();
             departed=Time.unscaledTime;
-            View=Option("reduce")?Page.Explore:Page.Journey;
+            View=Option("reduce")?PlayMode:Page.Journey;
         }
 
         void TravelScene(Rect safe,float unit,GUIStyle style)
@@ -61,7 +64,7 @@ namespace Skycraft
             HudLabel(new Rect(bounds.x,bounds.yMax-unit,bounds.width*.65f,unit),
                 Say("استاد رحیم کے ساتھ","With Ustad Rahim"),style);
             if(HudButton(new Rect(bounds.xMax-3.4f*unit,bounds.yMax-unit,2.25f*unit,unit),
-                TextFor("continue"),style) || t>=1) View=Page.Explore;
+                TextFor("continue"),style) || t>=1) View=PlayMode;
         }
 
         static void DrawCoach(Vector2 c,float u,string service,float t)

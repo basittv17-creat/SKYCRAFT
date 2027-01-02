@@ -69,6 +69,26 @@ namespace Skycraft
                 if(ActionButton(Say("ترتیبات","Settings"),style)) { pauseOptions=true; pauseScroll=Vector2.zero; }
                 if(!DistrictBusy && !Opening && !framing && !salon && View!=Page.Journey)
                 {
+                    if(riding=="" && !course && ActionButton(TextFor(View==Page.Story?"roam":"story"),style))
+                    {
+                        if(string.IsNullOrEmpty(State.activeJob) || RecordChange(ParkJob))
+                        {
+                            SetPaused(false);
+                            edgePrompt=showTasks=localMap=false;
+                            if(View==Page.Story)
+                            {
+                                journal=false;
+                                BrowseRegions(true);
+                            }
+                            else
+                            {
+                                preferredHelp=Difficulty;
+                                journal=false;
+                                View=Page.DifficultyChoice;
+                                menuScroll=Vector2.zero;
+                            }
+                        }
+                    }
                     if(riding=="" && ActionButton(Say("ڈائری اور رکے ہوئے کام","Journal and paused jobs"),style))
                     {
                         if(!journal) inspectionPage=InspectionPage.Journal;
@@ -127,7 +147,7 @@ namespace Skycraft
             {
                 parkedSlot=-1;
                 localMap=parkedMap;
-                View=parkedView==Page.Journey?Page.Explore:parkedView;
+                View=parkedView==Page.Journey?PlayMode:parkedView;
                 return;
             }
             bool job=!string.IsNullOrEmpty(State.activeJob);
@@ -135,8 +155,9 @@ namespace Skycraft
             bool book=same && State.resumeJournal;
             bool flight=same && State.resumeCourse;
             string part=State.resumeCard,vehicle=State.resumeRide;
-            Enter(State.region,OpeningDue?Page.Story:Page.Explore);
-            if(!InWorld || OpeningDue) return;
+            bool opening=PlayMode==Page.Story && OpeningDue;
+            Enter(opening?Catalog.Home:State.region,PlayMode,true);
+            if(!InWorld || opening) return;
             if(job || book)
             {
                 journal=true;

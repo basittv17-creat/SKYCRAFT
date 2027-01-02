@@ -11,23 +11,42 @@ namespace Skycraft
         Vector2 menuScroll;
         public void Home() { localMap=false; listMode=false; View=Page.Home; menuScroll=Vector2.zero; }
 
-        void Enter(string region,Page page)
+        Page PlayMode=>State.storyStarted && !State.freeRoam?Page.Story:Page.Explore;
+
+        void Enter(string region,Page page,bool continuing=false)
         {
-            DiscardParkedView();
-            string prior=State.region;
-            bool started=State.storyStarted;
-            State.region=region;
-            if(page==Page.Story) State.storyStarted=true;
-            bool firstVisit=!State.discoveries.Contains("exploring");
-            if(firstVisit) State.discoveries.Add("exploring");
-            if(Save()) { View=page; journal=page==Page.Story; localMap=listMode=false; }
-            else
+            if(!Catalog.Regions.ContainsKey(region??"")) return;
+            if(!RecordChange(()=>
             {
-                if(firstVisit) State.discoveries.Remove("exploring");
-                State.region=prior;
-                State.storyStarted=started;
-                Caption(TextFor(SaveError),4);
+                if(!continuing && !string.IsNullOrEmpty(State.activeJob)) ParkJob();
+                State.region=region;
+                State.freeRoam=page==Page.Explore;
+                if(page==Page.Story) State.storyStarted=true;
+                if(!State.discoveries.Contains("exploring")) State.discoveries.Add("exploring");
+                if(!continuing)
+                {
+                    State.resumeRegion=region;
+                    State.resumeRide=State.resumeCard="";
+                    State.resumeJournal=page==Page.Story && !OpeningDue;
+                    State.resumeCourse=false;
+                }
+            })) return;
+
+            DiscardParkedView();
+            if(!continuing && (ride || !string.IsNullOrEmpty(riding) || openingSet || course || loadFailed))
+            {
+                loading=null;
+                loadFailed=false;
+                ClearYard();
             }
+            restoreCourse=false;
+            pendingRide=pendingPart=visitingPart=null;
+            localMap=listMode=atCounter=contractBoard=storeOpen=ledger=edgePrompt=false;
+            inspectionPage=InspectionPage.Journal;
+            bookScroll=Vector2.zero;
+            reviewGroup=previewJob=-1;
+            View=page;
+            journal=!continuing && page==Page.Story && !OpeningDue;
         }
 
         void Menu()

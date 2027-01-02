@@ -34,6 +34,8 @@ namespace Skycraft
         public bool ownsVan, companion;
         public List<string> cargo=new List<string>();
         public string region, actor, locale, vehicle, checkpoint, activeJob;
+        // Story milestones are permanent even when the last session was free roam.
+        public bool freeRoam;
         public bool storyStarted, pageRecovered, firstFlight;
         public string resumeRegion,resumeCard,resumeRide;
         public bool resumeJournal,resumeCourse;
