@@ -226,6 +226,12 @@ namespace Skycraft
                 "A battery stores energy that can later supply electrical power. The lamp uses energy and the number of remaining bars falls.",
                 "Look for the rectangle whose bars change as the lamp lights, like the battery icon on a phone.",
                 "Turning dial","Direction arrow",board=>board.Battery(),true),
+            ["F05"]=new LessonCard("Hina · Circuit Center",false,
+                "Five tokens start in the top row. The lamp spends two and the charging tray returns one. How many are in the row at the end?",
+                "4","3",
+                "Five minus two leaves three. Adding one from the separate tray brings the reserve back to four. Charging transfers energy from a source.",
+                "Pause when the lamp is bright. Then follow the single gold square from the blue tray into an empty space.",
+                "5","2",board=>board.Recharge()),
         };
 
         static readonly string[,] Materials={
@@ -447,6 +453,7 @@ namespace Skycraft
                 string answer=correct?card.Correct:option==1?card.Contrast:Functions[(pos+option*7)%48];
                 if(option==2 && card.Third!=null) answer=card.Third;
                 if(option==3 && card.Fourth!=null) answer=card.Fourth;
+                if(id=="F05") answer=Number(option==0?4:option==1?3:option==2?5:2);
                 if((option==1 && attempts>=2) || (!correct && attempts>=3)) continue;
                 if(attempts>=3 && correct) answer=Say("زارا کے ساتھ حل کریں","Solve with Zara")+" · "+answer;
                 if(card.IllustrateAnswers) DrawBoard(card,1,option);

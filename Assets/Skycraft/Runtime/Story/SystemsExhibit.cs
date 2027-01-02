@@ -7,7 +7,7 @@ namespace Skycraft
     {
         // Toy exhibits share the visitor timeline. Scrubbing reconstructs the entire
         // frame from t without spending credits, moving cargo or advancing the story.
-        void DrawSystemsExhibit(int site,float t,Vector2 centre,float scale)
+        static void DrawSystemsExhibit(int site,float t,Vector2 centre,float scale)
         {
             Vector2 Point(float x,float y)=>centre+new Vector2(x,y)*scale;
             void Stroke(Vector2 a,Vector2 b,Paint paint,float weight=.18f)=>

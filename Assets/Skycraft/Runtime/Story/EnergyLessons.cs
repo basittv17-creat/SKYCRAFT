@@ -82,6 +82,8 @@ namespace Skycraft
                 Circle(lamp,0,1.54f,lit?Paint.Snow:Paint.Slate,.49f);
                 Stroke(lamp-.62f,2.08f,lamp+.62f,2.08f,Paint.Cream,.5f);
             }
+
+            public void Recharge()=>DrawSystemsExhibit(5,t,centre,scale);
         }
     }
 }
