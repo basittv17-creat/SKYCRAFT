@@ -59,6 +59,11 @@ namespace Skycraft
                 "Wing on the right of the screen","Wing on the left of the screen",
                 "The plane faces you, so the pilot’s left appears on your right. The carrier supports that wing.",
                 "Face a friend and watch where their left hand appears."),
+            ["B02"]=new LessonCard("Zara · Aero Factory",true,
+                "Which right wing matches the left when folded across the centre line?",
+                "One band near the body and two near the tip","Two near the body and one near the tip",
+                "Reflection keeps each band the same distance from the centre. Both carriers have a pair at the outer tip.",
+                "Imagine folding a paper plane down the middle so the two tips touch."),
             ["D01"]=new LessonCard("Gear Works",true,
                 "Bilal lowers the model onto two pads. Which symbol carries its weight?",
                 "↓  ╱ ╲  ━   Ground support","→  ≋   Air thrust",
@@ -194,7 +199,7 @@ namespace Skycraft
                 Readout(Say("دروازے کا خاکہ","Doorway outline"),s);
                 OpeningTile(0,Art.Paint.Gold,96);
             }
-            else if(id=="B01") Readout(Properties[g,StoreSample(id)],s);
+            else if(id=="B01" || id=="B02") Readout(Properties[g,StoreSample(id)],s);
             else Readout(Demonstrations[g],s);
             CardQuiz(id,card,s,id);
         }
@@ -297,6 +302,13 @@ namespace Skycraft
                     if(option==2) answer=Say("دم","Tail");
                     if(option==3) answer=Say("ناک","Nose");
                     LeftCarrierDiagram(Mathf.PI,option,106);
+                    chosen=ActionButton(answer,s);
+                }
+                else if(id=="B02")
+                {
+                    if(option==2) answer=Say("دونوں جگہ ایک ایک پٹی","Single bands at both ends");
+                    if(option==3) answer=Say("دونوں جگہ دو دو پٹیاں","Pairs at both ends");
+                    CarrierMirror(option,1,114);
                     chosen=ActionButton(answer,s);
                 }
                 else chosen=ActionButton(answer,s);

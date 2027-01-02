@@ -29,6 +29,43 @@ namespace Skycraft
             _=>site==7?CabinSite(id):VisitorTitle(site)
         };
 
+        string RightCarrierObservation()=>Say("درمیانی لکیر کے دونوں طرف پٹیوں کا فاصلہ دیکھیں۔ دائیں پر بائیں پر کا عکس ہے۔",
+            "Compare the bands on either side of the centre line. The right carrier mirrors the left.");
+
+        void CarrierMirror(int option,float progress,float height)
+        {
+            Rect board=GUILayoutUtility.GetRect(100,height,GUILayout.ExpandWidth(true));
+            if(Event.current.type!=EventType.Repaint) return;
+            Fill(board,Paint.Ink);
+            float scale=Mathf.Min(board.width/22,board.height/9);
+            Vector2 P(float x,float y)=>board.center+new Vector2(x,y)*scale;
+            void Line(float x,float y,float u,float v,float width,Paint color)=>
+                MapInk.Line(P(x,y),P(u,v),width*scale,color);
+            Line(0,-3.5f,0,3.5f,1.2f,Paint.Slate);
+            Line(0,-4,-.85f,-2.8f,.3f,Paint.Snow);
+            Line(0,-4,.85f,-2.8f,.3f,Paint.Snow);
+            Line(-2,3,2,3,.5f,Paint.Sky);
+            for(int side=-1;side<=1;side+=2)
+            {
+                float offset=side<0?0:Mathf.SmoothStep(1.5f,0,progress);
+                float X(float distance)=>side*(distance+offset);
+                Line(X(.6f),0,X(9),0,2.4f,side<0?Paint.Sea:Paint.Sky);
+                for(int end=0;end<2;end++)
+                {
+                    bool pair=side<0 ? end==1 : option switch {
+                        0=>end==1, 1=>end==0, 2=>false, _=>true
+                    };
+                    float distance=end==0?2:7.6f;
+                    for(int band=0;band<(pair?2:1);band++)
+                    {
+                        float x=X(distance+(pair?band-.5f:0));
+                        Line(x,-1.35f,x,1.35f,.48f,Paint.Cream);
+                    }
+                }
+            }
+            MapInk.Frame(board);
+        }
+
         string LeftCarrierObservation()=>Say("تیر ناک کا رخ دکھاتا ہے۔ جہاز گھومتے وقت پائلٹ کے بائیں پر کا نشان دیکھیں۔",
             "The arrow points toward the nose. Follow the marked left wing as the plane turns.");
 
@@ -164,6 +201,7 @@ namespace Skycraft
             }
             Readout(part=="A02" ? BulkheadObservation() : part=="A01" ? Say("سفید وزن کو دیکھیں۔ نیلی پٹی ہٹنے پر بھی سنہری ڈھانچہ اسے سہارا دیتا ہے۔",
                 "Watch the white weight. The gold frame supports it even when the blue trim slides away.") : site switch {
+                1 when part=="B02"=>RightCarrierObservation(),
                 1 when part=="B01"=>LeftCarrierObservation(),
                 0 when part=="A06"=>OpeningObservation(),
                 0 when part=="A05"=>FloorObservation(),
@@ -189,6 +227,7 @@ namespace Skycraft
                 0 when part=="A05"=>Say("آخر میں ہر طرف کتنی اکائیاں ہیں؟","How many units finish on each side?"),
                 0 when part=="A06"=>Say("سنہری فریم کس کے گرد لگا؟","Which opening did the gold frame surround?"),
                 1 when part=="B01"=>Say("جہاز گھومنے کے بعد نشان پائلٹ کی کس طرف ہے؟","After the turn, which side of the pilot has the stripe?"),
+                1 when part=="B02"=>Say("دونوں پروں پر دو پٹیاں کہاں ہیں؟","Where are the paired bands on both wings?"),
                 7=>CabinQuestion(part),
                 0=>Say("کون سی شکل سنہری لکیر سے ملتی ہے؟","Which outline matches the gold guide?"),
                 1=>Say("کون سی تہہ سانچے سے ملتی ہے؟","Which skin follows the form?"),
@@ -205,6 +244,7 @@ namespace Skycraft
                 0 when part=="A05"=>Number(3),
                 0 when part=="A06"=>Say("دروازہ","Door"),
                 1 when part=="B01"=>Say("بائیں","Left"),
+                1 when part=="B02"=>Say("بیرونی سروں پر","Near the tips"),
                 7=>CabinChoice(part,true),
                 0=>Say("مڑی ہوئی شیٹ","Folded sheet"),1=>Say("ہموار خم","Smooth curve"),
                 4=>Say("حرارت","Heat"),5=>Number(4),6=>Say("مشرق","East"),
@@ -216,6 +256,7 @@ namespace Skycraft
                 0 when part=="A05"=>Number(6),
                 0 when part=="A06"=>Say("کھڑکی","Window"),
                 1 when part=="B01"=>Say("دائیں","Right"),
+                1 when part=="B02"=>Say("درمیانی لکیر کے پاس","Near the centre line"),
                 7=>CabinChoice(part,false),
                 0=>Say("سیدھی شیٹ","Flat sheet"),1=>Say("خلا والی تہہ","Skin with a gap"),
                 4=>Say("پہیے کی گردش","Wheel rotation"),5=>Number(3),6=>Say("شمال","North"),
@@ -277,6 +318,11 @@ namespace Skycraft
 
         void DrawWorkshop(string part,int site,float t,int floorMask=-1)
         {
+            if(part=="B02")
+            {
+                CarrierMirror(0,t,Mathf.Clamp(Screen.height*.32f,112,310));
+                return;
+            }
             if(part=="B01")
             {
                 LeftCarrierDiagram(Mathf.SmoothStep(0,Mathf.PI,t),0,Mathf.Clamp(Screen.height*.32f,112,310));

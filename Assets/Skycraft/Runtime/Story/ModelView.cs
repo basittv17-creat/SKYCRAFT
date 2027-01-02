@@ -199,21 +199,29 @@ namespace Skycraft
                     break;
                 }
                 case "B01":
+                case "B02":
                 {
                     // The trainer points along -Z. Its pilot's left is local +X.
-                    var carrier=DisplayNode(root,"Left carrier",Vector3.zero);
-                    Bar(carrier,Paint.Slate,-1.04f,0,0,.14f,.21f,1.04f);
+                    float spanSign=id=="B01"?1f:-1f;
+                    var carrier=DisplayNode(root,id=="B01"?"Left carrier":"Right carrier",Vector3.zero);
+                    Bar(carrier,Paint.Slate,-1.04f*spanSign,0,0,.14f,.21f,1.04f);
                     for(int edge=-1;edge<=1;edge+=2)
                         Bar(carrier,Paint.Gold,0,0,edge*.36f,2.12f,.12f,.085f);
                     int bays=lightCase?3:6;
                     for(int rib=0;rib<=bays;rib++)
                     {
                         float u=(float)rib/bays;
-                        Bar(carrier,Paint.Sky,-1+2*u,0,0,.075f,.09f,1.04f-.27f*u);
+                        Bar(carrier,Paint.Sky,spanSign*(-1+2*u),0,0,.075f,.09f,1.04f-.27f*u);
                     }
-                    Bar(carrier,Paint.Copper,1.08f,0,0,.13f,.15f,.8f);
+                    Bar(carrier,Paint.Copper,1.08f*spanSign,0,0,.13f,.15f,.8f);
                     if(!lightCase)
-                        Bar(carrier,Paint.Snow,1.08f,.08f,0,.14f,.022f,.16f);
+                        Bar(carrier,Paint.Snow,1.08f*spanSign,.08f,0,.14f,.022f,.16f);
+                    // One band near the body, two near the tip, on either side.
+                    for(int band=0;band<3;band++)
+                    {
+                        float along=band==0?-.68f:band==1 ? .62f : .79f;
+                        Bar(carrier,Paint.Cream,spanSign*along,.07f,0,.08f,.035f,.82f);
+                    }
                     if(!wasFitted)
                     {
                         movingPart=carrier;
@@ -221,7 +229,6 @@ namespace Skycraft
                     }
                     break;
                 }
-                case "B02": { Wing(1);Beam(-.85f,0,0,.15f,.48f,1); break; }
                 case "B03": { Beam(0,0,0,2.6f,.35f,.07f);for(int i=-1;i<=1;i+=2) Beam(0,i*.18f,0,2.6f,.04f,.27f); break; }
                 case "B04": { for(int i=-1;i<=1;i++) Ring(0,0,i*.55f,1.13f,.28f); break; }
                 case "B05": { for(int i=-2;i<=2;i++) Beam(i*.5f,0,0,.49f,.065f,1.2f-.09f*i*i); break; }

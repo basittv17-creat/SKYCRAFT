@@ -13,7 +13,7 @@
 
 ## کوڈنگ کا حتمی طریقۂ کار • 2.2
 
-**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 76/144 یعنی 52.78% • آخری P-B01 • اگلا P-B02 • [رجسٹر](#ledger)
+**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 77/144 یعنی 53.47% • آخری P-B02 • اگلا P-B03 • [رجسٹر](#ledger)
 
 ### ہر نشست کا اصول
 
@@ -793,7 +793,7 @@ flowchart LR
 
 ## مرکزی رجسٹر • main
 
-**مکمل 76 | ادھورے 11 | باقی 57 | کل نامکمل 68 | اگلا P-B02**
+**مکمل 77 | ادھورے 10 | باقی 57 | کل نامکمل 67 | اگلا P-B03**
 
 ہر قطار کا درجہ باقی، ادھورا یا مکمل ہوگا۔ مکمل کام کے ثبوت کے لیے اصل سورس کا راستہ اور main کی منفرد کمیٹ کلید لازم ہیں۔
 
@@ -886,7 +886,7 @@ flowchart LR
 | P-A05 | پرزہ | Cabin floor structure • A05 | مکمل | Assets/Skycraft/Runtime/Story/ModelView.cs, Assets/Skycraft/Runtime/Story/PartGallery.cs, Assets/Skycraft/Runtime/Story/DisplayCase.cs, Assets/Skycraft/Runtime/Story/VisitorGallery.cs, Assets/Skycraft/Runtime/Story/KnowledgeJournal.cs, Assets/Skycraft/Runtime/Story/StudySummary.cs, Assets/Skycraft/Runtime/Story/LearningCards.cs | SKY-P-A05-r02 | — |
 | P-A06 | پرزہ | Door/window frame set • A06 | مکمل | Assets/Skycraft/Runtime/Story/ModelView.cs, Assets/Skycraft/Runtime/Story/PartGallery.cs, Assets/Skycraft/Runtime/Story/DisplayCase.cs, Assets/Skycraft/Runtime/Story/VisitorGallery.cs, Assets/Skycraft/Runtime/Story/KnowledgeJournal.cs, Assets/Skycraft/Runtime/Story/LearningCards.cs | SKY-P-A06-r02 | — |
 | P-B01 | پرزہ | Left wing structural carrier • B01 | مکمل | Assets/Skycraft/Runtime/Story/ModelView.cs, Assets/Skycraft/Runtime/Story/PartGallery.cs, Assets/Skycraft/Runtime/Story/DisplayCase.cs, Assets/Skycraft/Runtime/Story/VisitorGallery.cs, Assets/Skycraft/Runtime/Story/KnowledgeJournal.cs, Assets/Skycraft/Runtime/Story/LearningCards.cs | SKY-P-B01-r02 | — |
-| P-B02 | پرزہ | Right wing structural carrier • B02 | ادھورا | Assets/Skycraft/Runtime/Story/ModelView.cs | SKY-P-B02-r01 | مخصوص پہیلی، وضاحت، حرکتی مثال اور نصب شکل |
+| P-B02 | پرزہ | Right wing structural carrier • B02 | مکمل | Assets/Skycraft/Runtime/Story/ModelView.cs, Assets/Skycraft/Runtime/Story/PartGallery.cs, Assets/Skycraft/Runtime/Story/DisplayCase.cs, Assets/Skycraft/Runtime/Story/VisitorGallery.cs, Assets/Skycraft/Runtime/Story/KnowledgeJournal.cs, Assets/Skycraft/Runtime/Story/LearningCards.cs | SKY-P-B02-r02 | — |
 | P-B03 | پرزہ | Spar set • B03 | ادھورا | Assets/Skycraft/Runtime/Story/ModelView.cs | SKY-P-B03-r01 | مخصوص پہیلی، وضاحت، حرکتی مثال اور نصب شکل |
 | P-B04 | پرزہ | Rib set • B04 | ادھورا | Assets/Skycraft/Runtime/Story/ModelView.cs | SKY-P-B04-r01 | مخصوص پہیلی، وضاحت، حرکتی مثال اور نصب شکل |
 | P-B05 | پرزہ | Wing exterior panel set • B05 | ادھورا | Assets/Skycraft/Runtime/Story/ModelView.cs | SKY-P-B05-r01 | مخصوص پہیلی، وضاحت، حرکتی مثال اور نصب شکل |
@@ -999,3 +999,4 @@ flowchart LR
 - P-A05 · `SKY-P-A05-r02` · ورکشاپ گودام میں ۳، ۲، ۱ کی برابر تقسیم، دونوں درست ترتیبوں کی قبولیت، مدد، حرکتی مثال اور کھلے کیبن میں نصب فرش · 74/144 (51.39%) · نامکمل 70 · اگلا P-A06 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
 - P-A06 · `SKY-P-A06-r02` · مستطیل دروازے کے خاکے سے فریم کا ملاپ، دھات گھر اور ڈائری میں حرکتی مثال، وضاحت اور جہاز پر دروازے اور کھڑکی کے الگ فریم · 75/144 (52.08%) · نامکمل 69 · اگلا P-B01 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
 - P-B01 · `SKY-P-B01-r02` · پائلٹ کے رخ سے بائیں پر کی شناخت، گھومتا خاکہ، عکس کی پہیلی اور جہاز پر نصب بایاں ڈھانچہ · 76/144 (52.78%) · نامکمل 68 · اگلا P-B02 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
+- P-B02 · `SKY-P-B02-r02` · دائیں پر کی عکس نما پٹیوں کی پہیلی، ہوا گھر اور ڈائری میں متحرک موازنہ اور پائلٹ کی دائیں جانب نصب ڈھانچہ · 77/144 (53.47%) · نامکمل 67 · اگلا P-B03 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
