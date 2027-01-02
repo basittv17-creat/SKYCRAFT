@@ -13,7 +13,7 @@
 
 ## کوڈنگ کا حتمی طریقۂ کار • 2.2
 
-**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 114/144 یعنی 79.17% • آخری P-H04 • اگلا P-H05 • [رجسٹر](#ledger)
+**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 115/144 یعنی 79.86% • آخری P-H05 • اگلا P-H06 • [رجسٹر](#ledger)
 
 ### ہر نشست کا اصول
 
@@ -793,7 +793,7 @@ flowchart LR
 
 ## مرکزی رجسٹر • main
 
-**مکمل 114 | ادھورے 0 | باقی 30 | کل نامکمل 30 | اگلا P-H05**
+**مکمل 115 | ادھورے 0 | باقی 29 | کل نامکمل 29 | اگلا P-H06**
 
 ہر قطار کا درجہ باقی، ادھورا یا مکمل ہوگا۔ مکمل کام کے ثبوت کے لیے اصل سورس کا راستہ اور main کی منفرد کمیٹ کلید لازم ہیں۔
 
@@ -925,7 +925,7 @@ flowchart LR
 | P-H02 | پرزہ | Seat set • H02 | مکمل | Assets/Skycraft/Runtime/Story/LearningCards.cs, Assets/Skycraft/Runtime/Story/ModelView.cs, Assets/Skycraft/Runtime/Story/PartGallery.cs, Assets/Skycraft/Runtime/Story/DisplayCase.cs, Assets/Skycraft/Runtime/Story/CabinLessons.cs | SKY-P-H02-r01 | — |
 | P-H03 | پرزہ | Restraint set • H03 | مکمل | Assets/Skycraft/Runtime/Story/LearningCards.cs, Assets/Skycraft/Runtime/Story/ModelView.cs, Assets/Skycraft/Runtime/Story/PartGallery.cs, Assets/Skycraft/Runtime/Story/DisplayCase.cs, Assets/Skycraft/Runtime/Story/CabinLessons.cs | SKY-P-H03-r01 | — |
 | P-H04 | پرزہ | Aircraft light set • H04 | مکمل | Assets/Skycraft/Runtime/Story/LearningCards.cs, Assets/Skycraft/Runtime/Story/ModelView.cs, Assets/Skycraft/Runtime/Story/PartGallery.cs, Assets/Skycraft/Runtime/Story/DisplayCase.cs, Assets/Skycraft/Runtime/Story/CabinLessons.cs | SKY-P-H04-r01 | — |
-| P-H05 | پرزہ | Cabin ventilation module • H05 | باقی | — | — | مکمل قطار |
+| P-H05 | پرزہ | Cabin ventilation module • H05 | مکمل | Assets/Skycraft/Runtime/Story/LearningCards.cs, Assets/Skycraft/Runtime/Story/ModelView.cs, Assets/Skycraft/Runtime/Story/PartGallery.cs, Assets/Skycraft/Runtime/Story/DisplayCase.cs, Assets/Skycraft/Runtime/Story/CabinLessons.cs | SKY-P-H05-r01 | — |
 | P-H06 | پرزہ | Hardware and finishing kit • H06 | باقی | — | — | مکمل قطار |
 | L01 | زبان | ur-PK اردو | باقی | — | — | مکمل قطار |
 | L02 | زبان | en English | باقی | — | — | مکمل قطار |
@@ -1037,3 +1037,4 @@ flowchart LR
 - P-H02 · `SKY-P-H02-r01` · Seat set • H02 · 112/144 (77.78%) · نامکمل 32 · اگلا P-H03 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
 - P-H03 · `SKY-P-H03-r01` · Restraint set • H03 · 113/144 (78.47%) · نامکمل 31 · اگلا P-H04 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
 - P-H04 · `SKY-P-H04-r01` · Aircraft light set • H04 · 114/144 (79.17%) · نامکمل 30 · اگلا P-H05 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
+- P-H05 · `SKY-P-H05-r01` · Cabin ventilation module • H05 · 115/144 (79.86%) · نامکمل 29 · اگلا P-H06 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔

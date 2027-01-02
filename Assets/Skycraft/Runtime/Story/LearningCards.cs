@@ -302,6 +302,12 @@ namespace Skycraft
                 "The bright points make the aircraft easier to notice and identify against a dark background. The light rays mark visibility in this picture.",
                 "Think about spotting a bicycle after sunset. Find the picture with the bright points and the watching eye.",
                 "Slow a rolling wheel","Store fuel",board=>board.Visibility(),true),
+            ["H05"]=new LessonCard("Mehr · Cabin Works",true,
+                "The large rectangle is the cabin. Which arrow shows fresh air passing through the grille and reaching the people inside?",
+                "From outside into the cabin","From inside to outside",
+                "Fresh air crosses the grille into the cabin. Air moving around inside alone does not bring in a fresh supply.",
+                "Start on the left of the grille. Choose the arrow that ends inside the large rectangle.",
+                "Across the outside wall","Around inside the cabin only",board=>board.Vent(),true),
         };
 
         static readonly string[,] Materials={

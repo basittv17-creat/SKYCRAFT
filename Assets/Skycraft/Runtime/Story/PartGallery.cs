@@ -249,6 +249,12 @@ namespace Skycraft
                     movingPart.localPosition=Vector3.up*(.094f*(1-Mathf.Cos(phase)));
                     break;
                 }
+                case "H05":
+                {
+                    for(int i=0;i<movingPart.childCount;i++)
+                        movingPart.GetChild(i).localRotation=Quaternion.Euler(26*Mathf.Sin(phase),0,0);
+                    break;
+                }
                 case "D01":
                     float load=.5f-.5f*Mathf.Cos(phase);
                     movingPart.localScale=new Vector3(1,1-.1f*load,1);
@@ -520,6 +526,13 @@ namespace Skycraft
                     // Each lens already uses its own trainer coordinate.
                     exhibit.localPosition=Vector3.zero;
                     exhibit.localScale=Vector3.one;
+                    break;
+                }
+                case "H05":
+                {
+                    exhibit.localPosition=new Vector3(.207f,.103f,.283f);
+                    exhibit.localRotation=Quaternion.Euler(0,-90,0);
+                    exhibit.localScale=Vector3.one*.163f;
                     break;
                 }
                 case "D01":

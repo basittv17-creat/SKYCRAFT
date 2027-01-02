@@ -80,6 +80,19 @@ namespace Skycraft
                 for(int i=-1;i<=1;i++)
                     Burst(3+3.8f*i,i==0?3.2f:1.12f,power,Paint.Gold);
             }
+
+            public void Vent()
+            {
+                if(choice<0) { DrawCabin("H05",t,centre,scale); return; }
+                Box(2.5f,0,12,7,Paint.Slate,.46f);
+                for(int i=-2;i<=2;i++) Stroke(-4.32f,i,-2.72f,i,Paint.Cream,.29f);
+                Circle(6,-1,.85f,Paint.Sky);
+                Stroke(6,.1f,6,2,Paint.Sky,.58f);
+                if(choice==0) Arrow(-9,0,3,0);
+                if(choice==1) Arrow(3,0,-9,0);
+                if(choice==2) Arrow(-7,3,-7,-3);
+                if(choice==3) { Arrow(-1,1,3,1); Arrow(3,-1,-1,-1); }
+            }
         }
     }
 }
