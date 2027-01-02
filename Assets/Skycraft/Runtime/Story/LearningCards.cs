@@ -108,6 +108,12 @@ namespace Skycraft
                 "The nose rises as the tail drops, then the nose drops as the tail rises. This rotation viewed from the side is pitch.",
                 "Imagine two ends of a seesaw. The white end is the nose and the gold end is the tail.",
                 "Roll · one wing rises","Forward travel without turning",board=>board.Pitch()),
+            ["C03"]=new LessonCard("Rahim · Aero Factory",true,
+                "Match the gold fin above the tail to its outline without rotating or flipping it.",
+                "Upright fin with a sloping front","Flat tailplane",
+                "The fin stands above the body, with its tall edge at the back. Air flowing past it helps steady the direction of the nose.",
+                "Imagine a weather vane seen from the side. Find the edge rising straight above the right end.",
+                "Fin below the body","Upright fin with a sloping back",board=>board.Fin(),true),
         };
 
         static readonly string[,] Materials={
