@@ -13,7 +13,7 @@
 
 ## کوڈنگ کا حتمی طریقۂ کار • 2.2
 
-**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 100/144 یعنی 69.44% • آخری P-F02 • اگلا P-F03 • [رجسٹر](#ledger)
+**موجودہ حالت** — منصوبہ اور سورس رجسٹر • 101/144 یعنی 70.14% • آخری P-F03 • اگلا P-F04 • [رجسٹر](#ledger)
 
 ### ہر نشست کا اصول
 
@@ -793,7 +793,7 @@ flowchart LR
 
 ## مرکزی رجسٹر • main
 
-**مکمل 100 | ادھورے 0 | باقی 44 | کل نامکمل 44 | اگلا P-F03**
+**مکمل 101 | ادھورے 0 | باقی 43 | کل نامکمل 43 | اگلا P-F04**
 
 ہر قطار کا درجہ باقی، ادھورا یا مکمل ہوگا۔ مکمل کام کے ثبوت کے لیے اصل سورس کا راستہ اور main کی منفرد کمیٹ کلید لازم ہیں۔
 
@@ -911,7 +911,7 @@ flowchart LR
 | P-E06 | پرزہ | Intake/exhaust educational module • E06 | مکمل | Assets/Skycraft/Runtime/Story/LearningCards.cs, Assets/Skycraft/Runtime/Story/ModelView.cs, Assets/Skycraft/Runtime/Story/PartGallery.cs, Assets/Skycraft/Runtime/Story/DisplayCase.cs, Assets/Skycraft/Runtime/Story/PowerLessons.cs, Assets/Skycraft/Runtime/Story/SortingTable.cs | SKY-P-E06-r01 | — |
 | P-F01 | پرزہ | Fuel tank set • F01 | مکمل | Assets/Skycraft/Runtime/Story/LearningCards.cs, Assets/Skycraft/Runtime/Story/ModelView.cs, Assets/Skycraft/Runtime/Story/PartGallery.cs, Assets/Skycraft/Runtime/Story/DisplayCase.cs, Assets/Skycraft/Runtime/Story/EnergyLessons.cs | SKY-P-F01-r01 | — |
 | P-F02 | پرزہ | Fuel delivery module • F02 | مکمل | Assets/Skycraft/Runtime/Story/LearningCards.cs, Assets/Skycraft/Runtime/Story/ModelView.cs, Assets/Skycraft/Runtime/Story/PartGallery.cs, Assets/Skycraft/Runtime/Story/DisplayCase.cs, Assets/Skycraft/Runtime/Story/EnergyLessons.cs | SKY-P-F02-r01 | — |
-| P-F03 | پرزہ | Ignition module • F03 | باقی | — | — | مکمل قطار |
+| P-F03 | پرزہ | Ignition module • F03 | مکمل | Assets/Skycraft/Runtime/Story/LearningCards.cs, Assets/Skycraft/Runtime/Story/ModelView.cs, Assets/Skycraft/Runtime/Story/PartGallery.cs, Assets/Skycraft/Runtime/Story/DisplayCase.cs, Assets/Skycraft/Runtime/Story/EnergyLessons.cs | SKY-P-F03-r01 | — |
 | P-F04 | پرزہ | Battery module • F04 | باقی | — | — | مکمل قطار |
 | P-F05 | پرزہ | Charging module • F05 | باقی | — | — | مکمل قطار |
 | P-F06 | پرزہ | Electrical distribution/wiring module • F06 | باقی | — | — | مکمل قطار |
@@ -1023,3 +1023,4 @@ flowchart LR
 - P-E06 · `SKY-P-E06-r01` · Intake/exhaust educational module • E06 · 98/144 (68.06%) · نامکمل 46 · اگلا P-F01 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
 - P-F01 · `SKY-P-F01-r01` · Fuel tank set • F01 · 99/144 (68.75%) · نامکمل 45 · اگلا P-F02 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
 - P-F02 · `SKY-P-F02-r01` · Fuel delivery module • F02 · 100/144 (69.44%) · نامکمل 44 · اگلا P-F03 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔
+- P-F03 · `SKY-P-F03-r01` · Ignition module • F03 · 101/144 (70.14%) · نامکمل 43 · اگلا P-F04 · بلڈ اور ٹیسٹ نہیں چلائے گئے۔

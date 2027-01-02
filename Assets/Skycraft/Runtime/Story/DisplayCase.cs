@@ -177,7 +177,7 @@ namespace Skycraft
                 if(id=="D02") { modelTurn=wasFitted?44:10; elevation=1; }
                 if(id=="D03") { modelTurn=wasFitted?42:59; elevation=5; }
                 if(id=="D04") { modelTurn=wasFitted?66:22; elevation=wasFitted?0:12; }
-                if(id=="D05") { modelTurn=wasFitted?-67:28; elevation=wasFitted?-3:13; }
+                if(id=="D05") { modelTurn=wasFitted?67:28; elevation=wasFitted?-3:13; }
                 if(id=="D06") { modelTurn=wasFitted?47:34; elevation=wasFitted?9:32; }
                 if(id=="E01") { modelTurn=wasFitted?27:32; elevation=13; }
                 if(id=="E02") { modelTurn=wasFitted?40:17; elevation=10; }
@@ -186,7 +186,8 @@ namespace Skycraft
                 if(id=="E05") { modelTurn=wasFitted?18:22; elevation=wasFitted?-17:16; }
                 if(id=="E06") { modelTurn=wasFitted?21:33; elevation=wasFitted?-10:16; }
                 if(id=="F01") { modelTurn=wasFitted?32:25; elevation=wasFitted?-25:24; }
-                if(id=="F02") { modelTurn=wasFitted?-69:21; elevation=14; }
+                if(id=="F02") { modelTurn=wasFitted?69:21; elevation=14; }
+                if(id=="F03") { modelTurn=wasFitted?-67:12; elevation=9; }
                 if(id=="A06") modelTurn=wasFitted?70:24;
                 var set=DisplayNode(turntable,"Study",Vector3.zero);
                 exhibit=DisplayNode(set,id,Vector3.zero);

@@ -31,6 +31,28 @@ namespace Skycraft
                 Spokes(6,0,2.52f,Mathf.Max(0,t-.65f)*8,Paint.Copper);
                 Box(x,0,.86f,.86f,Paint.Gold,.54f);
             }
+
+            void Burst(float x,float y,float r,Paint p)
+            {
+                for(int i=0;i<8;i++)
+                {
+                    float a=i*Mathf.PI/4;
+                    float dx=r*Mathf.Cos(a),dy=r*Mathf.Sin(a);
+                    Stroke(x+dx*.26f,y+dy*.26f,x+dx,y+dy,p,.43f);
+                }
+            }
+
+            public void Ignition()
+            {
+                if(choice==1) { Box(0,0,6,5); return; }
+                if(choice==2) { Arrow(-1,0,-6,0,Paint.Copper); Arrow(1,0,6,0,Paint.Copper); return; }
+                if(choice==3) { Spokes(0,0,3,.48f,Paint.Sky); return; }
+                if(choice==0) { Burst(0,0,3.2f,Paint.Gold); return; }
+                Box(-5,0,7,7,Paint.Sea);
+                Burst(-5,0,Mathf.SmoothStep(.3f,2.55f,t*3),Paint.Gold);
+                if(t>.34f) Arrow(-1,0,1,0);
+                Spokes(5,0,2.9f,9*Mathf.Max(0,t-.5f),Paint.Sky);
+            }
         }
     }
 }

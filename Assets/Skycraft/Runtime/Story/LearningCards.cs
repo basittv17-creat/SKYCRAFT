@@ -214,6 +214,12 @@ namespace Skycraft
                 "The box is a reserve. Delivery makes a portion available to the powerplant, represented by the turning wheel.",
                 "Follow the single moving token from where it starts until the wheel starts turning.",
                 "Around inside storage","From the consumer to a message display",board=>board.Supply()),
+            ["F03"]=new LessonCard("Powerplant Museum · Ignition",true,
+                "The exhibit sensor marks the first change in the sealed model. Which card represents the event that starts combustion?",
+                "Spark symbol","Storage box",
+                "In this museum model a spark starts combustion. Energy released after ignition can produce heat and motion. The spark is the starting event.",
+                "Watch the order. The small jagged star appears before the wheel begins to move.",
+                "Cooling arrows","Turning wheel",board=>board.Ignition(),true),
         };
 
         static readonly string[,] Materials={
