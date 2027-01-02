@@ -12,6 +12,7 @@ namespace Skycraft
                 RussianWords240();
                 RussianWords320();
                 RussianWords400();
+                RussianWords480();
             }
 
             void RussianWords0()
@@ -520,6 +521,91 @@ namespace Skycraft
                 words["Index"]="Указатель";
                 words["Parts"]="Детали";
                 words["Glossary"]="Словарь";
+            }
+
+
+            void RussianWords480()
+            {
+                words["Reminder"]="Напоминание";
+                words["Studied"]="Изучено";
+                words["All groups"]="Все группы";
+                words["Bookmarks"]="Закладки";
+                words["Compare"]="Сравнить";
+                words["Optional practice"]="Дополнительная практика";
+                words["Open a page and tap its star to save it."]="Открой страницу и коснись звезды, чтобы сохранить её.";
+                words["Group comparison"]="Сравнение групп";
+                words["Play"]="Играть";
+                words["Common mix-up"]="Частая ошибка";
+                words["Everyday example"]="Пример из повседневной жизни";
+                words["What did you observe?"]="Что ты заметил?";
+                words["Why did it happen?"]="Почему это произошло?";
+                words["Where else could you use this idea?"]="Где ещё можно применить эту идею?";
+                words["Seen"]="Просмотрено";
+                words["Mark as seen"]="Отметить как просмотренное";
+                words["Free voucher · Which sample has this property?"]="Бесплатный купон · Какой образец обладает этим свойством?";
+                words["Voucher earned"]="Купон получен";
+                words["Lesson stamp"]="Печать урока";
+                words["Collect and compare both samples"]="Собери и сравни оба образца";
+                words["Place the matching sample on the card"]="Помести подходящий образец на карточку";
+                words["Watch exhibit"]="Посмотреть экспозицию";
+                words["Skip to puzzle"]="Перейти к головоломке";
+                words["Doorway outline"]="Контур дверного проёма";
+                words["Move left"]="Двигаться влево";
+                words["Move right"]="Двигаться вправо";
+                words["Left"]="Влево";
+                words["Right"]="Вправо";
+                words["Solve with Zara"]="Решить вместе с Зарой";
+                words["Check both bays"]="Проверить оба отсека";
+                words["Painted letters"]="Нарисованные буквы";
+                words["Flag sticker"]="Наклейка с флагом";
+                words["Light signal"]="Световой сигнал";
+                words["Radio message"]="Радиосообщение";
+                words["Oval section"]="Овальное сечение";
+                words["Triangular section"]="Треугольное сечение";
+                words["Medium rail"]="Средняя направляющая";
+                words["Two long rails"]="Две длинные направляющие";
+                words["Both have equal mass"]="Оба имеют одинаковую массу";
+                words["The balance shows no difference"]="Весы не показывают разницы";
+                words["Round frame"]="Круглая рама";
+                words["Square frame"]="Квадратная рама";
+                words["Tail"]="Хвостовая часть";
+                words["Nose"]="Нос";
+                words["Single bands at both ends"]="По одной полосе на каждом конце";
+                words["Pairs at both ends"]="Пары на обоих концах";
+                words["Skin · covers the wing"]="Обшивка · закрывает крыло";
+                words["Strut · braces the wing against the body"]="Подкос · соединяет крыло с фюзеляжем";
+                words["Dent"]="Вмятина";
+                words["Gap in the middle"]="Зазор посередине";
+                words["Straight up"]="Прямо вверх";
+                words["Slope down outward"]="Наклон вниз наружу";
+                words["Next frame"]="Следующий кадр";
+                words["Replay"]="Повторить";
+                words["Resume"]="Продолжить";
+                words["Sameer’s name appears under Hina’s receipt."]="Имя Самира указано под квитанцией Хины.";
+                words["Zara found half a kite stamp. Check the wind balcony."]="Зара нашла половину печати с воздушным змеем. Проверь ветровую площадку.";
+                words["Rahim’s port register shows a chest."]="В портовом журнале Рахима указана коробка.";
+                words["Mehr’s second receipt maps another route to the harbour."]="Вторая квитанция Мехр указывает другой маршрут к гавани.";
+                words["Rain recording · Sameer calls out, ‘Save the paper!’"]="Запись дождя · Самир кричит: «Спасите бумагу!»";
+                words["The lit photograph shows the kite on the chest. Visit the instrument lab."]="На освещённой фотографии воздушный змей лежит на ящике. Посети лабораторию приборов.";
+                words["The photo and warehouse slip both point to locker 3."]="Фотография и складская накладная указывают на ячейку 3.";
+                words["Deposit receipt · Blue chest, wing and three dots."]="Квитанция о сдаче · Синий ящик, крыло и три точки.";
+                words["Return to workshop"]="Вернуться в мастерскую";
+                words["Seals"]="Печати";
+                words["Harbour shuttle"]="Шаттл до гавани";
+                words["Meet Mehr at locker 3"]="Встреть Мехр у ячейки 3";
+                words["Invite Sameer to sign first"]="Предложить Самиру подписать первым";
+                words["I’ll sign first"]="Я подпишу первым";
+                words["The whole team signed the page."]="Вся команда подписала страницу.";
+                words["Thunder rolls. Mehr · Lay the journal stamp over each receipt."]="Гремит гром. Мехр · Положи печать из дневника поверх каждой квитанции.";
+                words["Bird"]="Птица";
+                words["One dot is missing."]="Не хватает одной точки.";
+                words["The bird does not match the aircraft wing."]="Птица не соответствует крылу самолёта.";
+                words["Ask Mehr to open the chest"]="Попросить Мехр открыть ящик";
+                words["Chest opened"]="Ящик открыт";
+                words["Ayaan · Your name was on the receipt. I thought you took the page."]="Аян · Твоё имя было в квитанции. Я думал, что ты забрал страницу.";
+                words["Sameer · The roof leaked. I left the page to dry in the fair chest. It shipped that day. I should have told you."]="Самир · Крыша протекала. Я оставил страницу сушиться в ящике на ярмарке. В тот же день его отправили. Мне следовало тебе сказать.";
+                words["Zara · Did you send the envelope?"]="Зара · Ты отправил конверт?";
+                words["Sameer · Yes. All I had was a copy of the receipt."]="Самир · Да. У меня была только копия квитанции.";
             }
 
         }
