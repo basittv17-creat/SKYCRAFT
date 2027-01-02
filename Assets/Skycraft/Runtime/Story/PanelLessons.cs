@@ -94,6 +94,18 @@ namespace Skycraft
                 float angle=(rise-.5f)*4.08f;
                 Arrow(5,0,5+2.59f*Mathf.Sin(angle),-2.59f*Mathf.Cos(angle));
             }
+
+            public void DirectionMessage()
+            {
+                if(choice<0)
+                {
+                    DrawSystemsExhibit(6,t,centre,scale);
+                    return;
+                }
+                Box(0,0,8,8,Paint.Sky,.46f);
+                Stroke(-.64f,-3.67f,.64f,-3.67f,Paint.Gold,.53f);
+                Arrow(0,0,choice==0?3:choice==1?-3:0,choice==2?-3:choice==3?3:0,Paint.Snow);
+            }
         }
     }
 }

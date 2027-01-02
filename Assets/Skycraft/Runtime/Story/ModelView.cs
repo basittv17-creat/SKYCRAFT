@@ -796,9 +796,21 @@ namespace Skycraft
                     break;
                 }
                 case "G06":
-                    Beam(0,0,0,2.2f,.94f,.62f); Bar(root,Paint.Ink,0,0,-.33f,1.25f,.58f,.08f);
-                    for(int i=-1;i<=1;i+=2) Disc(root,Paint.Gold,i*.86f,0,-.4f,.16f,.2f);
-                    Line3(-.39f,0,-.39f,.39f,0,-.39f); break;
+                {
+                    Bar(root,Paint.Sea,0,0,0,2.22f,1.06f,.649f);
+                    Bar(root,Paint.Ink,0,0,-.342f,1.34f,.73f,.091f);
+                    for(int side=-1;side<=1;side+=2)
+                    {
+                        Disc(root,Paint.Slate,side*.883f,0,-.434f,.175f,.25f);
+                        if(!lightCase) Disc(root,Paint.Cream,side*.883f,.086f,-.576f,.043f,.041f);
+                    }
+                    movingPart=DisplayNode(root,"Direction message",Vector3.zero);
+                    Bar(movingPart,Paint.Gold,0,0,-.408f,.58f,.054f,.047f);
+                    for(int i=-1;i<=1;i+=2)
+                        Bar(movingPart,Paint.Gold,.207f,.082f*i,-.41f,.254f,.056f,.052f,-i*45);
+                    if(!wasFitted) Ellipsoid(root,Paint.Slate,0,-.62f,0,1.11f,.021f,.41f);
+                    break;
+                }
                 case "H01":
                     for(int i=-1;i<=1;i+=2) { Frame(i*.58f,0,1.09f,1.37f); Line3(i*.38f,-.36f,0,i*.72f,.36f,0); }
                     break;

@@ -272,6 +272,12 @@ namespace Skycraft
                 "The altimeter indicates altitude relative to a reference level. In this animation the toy rises straight up and the gold pointer follows its height.",
                 "Trace the vertical gap between the toy and the blue line, as if you were watching an elevator floor display.",
                 "Compass · direction","Clock · time",board=>board.Altitude()),
+            ["G06"]=new LessonCard("Zara · Avionics Lab",false,
+                "North is at the top of the map. A message arrives saying EAST. Which arrow should appear on the receiver?",
+                "Right · east","Left · west",
+                "On a north-up map, east is to the right. The radio carries a message and the navigation display shows its direction.",
+                "Follow the gold arrow as it turns a quarter turn clockwise from the marker at the top.",
+                "Up · north","Down · south",board=>board.DirectionMessage(),true),
         };
 
         static readonly string[,] Materials={
