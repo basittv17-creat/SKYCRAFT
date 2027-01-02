@@ -53,6 +53,35 @@ namespace Skycraft
                 if(t>.34f) Arrow(-1,0,1,0);
                 Spokes(5,0,2.9f,9*Mathf.Max(0,t-.5f),Paint.Sky);
             }
+
+            void ChargeIcon(float x,int units)
+            {
+                Box(x,0,7,4,Paint.Snow,.37f);
+                Stroke(x+3.74f,-.53f,x+3.74f,.53f,Paint.Snow,.48f);
+                for(int i=0;i<units;i++)
+                    Stroke(x-2.29f+1.53f*i,-.78f,x-2.29f+1.53f*i,.78f,Paint.Gold,.93f);
+            }
+
+            public void Battery()
+            {
+                if(choice==2) { Circle(0,0,3); Arrow(0,0,1,-1.8f); return; }
+                if(choice==3) { Arrow(-4,0,4,0); return; }
+                if(choice==0) { ChargeIcon(0,3); return; }
+                bool lit=choice==1 || t>=.72f;
+                float lamp=choice==1?0:5;
+                if(choice<0)
+                {
+                    ChargeIcon(-5,t<.27f?4:3);
+                    if(!lit && t>=.27f)
+                    {
+                        float x=Mathf.Lerp(-2.7f,lamp,(t-.27f)/.45f);
+                        Box(x,0,.63f,.63f,Paint.Gold,.42f);
+                    }
+                }
+                if(lit) Burst(lamp,0,3,Paint.Gold);
+                Circle(lamp,0,1.54f,lit?Paint.Snow:Paint.Slate,.49f);
+                Stroke(lamp-.62f,2.08f,lamp+.62f,2.08f,Paint.Cream,.5f);
+            }
         }
     }
 }

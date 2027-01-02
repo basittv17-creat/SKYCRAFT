@@ -668,11 +668,22 @@ namespace Skycraft
                     break;
                 }
                 case "F04":
-                    Beam(0,0,0,1.74f,1.24f,.78f);
-                    for(int i=-1;i<=1;i+=2) Bar(root,Paint.Slate,i*.51f,.69f,0,.26f,.17f,.26f);
-                    Line3(-.7f,0,-.42f,-.3f,0,-.42f);
-                    Line3(.3f,0,-.42f,.7f,0,-.42f); Line3(.5f,-.2f,-.42f,.5f,.2f,-.42f);
+                {
+                    Bar(root,Paint.Sea,0,0,0,1.86f,1.14f,.93f);
+                    Bar(root,Paint.Slate,0,.56f,0,1.93f,.15f,1);
+                    for(int side=-1;side<=1;side+=2)
+                        Bar(root,Paint.Cream,side*.57f,.71f,0,.26f,.2f,.24f);
+                    Bar(root,Paint.Ink,0,0,-.49f,1.59f,.73f,.09f);
+                    movingPart=DisplayNode(root,"Reserve bar",new Vector3(.55f,0,-.58f));
+                    for(int i=0;i<4;i++)
+                    {
+                        if(i==3) Bar(movingPart,Paint.Gold,0,0,0,.236f,.47f,.081f);
+                        else Bar(root,Paint.Gold,-.56f+i*.37f,0,-.58f,.236f,.47f,.081f);
+                    }
+                    if(!lightCase) Bar(root,Paint.Cream,0,-.51f,0,1.9f,.09f,.98f);
+                    if(!wasFitted) Ellipsoid(root,Paint.Slate,0,-.65f,0,.97f,.018f,.51f);
                     break;
+                }
                 case "F05":
                     Beam(0,0,0,1.74f,1.24f,.78f);
                     for(int i=-1;i<=1;i++) Bar(root,Paint.Gold,i*.44f,i*.12f,-.42f,.26f,.67f+i*.24f,.08f);

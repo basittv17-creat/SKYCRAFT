@@ -220,6 +220,12 @@ namespace Skycraft
                 "In this museum model a spark starts combustion. Energy released after ignition can produce heat and motion. The spark is the starting event.",
                 "Watch the order. The small jagged star appears before the wheel begins to move.",
                 "Cooling arrows","Turning wheel",board=>board.Ignition(),true),
+            ["F04"]=new LessonCard("Hina · Circuit Center",false,
+                "The lamp uses one gold unit. Which icon shows the item supplying stored electrical energy?",
+                "Battery with remaining bars","Lamp with rays",
+                "A battery stores energy that can later supply electrical power. The lamp uses energy and the number of remaining bars falls.",
+                "Look for the rectangle whose bars change as the lamp lights, like the battery icon on a phone.",
+                "Turning dial","Direction arrow",board=>board.Battery(),true),
         };
 
         static readonly string[,] Materials={
