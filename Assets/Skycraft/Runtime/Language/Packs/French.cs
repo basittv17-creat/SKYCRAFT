@@ -91,6 +91,91 @@ namespace Skycraft
 
 
 
+
+            void FrenchWords320()
+            {
+                words["Ultra"]="Ultra";
+                words["Active graphics"]="Graphismes actifs";
+                words["FPS target"]="Objectif FPS";
+                words["Quality cap"]="Limite de qualité";
+                words["FPS cap"]="Limite de FPS";
+                words["Recalibrate automatic graphics"]="Recalibrer automatiquement les graphismes";
+                words["Retry saving current progress"]="Réessayer d'enregistrer la progression actuelle";
+                words["Current progress saved."]="Progression actuelle enregistrée.";
+                words["Storage is low. Free up space on this device. Your existing progress is kept."]="L'espace de stockage est presque épuisé. Libérez de l'espace sur cet appareil. Votre progression actuelle est conservée.";
+                words["Recovered progress from the last intact copy."]="Progression récupérée à partir de la dernière copie intacte.";
+                words["Progress saved. Using Lite graphics while memory is low."]="Progression enregistrée. Les graphismes légers sont utilisés tant que la mémoire est limitée.";
+                words["Memory protection"]="Protection de la mémoire";
+                words["Cooling down"]="Refroidissement";
+                words["Power saving"]="Économie d'énergie";
+                words["Adjusted for frame pacing"]="Réglé pour stabiliser le rythme des images";
+                words["Recent play"]="Partie récente";
+                words["FPS"]="FPS";
+                words["slow frames"]="Images lentes";
+                words["Explorer"]="Explorateur";
+                words["Engineer"]="Ingénieur";
+                words["Expert"]="Expert";
+                words["Examples and two choices"]="Exemples et deux choix";
+                words["Three choices with a clue"]="Trois choix avec un indice";
+                words["Two conditions and four choices"]="Deux conditions et quatre choix";
+                words["Begin journey"]="Commencer le voyage";
+                words["Settings"]="Paramètres";
+                words["Parents · Optional updates"]="Parents · Mises à jour facultatives";
+                words["All play is offline. A parent can check the Play Store for optional free updates."]="Le jeu fonctionne entièrement hors ligne. Un parent peut consulter le Play Store pour obtenir des mises à jour gratuites facultatives.";
+                words["Lost? Return to the club"]="Perdu ? Retournez au club";
+                words["Club"]="Club";
+                words["Walk to pin"]="Marcher jusqu'au repère";
+                words["Learning counters"]="Comptoirs pédagogiques";
+                words["Leave your ride first."]="Descendez d'abord de votre véhicule.";
+                words["Pause"]="Pause";
+                words["Paused"]="En pause";
+                words["Journal and paused jobs"]="Journal et tâches en pause";
+                words["Save and return to menu"]="Enregistrer et revenir au menu";
+                words["High contrast"]="Contraste élevé";
+                words["Text size"]="Taille du texte";
+                words["Scene brightness"]="Luminosité de la scène";
+                words["Restore reading defaults"]="Rétablir les paramètres de lecture par défaut";
+                words["m"]="m";
+                words["Music"]="Musique";
+                words["Ambience and movement"]="Ambiance et déplacements";
+                words["Cues and buttons"]="Sons d'indication et boutons";
+                words["Offline speech"]="Voix hors ligne";
+                words["Checking installed voices"]="Vérification des voix installées";
+                words["Offline voice unavailable. All cues are also shown on screen."]="Voix hors ligne indisponible. Tous les messages sont également affichés à l'écran.";
+                words["Read aloud"]="Lire à voix haute";
+                words["Both windows face the mountain. Only the clear sample reveals its peak."]="Les deux fenêtres font face à la montagne. Seul l'échantillon transparent laisse voir son sommet.";
+                words["The fabric bends over the seat. Compare its edge with the gold mould."]="Le tissu épouse le siège. Comparez son bord avec le moule doré.";
+                words["Follow the bands on the toy seat. Both lead to the safety badge."]="Suivez les sangles du siège miniature. Elles mènent toutes deux à l'emblème de sécurité.";
+                words["The fresh air arrows travel through the grille into the cabin."]="Les flèches d'air frais traversent la grille et entrent dans la cabine.";
+                words["Follow the small label from the blue chest to the bin with the matching shape."]="Suivez la petite étiquette du coffre bleu jusqu'au bac ayant la même forme.";
+                words["Which sample reveals the peak?"]="Quel échantillon révèle le sommet ?";
+                words["Which sample bends around the seat?"]="Quel échantillon épouse le siège ?";
+                words["What symbol appears between the bands?"]="Quel symbole apparaît entre les sangles ?";
+                words["Where do the airflow arrows lead?"]="Où mènent les flèches du flux d'air ?";
+                words["Which bin matches the small label?"]="Quel bac correspond à la petite étiquette ?";
+                words["Clear window"]="Fenêtre transparente";
+                words["Covered window"]="Fenêtre couverte";
+                words["Fabric"]="Tissu";
+                words["Glass"]="Verre";
+                words["Check mark"]="Coche";
+                words["Star"]="Étoile";
+                words["Into the cabin"]="Vers l'intérieur de la cabine";
+                words["Out of the cabin"]="Vers l'extérieur de la cabine";
+                words["Diamond · small supplies"]="Losange · petites fournitures";
+                words["Triangle · large items"]="Triangle · grandes pièces";
+                words["Zara · A wing, three dots and a blue chest. The envelope has the same stamp!"]="Zara · Une aile, trois points et un coffre bleu. L'enveloppe porte le même tampon !";
+                words["Rahim · How much will you have left after the fare?"]="Rahim · Combien vous restera-t-il après avoir payé le trajet ?";
+                words["Open Rahim’s envelope"]="Ouvrir l'enveloppe de Rahim";
+                words["Zara · Walk across the square to Mehr or open her counter here."]="Zara · Traversez la place jusqu'à Mehr ou ouvrez son comptoir ici.";
+                words["Counter"]="Comptoir";
+                words["Mehr · Two receipts for one blue chest. Check more than the colour."]="Mehr · Deux reçus pour un seul coffre bleu. Vérifiez autre chose que la couleur.";
+                words["Blue wing"]="Aile bleue";
+                words["Blue bird"]="Oiseau bleu";
+                words["Check both shape and count."]="Vérifiez à la fois la forme et le nombre.";
+                words["Next clue · North Metal Works"]="Indice suivant · Métallerie du Nord";
+                words["Ayaan · Which route could carry two boxes together?"]="Ayaan · Quel itinéraire pourrait transporter deux caisses en même temps ?";
+            }
+
             void FrenchWords240()
             {
                 words["★ Star message"]="★ Message étoile";
